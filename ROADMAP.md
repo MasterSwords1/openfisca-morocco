@@ -33,6 +33,8 @@ Make the package installable and keep it installable.
 | #64 | Add a parameter schema test |
 | #73 | Add tutorial notebooks for simulation, reforms and the API |
 | #65 | Anchor the model on public real-world cases |
+| #77 | Complete printed-page provenance for the SGG references |
+| #78 | Add a security and supply-chain baseline |
 
 ### v0.20 — Benefits & Explorer
 
@@ -45,6 +47,11 @@ the contributor documentation.
 | #67 | Model inheritance and donation duties |
 | #68 | Group Explorer variables by domain |
 | #69 | Add a French contributor guide and keep the roadmap current |
+| #79 | Publish the coverage matrix and gap register |
+| #80 | Keep the model current with the finance law |
+| #81 | Publish a documentation site |
+| #82 | Audit the Explorer for WCAG 2.1 AA and decide on Arabic/RTL |
+| #83 | Decide the licence for institutional adoption |
 
 ### v0.21 — Pension & local taxes
 
@@ -55,6 +62,9 @@ before implementation.
 |---|---|
 | #70 | Model CNSS and RCAR retirement pensions |
 | #71 | Model local taxes: national framework and commune rate gap |
+| #84 | Add a reproducible-result stamp (package, API, law snapshot) |
+| #85 | Define the API versioning and deprecation policy |
+| #86 | Benchmark performance and define the hosted-demo envelope |
 
 ### v1.0 — Complete & usable
 
@@ -62,8 +72,24 @@ before implementation.
 |---|---|
 | #74 | Model excise duties and price-compensation rates |
 | #75 | Assess survey-based microsimulation (CEQ-style) |
+| #87 | Commission an independent legal validation report |
+| #88 | Add the governance pack: code of conduct, templates, cadence, citation |
 | #12 | Release v1.0.0: public repo, PyPI, tag |
 | #13 | List the package in OpenFisca community channels |
+
+## Definition of done (v1.0)
+
+Feature coverage is only one axis. `v1.0` is done when all four are satisfied.
+
+| Axis | Criteria | Issues |
+|---|---|---|
+| **Coverage and currency** | Instrument-level matrix published; every major tax/benefit modeled or excluded with a reason; annual LF runbook exercised; staleness check in CI | #79, #80, #66, #67, #70, #71, #74 |
+| **Trust** | Independent legal validation report published and triaged; results reproducible from their stamp; public fixtures | #87, #84, #65 |
+| **Engineering and operations** | Documentation site; versioned API with deprecation policy; security baseline and SBOM; AA accessibility; performance envelope | #81, #85, #78, #82, #86 |
+| **Governance** | Code of conduct, templates, release cadence, citation with DOI, licence decision | #88, #83 |
+
+Print-page provenance (#77) and the community listing (#13) remain release
+quality gates, not optional polish.
 
 ## Not planned for now
 
@@ -84,6 +110,9 @@ These are deliberately out of scope, not forgotten:
 | `documentation` | Guides, notebooks, reference pages |
 | `legislation` | New rules and parameters from official sources |
 | `enhancement` | Explorer and user-facing improvements |
+| `security` | Dependencies, supply chain, vulnerabilities |
+| `accessibility` | WCAG, keyboard, screen readers, language |
+| `governance` | Licensing, community process, citation |
 | `stretch` | Worth doing, not committed to a phase |
 
 An issue is done when its acceptance boxes are checked, `make test` passes and
