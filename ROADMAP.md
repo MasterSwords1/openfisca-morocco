@@ -97,15 +97,34 @@ Feature coverage is only one axis. `v1.0` is done when all four are satisfied.
 Print-page provenance (#77) and the community listing (#13) remain release
 quality gates, not optional polish.
 
-## Not planned for now
+## Candidate domains from peer packages
 
-These are deliberately out of scope, not forgotten:
+Not committed to a milestone. Each row names the peer evidence and the decision
+needed before it becomes an issue; the coverage matrix (#79) is where a
+candidate becomes planned or excluded.
 
-- **Health reimbursement (AMO acts).** Needs a care basket and tariffs; the
-  cost is disproportionate to the value for a tax-benefit model.
-- **Public-sector pay scales.** HR-specific, not a household tax-benefit rule.
+| Domain | Peer evidence | What a Morocco model would cover | Verdict |
+|---|---|---|---|
+| **AMO reimbursement, bounded** | No peer models full reimbursement: Tunisia's `sante` is a hospital-tariff stub with no reimbursement logic; France models only targeted health aids | user-supplied cost of a few acts, reimbursement rate, annual ceiling, reste à charge | Candidate: a bounded calculator, not a care basket |
+| **CNSS short-term benefits** | Contributions are modeled here, benefits are not; France models daily allowances | sickness and maternity daily allowances, death grant, conditions and ceilings | Candidate: feasible once the data is sourced |
+| **Work accidents (AT/MP)** | Tunisia models the contribution (`cotisations_forfaitaires_accidents_travail`); the Moroccan payroll model has no AT/MP line | employer contribution by risk class, then benefit rules | Candidate: contribution first |
+| **Subsidized products and administered prices** | Tunisia models `energie` and `produits_subventionnes` (bread, flour, sugar, oil, milk) | butane, sugar, flour, fuel; #74 already covers the compensation amounts | Candidate: expand #74 rather than open a new domain |
+| **Stock exchange tax and small indirect taxes** | France models capital taxation; Morocco has a stock exchange tax, taxe de séjour and taxe sur les débits de boissons, none modeled | rates, base, exemptions | Candidate: small and self-contained |
+| **Public-sector pay** | Tunisia has `fonction_publique` | pay scales, indemnities, CMR | Candidate: assessment only, low priority |
+
+**Customs is not a candidate.** No active OpenFisca country package models it:
+`openfisca-douanes` is a 2016 prototype, last pushed in 2016 and still described
+as "en développement". Customs is a separate domain (tariff nomenclature,
+origin, procedures) and belongs in a trade tool, not a household model.
+
+## Not planned
+
+- **Full care-basket health reimbursement.** Modelling reimbursement needs the
+  acts, tariffs and consumption patterns; the bounded AMO calculator above is
+  the defensible subset.
 - **Individual survey microdata.** Requires a data-partner agreement and a
   licence; #75 assesses feasibility before any implementation.
+- **Informal-sector income.** No assessable base; a proxy would be a guess.
 
 ## How work is tracked
 
