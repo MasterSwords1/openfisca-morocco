@@ -47,6 +47,7 @@ the contributor documentation.
 | #67 | Model inheritance and donation duties |
 | #68 | Group Explorer variables by domain |
 | #69 | Add a French contributor guide and keep the roadmap current |
+| #90 | Complete the payroll perimeter: overtime, allowances, benefits in kind |
 | #79 | Publish the coverage matrix and gap register |
 | #80 | Keep the model current with the finance law |
 | #81 | Publish a documentation site |
@@ -62,6 +63,9 @@ before implementation.
 |---|---|
 | #70 | Model CNSS and RCAR retirement pensions |
 | #71 | Model local taxes: national framework and commune rate gap |
+| #91 | Model social contributions for the self-employed |
+| #92 | Model the taxation of pensions |
+| #93 | Model the taxe sur les terrains urbains non bâtis |
 | #84 | Add a reproducible-result stamp (package, API, law snapshot) |
 | #85 | Define the API versioning and deprecation policy |
 | #86 | Benchmark performance and define the hosted-demo envelope |
@@ -72,6 +76,8 @@ before implementation.
 |---|---|
 | #74 | Model excise duties and price-compensation rates |
 | #75 | Assess survey-based microsimulation (CEQ-style) |
+| #94 | Model stamp duties and insurance premium tax |
+| #95 | Assess agricultural income and the agricultural exemption |
 | #87 | Commission an independent legal validation report |
 | #88 | Add the governance pack: code of conduct, templates, cadence, citation |
 | #12 | Release v1.0.0: public repo, PyPI, tag |
@@ -83,7 +89,7 @@ Feature coverage is only one axis. `v1.0` is done when all four are satisfied.
 
 | Axis | Criteria | Issues |
 |---|---|---|
-| **Coverage and currency** | Instrument-level matrix published; every major tax/benefit modeled or excluded with a reason; annual LF runbook exercised; staleness check in CI | #79, #80, #66, #67, #70, #71, #74 |
+| **Coverage and currency** | Instrument-level matrix published; every major tax/benefit modeled or excluded with a reason; annual LF runbook exercised; staleness check in CI; the main citizen personas (salaried, self-employed, retiree, unemployed) produce a net-income answer or an explicit "not modeled" | #79, #80, #66, #67, #70, #71, #74, #90, #91, #92, #93 |
 | **Trust** | Independent legal validation report published and triaged; results reproducible from their stamp; public fixtures | #87, #84, #65 |
 | **Engineering and operations** | Documentation site; versioned API with deprecation policy; security baseline and SBOM; AA accessibility; performance envelope | #81, #85, #78, #82, #86 |
 | **Governance** | Code of conduct, templates, release cadence, citation with DOI, licence decision | #88, #83 |
