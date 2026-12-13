@@ -21,6 +21,12 @@
 # salaire net imposable du mois, après cotisations sociales et frais
 # professionnels ; la déduction pour charges de famille est appliquée ensuite.
 description: Barème mensuel de la retenue à la source sur les salaires - article 73-I du CGI
+documentation: |-
+  Barème mensuel de la retenue à la source (article 73-I), égal au barème annuel
+  divisé par douze avec les seuils en centimes publiés. C'est une estimation de
+  paie : la régularisation annuelle et le crédit des retenues mensuelles ne sont
+  pas modélisés. Avec un salaire constant, les douze retenues totalisent l'impôt
+  annuel ; avec un salaire variable, non.
 metadata:
   reference:
     - title: >-

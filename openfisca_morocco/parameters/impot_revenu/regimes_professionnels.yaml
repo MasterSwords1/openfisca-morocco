@@ -6,6 +6,13 @@
 # consolidée du corpus (CGI-2026-FR, art. 73-II-B-6°).
 
 description: Régimes de détermination du revenu professionnel
+documentation: |-
+  Régimes professionnels de l'IR (articles 40-I, 41-II, 73-II-B-6° et 73-III) :
+  net simplifié, contribution professionnelle unique (coefficients par catégorie
+  et droits complémentaires) et auto-entrepreneur (0,5 % commercial, 1 %
+  services, seuils). Les régimes autres que le net réel ne sont modélisés qu'à
+  partir de 2026 ; les cotisations sociales des indépendants ne sont pas incluses
+  (issue #91).
 
 net_simplifie:
   description: Régime du résultat net simplifié

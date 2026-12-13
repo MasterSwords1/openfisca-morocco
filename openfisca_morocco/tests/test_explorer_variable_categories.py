@@ -14,10 +14,7 @@ import pytest
 from openfisca_morocco import CountryTaxBenefitSystem
 
 PATCH = (
-    Path(__file__).parents[2]
-    / "explorer"
-    / "patches"
-    / "legislation-explorer.patch"
+    Path(__file__).parents[2] / "explorer" / "patches" / "legislation-explorer.patch"
 )
 CATEGORIES = {
     "impot_revenu",
@@ -37,11 +34,15 @@ def _documented_categories():
         pytest.skip("The Explorer patch is not shipped in an installed package")
     lines = PATCH.read_text(encoding="utf-8").splitlines()
     try:
-        start = next(index for index, line in enumerate(lines) if line.startswith("+const VARIABLE_CATEGORIES = {"))
+        start = next(
+            index
+            for index, line in enumerate(lines)
+            if line.startswith("+const VARIABLE_CATEGORIES = {")
+        )
     except StopIteration:
         pytest.fail("VARIABLE_CATEGORIES not found in the Explorer patch")
     result = {}
-    for line in lines[start + 1:]:
+    for line in lines[start + 1 :]:
         if not line.startswith("+"):
             break
         match = ENTRY.match(line[1:])

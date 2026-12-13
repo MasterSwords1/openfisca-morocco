@@ -1,3 +1,12 @@
+## 0.18.6 - [#72](https://github.com/MasterSwords1/openfisca-morocco/issues/72)
+
+* Minor change.
+* Details:
+  - Add a `documentation` block to every parameter file (20 files): what the
+    parameter models, the articles it comes from and the modelling limit.
+  - Document the individual TVA rate parameters so the Explorer shows the text
+    next to the value (the API does not expose scale documentation).
+
 ## 0.18.5 - [#68](https://github.com/MasterSwords1/openfisca-morocco/issues/68)
 
 * Minor change.
