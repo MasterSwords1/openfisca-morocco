@@ -1,3 +1,9 @@
+## 0.18.2 - [#64](https://github.com/MasterSwords1/openfisca-morocco/issues/64)
+
+* Minor change.
+* Technical note: add a parameter schema test (description, unit, ISO dates,
+  reference shape, scale brackets) and the missing descriptions it found.
+
 ## 0.18.1 - [#63](https://github.com/MasterSwords1/openfisca-morocco/issues/63)
 
 * Minor change.

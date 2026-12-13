@@ -66,6 +66,7 @@ cpu:
         - title: Code Général des Impôts, article 40-I — tableau des coefficients
           href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
     alimentation_generale:
+      description: Coefficient de la contribution professionnelle unique pour « Commerce — alimentation générale » (article 40-I)
       metadata:
         reference:
           - title: Code Général des Impôts, article 40-I — coefficient de la catégorie alimentation_generale
@@ -74,6 +75,7 @@ cpu:
       values:
         2026-01-01: {value: 0.06}
     autres_produits_alimentaires:
+      description: Coefficient de la contribution professionnelle unique pour « Commerce — autres produits alimentaires » (article 40-I)
       metadata:
         reference:
           - title: Code Général des Impôts, article 40-I — coefficient de la catégorie autres_produits_alimentaires
@@ -82,6 +84,7 @@ cpu:
       values:
         2026-01-01: {value: 0.08}
     matieres_premieres:
+      description: Coefficient de la contribution professionnelle unique pour « Commerce — matières premières » (article 40-I)
       metadata:
         reference:
           - title: Code Général des Impôts, article 40-I — coefficient de la catégorie matieres_premieres
@@ -90,6 +93,7 @@ cpu:
       values:
         2026-01-01: {value: 0.08}
     materiaux_construction:
+      description: Coefficient de la contribution professionnelle unique pour « Commerce — matériaux de construction » (article 40-I)
       metadata:
         reference:
           - title: Code Général des Impôts, article 40-I — coefficient de la catégorie materiaux_construction
@@ -98,6 +102,7 @@ cpu:
       values:
         2026-01-01: {value: 0.08}
     produits_chimiques:
+      description: Coefficient de la contribution professionnelle unique pour « Commerce — produits chimiques et engrais » (article 40-I)
       metadata:
         reference:
           - title: Code Général des Impôts, article 40-I — coefficient de la catégorie produits_chimiques
@@ -106,6 +111,7 @@ cpu:
       values:
         2026-01-01: {value: 0.10}
     autres_produits_non_alimentaires:
+      description: Coefficient de la contribution professionnelle unique pour « Commerce — autres produits non alimentaires » (article 40-I)
       metadata:
         reference:
           - title: Code Général des Impôts, article 40-I — coefficient de la catégorie autres_produits_non_alimentaires
@@ -114,6 +120,7 @@ cpu:
       values:
         2026-01-01: {value: 0.12}
     restauration_rapide:
+      description: Coefficient de la contribution professionnelle unique pour « Services — restauration légère ou rapide » (article 40-I)
       metadata:
         reference:
           - title: Code Général des Impôts, article 40-I — coefficient de la catégorie restauration_rapide
@@ -122,6 +129,7 @@ cpu:
       values:
         2026-01-01: {value: 0.10}
     restaurant_debit_boissons:
+      description: Coefficient de la contribution professionnelle unique pour « Services — restaurant et débit de boissons » (article 40-I)
       metadata:
         reference:
           - title: Code Général des Impôts, article 40-I — coefficient de la catégorie restaurant_debit_boissons
@@ -130,6 +138,7 @@ cpu:
       values:
         2026-01-01: {value: 0.20}
     transport:
+      description: Coefficient de la contribution professionnelle unique pour « Services — transport de personnes et de marchandises » (article 40-I)
       metadata:
         reference:
           - title: Code Général des Impôts, article 40-I — coefficient de la catégorie transport
@@ -138,6 +147,7 @@ cpu:
       values:
         2026-01-01: {value: 0.10}
     entretien:
+      description: Coefficient de la contribution professionnelle unique pour « Services — activités d'entretien » (article 40-I)
       metadata:
         reference:
           - title: Code Général des Impôts, article 40-I — coefficient de la catégorie entretien
@@ -146,6 +156,7 @@ cpu:
       values:
         2026-01-01: {value: 0.15}
     location_biens_meubles:
+      description: Coefficient de la contribution professionnelle unique pour « Services — location de biens meubles » (article 40-I)
       metadata:
         reference:
           - title: Code Général des Impôts, article 40-I — coefficient de la catégorie location_biens_meubles
@@ -154,6 +165,7 @@ cpu:
       values:
         2026-01-01: {value: 0.20}
     autres_locations_gestion:
+      description: Coefficient de la contribution professionnelle unique pour « Services — autres locations et gestion » (article 40-I)
       metadata:
         reference:
           - title: Code Général des Impôts, article 40-I — coefficient de la catégorie autres_locations_gestion
@@ -162,6 +174,7 @@ cpu:
       values:
         2026-01-01: {value: 0.25}
     coiffure_esthetique:
+      description: Coefficient de la contribution professionnelle unique pour « Services — coiffure et esthétique » (article 40-I)
       metadata:
         reference:
           - title: Code Général des Impôts, article 40-I — coefficient de la catégorie coiffure_esthetique
@@ -170,6 +183,7 @@ cpu:
       values:
         2026-01-01: {value: 0.20}
     metiers_techniques:
+      description: Coefficient de la contribution professionnelle unique pour « Services — mécanicien, réparateur électronique, activités artistiques, moulin » (article 40-I)
       metadata:
         reference:
           - title: Code Général des Impôts, article 40-I — coefficient de la catégorie metiers_techniques
@@ -178,6 +192,7 @@ cpu:
       values:
         2026-01-01: {value: 0.30}
     autres_artisans_services:
+      description: Coefficient de la contribution professionnelle unique pour « Services — autres artisans de services » (article 40-I)
       metadata:
         reference:
           - title: Code Général des Impôts, article 40-I — coefficient de la catégorie autres_artisans_services
@@ -186,6 +201,7 @@ cpu:
       values:
         2026-01-01: {value: 0.12}
     courtiers:
+      description: Coefficient de la contribution professionnelle unique pour « Services — courtiers » (article 40-I)
       metadata:
         reference:
           - title: Code Général des Impôts, article 40-I — coefficient de la catégorie courtiers
@@ -194,6 +210,7 @@ cpu:
       values:
         2026-01-01: {value: 0.45}
     autres_prestations:
+      description: Coefficient de la contribution professionnelle unique pour « Services — autres prestations » (article 40-I)
       metadata:
         reference:
           - title: Code Général des Impôts, article 40-I — coefficient de la catégorie autres_prestations
@@ -202,6 +219,7 @@ cpu:
       values:
         2026-01-01: {value: 0.20}
     fabrication_alimentaire:
+      description: Coefficient de la contribution professionnelle unique pour « Fabrication — produits alimentaires » (article 40-I)
       metadata:
         reference:
           - title: Code Général des Impôts, article 40-I — coefficient de la catégorie fabrication_alimentaire
@@ -210,6 +228,7 @@ cpu:
       values:
         2026-01-01: {value: 0.10}
     fabrication_non_alimentaire:
+      description: Coefficient de la contribution professionnelle unique pour « Fabrication — produits non alimentaires » (article 40-I)
       metadata:
         reference:
           - title: Code Général des Impôts, article 40-I — coefficient de la catégorie fabrication_non_alimentaire
@@ -218,6 +237,7 @@ cpu:
       values:
         2026-01-01: {value: 0.10}
     chevillard:
+      description: Coefficient de la contribution professionnelle unique pour « Commerces spécifiques — chevillard » (article 40-I)
       metadata:
         reference:
           - title: Code Général des Impôts, article 40-I — coefficient de la catégorie chevillard
@@ -226,6 +246,7 @@ cpu:
       values:
         2026-01-01: {value: 0.04}
     marchand_tabac:
+      description: Coefficient de la contribution professionnelle unique pour « Commerces spécifiques — marchand de tabac » (article 40-I)
       metadata:
         reference:
           - title: Code Général des Impôts, article 40-I — coefficient de la catégorie marchand_tabac
@@ -234,6 +255,7 @@ cpu:
       values:
         2026-01-01: {value: 0.03}
     marchand_gaz:
+      description: Coefficient de la contribution professionnelle unique pour « Commerces spécifiques — marchand de gaz » (article 40-I)
       metadata:
         reference:
           - title: Code Général des Impôts, article 40-I — coefficient de la catégorie marchand_gaz
@@ -242,6 +264,7 @@ cpu:
       values:
         2026-01-01: {value: 0.045}
     marchand_farine:
+      description: Coefficient de la contribution professionnelle unique pour « Commerces spécifiques — marchand de farine » (article 40-I)
       metadata:
         reference:
           - title: Code Général des Impôts, article 40-I — coefficient de la catégorie marchand_farine
@@ -250,6 +273,7 @@ cpu:
       values:
         2026-01-01: {value: 0.05}
     armateur_peche:
+      description: Coefficient de la contribution professionnelle unique pour « Commerces spécifiques — armateur ou fermier de pêche » (article 40-I)
       metadata:
         reference:
           - title: Code Général des Impôts, article 40-I — coefficient de la catégorie armateur_peche
@@ -258,6 +282,7 @@ cpu:
       values:
         2026-01-01: {value: 0.07}
     boulanger:
+      description: Coefficient de la contribution professionnelle unique pour « Commerces spécifiques — boulanger » (article 40-I)
       metadata:
         reference:
           - title: Code Général des Impôts, article 40-I — coefficient de la catégorie boulanger
@@ -273,6 +298,7 @@ cpu:
         - title: Code Général des Impôts, article 73-II-B-6° — table des droits complémentaires
           href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
     seuil_1:
+      description: Seuil n° 1 de la table des droits complémentaires, en dirhams de droits dus (article 73-II-B-6°)
       metadata:
         reference:
           - title: Code Général des Impôts, article 73-II-B-6° — seuils et montants annuels des droits complémentaires
@@ -281,6 +307,7 @@ cpu:
       values:
         2026-01-01: {value: 500.0}
     seuil_2:
+      description: Seuil n° 2 de la table des droits complémentaires, en dirhams de droits dus (article 73-II-B-6°)
       metadata:
         reference:
           - title: Code Général des Impôts, article 73-II-B-6° — seuils et montants annuels des droits complémentaires
@@ -289,6 +316,7 @@ cpu:
       values:
         2026-01-01: {value: 1000.0}
     seuil_3:
+      description: Seuil n° 3 de la table des droits complémentaires, en dirhams de droits dus (article 73-II-B-6°)
       metadata:
         reference:
           - title: Code Général des Impôts, article 73-II-B-6° — seuils et montants annuels des droits complémentaires
@@ -297,6 +325,7 @@ cpu:
       values:
         2026-01-01: {value: 2500.0}
     seuil_4:
+      description: Seuil n° 4 de la table des droits complémentaires, en dirhams de droits dus (article 73-II-B-6°)
       metadata:
         reference:
           - title: Code Général des Impôts, article 73-II-B-6° — seuils et montants annuels des droits complémentaires
@@ -305,6 +334,7 @@ cpu:
       values:
         2026-01-01: {value: 5000.0}
     seuil_5:
+      description: Seuil n° 5 de la table des droits complémentaires, en dirhams de droits dus (article 73-II-B-6°)
       metadata:
         reference:
           - title: Code Général des Impôts, article 73-II-B-6° — seuils et montants annuels des droits complémentaires
@@ -313,6 +343,7 @@ cpu:
       values:
         2026-01-01: {value: 10000.0}
     seuil_6:
+      description: Seuil n° 6 de la table des droits complémentaires, en dirhams de droits dus (article 73-II-B-6°)
       metadata:
         reference:
           - title: Code Général des Impôts, article 73-II-B-6° — seuils et montants annuels des droits complémentaires
@@ -321,6 +352,7 @@ cpu:
       values:
         2026-01-01: {value: 25000.0}
     seuil_7:
+      description: Seuil n° 7 de la table des droits complémentaires, en dirhams de droits dus (article 73-II-B-6°)
       metadata:
         reference:
           - title: Code Général des Impôts, article 73-II-B-6° — seuils et montants annuels des droits complémentaires
@@ -329,6 +361,7 @@ cpu:
       values:
         2026-01-01: {value: 50000.0}
     montant_1:
+      description: Montant n° 1 de la table des droits complémentaires (article 73-II-B-6°)
       metadata:
         reference:
           - title: Code Général des Impôts, article 73-II-B-6° — seuils et montants annuels des droits complémentaires
@@ -337,6 +370,7 @@ cpu:
       values:
         2026-01-01: {value: 1200.0}
     montant_2:
+      description: Montant n° 2 de la table des droits complémentaires (article 73-II-B-6°)
       metadata:
         reference:
           - title: Code Général des Impôts, article 73-II-B-6° — seuils et montants annuels des droits complémentaires
@@ -345,6 +379,7 @@ cpu:
       values:
         2026-01-01: {value: 1560.0}
     montant_3:
+      description: Montant n° 3 de la table des droits complémentaires (article 73-II-B-6°)
       metadata:
         reference:
           - title: Code Général des Impôts, article 73-II-B-6° — seuils et montants annuels des droits complémentaires
@@ -353,6 +388,7 @@ cpu:
       values:
         2026-01-01: {value: 2280.0}
     montant_4:
+      description: Montant n° 4 de la table des droits complémentaires (article 73-II-B-6°)
       metadata:
         reference:
           - title: Code Général des Impôts, article 73-II-B-6° — seuils et montants annuels des droits complémentaires
@@ -361,6 +397,7 @@ cpu:
       values:
         2026-01-01: {value: 2880.0}
     montant_5:
+      description: Montant n° 5 de la table des droits complémentaires (article 73-II-B-6°)
       metadata:
         reference:
           - title: Code Général des Impôts, article 73-II-B-6° — seuils et montants annuels des droits complémentaires
@@ -369,6 +406,7 @@ cpu:
       values:
         2026-01-01: {value: 4200.0}
     montant_6:
+      description: Montant n° 6 de la table des droits complémentaires (article 73-II-B-6°)
       metadata:
         reference:
           - title: Code Général des Impôts, article 73-II-B-6° — seuils et montants annuels des droits complémentaires
@@ -377,6 +415,7 @@ cpu:
       values:
         2026-01-01: {value: 6000.0}
     montant_7:
+      description: Montant n° 7 de la table des droits complémentaires (article 73-II-B-6°)
       metadata:
         reference:
           - title: Code Général des Impôts, article 73-II-B-6° — seuils et montants annuels des droits complémentaires
@@ -385,6 +424,7 @@ cpu:
       values:
         2026-01-01: {value: 9000.0}
     montant_8:
+      description: Montant n° 8 de la table des droits complémentaires (article 73-II-B-6°)
       metadata:
         reference:
           - title: Code Général des Impôts, article 73-II-B-6° — seuils et montants annuels des droits complémentaires
