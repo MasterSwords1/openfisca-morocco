@@ -30,6 +30,24 @@ The five TVA corpus tests run when `../morocco-holy-graph` exists or
 606 OpenFisca / 386 pytest tests. The Explorer category test is also skipped
 when the Explorer patch is not installed (an installed wheel).
 
+### Notebooks
+
+Three short, runnable notebooks live in [`notebooks/`](notebooks):
+
+| Notebook | Content |
+|---|---|
+| `01-simulate.ipynb` | A salaried household: annual IR, monthly withholding, net pay, employer cost and the scale parameters. |
+| `02-reform.ipynb` | Baseline vs `ReformeBaremeIR` on the same household, and the parameter difference. |
+| `03-api.ipynb` | Start a local Web API, read `/parameters`, run a `/calculate` query, stop it. |
+
+They store no outputs. Run them with:
+
+```sh
+uv run --with jupyter jupyter lab docs/notebooks
+```
+
+They can be regenerated from `scripts/build_notebooks.py`.
+
 Once published, installation will be `uv add openfisca-morocco`.
 
 ## Use it
