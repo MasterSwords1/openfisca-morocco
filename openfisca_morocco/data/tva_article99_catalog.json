@@ -17,7 +17,7 @@
       "bo_date": "2007-01-01",
       "date_witness": {
         "kind": "finance_law_transcription",
-        "file": "data/text/finance-laws/FL_2015_100-14.txt",
+        "file": "data/derived/text/finance-laws/FL_2015_100-14.txt",
         "quote": "institué par l’article 5 de la loi de finances n° 43-06 pour l’année budgétaire 2007, promulguée par le dahir n° 1-06-232 du 10 hija",
         "text_sha256": "833b134fd10e7feb9892d8e81ac38f792670d201e86cf0474d5da192adaf9cc2"
       }
@@ -32,7 +32,7 @@
       "bo_date": "2007-12-31",
       "date_witness": {
         "kind": "finance_law_transcription",
-        "file": "data/text/finance-laws/FL_2008_38-07.txt",
+        "file": "data/derived/text/finance-laws/FL_2008_38-07.txt",
         "quote": "A compter du 1% janvier 2008, les dispositions des articles 2, 6, 7, 10, 13, 19, 25, 28, 29, 31, 57, 61, 62, 63, 64, 65, 73, 83, 92, 94, 99",
         "text_sha256": "a9562cc1ae25133f645f42c970b574298f54ff24b7534c92255933614f319338"
       }
@@ -47,7 +47,7 @@
       "bo_date": "2008-12-31",
       "date_witness": {
         "kind": "finance_law_transcription",
-        "file": "data/text/finance-laws/FL_2009_40-08.txt",
+        "file": "data/derived/text/finance-laws/FL_2009_40-08.txt",
         "quote": "A compter du 1e janvier 2009, les dispositions des articles 2, 6, 7 (IV, VI et VIIT), 9 (I-C), 16, 20-I, 28, 39, 40, 41,47-II, 57-10°, 59, 68-IT, 73, 74, 91, 92-I, 99 (1° et 2°),",
         "text_sha256": "82413170a20f45b1acc5b77383ad254ff87064f2c95ec1b1bb315ee369d4e181"
       }
@@ -62,7 +62,7 @@
       "bo_date": "2009-12-31",
       "date_witness": {
         "kind": "finance_law_transcription",
-        "file": "data/text/finance-laws/FL_2010_48-09.txt",
+        "file": "data/derived/text/finance-laws/FL_2010_48-09.txt",
         "quote": "I. A compter du 1% janvier 2010, les dispositions des articles 26-II, 28, 44, 59, 63, 68, 70, 73, 79, 82, 85-II, 91, 92, 93, 99, 105,",
         "text_sha256": "672f31280d0fd3fd505db18febb6c5e42929dc017b90866c5e2925669465bc11"
       }
@@ -75,7 +75,7 @@
       "date_basis": "budget_year_default",
       "date_witness": {
         "kind": "finance_law_transcription",
-        "file": "data/text/finance-laws/FL_2013_115-12.txt",
+        "file": "data/derived/text/finance-laws/FL_2013_115-12.txt",
         "quote": "I. — Les dispositions des articles 6 (I-A-17°}, 7, 9, 11-IV, 14, 19, 57, 60, 62-IL, 63, 65, 66, 67-IL, 68, 73-11, 74, 79, 84-III-B, 89-1-7°, 91, 92, 93, 96, 99,",
         "note": "Article 9 carries no date clause; the law is the finance law for budget year 2013, so the amendments apply from 1 January 2013.",
         "text_sha256": "44f7d1a1ee2ed4f1d3b5a9ca48c2cdeb11fdcc47a842ac64126b6857969afc2a"
@@ -89,7 +89,7 @@
       "date_basis": "budget_year_default",
       "date_witness": {
         "kind": "finance_law_transcription",
-        "file": "data/text/finance-laws/FL_2014_110-13.txt",
+        "file": "data/derived/text/finance-laws/FL_2014_110-13.txt",
         "quote": "I. Les dispositions des articles 6, 11, 19-I1-C, 26, 32, 43, 44, 46, 60-1, 63 ,73, 82-IV, 86, 91, 92, 99,",
         "note": "Article 4 carries no date clause; the law is the finance law for budget year 2014, so the amendments apply from 1 January 2014.",
         "text_sha256": "148d3f5343cdcdb3338b901c799a742bfa28ad4cb6d4d6b6530194b9643f7889"
@@ -103,7 +103,7 @@
       "date_basis": "explicit_in_article",
       "date_witness": {
         "kind": "finance_law_transcription",
-        "file": "data/text/finance-laws/FL_2015_100-14.txt",
+        "file": "data/derived/text/finance-laws/FL_2015_100-14.txt",
         "quote": "I. – A compter du 1 er janvier 2015, les dispositions des articles 8, 10, 19-II, 20-I, 25 (3ème alinéa), 28-III, 42 ter, 57, 60, 61, 65, 66, 70, 73 (II et III), 79, 84-III, 91, 92, 99,",
         "text_sha256": "833b134fd10e7feb9892d8e81ac38f792670d201e86cf0474d5da192adaf9cc2"
       }
@@ -116,7 +116,7 @@
       "date_basis": "explicit_in_article",
       "date_witness": {
         "kind": "finance_law_transcription",
-        "file": "data/text/finance-laws/FL_2016_70-15.txt",
+        "file": "data/derived/text/finance-laws/FL_2016_70-15.txt",
         "quote": "I.- A compter du 1 janvier 2016, les dispositions des articles 6, 11-II, 19, 28-II, 44, 59-V, 63-II-B, 64-III, 65, 82-I, 86, 89, 92-I, 93, 96, 99,",
         "text_sha256": "332b7fb6f56af89cd0e8f28d74d2f61464425bf41486a39ab7df4accaf0875da"
       }
@@ -129,7 +129,7 @@
       "date_basis": "budget_year_default",
       "date_witness": {
         "kind": "finance_law_transcription",
-        "file": "data/text/finance-laws/FL_2017_73-16.txt",
+        "file": "data/derived/text/finance-laws/FL_2017_73-16.txt",
         "quote": "I. — Les dispositions des articles 2-IL, 6, 7, 9, 13, 14, 31, 57, 62-INI, 66, 73, 79, 83, 86, 89, 90, 91, 92, 93, 95, 96, 99,",
         "note": "Article 6 carries no date clause; the law is the finance law for budget year 2017, so the amendments apply from 1 January 2017.",
         "text_sha256": "50c0ff95acf7cd0f5bf320ad831b7084dc31bb88e9e22052c063461f1165e6e9"
@@ -145,7 +145,7 @@
       "bo_date": "2019-12-14",
       "date_witness": {
         "kind": "finance_law_transcription",
-        "file": "data/text/finance-laws/FL_2020_70-19.txt",
+        "file": "data/derived/text/finance-laws/FL_2020_70-19.txt",
         "quote": "I. – A compter du 1 janvier 2020, les dispositions des articles 6, 7, 19, 20 bis, 28, 29, 31, 38, 40, 41, 47, 57, 60, 61, 63, 68, 89, 90, 91, 92, 96, 99,",
         "text_sha256": "7f971e6830cd856f86efe8aaf64cd0f8abc0b181359e17d44791e63dbcd156dd"
       }
@@ -158,7 +158,7 @@
       "date_basis": "explicit_in_article",
       "date_witness": {
         "kind": "finance_law_transcription",
-        "file": "data/text/finance-laws/FL_2021_65-20.txt",
+        "file": "data/derived/text/finance-laws/FL_2021_65-20.txt",
         "quote": "I- A compter du 1 janvier 2021, les dispositions des articles 6, 7, 9 bis, 10, 11-IV, 26, 32, 42 bis, 43, 44, 46, 60, 73, 82-I, 82 bis-IV, 85, 86, 89, 91, 92, 99,",
         "text_sha256": "82d41bf85c2d71a63dddc8fd4287ce8cd004bcf5cbf2d2ec544bd03d24167fb6"
       }
@@ -171,7 +171,7 @@
       "date_basis": "explicit_in_article",
       "date_witness": {
         "kind": "finance_law_transcription",
-        "file": "data/text/finance-laws/FL_2022_76-21.txt",
+        "file": "data/derived/text/finance-laws/FL_2022_76-21.txt",
         "quote": "A compter du 1janvier 2022, les dispositions des articles 11-IV, 19, 40, 91, 92, 99,102,",
         "text_sha256": "bc2558687a5374b55a89a768a2d0927f40909776bf91943e59435956f7a84b10"
       }
@@ -184,7 +184,7 @@
       "date_basis": "explicit_in_article",
       "date_witness": {
         "kind": "finance_law_transcription",
-        "file": "data/text/finance-laws/FL_2023_50-22.txt",
+        "file": "data/derived/text/finance-laws/FL_2023_50-22.txt",
         "quote": "I. – A compter du 1 janvier 2023, les dispositions des articles 4, 6, 10, 13, 19, 28, 31, 40-I, 42 bis, 46, 47, 57, 58, 59, 60, 61, 63, 64, 65-II, 66-I, 68, 73, 82-I, 82 quater-I, 86, 89, 91, 99,",
         "text_sha256": "45d54d11cc0ae46642b62f72696d5792abc78e60a08f88051eaf36ec6e35bdc7"
       }
@@ -199,7 +199,7 @@
       "bo_date": "2023-12-19",
       "date_witness": {
         "kind": "finance_law_transcription",
-        "file": "data/text/finance-laws/FL_2024_55-23.txt",
+        "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
         "quote": "I. – A compter du 1 janvier 2024, les dispositions des articles 6, 10, 19, 29, 30, 34, 35, 38-II, 39, 60, 65, 70, 88, 89, 91, 92, 93, 99,",
         "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7"
       }
@@ -212,7 +212,7 @@
       "date_basis": "explicit_in_article",
       "date_witness": {
         "kind": "finance_law_transcription",
-        "file": "data/text/finance-laws/FL_2026_50-25.txt",
+        "file": "data/derived/text/finance-laws/FL_2026_50-25.txt",
         "quote": "I. – A compter du 1 janvier 2026, les dispositions des articles 4, 6, 9, 10, 13, 14, 19, 20-III, 31, 57, 66-II, 73-II, 74-I, 79, 84-I, 91, 92-I, 99,",
         "text_sha256": "7fdabd2f4f9472bd64cdc99dbbed7b4662ae145defc6e8f340cbdb706c6acc42"
       }
@@ -378,7 +378,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2010_48-09.txt",
+                "file": "data/derived/text/finance-laws/FL_2010_48-09.txt",
                 "text_sha256": "672f31280d0fd3fd505db18febb6c5e42929dc017b90866c5e2925669465bc11"
               },
               "effect": "superseded"
@@ -442,7 +442,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2010_48-09.txt",
+                "file": "data/derived/text/finance-laws/FL_2010_48-09.txt",
                 "text_sha256": "672f31280d0fd3fd505db18febb6c5e42929dc017b90866c5e2925669465bc11"
               },
               "effect": "superseded"
@@ -3571,7 +3571,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2009_40-08.txt",
+                "file": "data/derived/text/finance-laws/FL_2009_40-08.txt",
                 "text_sha256": "82413170a20f45b1acc5b77383ad254ff87064f2c95ec1b1bb315ee369d4e181"
               }
             },
@@ -3646,7 +3646,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2010_48-09.txt",
+                "file": "data/derived/text/finance-laws/FL_2010_48-09.txt",
                 "text_sha256": "672f31280d0fd3fd505db18febb6c5e42929dc017b90866c5e2925669465bc11"
               }
             },
@@ -3718,7 +3718,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2010_48-09.txt",
+                "file": "data/derived/text/finance-laws/FL_2010_48-09.txt",
                 "text_sha256": "672f31280d0fd3fd505db18febb6c5e42929dc017b90866c5e2925669465bc11"
               }
             },
@@ -5827,7 +5827,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2010_48-09.txt",
+                "file": "data/derived/text/finance-laws/FL_2010_48-09.txt",
                 "text_sha256": "672f31280d0fd3fd505db18febb6c5e42929dc017b90866c5e2925669465bc11"
               }
             },
@@ -5899,7 +5899,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2010_48-09.txt",
+                "file": "data/derived/text/finance-laws/FL_2010_48-09.txt",
                 "text_sha256": "672f31280d0fd3fd505db18febb6c5e42929dc017b90866c5e2925669465bc11"
               }
             },
@@ -5916,7 +5916,7 @@
           "rate_context_quote": "2°- de 10% avec droit à déduction",
           "item_type": "product_or_operation",
           "right_to_deduct": true,
-          "quote": "les opération s de banque et de crédit et les commissions de change visées à l’article 89- I-11° ci-\n             dessus, sous réserve de l’exonération prévue à l’article 91- III-2° ci-dessus ;",
+          "quote": "les opérations de banque et de crédit et les commissions de change visées à l’article 89- I-11° ci-\n             dessus, sous réserve de l’exonération prévue à l’article 91- III-2° ci-dessus ;",
           "conditions": [],
           "edition_year": 2014,
           "item_id": "2014-art99-10pct-013",
@@ -5942,7 +5942,7 @@
                 "edition": 2007,
                 "corpus_file": "laws/ma_tax_law/data/consolidated/CGI-2007-FR.pdf.txt",
                 "text_sha256": "579d8289ff48bf7ef51cb9a43942380d6b92757e6946bcf8c1f4f21f40d1ccfc",
-                "quote": "les opération s de banque et de crédit et les commissions de change visées à l’article 89- I-11° ci-\n             dessus, sous réserve de l’exonération prévue à l’article 91- III-2° ci-dessus ;",
+                "quote": "les opérations de banque et de crédit et les commissions de change visées à l’article 89- I-11° ci-\n             dessus, sous réserve de l’exonération prévue à l’article 91- III-2° ci-dessus ;",
                 "pdf_file": "laws/ma_fin_law/documents/BO_5487-bis_fr.pdf",
                 "pdf_sha256": "3e08e24d70228d92f2fbf5cefa41265d547a387256e0e4401180d7e2cef663e9"
               }
@@ -6289,7 +6289,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2014_110-13.txt",
+                "file": "data/derived/text/finance-laws/FL_2014_110-13.txt",
                 "text_sha256": "148d3f5343cdcdb3338b901c799a742bfa28ad4cb6d4d6b6530194b9643f7889"
               }
             },
@@ -6501,7 +6501,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2014_110-13.txt",
+                "file": "data/derived/text/finance-laws/FL_2014_110-13.txt",
                 "text_sha256": "148d3f5343cdcdb3338b901c799a742bfa28ad4cb6d4d6b6530194b9643f7889"
               }
             },
@@ -7127,7 +7127,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2014_110-13.txt",
+                "file": "data/derived/text/finance-laws/FL_2014_110-13.txt",
                 "text_sha256": "148d3f5343cdcdb3338b901c799a742bfa28ad4cb6d4d6b6530194b9643f7889"
               }
             },
@@ -7201,7 +7201,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2014_110-13.txt",
+                "file": "data/derived/text/finance-laws/FL_2014_110-13.txt",
                 "text_sha256": "148d3f5343cdcdb3338b901c799a742bfa28ad4cb6d4d6b6530194b9643f7889"
               }
             },
@@ -7413,7 +7413,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2014_110-13.txt",
+                "file": "data/derived/text/finance-laws/FL_2014_110-13.txt",
                 "text_sha256": "148d3f5343cdcdb3338b901c799a742bfa28ad4cb6d4d6b6530194b9643f7889"
               }
             },
@@ -7487,7 +7487,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2014_110-13.txt",
+                "file": "data/derived/text/finance-laws/FL_2014_110-13.txt",
                 "text_sha256": "148d3f5343cdcdb3338b901c799a742bfa28ad4cb6d4d6b6530194b9643f7889"
               }
             },
@@ -7906,7 +7906,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2014_110-13.txt",
+                "file": "data/derived/text/finance-laws/FL_2014_110-13.txt",
                 "text_sha256": "148d3f5343cdcdb3338b901c799a742bfa28ad4cb6d4d6b6530194b9643f7889"
               }
             },
@@ -7980,7 +7980,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2014_110-13.txt",
+                "file": "data/derived/text/finance-laws/FL_2014_110-13.txt",
                 "text_sha256": "148d3f5343cdcdb3338b901c799a742bfa28ad4cb6d4d6b6530194b9643f7889"
               }
             },
@@ -8126,7 +8126,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2014_110-13.txt",
+                "file": "data/derived/text/finance-laws/FL_2014_110-13.txt",
                 "text_sha256": "148d3f5343cdcdb3338b901c799a742bfa28ad4cb6d4d6b6530194b9643f7889"
               }
             },
@@ -9451,7 +9451,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2017_73-16.txt",
+                "file": "data/derived/text/finance-laws/FL_2017_73-16.txt",
                 "text_sha256": "50c0ff95acf7cd0f5bf320ad831b7084dc31bb88e9e22052c063461f1165e6e9"
               }
             },
@@ -9846,7 +9846,7 @@
               "instrument": "65-20",
               "witness": {
                 "kind": "finance_law_transcription",
-                "file": "data/text/finance-laws/FL_2021_65-20.txt",
+                "file": "data/derived/text/finance-laws/FL_2021_65-20.txt",
                 "text_sha256": "82d41bf85c2d71a63dddc8fd4287ce8cd004bcf5cbf2d2ec544bd03d24167fb6",
                 "quote": "« 8° – les chauffe-eaux solaires."
               },
@@ -10005,7 +10005,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2010_48-09.txt",
+                "file": "data/derived/text/finance-laws/FL_2010_48-09.txt",
                 "text_sha256": "672f31280d0fd3fd505db18febb6c5e42929dc017b90866c5e2925669465bc11"
               }
             },
@@ -10077,7 +10077,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2010_48-09.txt",
+                "file": "data/derived/text/finance-laws/FL_2010_48-09.txt",
                 "text_sha256": "672f31280d0fd3fd505db18febb6c5e42929dc017b90866c5e2925669465bc11"
               }
             },
@@ -10213,7 +10213,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2016_70-15.txt",
+                "file": "data/derived/text/finance-laws/FL_2016_70-15.txt",
                 "text_sha256": "332b7fb6f56af89cd0e8f28d74d2f61464425bf41486a39ab7df4accaf0875da"
               }
             },
@@ -10564,7 +10564,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2014_110-13.txt",
+                "file": "data/derived/text/finance-laws/FL_2014_110-13.txt",
                 "text_sha256": "148d3f5343cdcdb3338b901c799a742bfa28ad4cb6d4d6b6530194b9643f7889"
               }
             },
@@ -10776,7 +10776,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2014_110-13.txt",
+                "file": "data/derived/text/finance-laws/FL_2014_110-13.txt",
                 "text_sha256": "148d3f5343cdcdb3338b901c799a742bfa28ad4cb6d4d6b6530194b9643f7889"
               }
             },
@@ -11402,7 +11402,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2014_110-13.txt",
+                "file": "data/derived/text/finance-laws/FL_2014_110-13.txt",
                 "text_sha256": "148d3f5343cdcdb3338b901c799a742bfa28ad4cb6d4d6b6530194b9643f7889"
               }
             },
@@ -11476,7 +11476,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2014_110-13.txt",
+                "file": "data/derived/text/finance-laws/FL_2014_110-13.txt",
                 "text_sha256": "148d3f5343cdcdb3338b901c799a742bfa28ad4cb6d4d6b6530194b9643f7889"
               }
             },
@@ -11688,7 +11688,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2014_110-13.txt",
+                "file": "data/derived/text/finance-laws/FL_2014_110-13.txt",
                 "text_sha256": "148d3f5343cdcdb3338b901c799a742bfa28ad4cb6d4d6b6530194b9643f7889"
               }
             },
@@ -11762,7 +11762,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2014_110-13.txt",
+                "file": "data/derived/text/finance-laws/FL_2014_110-13.txt",
                 "text_sha256": "148d3f5343cdcdb3338b901c799a742bfa28ad4cb6d4d6b6530194b9643f7889"
               }
             },
@@ -12181,7 +12181,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2014_110-13.txt",
+                "file": "data/derived/text/finance-laws/FL_2014_110-13.txt",
                 "text_sha256": "148d3f5343cdcdb3338b901c799a742bfa28ad4cb6d4d6b6530194b9643f7889"
               }
             },
@@ -12255,7 +12255,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2014_110-13.txt",
+                "file": "data/derived/text/finance-laws/FL_2014_110-13.txt",
                 "text_sha256": "148d3f5343cdcdb3338b901c799a742bfa28ad4cb6d4d6b6530194b9643f7889"
               }
             },
@@ -12401,7 +12401,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2014_110-13.txt",
+                "file": "data/derived/text/finance-laws/FL_2014_110-13.txt",
                 "text_sha256": "148d3f5343cdcdb3338b901c799a742bfa28ad4cb6d4d6b6530194b9643f7889"
               }
             },
@@ -12540,7 +12540,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2015_100-14.txt",
+                "file": "data/derived/text/finance-laws/FL_2015_100-14.txt",
                 "text_sha256": "833b134fd10e7feb9892d8e81ac38f792670d201e86cf0474d5da192adaf9cc2"
               }
             },
@@ -13744,7 +13744,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2017_73-16.txt",
+                "file": "data/derived/text/finance-laws/FL_2017_73-16.txt",
                 "text_sha256": "50c0ff95acf7cd0f5bf320ad831b7084dc31bb88e9e22052c063461f1165e6e9"
               }
             },
@@ -13927,7 +13927,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2020_70-19.txt",
+                "file": "data/derived/text/finance-laws/FL_2020_70-19.txt",
                 "text_sha256": "7f971e6830cd856f86efe8aaf64cd0f8abc0b181359e17d44791e63dbcd156dd"
               }
             },
@@ -13999,7 +13999,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2020_70-19.txt",
+                "file": "data/derived/text/finance-laws/FL_2020_70-19.txt",
                 "text_sha256": "7f971e6830cd856f86efe8aaf64cd0f8abc0b181359e17d44791e63dbcd156dd"
               }
             },
@@ -14313,7 +14313,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2010_48-09.txt",
+                "file": "data/derived/text/finance-laws/FL_2010_48-09.txt",
                 "text_sha256": "672f31280d0fd3fd505db18febb6c5e42929dc017b90866c5e2925669465bc11"
               }
             },
@@ -14385,7 +14385,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2010_48-09.txt",
+                "file": "data/derived/text/finance-laws/FL_2010_48-09.txt",
                 "text_sha256": "672f31280d0fd3fd505db18febb6c5e42929dc017b90866c5e2925669465bc11"
               }
             },
@@ -14521,7 +14521,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2016_70-15.txt",
+                "file": "data/derived/text/finance-laws/FL_2016_70-15.txt",
                 "text_sha256": "332b7fb6f56af89cd0e8f28d74d2f61464425bf41486a39ab7df4accaf0875da"
               }
             },
@@ -14900,7 +14900,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2014_110-13.txt",
+                "file": "data/derived/text/finance-laws/FL_2014_110-13.txt",
                 "text_sha256": "148d3f5343cdcdb3338b901c799a742bfa28ad4cb6d4d6b6530194b9643f7889"
               }
             },
@@ -15112,7 +15112,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2014_110-13.txt",
+                "file": "data/derived/text/finance-laws/FL_2014_110-13.txt",
                 "text_sha256": "148d3f5343cdcdb3338b901c799a742bfa28ad4cb6d4d6b6530194b9643f7889"
               }
             },
@@ -15738,7 +15738,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2014_110-13.txt",
+                "file": "data/derived/text/finance-laws/FL_2014_110-13.txt",
                 "text_sha256": "148d3f5343cdcdb3338b901c799a742bfa28ad4cb6d4d6b6530194b9643f7889"
               }
             },
@@ -15812,7 +15812,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2014_110-13.txt",
+                "file": "data/derived/text/finance-laws/FL_2014_110-13.txt",
                 "text_sha256": "148d3f5343cdcdb3338b901c799a742bfa28ad4cb6d4d6b6530194b9643f7889"
               }
             },
@@ -16024,7 +16024,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2014_110-13.txt",
+                "file": "data/derived/text/finance-laws/FL_2014_110-13.txt",
                 "text_sha256": "148d3f5343cdcdb3338b901c799a742bfa28ad4cb6d4d6b6530194b9643f7889"
               }
             },
@@ -16098,7 +16098,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2014_110-13.txt",
+                "file": "data/derived/text/finance-laws/FL_2014_110-13.txt",
                 "text_sha256": "148d3f5343cdcdb3338b901c799a742bfa28ad4cb6d4d6b6530194b9643f7889"
               }
             },
@@ -16517,7 +16517,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2014_110-13.txt",
+                "file": "data/derived/text/finance-laws/FL_2014_110-13.txt",
                 "text_sha256": "148d3f5343cdcdb3338b901c799a742bfa28ad4cb6d4d6b6530194b9643f7889"
               }
             },
@@ -16591,7 +16591,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2014_110-13.txt",
+                "file": "data/derived/text/finance-laws/FL_2014_110-13.txt",
                 "text_sha256": "148d3f5343cdcdb3338b901c799a742bfa28ad4cb6d4d6b6530194b9643f7889"
               }
             },
@@ -16665,7 +16665,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2014_110-13.txt",
+                "file": "data/derived/text/finance-laws/FL_2014_110-13.txt",
                 "text_sha256": "148d3f5343cdcdb3338b901c799a742bfa28ad4cb6d4d6b6530194b9643f7889"
               }
             },
@@ -16804,7 +16804,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2015_100-14.txt",
+                "file": "data/derived/text/finance-laws/FL_2015_100-14.txt",
                 "text_sha256": "833b134fd10e7feb9892d8e81ac38f792670d201e86cf0474d5da192adaf9cc2"
               }
             },
@@ -17568,7 +17568,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2017_73-16.txt",
+                "file": "data/derived/text/finance-laws/FL_2017_73-16.txt",
                 "text_sha256": "50c0ff95acf7cd0f5bf320ad831b7084dc31bb88e9e22052c063461f1165e6e9"
               }
             },
@@ -17751,7 +17751,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2020_70-19.txt",
+                "file": "data/derived/text/finance-laws/FL_2020_70-19.txt",
                 "text_sha256": "7f971e6830cd856f86efe8aaf64cd0f8abc0b181359e17d44791e63dbcd156dd"
               }
             },
@@ -17823,7 +17823,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2020_70-19.txt",
+                "file": "data/derived/text/finance-laws/FL_2020_70-19.txt",
                 "text_sha256": "7f971e6830cd856f86efe8aaf64cd0f8abc0b181359e17d44791e63dbcd156dd"
               }
             },
@@ -18072,7 +18072,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2022_76-21.txt",
+                "file": "data/derived/text/finance-laws/FL_2022_76-21.txt",
                 "text_sha256": "bc2558687a5374b55a89a768a2d0927f40909776bf91943e59435956f7a84b10"
               }
             },
@@ -18295,7 +18295,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2010_48-09.txt",
+                "file": "data/derived/text/finance-laws/FL_2010_48-09.txt",
                 "text_sha256": "672f31280d0fd3fd505db18febb6c5e42929dc017b90866c5e2925669465bc11"
               }
             },
@@ -18367,7 +18367,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2010_48-09.txt",
+                "file": "data/derived/text/finance-laws/FL_2010_48-09.txt",
                 "text_sha256": "672f31280d0fd3fd505db18febb6c5e42929dc017b90866c5e2925669465bc11"
               }
             },
@@ -18503,7 +18503,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2016_70-15.txt",
+                "file": "data/derived/text/finance-laws/FL_2016_70-15.txt",
                 "text_sha256": "332b7fb6f56af89cd0e8f28d74d2f61464425bf41486a39ab7df4accaf0875da"
               }
             },
@@ -18835,7 +18835,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2014_110-13.txt",
+                "file": "data/derived/text/finance-laws/FL_2014_110-13.txt",
                 "text_sha256": "148d3f5343cdcdb3338b901c799a742bfa28ad4cb6d4d6b6530194b9643f7889"
               }
             },
@@ -19047,7 +19047,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2014_110-13.txt",
+                "file": "data/derived/text/finance-laws/FL_2014_110-13.txt",
                 "text_sha256": "148d3f5343cdcdb3338b901c799a742bfa28ad4cb6d4d6b6530194b9643f7889"
               }
             },
@@ -19673,7 +19673,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2014_110-13.txt",
+                "file": "data/derived/text/finance-laws/FL_2014_110-13.txt",
                 "text_sha256": "148d3f5343cdcdb3338b901c799a742bfa28ad4cb6d4d6b6530194b9643f7889"
               }
             },
@@ -19747,7 +19747,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2014_110-13.txt",
+                "file": "data/derived/text/finance-laws/FL_2014_110-13.txt",
                 "text_sha256": "148d3f5343cdcdb3338b901c799a742bfa28ad4cb6d4d6b6530194b9643f7889"
               }
             },
@@ -19959,7 +19959,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2014_110-13.txt",
+                "file": "data/derived/text/finance-laws/FL_2014_110-13.txt",
                 "text_sha256": "148d3f5343cdcdb3338b901c799a742bfa28ad4cb6d4d6b6530194b9643f7889"
               }
             },
@@ -20033,7 +20033,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2014_110-13.txt",
+                "file": "data/derived/text/finance-laws/FL_2014_110-13.txt",
                 "text_sha256": "148d3f5343cdcdb3338b901c799a742bfa28ad4cb6d4d6b6530194b9643f7889"
               }
             },
@@ -20452,7 +20452,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2014_110-13.txt",
+                "file": "data/derived/text/finance-laws/FL_2014_110-13.txt",
                 "text_sha256": "148d3f5343cdcdb3338b901c799a742bfa28ad4cb6d4d6b6530194b9643f7889"
               }
             },
@@ -20526,7 +20526,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2014_110-13.txt",
+                "file": "data/derived/text/finance-laws/FL_2014_110-13.txt",
                 "text_sha256": "148d3f5343cdcdb3338b901c799a742bfa28ad4cb6d4d6b6530194b9643f7889"
               }
             },
@@ -20600,7 +20600,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2014_110-13.txt",
+                "file": "data/derived/text/finance-laws/FL_2014_110-13.txt",
                 "text_sha256": "148d3f5343cdcdb3338b901c799a742bfa28ad4cb6d4d6b6530194b9643f7889"
               }
             },
@@ -20740,7 +20740,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7"
               }
             },
@@ -20792,7 +20792,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7"
               }
             },
@@ -20844,7 +20844,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7"
               }
             },
@@ -20884,7 +20884,7 @@
               "instrument": "55-23",
               "witness": {
                 "kind": "finance_law_transcription",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7",
                 "quote": "Filets fabriqués à l’aide de ficelles, cordes et cordages en\n  nappes, en pièces ou en forme, en autres matières textiles ;"
               }
@@ -20925,7 +20925,7 @@
               "instrument": "55-23",
               "witness": {
                 "kind": "finance_law_transcription",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7",
                 "quote": "Ceintures, Gilets de sauvetage pour marins pêcheurs ;"
               }
@@ -20966,7 +20966,7 @@
               "instrument": "55-23",
               "witness": {
                 "kind": "finance_law_transcription",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7",
                 "quote": "Ancres, grappins et leurs parties en fonte, fer ou acier pour\n  amarrer les filets ou les embarcations de pêche ;"
               }
@@ -21007,7 +21007,7 @@
               "instrument": "55-23",
               "witness": {
                 "kind": "finance_law_transcription",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7",
                 "quote": "Emerillons en métaux communs des lignes de pêche, longueur\n  maximum hors tout 50 mm ;"
               }
@@ -21048,7 +21048,7 @@
               "instrument": "55-23",
               "witness": {
                 "kind": "finance_law_transcription",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7",
                 "quote": "Anodes en zinc ou aluminium pour la protection des bateaux\n  contre la corrosion, poids maximum 6 kilos ;"
               }
@@ -21089,7 +21089,7 @@
               "instrument": "55-23",
               "witness": {
                 "kind": "finance_law_transcription",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7",
                 "quote": "Moteurs à pistons alternatif ou rotatif à allumage par étincelles\n  des hors-bords, démarrage manuel, arbre longue puissance\n  comprise entre 4 et 40 chevaux pour la propulsion de canots\n  de pêche côtière ;"
               }
@@ -21130,7 +21130,7 @@
               "instrument": "55-23",
               "witness": {
                 "kind": "finance_law_transcription",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7",
                 "quote": "Moteurs à allumage par compression diesel à refroidissement\n  par eau de mer, par échangeur pour la propulsion de bateau\n  de pêche ;"
               }
@@ -21171,7 +21171,7 @@
               "instrument": "55-23",
               "witness": {
                 "kind": "finance_law_transcription",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7",
                 "quote": "Hélices et leurs pales pour la propulsion des bateaux de pêche ;"
               }
@@ -21212,7 +21212,7 @@
               "instrument": "55-23",
               "witness": {
                 "kind": "finance_law_transcription",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7",
                 "quote": "Réducteur inverseur pour moteur marin à refroidissement par\n  eau de mer, par échangeur ;"
               }
@@ -21253,7 +21253,7 @@
               "instrument": "55-23",
               "witness": {
                 "kind": "finance_law_transcription",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7",
                 "quote": "Treuils hydrauliques pour manutention de filet, poulies pour\n  hisser les filets de pêche, machine à gouverner les bateaux de\n  pêche ;"
               }
@@ -21294,7 +21294,7 @@
               "instrument": "55-23",
               "witness": {
                 "kind": "finance_law_transcription",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7",
                 "quote": "Pompe eau de mer pompe à bras autres que les pompes\n  carburants ou lubrifiants ;"
               }
@@ -21335,7 +21335,7 @@
               "instrument": "55-23",
               "witness": {
                 "kind": "finance_law_transcription",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7",
                 "quote": "Flotteurs et boules pour filet de pêche en liège et matières en\n  plastiques ;"
               }
@@ -21376,7 +21376,7 @@
               "instrument": "55-23",
               "witness": {
                 "kind": "finance_law_transcription",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7",
                 "quote": "Bouées gonflables et flotteurs non gonflables pour le\n  positionnement vertical des filets en mer et leur repérage ;"
               }
@@ -21417,7 +21417,7 @@
               "instrument": "55-23",
               "witness": {
                 "kind": "finance_law_transcription",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7",
                 "quote": "Radeaux de sauvetage flottant pour bateaux de pêche ;"
               }
@@ -21458,7 +21458,7 @@
               "instrument": "55-23",
               "witness": {
                 "kind": "finance_law_transcription",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7",
                 "quote": "Compas de navigation, gyro compas pour le positionnement en\n               mer ;"
               }
@@ -21499,7 +21499,7 @@
               "instrument": "55-23",
               "witness": {
                 "kind": "finance_law_transcription",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7",
                 "quote": "Appareils de navigation maritime radio détection\n                *Sondeur acoustique ou ultra son pour navigation\n                * Sonar acoustique ou ultra son pour navigation\n                * Pilote automatique pour bateau de pêche\n                * Satellite de navigation maritime\n                * GPS marin ;"
               }
@@ -21540,7 +21540,7 @@
               "instrument": "55-23",
               "witness": {
                 "kind": "finance_law_transcription",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7",
                 "quote": "Appareils de radio détections marine, radio sondage et radio\n               navigation qui équipent les bateaux de pèches - Radar - Radio\n               récepteur émetteur - Goniomètre – Radiobalise ;"
               }
@@ -21581,7 +21581,7 @@
               "instrument": "55-23",
               "witness": {
                 "kind": "finance_law_transcription",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7",
                 "quote": "Hameçons pour équiper les lignes de pêche à la palangre même\n               montés sur avançons ;"
               }
@@ -21622,7 +21622,7 @@
               "instrument": "55-23",
               "witness": {
                 "kind": "finance_law_transcription",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7",
                 "quote": "Lignes de palangres, ligne de pêche ou mono-filament de pêche\n               en rouleaux de 500 mètre équipé pour la pêche ;"
               }
@@ -21663,7 +21663,7 @@
               "instrument": "55-23",
               "witness": {
                 "kind": "finance_law_transcription",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7",
                 "quote": "Casiers et nasses en toutes matières à crustacés ;"
               }
@@ -21704,7 +21704,7 @@
               "instrument": "55-23",
               "witness": {
                 "kind": "finance_law_transcription",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7",
                 "quote": "Panneaux de chaluts et tous accessoires pour panneaux ;"
               }
@@ -21745,7 +21745,7 @@
               "instrument": "55-23",
               "witness": {
                 "kind": "finance_law_transcription",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7",
                 "quote": "Cordage en chanvre, manille, polyéthylène, polyester et\n               polyamide dits maillets ;"
               }
@@ -21786,7 +21786,7 @@
               "instrument": "55-23",
               "witness": {
                 "kind": "finance_law_transcription",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7",
                 "quote": "Câbles mixtes (acier et manille, acier et chanvre, acier et sisal\n               Cordage en chanvre, manille, polyéthylène) ;"
               }
@@ -21827,7 +21827,7 @@
               "instrument": "55-23",
               "witness": {
                 "kind": "finance_law_transcription",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7",
                 "quote": "Feu de navigation pour bateau de pêche, Feux de tribord et\n               bâbord pour la sécurité de navigation, lumière verte, rouge et\n               blanche fabriqué spécialement pour cette fonction ;"
               }
@@ -21868,7 +21868,7 @@
               "instrument": "55-23",
               "witness": {
                 "kind": "finance_law_transcription",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7",
                 "quote": "Parties reconnaissables comme étant exclusivement ou\n               principalement destinées aux moteurs du chapitre n° 84.08 ;"
               }
@@ -21941,7 +21941,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7"
               }
             },
@@ -22013,7 +22013,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7"
               }
             },
@@ -22224,7 +22224,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7"
               }
             },
@@ -22295,7 +22295,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7"
               }
             },
@@ -22761,7 +22761,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2017_73-16.txt",
+                "file": "data/derived/text/finance-laws/FL_2017_73-16.txt",
                 "text_sha256": "50c0ff95acf7cd0f5bf320ad831b7084dc31bb88e9e22052c063461f1165e6e9"
               }
             },
@@ -22944,7 +22944,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2020_70-19.txt",
+                "file": "data/derived/text/finance-laws/FL_2020_70-19.txt",
                 "text_sha256": "7f971e6830cd856f86efe8aaf64cd0f8abc0b181359e17d44791e63dbcd156dd"
               }
             },
@@ -23016,7 +23016,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2020_70-19.txt",
+                "file": "data/derived/text/finance-laws/FL_2020_70-19.txt",
                 "text_sha256": "7f971e6830cd856f86efe8aaf64cd0f8abc0b181359e17d44791e63dbcd156dd"
               }
             },
@@ -23199,7 +23199,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2026_50-25.txt",
+                "file": "data/derived/text/finance-laws/FL_2026_50-25.txt",
                 "text_sha256": "7fdabd2f4f9472bd64cdc99dbbed7b4662ae145defc6e8f340cbdb706c6acc42"
               }
             },
@@ -23290,7 +23290,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2022_76-21.txt",
+                "file": "data/derived/text/finance-laws/FL_2022_76-21.txt",
                 "text_sha256": "bc2558687a5374b55a89a768a2d0927f40909776bf91943e59435956f7a84b10"
               }
             },
@@ -23513,7 +23513,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2010_48-09.txt",
+                "file": "data/derived/text/finance-laws/FL_2010_48-09.txt",
                 "text_sha256": "672f31280d0fd3fd505db18febb6c5e42929dc017b90866c5e2925669465bc11"
               }
             },
@@ -23585,7 +23585,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2010_48-09.txt",
+                "file": "data/derived/text/finance-laws/FL_2010_48-09.txt",
                 "text_sha256": "672f31280d0fd3fd505db18febb6c5e42929dc017b90866c5e2925669465bc11"
               }
             },
@@ -23721,7 +23721,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2016_70-15.txt",
+                "file": "data/derived/text/finance-laws/FL_2016_70-15.txt",
                 "text_sha256": "332b7fb6f56af89cd0e8f28d74d2f61464425bf41486a39ab7df4accaf0875da"
               }
             },
@@ -24053,7 +24053,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2014_110-13.txt",
+                "file": "data/derived/text/finance-laws/FL_2014_110-13.txt",
                 "text_sha256": "148d3f5343cdcdb3338b901c799a742bfa28ad4cb6d4d6b6530194b9643f7889"
               }
             },
@@ -24265,7 +24265,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2014_110-13.txt",
+                "file": "data/derived/text/finance-laws/FL_2014_110-13.txt",
                 "text_sha256": "148d3f5343cdcdb3338b901c799a742bfa28ad4cb6d4d6b6530194b9643f7889"
               }
             },
@@ -24891,7 +24891,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2014_110-13.txt",
+                "file": "data/derived/text/finance-laws/FL_2014_110-13.txt",
                 "text_sha256": "148d3f5343cdcdb3338b901c799a742bfa28ad4cb6d4d6b6530194b9643f7889"
               }
             },
@@ -24965,7 +24965,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2014_110-13.txt",
+                "file": "data/derived/text/finance-laws/FL_2014_110-13.txt",
                 "text_sha256": "148d3f5343cdcdb3338b901c799a742bfa28ad4cb6d4d6b6530194b9643f7889"
               }
             },
@@ -25177,7 +25177,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2014_110-13.txt",
+                "file": "data/derived/text/finance-laws/FL_2014_110-13.txt",
                 "text_sha256": "148d3f5343cdcdb3338b901c799a742bfa28ad4cb6d4d6b6530194b9643f7889"
               }
             },
@@ -25251,7 +25251,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2014_110-13.txt",
+                "file": "data/derived/text/finance-laws/FL_2014_110-13.txt",
                 "text_sha256": "148d3f5343cdcdb3338b901c799a742bfa28ad4cb6d4d6b6530194b9643f7889"
               }
             },
@@ -25670,7 +25670,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2014_110-13.txt",
+                "file": "data/derived/text/finance-laws/FL_2014_110-13.txt",
                 "text_sha256": "148d3f5343cdcdb3338b901c799a742bfa28ad4cb6d4d6b6530194b9643f7889"
               }
             },
@@ -25744,7 +25744,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2014_110-13.txt",
+                "file": "data/derived/text/finance-laws/FL_2014_110-13.txt",
                 "text_sha256": "148d3f5343cdcdb3338b901c799a742bfa28ad4cb6d4d6b6530194b9643f7889"
               }
             },
@@ -25818,7 +25818,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2014_110-13.txt",
+                "file": "data/derived/text/finance-laws/FL_2014_110-13.txt",
                 "text_sha256": "148d3f5343cdcdb3338b901c799a742bfa28ad4cb6d4d6b6530194b9643f7889"
               }
             },
@@ -25997,7 +25997,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7"
               }
             },
@@ -26090,7 +26090,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7"
               }
             },
@@ -26183,7 +26183,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7"
               }
             },
@@ -26223,7 +26223,7 @@
               "instrument": "55-23",
               "witness": {
                 "kind": "finance_law_transcription",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7",
                 "quote": "Filets fabriqués à l’aide de ficelles, cordes et cordages en\n  nappes, en pièces ou en forme, en autres matières textiles ;"
               }
@@ -26264,7 +26264,7 @@
               "instrument": "55-23",
               "witness": {
                 "kind": "finance_law_transcription",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7",
                 "quote": "Ceintures, Gilets de sauvetage pour marins pêcheurs ;"
               }
@@ -26305,7 +26305,7 @@
               "instrument": "55-23",
               "witness": {
                 "kind": "finance_law_transcription",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7",
                 "quote": "Ancres, grappins et leurs parties en fonte, fer ou acier pour\n  amarrer les filets ou les embarcations de pêche ;"
               }
@@ -26346,7 +26346,7 @@
               "instrument": "55-23",
               "witness": {
                 "kind": "finance_law_transcription",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7",
                 "quote": "Emerillons en métaux communs des lignes de pêche, longueur\n  maximum hors tout 50 mm ;"
               }
@@ -26387,7 +26387,7 @@
               "instrument": "55-23",
               "witness": {
                 "kind": "finance_law_transcription",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7",
                 "quote": "Anodes en zinc ou aluminium pour la protection des bateaux\n  contre la corrosion, poids maximum 6 kilos ;"
               }
@@ -26428,7 +26428,7 @@
               "instrument": "55-23",
               "witness": {
                 "kind": "finance_law_transcription",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7",
                 "quote": "Moteurs à pistons alternatif ou rotatif à allumage par étincelles\n  des hors-bords, démarrage manuel, arbre longue puissance\n  comprise entre 4 et 40 chevaux pour la propulsion de canots\n  de pêche côtière ;"
               }
@@ -26469,7 +26469,7 @@
               "instrument": "55-23",
               "witness": {
                 "kind": "finance_law_transcription",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7",
                 "quote": "Moteurs à allumage par compression diesel à refroidissement\n  par eau de mer, par échangeur pour la propulsion de bateau\n  de pêche ;"
               }
@@ -26510,7 +26510,7 @@
               "instrument": "55-23",
               "witness": {
                 "kind": "finance_law_transcription",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7",
                 "quote": "Hélices et leurs pales pour la propulsion des bateaux de pêche ;"
               }
@@ -26551,7 +26551,7 @@
               "instrument": "55-23",
               "witness": {
                 "kind": "finance_law_transcription",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7",
                 "quote": "Réducteur inverseur pour moteur marin à refroidissement par\n  eau de mer, par échangeur ;"
               }
@@ -26592,7 +26592,7 @@
               "instrument": "55-23",
               "witness": {
                 "kind": "finance_law_transcription",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7",
                 "quote": "Treuils hydrauliques pour manutention de filet, poulies pour\n  hisser les filets de pêche, machine à gouverner les bateaux de\n  pêche ;"
               }
@@ -26633,7 +26633,7 @@
               "instrument": "55-23",
               "witness": {
                 "kind": "finance_law_transcription",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7",
                 "quote": "Pompe eau de mer pompe à bras autres que les pompes\n  carburants ou lubrifiants ;"
               }
@@ -26674,7 +26674,7 @@
               "instrument": "55-23",
               "witness": {
                 "kind": "finance_law_transcription",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7",
                 "quote": "Flotteurs et boules pour filet de pêche en liège et matières en\n  plastiques ;"
               }
@@ -26715,7 +26715,7 @@
               "instrument": "55-23",
               "witness": {
                 "kind": "finance_law_transcription",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7",
                 "quote": "Bouées gonflables et flotteurs non gonflables pour le\n  positionnement vertical des filets en mer et leur repérage ;"
               }
@@ -26756,7 +26756,7 @@
               "instrument": "55-23",
               "witness": {
                 "kind": "finance_law_transcription",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7",
                 "quote": "Radeaux de sauvetage flottant pour bateaux de pêche ;"
               }
@@ -26797,7 +26797,7 @@
               "instrument": "55-23",
               "witness": {
                 "kind": "finance_law_transcription",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7",
                 "quote": "Compas de navigation, gyro compas pour le positionnement en\n               mer ;"
               }
@@ -26838,7 +26838,7 @@
               "instrument": "55-23",
               "witness": {
                 "kind": "finance_law_transcription",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7",
                 "quote": "Appareils de navigation maritime radio détection\n                *Sondeur acoustique ou ultra son pour navigation\n                * Sonar acoustique ou ultra son pour navigation\n                * Pilote automatique pour bateau de pêche\n                * Satellite de navigation maritime\n                * GPS marin ;"
               }
@@ -26879,7 +26879,7 @@
               "instrument": "55-23",
               "witness": {
                 "kind": "finance_law_transcription",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7",
                 "quote": "Appareils de radio détections marine, radio sondage et radio\n               navigation qui équipent les bateaux de pèches - Radar - Radio\n               récepteur émetteur - Goniomètre – Radiobalise ;"
               }
@@ -26920,7 +26920,7 @@
               "instrument": "55-23",
               "witness": {
                 "kind": "finance_law_transcription",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7",
                 "quote": "Hameçons pour équiper les lignes de pêche à la palangre même\n               montés sur avançons ;"
               }
@@ -26961,7 +26961,7 @@
               "instrument": "55-23",
               "witness": {
                 "kind": "finance_law_transcription",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7",
                 "quote": "Lignes de palangres, ligne de pêche ou mono-filament de pêche\n               en rouleaux de 500 mètre équipé pour la pêche ;"
               }
@@ -27002,7 +27002,7 @@
               "instrument": "55-23",
               "witness": {
                 "kind": "finance_law_transcription",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7",
                 "quote": "Casiers et nasses en toutes matières à crustacés ;"
               }
@@ -27043,7 +27043,7 @@
               "instrument": "55-23",
               "witness": {
                 "kind": "finance_law_transcription",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7",
                 "quote": "Panneaux de chaluts et tous accessoires pour panneaux ;"
               }
@@ -27084,7 +27084,7 @@
               "instrument": "55-23",
               "witness": {
                 "kind": "finance_law_transcription",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7",
                 "quote": "Cordage en chanvre, manille, polyéthylène, polyester et\n               polyamide dits maillets ;"
               }
@@ -27125,7 +27125,7 @@
               "instrument": "55-23",
               "witness": {
                 "kind": "finance_law_transcription",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7",
                 "quote": "Câbles mixtes (acier et manille, acier et chanvre, acier et sisal\n               Cordage en chanvre, manille, polyéthylène) ;"
               }
@@ -27166,7 +27166,7 @@
               "instrument": "55-23",
               "witness": {
                 "kind": "finance_law_transcription",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7",
                 "quote": "Feu de navigation pour bateau de pêche, Feux de tribord et\n               bâbord pour la sécurité de navigation, lumière verte, rouge et\n               blanche fabriqué spécialement pour cette fonction ;"
               }
@@ -27207,7 +27207,7 @@
               "instrument": "55-23",
               "witness": {
                 "kind": "finance_law_transcription",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7",
                 "quote": "Parties reconnaissables comme étant exclusivement ou\n               principalement destinées aux moteurs du chapitre n° 84.08 ;"
               }
@@ -27280,7 +27280,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7"
               }
             },
@@ -27352,7 +27352,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7"
               }
             },
@@ -27563,7 +27563,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7"
               }
             },
@@ -27634,7 +27634,7 @@
               },
               "corroboration": {
                 "kind": "amending_law_transcription_contains_quote",
-                "file": "data/text/finance-laws/FL_2024_55-23.txt",
+                "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
                 "text_sha256": "558636e46b91b392fd5f10fabe266494ff5ee45bbe316ac5f41ea388bb01c2a7"
               }
             },

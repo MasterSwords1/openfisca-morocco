@@ -1,3 +1,14 @@
+## 0.18.8 - [#105](https://github.com/MasterSwords1/openfisca-morocco/issues/105)
+
+* Minor change.
+* Details:
+  - Regenerate the packaged TVA Article 91/92 and Article 99 catalogs from the
+    current `morocco-holy-graph` corpus (quotes, hashes and conditions).
+  - Point the Article 99 witness files at the corpus's `data/derived/text/`
+    layout.
+  - Add `--refresh` to `build_article99_attribution.py`: it prints each
+    changed quote or rate before adopting it, instead of refusing.
+
 ## 0.18.7 - [#73](https://github.com/MasterSwords1/openfisca-morocco/issues/73)
 
 * Minor change.
