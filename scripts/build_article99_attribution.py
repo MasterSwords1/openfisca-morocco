@@ -92,7 +92,7 @@ INSTRUMENTS = {
         "bo_date": "2007-01-01",
         "date_witness": {
             "kind": "finance_law_transcription",
-            "file": "data/text/finance-laws/FL_2015_100-14.txt",
+            "file": "data/derived/text/finance-laws/FL_2015_100-14.txt",
             "quote": (
                 "institué par l’article 5 de la loi de finances n° 43-06 pour "
                 "l’année budgétaire 2007, promulguée par le dahir n° 1-06-232 "
@@ -108,10 +108,10 @@ INSTRUMENTS = {
         "date_basis": "explicit_in_article",
         "bo": "5591 bis",
         "bo_date": "2007-12-31",
-        "fl": "data/text/finance-laws/FL_2008_38-07.txt",
+        "fl": "data/derived/text/finance-laws/FL_2008_38-07.txt",
         "date_witness": {
             "kind": "finance_law_transcription",
-            "file": "data/text/finance-laws/FL_2008_38-07.txt",
+            "file": "data/derived/text/finance-laws/FL_2008_38-07.txt",
             "quote": (
                 "A compter du 1% janvier 2008, les dispositions des articles 2, "
                 "6, 7, 10, 13, 19, 25, 28, 29, 31, 57, 61, 62, 63, 64, 65, 73, "
@@ -127,10 +127,10 @@ INSTRUMENTS = {
         "date_basis": "explicit_in_article",
         "bo": "5695 bis",
         "bo_date": "2008-12-31",
-        "fl": "data/text/finance-laws/FL_2009_40-08.txt",
+        "fl": "data/derived/text/finance-laws/FL_2009_40-08.txt",
         "date_witness": {
             "kind": "finance_law_transcription",
-            "file": "data/text/finance-laws/FL_2009_40-08.txt",
+            "file": "data/derived/text/finance-laws/FL_2009_40-08.txt",
             "quote": (
                 "A compter du 1e janvier 2009, les dispositions des articles 2, "
                 "6, 7 (IV, VI et VIIT), 9 (I-C), 16, 20-I, 28, 39, 40, 41,47-II, "
@@ -146,10 +146,10 @@ INSTRUMENTS = {
         "date_basis": "explicit_in_article",
         "bo": "5800 bis",
         "bo_date": "2009-12-31",
-        "fl": "data/text/finance-laws/FL_2010_48-09.txt",
+        "fl": "data/derived/text/finance-laws/FL_2010_48-09.txt",
         "date_witness": {
             "kind": "finance_law_transcription",
-            "file": "data/text/finance-laws/FL_2010_48-09.txt",
+            "file": "data/derived/text/finance-laws/FL_2010_48-09.txt",
             "quote": (
                 "I. A compter du 1% janvier 2010, les dispositions des articles "
                 "26-II, 28, 44, 59, 63, 68, 70, 73, 79, 82, 85-II, 91, 92, 93, "
@@ -163,10 +163,10 @@ INSTRUMENTS = {
         "budget_year": 2013,
         "effective_from": "2013-01-01",
         "date_basis": "budget_year_default",
-        "fl": "data/text/finance-laws/FL_2013_115-12.txt",
+        "fl": "data/derived/text/finance-laws/FL_2013_115-12.txt",
         "date_witness": {
             "kind": "finance_law_transcription",
-            "file": "data/text/finance-laws/FL_2013_115-12.txt",
+            "file": "data/derived/text/finance-laws/FL_2013_115-12.txt",
             "quote": (
                 "I. — Les dispositions des articles 6 (I-A-17°}, 7, 9, 11-IV, "
                 "14, 19, 57, 60, 62-IL, 63, 65, 66, 67-IL, 68, 73-11, 74, 79, "
@@ -185,10 +185,10 @@ INSTRUMENTS = {
         "budget_year": 2014,
         "effective_from": "2014-01-01",
         "date_basis": "budget_year_default",
-        "fl": "data/text/finance-laws/FL_2014_110-13.txt",
+        "fl": "data/derived/text/finance-laws/FL_2014_110-13.txt",
         "date_witness": {
             "kind": "finance_law_transcription",
-            "file": "data/text/finance-laws/FL_2014_110-13.txt",
+            "file": "data/derived/text/finance-laws/FL_2014_110-13.txt",
             "quote": (
                 "I. Les dispositions des articles 6, 11, 19-I1-C, 26, 32, 43, "
                 "44, 46, 60-1, 63 ,73, 82-IV, 86, 91, 92, 99,"
@@ -206,10 +206,10 @@ INSTRUMENTS = {
         "budget_year": 2015,
         "effective_from": "2015-01-01",
         "date_basis": "explicit_in_article",
-        "fl": "data/text/finance-laws/FL_2015_100-14.txt",
+        "fl": "data/derived/text/finance-laws/FL_2015_100-14.txt",
         "date_witness": {
             "kind": "finance_law_transcription",
-            "file": "data/text/finance-laws/FL_2015_100-14.txt",
+            "file": "data/derived/text/finance-laws/FL_2015_100-14.txt",
             "quote": (
                 "I. – A compter du 1 er janvier 2015, les dispositions des "
                 "articles 8, 10, 19-II, 20-I, 25 (3ème alinéa), 28-III, 42 ter, "
@@ -223,10 +223,10 @@ INSTRUMENTS = {
         "budget_year": 2016,
         "effective_from": "2016-01-01",
         "date_basis": "explicit_in_article",
-        "fl": "data/text/finance-laws/FL_2016_70-15.txt",
+        "fl": "data/derived/text/finance-laws/FL_2016_70-15.txt",
         "date_witness": {
             "kind": "finance_law_transcription",
-            "file": "data/text/finance-laws/FL_2016_70-15.txt",
+            "file": "data/derived/text/finance-laws/FL_2016_70-15.txt",
             "quote": (
                 "I.- A compter du 1 janvier 2016, les dispositions des articles "
                 "6, 11-II, 19, 28-II, 44, 59-V, 63-II-B, 64-III, 65, 82-I, 86, "
@@ -240,10 +240,10 @@ INSTRUMENTS = {
         "budget_year": 2017,
         "effective_from": "2017-01-01",
         "date_basis": "budget_year_default",
-        "fl": "data/text/finance-laws/FL_2017_73-16.txt",
+        "fl": "data/derived/text/finance-laws/FL_2017_73-16.txt",
         "date_witness": {
             "kind": "finance_law_transcription",
-            "file": "data/text/finance-laws/FL_2017_73-16.txt",
+            "file": "data/derived/text/finance-laws/FL_2017_73-16.txt",
             "quote": (
                 "I. — Les dispositions des articles 2-IL, 6, 7, 9, 13, 14, 31, "
                 "57, 62-INI, 66, 73, 79, 83, 86, 89, 90, 91, 92, 93, 95, 96, 99,"
@@ -263,10 +263,10 @@ INSTRUMENTS = {
         "date_basis": "explicit_in_article",
         "bo": "6838 bis",
         "bo_date": "2019-12-14",
-        "fl": "data/text/finance-laws/FL_2020_70-19.txt",
+        "fl": "data/derived/text/finance-laws/FL_2020_70-19.txt",
         "date_witness": {
             "kind": "finance_law_transcription",
-            "file": "data/text/finance-laws/FL_2020_70-19.txt",
+            "file": "data/derived/text/finance-laws/FL_2020_70-19.txt",
             "quote": (
                 "I. – A compter du 1 janvier 2020, les dispositions des articles "
                 "6, 7, 19, 20 bis, 28, 29, 31, 38, 40, 41, 47, 57, 60, 61, 63, "
@@ -280,10 +280,10 @@ INSTRUMENTS = {
         "budget_year": 2021,
         "effective_from": "2021-01-01",
         "date_basis": "explicit_in_article",
-        "fl": "data/text/finance-laws/FL_2021_65-20.txt",
+        "fl": "data/derived/text/finance-laws/FL_2021_65-20.txt",
         "date_witness": {
             "kind": "finance_law_transcription",
-            "file": "data/text/finance-laws/FL_2021_65-20.txt",
+            "file": "data/derived/text/finance-laws/FL_2021_65-20.txt",
             "quote": (
                 "I- A compter du 1 janvier 2021, les dispositions des articles 6, "
                 "7, 9 bis, 10, 11-IV, 26, 32, 42 bis, 43, 44, 46, 60, 73, 82-I, "
@@ -297,10 +297,10 @@ INSTRUMENTS = {
         "budget_year": 2022,
         "effective_from": "2022-01-01",
         "date_basis": "explicit_in_article",
-        "fl": "data/text/finance-laws/FL_2022_76-21.txt",
+        "fl": "data/derived/text/finance-laws/FL_2022_76-21.txt",
         "date_witness": {
             "kind": "finance_law_transcription",
-            "file": "data/text/finance-laws/FL_2022_76-21.txt",
+            "file": "data/derived/text/finance-laws/FL_2022_76-21.txt",
             "quote": (
                 "A compter du 1janvier 2022, les dispositions des articles 11-IV, "
                 "19, 40, 91, 92, 99,102,"
@@ -313,10 +313,10 @@ INSTRUMENTS = {
         "budget_year": 2023,
         "effective_from": "2023-01-01",
         "date_basis": "explicit_in_article",
-        "fl": "data/text/finance-laws/FL_2023_50-22.txt",
+        "fl": "data/derived/text/finance-laws/FL_2023_50-22.txt",
         "date_witness": {
             "kind": "finance_law_transcription",
-            "file": "data/text/finance-laws/FL_2023_50-22.txt",
+            "file": "data/derived/text/finance-laws/FL_2023_50-22.txt",
             "quote": (
                 "I. – A compter du 1 janvier 2023, les dispositions des articles "
                 "4, 6, 10, 13, 19, 28, 31, 40-I, 42 bis, 46, 47, 57, 58, 59, 60, "
@@ -333,10 +333,10 @@ INSTRUMENTS = {
         "date_basis": "explicit_in_article",
         "bo": "7362 bis",
         "bo_date": "2023-12-19",
-        "fl": "data/text/finance-laws/FL_2024_55-23.txt",
+        "fl": "data/derived/text/finance-laws/FL_2024_55-23.txt",
         "date_witness": {
             "kind": "finance_law_transcription",
-            "file": "data/text/finance-laws/FL_2024_55-23.txt",
+            "file": "data/derived/text/finance-laws/FL_2024_55-23.txt",
             "quote": (
                 "I. – A compter du 1 janvier 2024, les dispositions des articles "
                 "6, 10, 19, 29, 30, 34, 35, 38-II, 39, 60, 65, 70, 88, 89, 91, "
@@ -350,10 +350,10 @@ INSTRUMENTS = {
         "budget_year": 2026,
         "effective_from": "2026-01-01",
         "date_basis": "explicit_in_article",
-        "fl": "data/text/finance-laws/FL_2026_50-25.txt",
+        "fl": "data/derived/text/finance-laws/FL_2026_50-25.txt",
         "date_witness": {
             "kind": "finance_law_transcription",
-            "file": "data/text/finance-laws/FL_2026_50-25.txt",
+            "file": "data/derived/text/finance-laws/FL_2026_50-25.txt",
             "quote": (
                 "I. – A compter du 1 janvier 2026, les dispositions des articles "
                 "4, 6, 9, 10, 13, 14, 19, 20-III, 31, 57, 66-II, 73-II, 74-I, "
@@ -380,7 +380,7 @@ HAND_ASSERTIONS = [
             "article": 91,
             "kind": "exoneration_sans_droit_a_deduction",
             "quote": "« 8° – les chauffe-eaux solaires.",
-            "quote_file": "data/text/finance-laws/FL_2021_65-20.txt",
+            "quote_file": "data/derived/text/finance-laws/FL_2021_65-20.txt",
         },
         "note": (
             "Loi 65-20 article 6 removes the item from Article 99 and adds the "
@@ -952,7 +952,7 @@ def attach_subitems(catalog):
     return sum(len(edition["subitems"]) for edition in catalog["editions"])
 
 
-def project_corpus_conditions(catalog):
+def project_corpus_conditions(catalog, refresh=False):
     """Re-project each item's ``conditions`` from the corpus row it names.
 
     ``conditions`` are qualifiers that narrow a listed clause (for example
@@ -960,7 +960,9 @@ def project_corpus_conditions(catalog):
     pulpes, drêches et pailles*). They are part of the law, so they are copied
     verbatim from the corpus row rather than re-parsed. Quote and rate are
     checked at the same time: a row that disagrees with its corpus row about the
-    law's text is an error, not something to overwrite silently.
+    law's text is an error, not something to overwrite silently. Pass
+    ``refresh=True`` to review the disagreement in the log and adopt the
+    corpus text (the packaged catalog is a projection of the corpus).
     """
     dataset = HOLY_GRAPH / CORPUS_DATASET
     corpus = json.loads(dataset.read_text(encoding="utf-8"))
@@ -980,13 +982,28 @@ def project_corpus_conditions(catalog):
                     f"Article 99 item {row['item_id']} has no corpus row in {year}"
                 )
             if origin["quote"] != row["quote"]:
-                raise SystemExit(
-                    f"Article 99 item {row['item_id']} quote differs from the corpus"
-                )
+                if not refresh:
+                    raise SystemExit(
+                        f"Article 99 item {row['item_id']} quote differs from the corpus"
+                    )
+                print(f"refreshed quote of {row['item_id']} ({year}):")
+                for line in difflib.unified_diff(
+                    row["quote"].splitlines(),
+                    origin["quote"].splitlines(),
+                    lineterm="",
+                    n=1,
+                ):
+                    print("  " + line)
+                row["quote"] = origin["quote"]
             if origin["rate"] != row["rate"]:
-                raise SystemExit(
-                    f"Article 99 item {row['item_id']} rate differs from the corpus"
+                if not refresh:
+                    raise SystemExit(
+                        f"Article 99 item {row['item_id']} rate differs from the corpus"
+                    )
+                print(
+                    f"refreshed rate of {row['item_id']} ({year}): {row['rate']} -> {origin['rate']}"
                 )
+                row["rate"] = origin["rate"]
             projected = origin.get("conditions") or []
             if projected == (row.get("conditions") or []):
                 continue
@@ -1002,6 +1019,11 @@ def main(argv=None) -> int:
         "--check", action="store_true", help="fail if the catalog is not up to date"
     )
     parser.add_argument("--report", action="store_true", help="print a coverage report")
+    parser.add_argument(
+        "--refresh",
+        action="store_true",
+        help="adopt corpus quotes and rates that changed, printing each change",
+    )
     parser.add_argument(
         "--debug", action="store_true", help="trace truncation-driven merges"
     )
@@ -1026,7 +1048,7 @@ def main(argv=None) -> int:
         edition["source_pdf_sha256"] = edition_pdfs[year][1]
 
     rows = [row for edition in catalog["editions"] for row in edition["items"]]
-    conditions_restored = project_corpus_conditions(catalog)
+    conditions_restored = project_corpus_conditions(catalog, refresh=args.refresh)
     groups, keys = resolve_identities(rows)
 
     uncovered_laws = set()
