@@ -1,0 +1,43 @@
+name: Bug report
+description: Something in the model, the API or the Explorer is wrong
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Do not paste personal data, credentials or private corpus content.
+        A security vulnerability belongs in a private report (see SECURITY.md), not here.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The observed behaviour, with the exact command, URL or scenario if possible.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+      description: If a calculation is wrong, give the amount you expected and the legal source that supports it.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce
+      description: A minimal YAML scenario, a Python snippet, or the API request.
+      render: shell
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The package version (`pip show openfisca-morocco`) or the commit.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Python version, OS, and whether the corpus is present (`MOROCCO_HOLY_GRAPH`).

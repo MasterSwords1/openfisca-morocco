@@ -1,0 +1,99 @@
+# Coverage matrix
+
+Instrument-level register of what `openfisca-morocco` models. `docs/coverage.md`
+explains the modeled pipelines in detail; this page is the honest summary: for
+each instrument, whether it is modeled, partial, planned, undecided or
+excluded, and why.
+
+Statuses:
+
+| Status | Meaning |
+|---|---|
+| `modeled` | The rules are encoded and tested. |
+| `partial` | Some rules are encoded; the missing part is named. |
+| `planned` | Tracked by an open issue. |
+| `undecided` | Assessed by an open issue before any commitment. |
+| `excluded` | Deliberately out of scope, with a reason. |
+
+## Income tax (IR)
+
+| Instrument | Status | Modeled as | Source | Issue |
+|---|---|---|---|---|
+| Salaries and assimilated income, progressive scale, family deduction | `partial` | `salaire_brut_imposable` → `impot_sur_le_revenu` (2010+) | CGI arts. 56–74 | #90 for overtime, allowances, benefits in kind |
+| Monthly payroll withholding | `modeled` | `ir_prelevement_source_mensuel` (2016+) | CGI arts. 73-I, 74 | — |
+| Professional expenses (forfait) | `modeled` | `frais_professionnels`, `frais_professionnels_mensuel` | CGI art. 59 | — |
+| Rental income and withholding | `modeled` | `revenus_fonciers_bruts`, `retenue_fonciere` | CGI arts. 64-II, 160 bis | — |
+| Capital and investment income (liberatory) | `modeled` | `impot_capitaux_mobiliers`, `impot_sur_le_revenu_menage` | CGI | 2026+ |
+| Real-estate capital gains | `modeled` | `impot_plus_value_immobiliere` | CGI | 2026+ |
+| Foreign income | `modeled` | `revenu_etranger_imposable` (gross) | CGI art. 25 | 2026+ |
+| Professional regimes (net réel, net simplifié, CPU, auto-entrepreneur) | `partial` | `regime_professionnel` → `impot_regimes_professionnels` | CGI arts. 40-I, 73-III | #91 for the social contributions; regimes other than net réel are 2026+ |
+| Retirement income | `planned` | — | CGI pension provisions | #70, #92 |
+| Agricultural income | `undecided` | — | Agricultural regime | #95 |
+
+## Corporate tax
+
+| Instrument | Status | Modeled as | Source | Issue |
+|---|---|---|---|---|
+| Impôt sur les sociétés and cotisation minimale | `modeled` | `is_net_a_payer`, `cotisation_minimale` (Company, 2026+) | CGI | — |
+
+## Indirect taxation
+
+| Instrument | Status | Modeled as | Source | Issue |
+|---|---|---|---|---|
+| VAT rates, taxable base and deduction prorata | `modeled` | `tva_*` (2004–2026) | CGI arts. 88–106 | — |
+| Excise duties (tobacco, alcohol, fuel) and price compensation | `planned` | — | Finance laws, customs texts | #74 |
+| Stamp duties and insurance premium tax | `planned` | — | CGI | #94 |
+
+## Social contributions and benefits
+
+| Instrument | Status | Modeled as | Source | Issue |
+|---|---|---|---|---|
+| CNSS and AMO contributions, employer charges, TFP | `modeled` | `cotisation_cnss_*`, `cotisation_amo_*`, `cotisations_sociales_*` | Dahir 1-72-184, Loi 65-00, Décret 2-02-175 | — |
+| Family allowances (CNSS) | `modeled` | `allocations_familiales` | Dahir 1-72-184 arts. 38–41 | 2019-07+ |
+| Direct social assistance (ASD) and school allowance | `modeled` | `aide_sociale_directe`, `aide_rentree_scolaire`, `prime_exceptionnelle_asd` | Loi 58-23, Décrets 2-23-1067/1068 | 2023-12+ |
+| Unemployment benefit (IPE) | `planned` | The contribution is modeled; the benefit is not | Loi 03-14 arts. 46 bis–sexies, Décret 2-14-540 | #66 |
+| Self-employed social contributions (AMO/CNSS, Loi 98-15) | `planned` | — | Loi 98-15 | #91 |
+| CNSS short-term benefits (sickness, maternity, death grant) | `undecided` | The contributions are modeled; the benefits are not | Dahir 1-72-184 | Candidate in ROADMAP.md |
+
+## Labour code
+
+| Instrument | Status | Modeled as | Source | Issue |
+|---|---|---|---|---|
+| SMIG floor, seniority bonus, legal severance | `modeled` | `salaire_conforme_smig`, `prime_anciennete_legale`, `indemnite_licenciement_legale` (2004-07+) | Code du travail arts. 350, 353, 356, 52–53 | — |
+| Overtime, allowances, benefits in kind, paid leave | `planned` | The seniority-bonus base notes overtime but does not compute it | Code du travail | #90 |
+
+## Registration duties
+
+| Instrument | Status | Modeled as | Source | Issue |
+|---|---|---|---|---|
+| Registration duties and land-conservation fees on acts, acquisitions and company capital | `modeled` | `droits_enregistrement*` (2026+) | CGI arts. 133, 135; Décret 2-16-375 | — |
+| Inheritance and donation duties | `planned` | — | CGI succession/donation provisions | #67 |
+
+## Local taxes
+
+| Instrument | Status | Modeled as | Source | Issue |
+|---|---|---|---|---|
+| Taxe d'habitation, taxe de services communaux, taxe professionnelle | `planned` | — | Local-tax dahirs, communal deliberations | #71 |
+| Taxe sur les terrains urbains non bâtis | `planned` | — | Local-tax dahirs | #93 |
+
+## Retirement
+
+| Instrument | Status | Modeled as | Source | Issue |
+|---|---|---|---|---|
+| CNSS and RCAR pensions, survivors, disability | `planned` | Only the IR deduction for retirement premiums is modeled | Dahir 1-72-184 arts. 47–74; RCAR texts | #70 |
+
+## Explicitly excluded
+
+| Instrument | Status | Reason |
+|---|---|---|
+| Full care-basket health reimbursement | `excluded` | Needs acts, tariffs and consumption patterns; no peer country package models it. A bounded AMO calculator is a candidate in ROADMAP.md. |
+| Public-sector pay and pensions (CMR) | `excluded` | HR-specific scales, not a household tax-benefit rule. |
+| Customs duties | `excluded` | Separate legal domain (tariff nomenclature, origin, procedures); no active OpenFisca package models it. |
+| Informal-sector income | `excluded` | No assessable base; a proxy would be a guess. |
+| Individual survey microdata | `undecided` | Needs a data-partner agreement; assessed by #75. |
+
+## Keeping this page current
+
+A new domain is added here in the same pull request that models it (or that
+excludes it with a decision). A `planned` row must link an open issue; if the
+issue is closed without modeling, the row becomes `excluded` with the reason.

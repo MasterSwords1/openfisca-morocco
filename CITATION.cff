@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this package in academic work, please cite it as below."
+title: "OpenFisca Morocco: Moroccan tax and benefit rules as code"
+type: software
+authors:
+  - name: "OpenFisca Morocco contributors"
+url: "https://github.com/MasterSwords1/openfisca-morocco"
+repository-code: "https://github.com/MasterSwords1/openfisca-morocco"
+license: AGPL-3.0-or-later
+abstract: >-
+  An OpenFisca model of Moroccan tax and benefit law (income tax, corporate
+  tax, VAT, social contributions, family allowances, direct social assistance,
+  labour-code benefits and registration duties), with an API and a
+  Legislation Explorer.
+keywords:
+  - rules as code
+  - Morocco
+  - taxation
+  - social benefits
+  - OpenFisca
+version: 0.18.2
+date-released: "2026-12-13"
+# A DOI can be added once a release is archived (see ROADMAP.md, v1.0).

@@ -73,6 +73,29 @@ tag yourself.
 | `403` on the environment | The `pypi` environment has a protection rule the run did not satisfy |
 | Tag exists | A previous run published this version; bump the version |
 
+## Release cadence
+
+The version follows [SemVer](https://semver.org) for the public API only (see
+[CONTRIBUTING.md](../CONTRIBUTING.md)):
+
+| Change | Version | Example |
+|---|---|---|
+| Calculation fix, packaging or CI change | patch | correct a scale threshold |
+| New variable, parameter or modeled domain | minor | add the unemployment benefit |
+| Renamed or removed variable, changed parameter path | major | rename `impot_sur_le_revenu` |
+
+Maintainers decide when a release is cut: a patch may ship any time `main` is
+green, a minor release when a milestone closes, a major release with a
+migration note in `CHANGELOG.md`. There is no fixed date; the milestone list in
+[ROADMAP.md](../ROADMAP.md) is the schedule.
+
+## Issue and pull request templates
+
+New issues use the templates in `.github/ISSUE_TEMPLATE/` (bug report, feature
+request) and the repository's pull request template. Fill the "How to
+reproduce" and "Legal basis" sections: a calculation change without a source
+cannot be reviewed.
+
 ## After the release
 
 - Check the README badge and the install command.
