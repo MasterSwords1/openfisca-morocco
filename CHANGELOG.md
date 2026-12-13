@@ -1,3 +1,12 @@
+## 0.18.3 - [#69](https://github.com/MasterSwords1/openfisca-morocco/issues/69), [#79](https://github.com/MasterSwords1/openfisca-morocco/issues/79), [#88](https://github.com/MasterSwords1/openfisca-morocco/issues/88)
+
+* Minor change.
+* Details:
+  - Add the instrument-level coverage matrix (`docs/coverage-matrix.md`).
+  - Add `CODE_OF_CONDUCT.md`, issue templates and `CITATION.cff`.
+  - Add a French contributor guide (`CONTRIBUTING.fr.md`).
+  - Document the release cadence and the templates in `docs/releasing.md`.
+
 ## 0.18.2 - [#64](https://github.com/MasterSwords1/openfisca-morocco/issues/64)
 
 * Minor change.

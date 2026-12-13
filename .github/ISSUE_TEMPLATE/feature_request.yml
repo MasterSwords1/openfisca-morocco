@@ -1,0 +1,25 @@
+name: Feature request
+description: A rule, a domain or a capability that should be modelled
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check ROADMAP.md and the open issues first: the domain may already be tracked.
+  - type: textarea
+    id: need
+    attributes:
+      label: The need
+      description: Who needs it and what question it should answer.
+    validations:
+      required: true
+  - type: textarea
+    id: legal
+    attributes:
+      label: Legal basis
+      description: The article, law or decree, with an official link if you have one. A feature without a source cannot be modelled.
+  - type: textarea
+    id: scope
+    attributes:
+      label: Proposed scope
+      description: What is in, what is out, and how it could be tested.

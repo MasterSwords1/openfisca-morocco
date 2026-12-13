@@ -73,8 +73,8 @@ def test_every_parameter_is_well_formed():
             else:
                 brackets = parameter["brackets"]
                 assert isinstance(brackets, list) and brackets, where
-                assert (
-                    parameter.get("threshold_unit") or metadata.get("threshold_unit")
+                assert parameter.get("threshold_unit") or metadata.get(
+                    "threshold_unit"
                 ), where
                 assert parameter.get("rate_unit") or metadata.get("rate_unit"), where
                 for bracket in brackets:

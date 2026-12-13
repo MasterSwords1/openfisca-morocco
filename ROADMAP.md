@@ -100,8 +100,9 @@ quality gates, not optional polish.
 ## Candidate domains from peer packages
 
 Not committed to a milestone. Each row names the peer evidence and the decision
-needed before it becomes an issue; the coverage matrix (#79) is where a
-candidate becomes planned or excluded.
+needed before it becomes an issue; the
+[coverage matrix](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/coverage-matrix.md)
+is where a candidate becomes planned or excluded.
 
 | Domain | Peer evidence | What a Morocco model would cover | Verdict |
 |---|---|---|---|
