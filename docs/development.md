@@ -22,12 +22,13 @@ Check that it works:
 ```sh
 make test
 # openfisca test --country-package openfisca_morocco openfisca_morocco/tests
-# 609 passed (389 pytest); 604 passed + 5 skipped without the corpus
+# 611 passed (391 pytest); 606 passed + 5 skipped without the corpus
 ```
 
 The five TVA corpus tests run when `../morocco-holy-graph` exists or
 `MOROCCO_HOLY_GRAPH` points to it; a bare clone skips them and reports
-604 OpenFisca / 384 pytest tests.
+606 OpenFisca / 386 pytest tests. The Explorer category test is also skipped
+when the Explorer patch is not installed (an installed wheel).
 
 Once published, installation will be `uv add openfisca-morocco`.
 
