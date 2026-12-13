@@ -30,6 +30,19 @@ jobs:
 
       - run: uv run --frozen make test
 
+      - name: Audit the runtime dependencies
+        run: |
+          uv export --frozen --no-dev --no-emit-project -o "$RUNNER_TEMP/runtime-requirements.txt"
+          # flask-cors is pinned below 4 by openfisca-core; these advisories have
+          # no fix inside that range. Revisit when openfisca-core widens it.
+          uvx --from pip-audit pip-audit -r "$RUNNER_TEMP/runtime-requirements.txt" \
+            --progress-spinner off \
+            --ignore-vuln PYSEC-2024-71 \
+            --ignore-vuln PYSEC-2024-271 \
+            --ignore-vuln PYSEC-2026-1383 \
+            --ignore-vuln PYSEC-2026-1384 \
+            --ignore-vuln PYSEC-2026-1385
+
       - name: Start the web API
         run: make serve-local &
 

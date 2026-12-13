@@ -1,3 +1,14 @@
+## 0.18.4 - [#78](https://github.com/MasterSwords1/openfisca-morocco/issues/78)
+
+* Technical improvement.
+* Details:
+  - Add `SECURITY.md` with a private reporting channel and the supported versions.
+  - Audit the runtime dependencies with `pip-audit` in CI; raise `gunicorn`,
+    `pytest` and `werkzeug` to fixed versions with uv constraints.
+  - Watch the uv lockfile, the GitHub Actions and the Docker base images with Dependabot.
+  - Generate an SBOM in the release workflow.
+  - Document the Explorer container posture.
+
 ## 0.18.3 - [#69](https://github.com/MasterSwords1/openfisca-morocco/issues/69), [#79](https://github.com/MasterSwords1/openfisca-morocco/issues/79), [#88](https://github.com/MasterSwords1/openfisca-morocco/issues/88)
 
 * Minor change.

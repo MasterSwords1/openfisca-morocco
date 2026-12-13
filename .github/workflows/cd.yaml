@@ -33,6 +33,15 @@ jobs:
       - name: Build
         run: uv build
 
+      - name: Generate an SBOM
+        uses: anchore/sbom-action@v0
+        with:
+          path: .
+          format: spdx-json
+          artifact-name: openfisca-morocco-sbom.spdx.json
+          upload-artifact: true
+          upload-release-assets: false
+
       - name: Upload distributions as artifacts
         uses: actions/upload-artifact@v7.0.1
         with:
