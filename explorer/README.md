@@ -91,3 +91,20 @@ This is a demo on the operator's machine, not a durable production host.
 Public DNS records, TLS hostnames and host credentials are still required for
 a permanent deployment; this repository does not create or configure those
 external resources.
+
+## Container posture
+
+- Both services run as **root inside the container** by default. The API's
+  gunicorn control socket is created in the user's runtime directory, and the
+  Explorer's `npm start` expects a writable home; switching to a non-root user
+  needs a gunicorn `--control-socket` setting and an explicit `HOME`.
+- Base images are pinned by tag (`node:14-bullseye`, `node:14-bullseye-slim`,
+  `python:3.13-slim`), not by digest. Dependabot watches `/explorer` for base
+  image updates.
+- No secret is baked into either image. The API is published on
+  `0.0.0.0:5000` and the Explorer on `0.0.0.0:2020`; put them behind the Caddy
+  reverse proxy (or another TLS terminator) and a firewall on a real host.
+- The API serves public legislation only and keeps no personal data.
+- The Explorer runs the upstream Node 14 app, which is end-of-life. That is a
+  property of the pinned upstream commit, not of this deployment; isolate it
+  behind the proxy and do not expose it to untrusted write access.

@@ -4,7 +4,7 @@ requires = ["setuptools-scm"]
 
 [project]
 name = "openfisca-morocco"
-version = "0.18.3"
+version = "0.18.4"
 description = "OpenFisca Rules as Code model for Morocco."
 readme = "README.md"
 keywords = [ "benefit", "microsimulation", "rac", "rules-as-code", "tax" ]
@@ -82,3 +82,13 @@ openfisca_morocco = [
     "situation_examples/*.json",
     "tests/**/*.yaml",
 ]
+
+[tool.uv]
+# Security floors for transitive dependencies of openfisca-web-api (audited with
+# pip-audit in CI). Remove an entry once the parent dependency requires it.
+constraint-dependencies = [
+    "gunicorn>=22.0.0",
+    "pytest>=9.0.3",
+    "werkzeug>=3.1.9",
+]
+
