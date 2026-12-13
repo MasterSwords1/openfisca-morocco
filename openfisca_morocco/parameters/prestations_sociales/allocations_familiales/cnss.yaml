@@ -20,6 +20,12 @@
 # études (21 ans).
 
 description: Barème des allocations familiales servies par la CNSS aux assurés sociaux
+documentation: |-
+  Allocations familiales du régime général (dahir 1-72-184, article 40 ;
+  décret 2-08-358 modifié) : montant mensuel par enfant pour les rangs 1 à 3 et
+  4 à 6, dans la limite de six enfants à charge. Les conditions d'ouverture de
+  droit (salarié affilié, enfants à charge) sont supposées réunies par
+  l'appelant.
 
 plafond_enfants:
   description: Nombre maximum d'enfants à charge ouvrant droit aux allocations familiales

@@ -11,6 +11,11 @@
 # (article 73-II-B-7°, G-3°, C-1° et F-2°) : ils ne s'ajoutent pas au barème.
 
 description: Taux et seuils des catégories de revenus de l'impôt sur le revenu
+documentation: |-
+  Règles des revenus par catégorie : abattement foncier de 40 % (article 64-II),
+  retenue foncière (article 160 bis), taux réduits et taux libératoires des
+  capitaux mobiliers (articles 73-II et 247-XXXVII-C). Les taux sont datés ; les
+  revenus sont agrégés au revenu global imposable sans quotient familial.
 
 revenus_fonciers:
   description: Revenus fonciers (locations d'immeubles)

@@ -10,6 +10,11 @@
 # `laws/ma_tax_law/data/tva_rate_history.json` (champ `transitional_schedules`),
 # lui-même gardé par `tests/test_tva_rate_history.py`.
 description: Taux transitoires de la TVA (article 247-XXXXI du CGI, loi n° 55-23)
+documentation: |-
+  Taux transitoires de la loi de finances 55-23 pour 2024 (article 247-XXXXI)
+  sur l'électricité, le sucre, le transport et les courtiers d'assurances, avec
+  leur calendrier de convergence. Le modèle applique le taux de la période ; il
+  ne calcule pas la convergence elle-même.
 electricite:
   description: Énergie électrique — taux de 14 % majoré jusqu'au taux normal
   taux:

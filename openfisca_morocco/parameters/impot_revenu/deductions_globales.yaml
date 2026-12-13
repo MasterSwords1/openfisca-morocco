@@ -4,6 +4,12 @@
 # articles 64-IV et 73-II-F-12° (option libératoire de 20 % sur les loyers).
 
 description: Déductions du revenu global imposable
+documentation: |-
+  Plafonds et taux des déductions du revenu global (article 28) : intérêts de
+  prêt logement, primes d'assurance retraite, et option libératoire sur les
+  loyers (articles 64-IV et 73-II-F-12°). Le modèle applique ces taux au revenu
+  global ou au salaire net selon le texte ; les justificatifs et conditions
+  d'éligibilité individuelles ne sont pas vérifiés.
 
 taux_plafond_logement:
   description: Plafond de la déduction des intérêts de prêt logement, en pourcentage du revenu global

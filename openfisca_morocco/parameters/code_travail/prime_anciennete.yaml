@@ -12,6 +12,12 @@
 # bénéfices, remboursements de frais et primes de sujétion. Le modèle prend
 # `salaire_de_base` comme assiette : l'appelant y agrège les éléments retenus.
 description: Prime d'ancienneté - article 350 du Code du travail
+documentation: |-
+  Prime d'ancienneté de l'article 350 du Code du travail : 5 % après deux ans,
+  puis 10, 15, 20 et 25 % aux seuils suivants. L'assiette de l'article 353 inclut
+  le salaire, les accessoires et les majorations pour heures supplémentaires ; le
+  modèle prend `salaire_de_base` comme assiette, l'appelant y agrège les éléments
+  retenus.
 seuil_2_ans:
   description: Ancienneté minimale pour le taux de 5 %
   unit: year

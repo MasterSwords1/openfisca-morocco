@@ -12,6 +12,11 @@
 # - Loi n° 30-97 relative à la taxe de formation professionnelle (1,60 %)
 
 description: Cotisations de sécurité sociale (CNSS) et taxes annexes
+documentation: |-
+  Taux et plafond des cotisations CNSS (dahir 1-72-184, article 19 ; décret
+  2-02-175) : court terme, long terme et IPE salarié/employeur sur un plafond
+  mensuel de 6 000 DH, allocations familiales et taxe de formation
+  professionnelle sans plafond. Les cotisations AT/MP ne sont pas modélisées.
 
 plafond_mensuel:
   description: Plafond mensuel des rémunérations soumises à cotisation CNSS (court terme, long terme et IPE)

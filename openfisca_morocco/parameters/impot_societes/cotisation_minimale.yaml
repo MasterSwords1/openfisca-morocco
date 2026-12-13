@@ -11,6 +11,11 @@
 # 89-I-12° et 91-VI-1° soumises à l'IR : il ne s'applique pas à l'entité
 # `Company` et n'est pas encodé ici.
 description: Cotisation minimale - article 144 du CGI
+documentation: |-
+  Cotisation minimale de l'IS (article 144) : 0,25 % du chiffre d'affaires,
+  0,15 % pour les produits à taux réduit, avec un minimum de 3 000 DH pour les
+  sociétés. Les exonérations et le plafonnement éventuel dépendent des variables
+  encodées ; voir `cotisation_minimale`.
 
 taux_normal:
   description: Taux normal de la cotisation minimale

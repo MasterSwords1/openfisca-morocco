@@ -11,6 +11,12 @@
 #       80 001–100 000 : 30 % ; 100 001–180 000 : 34 % ; > 180 000 : 37 %
 #     (sommes à déduire : 0 / 4 000 / 10 000 / 18 000 / 22 000 / 27 400)
 description: Barème de l'impôt sur le revenu - article 73-I du CGI
+documentation: |-
+  Barème progressif annuel de l'IR (article 73-I du CGI). Deux barèmes sont
+  encodés : celui de la loi de finances 48-09 pour 2010 (appliqué jusqu'en 2024)
+  et celui de la loi de finances 60-24 pour 2025 et après. Le barème s'applique
+  au revenu global imposable déjà calculé ; le quotient familial n'est pas
+  modélisé.
 metadata:
   reference:
     - title: >-

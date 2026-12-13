@@ -18,6 +18,12 @@
 #     législateur a prévu un seuil, pas un taux progressif. La Loi de finances
 #     2025 n'a pas modifié l'article 59.
 description: Déduction forfaitaire pour frais professionnels - article 59 du CGI
+documentation: |-
+  Frais professionnels forfaitaires (article 59). Taux uniforme de 20 % de 2010
+  à 2022, puis 35 % jusqu'à 78 000 DH et 25 % au-delà depuis 2023, avec plafond
+  annuel. L'assiette est le salaire brut imposable (article 59-I), avant les
+  cotisations sociales, qui se déduisent séparément (article 59-II). Les dépenses
+  réelles justifiées ne sont pas modélisées.
 taux_2010_2022:
   description: Taux uniforme applicable du 2010-01-01 au 2022-12-31
   unit: /1

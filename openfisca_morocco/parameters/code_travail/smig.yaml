@@ -6,6 +6,12 @@
 # Série non agricole retenue de 2004 à 2026. Les montants mensuels sont ceux
 # publiés (heure × 191), arrondis au centime.
 description: SMIG non agricole - article 356 du Code du travail
+documentation: |-
+  SMIG non agricole (article 356 du Code du travail), sur la base de 191 heures
+  par mois. Les montants suivent les décrets de revalorisation : 17,10 DH/heure
+  au 1er janvier 2025 (décret 2.24.1122), 17,92 DH/heure au 1er janvier 2026
+  (décret 2.25.983). Le SMIG agricole et les secteurs à régime particulier ne
+  sont pas modélisés.
 heures_mensuelles:
   description: Heures mensuelles de référence pour le SMIG
   unit: hour

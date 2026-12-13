@@ -19,9 +19,16 @@
 # de 20 % n'est pas réimprimé ; il est codifié à l'article 98 du CGI (BO 5487
 # bis) et repris par la LF 2024 (article 99-A).
 description: Taux généraux de la TVA (CGI, articles 98 et 99)
+documentation: |-
+  Taux de TVA (articles 98 et 99 du CGI) : 20 % normal, 10 % (article 99-B), et
+  les taux de 7 % et 14 % avec leur indicateur d'abrogation depuis la réécriture
+  de 2024. Les taux sont datés ; les opérations exonérées avec ou sans droit à
+  déduction sont traitées dans les variables TVA, pas ici.
 normal:
   description: Taux normal de 20 % — article 98 jusqu'au 31 décembre 2023, article 99-A ensuite
   taux:
+    documentation: >-
+      Taux normal de 20 % (articles 98 et 99-A). S'applique au chiffre d'affaires taxable après exonérations ; le calcul est dans `tva_nette_a_payer`.
     description: Taux normal applicable aux opérations non soumises à un taux réduit
     unit: /1
     metadata:
@@ -38,6 +45,8 @@ normal:
 reduit_10:
   description: Taux réduit de 10 % — article 99-2° jusqu'au 31 décembre 2023, article 99-B ensuite
   taux:
+    documentation: >-
+      Taux réduit de 10 % des opérations de l'article 99-B (restauration, transport, etc.).
     description: Taux réduit de 10 % applicable aux opérations de l'article 99
     unit: /1
     metadata:
@@ -58,6 +67,8 @@ reduit_10:
 reduit_14:
   description: Taux réduit de 14 %, abrogé au 1er janvier 2024
   taux:
+    documentation: >-
+      Taux réduit de 14 % de l'article 99-3°, qui n'est plus en vigueur depuis la réécriture de 2024 ; voir `en_vigueur`.
     description: Taux réduit de 14 % applicable aux opérations de l'article 99-3°
     unit: /1
     metadata:
@@ -78,6 +89,8 @@ reduit_14:
       2004-01-01:
         value: 0.14
   en_vigueur:
+    documentation: >-
+      Indicateur 1/0 du taux de 14 % : 0 depuis la réécriture de l'article 99 par la LF 55-23.
     description: Vaut 1 tant que le taux de 14 % existe, 0 à partir de son abrogation
     unit: /1
     metadata:
@@ -92,6 +105,8 @@ reduit_14:
 reduit_7:
   description: Taux réduit de 7 %, abrogé au 1er janvier 2024
   taux:
+    documentation: >-
+      Taux réduit de 7 % de l'article 99-1°, qui n'est plus en vigueur depuis la réécriture de 2024 ; voir `en_vigueur`.
     description: Taux réduit de 7 % applicable aux opérations de l'article 99-1°
     unit: /1
     metadata:
@@ -112,6 +127,8 @@ reduit_7:
       2004-01-01:
         value: 0.07
   en_vigueur:
+    documentation: >-
+      Indicateur 1/0 du taux de 7 % : 0 depuis la réécriture de l'article 99 par la LF 55-23.
     description: Vaut 1 tant que le taux de 7 % existe, 0 à partir de son abrogation
     unit: /1
     metadata:

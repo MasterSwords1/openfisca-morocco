@@ -7,6 +7,12 @@
 # années 6 à 10, 192 heures pour les années 11 à 15 et 240 heures au-delà
 # (art. 53). Une fraction d'année compte comme une année entière.
 description: Indemnité légale de licenciement - articles 52 et 53 du Code du travail
+documentation: |-
+  Indemnité légale de licenciement du Code du travail (loi n° 65-99).
+  L'ancienneté ouvre le droit après le minimum de l'article 52 ; l'indemnité est
+  comptée en heures de salaire par année, selon la tranche d'ancienneté de
+  l'article 53. Le modèle applique ces paramètres à `salaire_de_base` ; les usages
+  conventionnels plus favorables ne sont pas inclus.
 anciennete_minimale_mois:
   description: Ancienneté minimale ouvrant droit à l'indemnité
   unit: month

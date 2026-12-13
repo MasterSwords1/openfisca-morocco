@@ -9,6 +9,15 @@
 # (https://www.anss.gov.ma/fr/typologies-d-aides).
 
 description: Barème de l'aide sociale directe (ASD)
+documentation: |-
+  Montants de l'aide sociale directe (loi 58-23, décrets 2-23-1067 et
+  2-23-1068) : allocation mensuelle par enfant selon la scolarisation et le rang,
+  compléments orphelin et handicap, allocation forfaitaire, primes de naissance,
+  allocation de rentrée scolaire et prime exceptionnelle. Le modèle calcule une
+  estimation statutaire à partir d'entrées fournies (score RSU, composition du
+  ménage) : il ne reproduit ni les registres administratifs ni la décision
+  individuelle de l'ANSS. Le plancher mensuel de 500 DH vient d'une page ANSS non
+  vérifiée au texte primaire.
 
 # Modèle des montants publiés. L'accès effectif dépend aussi des conditions
 # individuelles, de l'inscription au RSU et de l'examen du dossier par l'ANSS.

@@ -16,6 +16,14 @@
 # exonéré paient un droit fixe de 1 000 DH (article 135-I-1°).
 
 description: Droits d'enregistrement et de conservation foncière
+documentation: |-
+  Droits d'enregistrement (CGI, articles 133 et 135) sur les acquisitions
+  immobilières, la cession de fonds de commerce et la constitution de sociétés,
+  avec le supplément de 2 % pour prix non acquitté par un moyen traçable
+  (article 133-III, à partir du 1er juillet 2026) et les tarifs de conservation
+  foncière (décret 2-16-375). Une opération est modélisée à la fois ; les
+  exonérations propres à certains actes ou acquéreurs ne sont couvertes que
+  lorsqu'elles sont encodées.
 
 enregistrement:
   description: Droits proportionnels et droits fixes d'enregistrement
