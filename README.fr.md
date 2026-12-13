@@ -131,6 +131,7 @@ pour le déploiement, l'hébergement public et les liens juridiques.
 | [`docs/releasing.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/releasing.md) | Publication PyPI, déclenchement et vérification |
 | [`docs/coverage-matrix.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/coverage-matrix.md) | Registre par impôt/prestation : modélisé, prévu, exclu |
 | [`CONTRIBUTING.fr.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/CONTRIBUTING.fr.md) | Guide de contribution en français |
+| [`docs/notebooks/`](https://github.com/MasterSwords1/openfisca-morocco/tree/main/docs/notebooks) | Tutoriels exécutables : simulation, comparaison de réforme, API Web |
 | [`docs/coverage.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/coverage.md) | Périmètre, sources et limites |
 | [`docs/tva-prorata.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/tva-prorata.md) | Prorata annuel de déduction TVA selon l'article 104-I du CGI |
 | [`docs/development.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/development.md) | Installation, usage, exemples, arborescence, publication |
