@@ -1,3 +1,9 @@
+## 0.18.1 - [#63](https://github.com/MasterSwords1/openfisca-morocco/issues/63)
+
+* Minor change.
+* Technical note: bound `openfisca-core` below 47 and run the suite against the
+  minimum and maximum allowed versions on Python 3.11 and 3.13.
+
 ## 0.18.0 - [#48](https://github.com/MasterSwords1/openfisca-morocco/issues/48)
 
 * Technical deployment and documentation improvement.

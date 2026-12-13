@@ -62,3 +62,45 @@ jobs:
           uv pip install --python "$venv/bin/python" "${wheel[0]}"
           scenarios="$("$venv/bin/python" -c 'from pathlib import Path; import openfisca_morocco; print(Path(openfisca_morocco.__file__).parent / "tests")')"
           "$venv/bin/openfisca" test --country-package openfisca_morocco "$scenarios"
+
+  test-dependency-matrix:
+    name: test (${{ matrix.python-version }}, ${{ matrix.openfisca-dependencies }} dependencies)
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.13"]
+        openfisca-dependencies: [minimal, maximal]
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - name: Set up Python
+        uses: actions/setup-python@v7.0.0
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v9.0.0
+        with:
+          version: latest
+          enable-cache: true
+
+      - name: Install the project
+        run: uv sync --locked --all-extras --dev
+
+      - name: Install the ${{ matrix.openfisca-dependencies }} OpenFisca dependencies
+        run: |
+          if [[ "${{ matrix.openfisca-dependencies }}" == "minimal" ]]
+          then
+            uv pip install "openfisca-core[web-api]==46.1.0"
+          else
+            uv pip install --upgrade "openfisca-core[web-api]<47"
+          fi
+          # Keep the pinned version: `uv run` must not resync back to the lock.
+          echo "UV_NO_SYNC=1" >> "$GITHUB_ENV"
+
+      - name: Report the installed OpenFisca version
+        run: uv run --no-sync openfisca --version
+
+      - name: Run the test suite
+        run: uv run --no-sync make test
