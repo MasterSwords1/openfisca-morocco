@@ -1,5 +1,5 @@
 diff --git a/src/assets/lang/en.json b/src/assets/lang/en.json
-index 909ec65..a34d902 100644
+index 909ec65..c6c3d92 100644
 --- a/src/assets/lang/en.json
 +++ b/src/assets/lang/en.json
 @@ -6,23 +6,18 @@
@@ -35,7 +35,7 @@ index 909ec65..a34d902 100644
    "aYear": "of a year",
    "aMonth": "of a month",
    "forEternity": "which is the eternity. Its value is constant over time",
-@@ -71,9 +66,21 @@
+@@ -71,9 +66,22 @@
    "improveThisApp": "Improve this application",
    "find": "Find",
    "keyword": "Keyword",
@@ -57,10 +57,11 @@ index 909ec65..a34d902 100644
 +  "category_variables": "Variables",
 +  "category_entities": "Entities",
 +  "category_autres": "Other",
-+  "categoriesText": "Categories"
++  "categoriesText": "Categories",
++  "category_demographie": "Demographics"
  }
 diff --git a/src/assets/lang/fr.json b/src/assets/lang/fr.json
-index aebb380..117ea31 100644
+index aebb380..e95757c 100644
 --- a/src/assets/lang/fr.json
 +++ b/src/assets/lang/fr.json
 @@ -6,24 +6,19 @@
@@ -98,7 +99,7 @@ index aebb380..117ea31 100644
    "aYear": "d'un an",
    "aMonth": "d'un mois",
    "forEternity": "qui est l'éternité. Sa valeur est constante dans le temps",
-@@ -71,9 +66,21 @@
+@@ -71,9 +66,22 @@
    "improveThisApp": "Améliorer cette application",
    "find": "Trouver",
    "keyword": "Identifiant",
@@ -120,7 +121,8 @@ index aebb380..117ea31 100644
 +  "category_variables": "Variables",
 +  "category_entities": "Entités",
 +  "category_autres": "Autres",
-+  "categoriesText": "Catégories"
++  "categoriesText": "Catégories",
++  "category_demographie": "Démographie"
  }
 diff --git a/src/assets/style.css b/src/assets/style.css
 index 3158ff4..e34dd07 100644
@@ -244,7 +246,7 @@ index 3be4568..341e5b1 100644
        )
      }
 diff --git a/src/components/pages/home.jsx b/src/components/pages/home.jsx
-index b9f3b67..03a4370 100644
+index b9f3b67..f26f45c 100644
 --- a/src/components/pages/home.jsx
 +++ b/src/components/pages/home.jsx
 @@ -83,7 +83,9 @@ class HomePage extends React.Component {
@@ -258,7 +260,7 @@ index b9f3b67..03a4370 100644
              }
            </section>
          </div>
-@@ -124,6 +126,90 @@ class SearchResults extends React.Component {
+@@ -124,6 +126,272 @@ class SearchResults extends React.Component {
    }
  }
 
@@ -272,10 +274,192 @@ index b9f3b67..03a4370 100644
 +  'code_travail',
 +  'prestations_sociales',
 +  'enregistrement',
++  'demographie',
 +  'autres',
 +  'variables',
 +  'entities',
 +]
++
++// Which domain each variable belongs to. The OpenFisca API exposes no
++// directory for variables, so this map mirrors the module that defines them
++// (kept in sync by openfisca_morocco/tests/test_explorer_variable_categories.py).
++const VARIABLE_CATEGORIES = {
++  'adherent_centre_gestion': 'impot_revenu',
++  'age': 'demographie',
++  'aide_rentree_scolaire': 'prestations_sociales',
++  'aide_sociale_directe': 'prestations_sociales',
++  'aide_speciale_accordee': 'prestations_sociales',
++  'aide_speciale_enfant_place': 'prestations_sociales',
++  'allocations_familiales': 'prestations_sociales',
++  'anciennete_annees': 'code_travail',
++  'annees_detention_habitation': 'impot_revenu',
++  'apport_capital_non_exonere': 'enregistrement',
++  'apport_capital_numeraires': 'enregistrement',
++  'apport_capital_total': 'enregistrement',
++  'base_cotisation_minimale': 'impot_societes',
++  'benefice_atteint_100m': 'impot_societes',
++  'benefice_fiscal': 'impot_societes',
++  'benefice_sous_seuil_trois_ans': 'impot_societes',
++  'birth': 'demographie',
++  'categorie_professionnelle': 'impot_revenu',
++  'chiffre_affaires_annuel': 'impot_societes',
++  'chiffre_affaires_exonere_avec_deduction': 'tva',
++  'chiffre_affaires_exonere_sans_deduction': 'tva',
++  'chiffre_affaires_hors_champ': 'tva',
++  'chiffre_affaires_produits_taux_reduit': 'impot_societes',
++  'chiffre_affaires_professionnel': 'impot_revenu',
++  'chiffre_affaires_suspension': 'tva',
++  'chiffre_affaires_taux_abroge': 'tva',
++  'chiffre_affaires_taux_normal': 'tva',
++  'chiffre_affaires_taux_reduit_10': 'tva',
++  'chiffre_affaires_taux_reduit_14': 'tva',
++  'chiffre_affaires_taux_reduit_7': 'tva',
++  'chiffre_affaires_taux_transitoire': 'tva',
++  'chiffre_affaires_taxable_annuel': 'tva',
++  'chiffre_affaires_taxable_autres': 'tva',
++  'chiffre_affaires_total_declare': 'tva',
++  'conditions_administratives_asd_remplies': 'prestations_sociales',
++  'cotisation_amo_employeur': 'prestations_sociales',
++  'cotisation_amo_salarie': 'prestations_sociales',
++  'cotisation_cnss_employeur': 'prestations_sociales',
++  'cotisation_cnss_salarie': 'prestations_sociales',
++  'cotisation_minimale': 'impot_societes',
++  'cotisations_sociales_employeur': 'prestations_sociales',
++  'cotisations_sociales_obligatoires': 'impot_revenu',
++  'cotisations_sociales_salarie': 'prestations_sociales',
++  'cout_employeur': 'prestations_sociales',
++  'credit_impot': 'impot_societes',
++  'credit_tva_a_reporter': 'tva',
++  'credit_tva_anterieur': 'tva',
++  'date_acte_enregistrement': 'enregistrement',
++  'date_acte_enregistrement_societe': 'enregistrement',
++  'deduction_charges_famille': 'impot_revenu',
++  'deduction_charges_famille_mensuelle': 'impot_revenu',
++  'deductions_revenu_global': 'impot_revenu',
++  'deficit_professionnel_reportable': 'impot_revenu',
++  'demande_certificat_propriete': 'enregistrement',
++  'demande_certificat_propriete_societe': 'enregistrement',
++  'depenses_investissement_immobilier': 'impot_revenu',
++  'dividendes_bruts': 'impot_revenu',
++  'dons_organismes': 'impot_revenu',
++  'droits_enregistrement': 'enregistrement',
++  'droits_enregistrement_constitution_societe': 'enregistrement',
++  'droits_enregistrement_societe': 'enregistrement',
++  'elements_exoneres': 'impot_revenu',
++  'eligible_aide_forfaitaire_asd': 'prestations_sociales',
++  'enfant_apprenti_cnss': 'prestations_sociales',
++  'enfant_eligible_asd': 'prestations_sociales',
++  'enfant_etudes_superieures_cnss': 'prestations_sociales',
++  'enfant_handicape': 'prestations_sociales',
++  'enfant_handicape_cnss': 'prestations_sociales',
++  'enfant_handicape_sans_revenu_cnss': 'prestations_sociales',
++  'enfant_moins_de_six_ans': 'prestations_sociales',
++  'enfant_orphelin_pere': 'prestations_sociales',
++  'enfant_place_institution': 'prestations_sociales',
++  'enfant_scolarise': 'prestations_sociales',
++  'enfant_scolarise_cnss': 'prestations_sociales',
++  'est_etablissement_financier': 'impot_societes',
++  'exclusion_taux_35': 'impot_societes',
++  'exonere_cotisation_minimale': 'impot_societes',
++  'frais_acquisition_immobiliere_totaux': 'enregistrement',
++  'frais_acquisition_immobiliere_totaux_societe': 'enregistrement',
++  'frais_cession_immobilier': 'impot_revenu',
++  'frais_conservation_fonciere': 'enregistrement',
++  'frais_conservation_fonciere_societe': 'enregistrement',
++  'frais_professionnels': 'impot_revenu',
++  'frais_professionnels_mensuel': 'impot_revenu',
++  'grammes_argent_article100': 'tva',
++  'grammes_or_platine_article100': 'tva',
++  'habitation_principale_cedee': 'impot_revenu',
++  'impot_auto_entrepreneur': 'impot_revenu',
++  'impot_capitaux_etrangers': 'impot_revenu',
++  'impot_capitaux_mobiliers': 'impot_revenu',
++  'impot_contribution_professionnelle_unique': 'impot_revenu',
++  'impot_dividendes': 'impot_revenu',
++  'impot_foncier_liberatoire': 'impot_revenu',
++  'impot_interets': 'impot_revenu',
++  'impot_plus_value_immobiliere': 'impot_revenu',
++  'impot_plus_values': 'impot_revenu',
++  'impot_regimes_professionnels': 'impot_revenu',
++  'impot_sur_le_revenu': 'impot_revenu',
++  'impot_sur_le_revenu_menage': 'impot_revenu',
++  'indemnite_licenciement_legale': 'code_travail',
++  'interets_bruts': 'impot_revenu',
++  'interets_pret_logement': 'impot_revenu',
++  'ir_brut': 'impot_revenu',
++  'ir_brut_mensuel': 'impot_revenu',
++  'ir_prelevement_source_mensuel': 'impot_revenu',
++  'is_du_brut': 'impot_societes',
++  'is_net_a_payer': 'impot_societes',
++  'is_theorique': 'impot_societes',
++  'licenciement_sans_faute': 'code_travail',
++  'mois_restants_prime_exceptionnelle': 'prestations_sociales',
++  'montant_asd_avant_perte': 'prestations_sociales',
++  'nature_activite_professionnelle': 'impot_revenu',
++  'niveau_scolaire_asd': 'prestations_sociales',
++  'nombre_enfants': 'prestations_sociales',
++  'nombre_personnes_a_charge': 'impot_revenu',
++  'option_foncier_liberatoire': 'impot_revenu',
++  'paiement_par_moyen_tracable': 'enregistrement',
++  'paiement_par_moyen_tracable_societe': 'enregistrement',
++  'plus_value_immobiliere_imposable': 'impot_revenu',
++  'plus_values_actions_cotees': 'impot_revenu',
++  'plus_values_titres_non_cotes': 'impot_revenu',
++  'prime_anciennete_legale': 'code_travail',
++  'prime_exceptionnelle_asd': 'prestations_sociales',
++  'prime_naissance_rang': 'prestations_sociales',
++  'primes_assurance_retraite': 'impot_revenu',
++  'prix_acquisition_immobilier': 'impot_revenu',
++  'prix_cession_immobilier': 'impot_revenu',
++  'produits_accessoires_financiers': 'impot_societes',
++  'profits_capitaux_etrangers': 'impot_revenu',
++  'prorata_deduction': 'tva',
++  'prorata_deduction_calcule': 'tva',
++  'quantites_article100_hors_periode': 'tva',
++  'rang_enfant_asd': 'prestations_sociales',
++  'regime_professionnel': 'impot_revenu',
++  'retenue_fonciere': 'impot_revenu',
++  'revenu_etranger_imposable': 'impot_revenu',
++  'revenu_foncier_net': 'impot_revenu',
++  'revenu_global_imposable': 'impot_revenu',
++  'revenu_imposable_apres_deductions': 'impot_revenu',
++  'revenu_professionnel_imposable': 'impot_revenu',
++  'revenu_professionnel_net': 'impot_revenu',
++  'revenus_capitaux_etrangers_bruts': 'impot_revenu',
++  'revenus_etrangers_bruts': 'impot_revenu',
++  'revenus_fonciers_bruts': 'impot_revenu',
++  'salaire_brut': 'prestations_sociales',
++  'salaire_brut_global': 'impot_revenu',
++  'salaire_brut_imposable': 'impot_revenu',
++  'salaire_brut_imposable_mensuel': 'impot_revenu',
++  'salaire_conforme_smig': 'code_travail',
++  'salaire_de_base': 'code_travail',
++  'salaire_net_a_payer': 'impot_revenu',
++  'salaire_net_imposable': 'impot_revenu',
++  'salaire_net_imposable_mensuel': 'impot_revenu',
++  'scolarise_etablissement_public': 'prestations_sociales',
++  'score_rsu': 'prestations_sociales',
++  'taux_is_applique': 'impot_societes',
++  'total_cessions_immobilieres_annee': 'impot_revenu',
++  'tva_collectee_article100': 'tva',
++  'tva_collectee_taux_10': 'tva',
++  'tva_collectee_taux_14': 'tva',
++  'tva_collectee_taux_7': 'tva',
++  'tva_collectee_taux_normal': 'tva',
++  'tva_collectee_taux_transitoire': 'tva',
++  'tva_collectee_totale': 'tva',
++  'tva_deductible_autorisee': 'tva',
++  'tva_deductible_charges': 'tva',
++  'tva_deductible_immobilisations': 'tva',
++  'tva_nette_a_payer': 'tva',
++  'tva_operation_transitoire': 'tva',
++  'tva_taux_transitoire': 'tva',
++  'type_acquisition_immobiliere': 'enregistrement',
++  'type_acquisition_immobiliere_societe': 'enregistrement',
++  'valeur_bien_acquis': 'enregistrement',
++  'valeur_bien_acquis_societe': 'enregistrement',
++  'volume_vins_boissons_alcoolisees_article100': 'tva',
++}
 +
 +function humanize(category) {
 +  const words = category.replace(/_/g, ' ')
@@ -283,7 +467,7 @@ index b9f3b67..03a4370 100644
 +}
 +
 +function categoryOf(item) {
-+  if (item.itemType === 'variable') return 'variables'
++  if (item.itemType === 'variable') return VARIABLE_CATEGORIES[item.name] || 'variables'
 +  if (item.itemType === 'entity') return 'entities'
 +  const separator = item.name.indexOf('.')
 +  const category = separator === -1 ? '' : item.name.slice(0, separator)

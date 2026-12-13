@@ -1,3 +1,13 @@
+## 0.18.5 - [#68](https://github.com/MasterSwords1/openfisca-morocco/issues/68)
+
+* Minor change.
+* Details:
+  - The Explorer home page now groups the 175 variables by domain (income tax,
+    corporate tax, VAT, social benefits, labour code, registration duties,
+    demographics) instead of listing them in one block.
+  - A test keeps the Explorer category map in sync with the tax and benefit
+    system: a new variable fails until it is categorised.
+
 ## 0.18.4 - [#78](https://github.com/MasterSwords1/openfisca-morocco/issues/78)
 
 * Technical improvement.
