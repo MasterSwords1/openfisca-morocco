@@ -1,3 +1,14 @@
+## 0.18.9 - [#86](https://github.com/MasterSwords1/openfisca-morocco/issues/86)
+
+* Minor change.
+* Details:
+  - Add `scripts/benchmark.py` and `make benchmark`: 10 000 households build in
+    about 20 s and use 21 MB; the formulas take milliseconds.
+  - Document the hosted-demo envelope (1 000 households per request, 5 MB body,
+    30 s timeout) in `docs/performance.md`.
+  - Add a scheduled uptime workflow reading `DEMO_EXPLORER_URL` /
+    `DEMO_API_URL` from repository variables.
+
 ## 0.18.8 - [#105](https://github.com/MasterSwords1/openfisca-morocco/issues/105)
 
 * Minor change.
