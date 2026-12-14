@@ -48,6 +48,7 @@ nav:
       - Versioning: api-versioning.md
   - Operations:
       - Performance: performance.md
+      - Annual finance law: annual-update.md
       - Releasing: releasing.md
   - Project:
       - Roadmap: roadmap.md
