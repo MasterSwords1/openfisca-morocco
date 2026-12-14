@@ -1,3 +1,12 @@
+## 0.18.15 - [#83](https://github.com/MasterSwords1/openfisca-morocco/issues/83)
+
+* Documentation.
+* Details:
+  - Record the licence decision (keep AGPL-3.0-or-later) with the alternatives
+    assessed, the engine's own AGPL constraint and the adopter profiles, in
+    `docs/licensing.md`.
+  - State the practical consequence of the licence in both READMEs.
+
 ## 0.18.14 - [#84](https://github.com/MasterSwords1/openfisca-morocco/issues/84)
 
 * Minor change.

@@ -174,4 +174,4 @@ Les contributions sont bienvenues. Exécutez `make test` et
 
 ## Licence
 
-[AGPL-3.0-or-later](https://github.com/MasterSwords1/openfisca-morocco/blob/main/LICENSE).
+[AGPL-3.0-or-later](https://github.com/MasterSwords1/openfisca-morocco/blob/main/LICENSE) : usage et modification libres, et une version modifiée offerte en service réseau doit offrir sa source. Le raisonnement est dans [`docs/licensing.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/licensing.md).
