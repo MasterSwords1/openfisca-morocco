@@ -1,3 +1,13 @@
+## 0.18.11 - [#85](https://github.com/MasterSwords1/openfisca-morocco/issues/85)
+
+* Minor change.
+* Details:
+  - Document the API versioning and deprecation policy (`docs/api-versioning.md`,
+    published on the documentation site).
+  - Record the public surface (variables, parameter paths, endpoints) in
+    `openfisca_morocco/tests/api_surface.json`; a test fails when a name
+    disappears without a minor version bump.
+
 ## 0.18.10 - [#81](https://github.com/MasterSwords1/openfisca-morocco/issues/81)
 
 * Minor change.
