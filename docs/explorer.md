@@ -5,9 +5,9 @@ every parameter grouped by directory, every variable grouped by domain, and
 shows for each parameter its values, its historical timeline and its
 legislative references with links to the official gazette.
 
-- Public demo: <https://masterswords.tail7630b6.ts.net:8443/> (temporary, on the
-  maintainer's machine).
-- API specification: <https://masterswords.tail7630b6.ts.net:10000/spec>.
+No public demo is hosted at the moment; run it locally with the command
+below. A permanent public deployment needs a domain, a TLS certificate and
+host credentials, as described in the Explorer README.
 
 ## Self-host
 

@@ -6,8 +6,7 @@
 uv run openfisca serve --country-package openfisca_morocco --bind 0.0.0.0:5000
 ```
 
-The OpenAPI specification is served at `/spec` (also
-[online](https://masterswords.tail7630b6.ts.net:10000/spec)). The endpoints used by the
+The OpenAPI specification is served at `/spec`. The endpoints used by the
 Explorer and by client applications:
 
 | Endpoint | Purpose |
