@@ -639,6 +639,8 @@ Stated plainly, because they determine what you may conclude from a simulation:
   variables, and their entry-into-force months are not prorated. See
   [`aide-sociale-directe.md`](aide-sociale-directe.md).
 - **No microdata.** The package computes on situations you provide; it ships no
-  survey or administrative dataset.
+  survey or administrative dataset. The survey data available for a future
+  incidence layer are assessed in
+  [microsimulation-assessment.md](microsimulation-assessment.md).
 - **Not published on PyPI yet.** Install from source (see [development](development.md)) until issue
   [#12](https://github.com/MasterSwords1/openfisca-morocco/issues/12) is closed.
