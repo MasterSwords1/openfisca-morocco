@@ -1,0 +1,132 @@
+# Public anchors: cases whose inputs AND expected results come from a public
+# source, independent of this package's own parameters and of the private
+# corpus. Each case names its source and date, so a wrong formula cannot stay
+# green by agreeing with itself.
+#
+# Re-checked 2026-12-14. The OpenFisca YAML runner collects this directory
+# recursively, so these cases run with `make test` and `pytest`.
+
+# --- Impôt sur le revenu, cas d'un salarié ---
+# Source: Salairi, "Calculer l'IR sur son salaire : la méthode pas à pas",
+# updated 2026-11-11. https://salairi.ma/calcul-ir-salaire-maroc/
+# Example: single private-sector employee, gross 11 444,14 DH/month in 2026.
+- name: IR 2026 - brut mensuel 11 444,14 DH, célibataire (Salairi)
+  period: 2026-01
+  absolute_error_margin: 0.02
+  input:
+    salaire_brut: 11444.14
+    salaire_brut_global: 11444.14
+    elements_exoneres: 0
+    nombre_personnes_a_charge:
+      2026: 0
+  output:
+    # 25 % au-delà de 78 000 DH/an, plafond de 35 000 DH/an
+    frais_professionnels_mensuel: 2861.04
+    # CNSS 4,48 % plafonnée à 6 000 DH ; AMO 2,26 %
+    cotisation_cnss_salarie: 268.80
+    cotisation_amo_salarie: 258.64
+    salaire_net_imposable_mensuel: 8055.66
+    # 8 055,66 × 30 % − 1 500
+    ir_brut_mensuel: 916.70
+    ir_prelevement_source_mensuel: 916.70
+    # The source's result: net = 10 000 DH.
+    salaire_net_a_payer: 10000
+
+# Same source and example, married with two children: 3 persons at 600 DH/year
+# (50 DH/month each), so 150 DH off the monthly withholding.
+- name: IR 2026 - même salaire, marié et deux enfants (Salairi)
+  period: 2026-01
+  absolute_error_margin: 0.02
+  input:
+    salaire_brut: 11444.14
+    salaire_brut_global: 11444.14
+    elements_exoneres: 0
+    nombre_personnes_a_charge:
+      2026: 3
+  output:
+    deduction_charges_famille_mensuelle: 150
+    ir_prelevement_source_mensuel: 766.70
+
+# Source: Salairi, "SMIG 2026 au Maroc", updated 2026-11-11 (décret n° 2.25.983, BO n° 7469).
+# https://salairi.ma/smig-maroc-2026/
+# SMIG non agricole 17,92 DH/h × 191 h = 3 422,72 DH brut. The source prints the
+# net as "≈ 3 192 DH"; the exact components below give 3 192,03.
+- name: SMIG 2026 - brut mensuel 3 422,72 DH (Salairi)
+  period: 2026-01
+  absolute_error_margin: 0.02
+  input:
+    salaire_brut: 3422.72
+    salaire_brut_global: 3422.72
+    elements_exoneres: 0
+    nombre_personnes_a_charge:
+      2026: 0
+  output:
+    cotisation_cnss_salarie: 153.34
+    cotisation_amo_salarie: 77.35
+    # Sous le seuil mensuel de 0 % : aucune retenue.
+    ir_prelevement_source_mensuel: 0
+    salaire_net_a_payer: 3192.03
+
+# Source: Upsilon Consulting, "Cotisations CNSS 2026 Maroc : tableau employeur
+# et salarié", published 2026-03-26. https://www.upsilon-consulting.com/cotisations-cnss-maroc-2026/
+# Payslip example: gross 10 000 DH fully subject to contributions, single
+# employee. Source lines: CNSS salarié 494,80 DH (268,80 + AMO 226,00),
+# frais professionnels 2 500 DH, net imposable 7 005,20 DH, IR 601,56 DH,
+# net ≈ 8 903,64 DH.
+- name: Paie 2026 - brut mensuel 10 000 DH, célibataire (Upsilon)
+  period: 2026-01
+  absolute_error_margin: 0.02
+  input:
+    salaire_brut: 10000
+    salaire_brut_global: 10000
+    elements_exoneres: 0
+    nombre_personnes_a_charge:
+      2026: 0
+  output:
+    cotisation_cnss_salarie: 268.80
+    cotisation_amo_salarie: 226.00
+    frais_professionnels_mensuel: 2500
+    salaire_net_imposable_mensuel: 7005.20
+    ir_brut_mensuel: 601.56
+    salaire_net_a_payer: 8903.64
+
+# Source: Upsilon Consulting, "Charges sociales patronales Maroc 2026 : coût
+# total employeur", published 2026-04-20.
+# https://www.upsilon-consulting.com/charges-sociales-patronales-maroc/
+# Example: gross 8 000 DH. Source table: allocations familiales 512,00 ;
+# court terme 63,00 ; long terme 475,80 ; AMO de base 180,80 ; participation
+# AMO 148,00 ; TFP 128,00. Total patronal 1 507,60 DH, coût employeur
+# 9 507,60 DH.
+- name: Charges patronales 2026 - brut mensuel 8 000 DH (Upsilon)
+  period: 2026-01
+  absolute_error_margin: 0.02
+  input:
+    salaire_brut: 8000
+  output:
+    cotisation_cnss_employeur: 1178.80
+    cotisation_amo_employeur: 328.80
+    cotisations_sociales_employeur: 1507.60
+    cout_employeur: 9507.60
+
+# --- TVA d'entreprise ---
+# Source: CMCG, "Calcul de la TVA au Maroc : méthode et exercices corrigés",
+# updated 2026-12-07, exercise 4.
+# https://cmcg.ma/fr/articles/calcul-tva-maroc-exercices-corriges
+# Exercise: one month, sales 60 000 DH HT at 20 % and 10 000 DH HT at 10 %;
+# purchases 30 000 DH HT at 20 % and services 8 000 DH HT at 20 %.
+# Correction: collected 13 000 DH, deductible 7 600 DH, due 5 400 DH.
+- name: TVA 2026 - ventes à 20 % et 10 %, achats et services à 20 % (CMCG)
+  period: 2026-06
+  absolute_error_margin: 0.02
+  input:
+    chiffre_affaires_taux_normal: 60000
+    chiffre_affaires_taux_reduit_10: 10000
+    tva_deductible_charges: 7600
+    credit_tva_anterieur: 0
+  output:
+    tva_collectee_taux_normal: 12000
+    tva_collectee_taux_10: 1000
+    tva_collectee_totale: 13000
+    tva_deductible_autorisee: 7600
+    tva_nette_a_payer: 5400
+    credit_tva_a_reporter: 0
