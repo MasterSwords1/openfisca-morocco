@@ -1,0 +1,14 @@
+{
+  "name": "openfisca-morocco-explorer-a11y",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WCAG 2.1 AA audit of the Legislation Explorer with axe-core",
+  "license": "AGPL-3.0-or-later",
+  "scripts": {
+    "audit": "node audit.js"
+  },
+  "dependencies": {
+    "axe-core": "4.14.1",
+    "puppeteer-core": "26.1.0"
+  }
+}

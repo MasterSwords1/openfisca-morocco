@@ -125,10 +125,10 @@ index aebb380..e95757c 100644
 +  "category_demographie": "Démographie"
  }
 diff --git a/src/assets/style.css b/src/assets/style.css
-index 3158ff4..e34dd07 100644
+index 3158ff4..e5b3327 100644
 --- a/src/assets/style.css
 +++ b/src/assets/style.css
-@@ -125,3 +125,73 @@ nav.btn-group {
+@@ -125,3 +125,89 @@ nav.btn-group {
    margin-top: 2em;
    display: block;
  }
@@ -202,6 +202,22 @@ index 3158ff4..e34dd07 100644
 +.category-description {
 +  color: #666;
 +}
++
++/* Accessibility: WCAG 2.1 AA contrast.
++   Bootstrap's #337ab7 link on the #eee jumbotron is 3.9:1; this darker blue is 7.0:1. */
++header.jumbotron a {
++  color: #23527c;
++}
++
++/* highlight.js github-gist strings are #df5000 on #f5f5f5 (3.65:1); this is 4.99:1. */
++.hljs-string {
++  color: #b84400;
++}
++
++/* github-gist comments are #969896 on #f5f5f5 (2.9:1); this is 5.6:1. */
++.hljs-comment {
++  color: #5f6368;
++}
 diff --git a/src/components/pages/country-model-item.jsx b/src/components/pages/country-model-item.jsx
 index 3be4568..341e5b1 100644
 --- a/src/components/pages/country-model-item.jsx
@@ -214,7 +230,7 @@ index 3be4568..341e5b1 100644
 +    initialParameterError: PropTypes.oneOfType([PropTypes.string, PropTypes.object]),
 +    initialParameterName: PropTypes.string,
    };
-
+ 
 -  state = {variable: null, parameter: null, entityId: null, entity: null, waitingForResponse: true};
 +  state = {
 +    variable: null,
@@ -224,17 +240,17 @@ index 3be4568..341e5b1 100644
 +    error: this.props.initialParameterName === this.props.params.name ? this.props.initialParameterError : null,
 +    waitingForResponse: this.props.initialParameterName !== this.props.params.name,
 +  };
-
+ 
    fetchPageContent = (name) => {
      if (this.props.entities[name]) {
 @@ -63,7 +73,7 @@ class CountryModelItemPage extends React.Component {
    }
-
+ 
    componentDidMount() {
 -    this.fetchPageContent(this.props.params.name)
 +    if (this.state.waitingForResponse) this.fetchPageContent(this.props.params.name)
    }
-
+ 
    handleNotFound = () => {
 @@ -94,7 +104,7 @@ class CountryModelItemPage extends React.Component {
              <span className="glyphicon glyphicon-alert"></span>
@@ -263,7 +279,7 @@ index b9f3b67..f26f45c 100644
 @@ -124,6 +126,272 @@ class SearchResults extends React.Component {
    }
  }
-
+ 
 +// The parameter tree is the natural grouping: `impot_revenu.bareme` belongs to
 +// the `impot_revenu` directory. Variables and entities have no directory in the
 +// OpenFisca API, so they get their own sections.
@@ -648,7 +664,7 @@ index 97e5307..186eb8b 100644
  import Scale from './scale'
 +import ParameterTimeline from './parameter-timeline'
  import getDayBefore from '../periods'
-
+ 
  class Parameter extends React.Component {
 @@ -21,6 +22,9 @@ class Parameter extends React.Component {
      const isScale = (! parameter.values)
@@ -657,7 +673,7 @@ index 97e5307..186eb8b 100644
 +    const references = parameter.metadata && parameter.metadata.reference
 +      ? [].concat(parameter.metadata.reference).filter(reference => reference && reference.title && reference.href)
 +      : []
-
+ 
      return (
        <DocumentTitle title={parameter.id + ' — ' + this.props.intl.formatMessage({ id: 'appName' })}>
 @@ -30,14 +34,25 @@ class Parameter extends React.Component {
@@ -694,11 +710,11 @@ index ad5e5d8..1d1df0c 100644
 +++ b/src/config.js
 @@ -1,6 +1,6 @@
  let config = new Object(null)
-
+ 
 -config.apiBaseUrl = process.env.API_URL || 'http://0.0.0.0:5000'
 +config.apiBaseUrl = process.env.SERVER_API_URL || process.env.API_URL || 'http://0.0.0.0:5000'
  config.changelogUrl = process.env.CHANGELOG_URL
-
+ 
  config.pathname = process.env.PATHNAME || '/'
 diff --git a/src/openfisca-proptypes.js b/src/openfisca-proptypes.js
 index 6aca54e..901b564 100644
@@ -715,13 +731,39 @@ index 6aca54e..901b564 100644
 +    ]),
 +  }),
  })
-
+ 
  export const variableShape = PropTypes.shape({
+diff --git a/src/server/html-document.jsx b/src/server/html-document.jsx
+index 193682a..8e75067 100644
+--- a/src/server/html-document.jsx
++++ b/src/server/html-document.jsx
+@@ -4,12 +4,12 @@ import PropTypes from 'prop-types'
+ 
+ export default class HtmlDocument extends Component {
+   render() {
+-    const {appHtml, cssUrls, appInitialState, jsUrls} = this.props
++    const {appHtml, cssUrls, appInitialState, jsUrls, locale} = this.props
+     return (
+-      <html>
++      <html lang={locale}>
+         <head>
+           <meta charSet="UTF-8" />
+-          <meta content="width=device-width, initial-scale=1.0, user-scalable=no" name="viewport" />
++          <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+           <title>{DocumentTitle.rewind()}</title>
+           {cssUrls && cssUrls.map((href, key) => <link href={href} key={key} rel="stylesheet" type="text/css" />)}
+         </head>
+@@ -34,4 +34,5 @@ HtmlDocument.propTypes = {
+   appInitialState: PropTypes.object,
+   cssUrls: PropTypes.arrayOf(PropTypes.string),
+   jsUrls: PropTypes.arrayOf(PropTypes.string),
++  locale: PropTypes.string,
+ }
 diff --git a/src/server/render.jsx b/src/server/render.jsx
-index 5c6b51b..9257792 100644
+index 5c6b51b..473da37 100644
 --- a/src/server/render.jsx
 +++ b/src/server/render.jsx
-@@ -9,22 +9,62 @@ import {IntlProvider} from 'react-intl'
+@@ -9,23 +9,63 @@ import {IntlProvider} from 'react-intl'
  import {getLocale, getLocaleMessages} from './lang'
  import routes from '../routes'
  import HtmlDocument from './html-document'
@@ -737,8 +779,8 @@ index 5c6b51b..9257792 100644
 +  console.error(error)
 +  res.status(500).send('Internal server error')
 +}
-
-
+ 
+ 
  export default function handleRender(basename, state) {
 -  return function (req, res) {
 -    state.locale = getLocale(req.headers['accept-language'], state.messages)
@@ -797,3 +839,12 @@ index 5c6b51b..9257792 100644
 +    }
    }
  }
+ 
+@@ -85,6 +125,7 @@ function renderHtmlDocument(renderProps, state) {
+       appInitialState={state}
+       cssUrls={css}
+       jsUrls={webpackAssets.main.js}
++      locale={state.locale}
+     />
+   )
+   const doctype = '<!DOCTYPE html>'

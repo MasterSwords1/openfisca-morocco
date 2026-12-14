@@ -1,0 +1,61 @@
+---
+name: Explorer accessibility
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "explorer/**"
+      - ".github/workflows/explorer-a11y.yml"
+  pull_request:
+    paths:
+      - "explorer/**"
+      - ".github/workflows/explorer-a11y.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  axe:
+    name: axe (WCAG 2.1 AA)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: explorer/a11y/package-lock.json
+
+      - name: Build and start the Explorer
+        run: docker compose -f explorer/docker-compose.yml up -d --build
+
+      - name: Wait for the Explorer
+        run: |
+          for i in $(seq 1 150); do
+            if curl -fsS -o /dev/null http://127.0.0.1:2020/; then
+              exit 0
+            fi
+            sleep 2
+          done
+          docker compose -f explorer/docker-compose.yml logs
+          exit 1
+
+      - name: Install the audit tooling
+        working-directory: explorer/a11y
+        run: npm ci
+
+      - name: Run the axe audit
+        working-directory: explorer/a11y
+        run: >-
+          node audit.js
+          home=http://127.0.0.1:2020/
+          parameter=http://127.0.0.1:2020/impot_revenu.bareme
+          variable=http://127.0.0.1:2020/age
+
+      - name: Stop the Explorer
+        if: always()
+        run: docker compose -f explorer/docker-compose.yml down
