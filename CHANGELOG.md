@@ -1,3 +1,14 @@
+## 0.18.10 - [#81](https://github.com/MasterSwords1/openfisca-morocco/issues/81)
+
+* Minor change.
+* Details:
+  - Add a MkDocs Material site (`mkdocs.yml`, `docs/index.md`, `explorer.md`,
+    `api.md`, `roadmap.md`, `contributing.md`, `contributing-fr.md`).
+  - The `Documentation site` workflow builds it on pull requests and deploys it
+    to GitHub Pages on `main`.
+  - Fix the lint errors in `scripts/benchmark.py` that #111 merged with a red
+    `test` job.
+
 ## 0.18.9 - [#86](https://github.com/MasterSwords1/openfisca-morocco/issues/86)
 
 * Minor change.

@@ -19,7 +19,6 @@ import time
 import tracemalloc
 
 import numpy as np
-
 from openfisca_core.simulations import SimulationBuilder
 
 from openfisca_morocco import CountryTaxBenefitSystem
@@ -35,11 +34,15 @@ CALCULATIONS = (
 def build_situation(households, seed=42):
     rng = np.random.default_rng(seed)
     # Log-normal monthly pay, median 4 500 DH (SMIG 3 422 DH in 2026).
-    pay = np.clip(rng.lognormal(mean=np.log(4500), sigma=0.55, size=households), 3423, 60_000)
+    pay = np.clip(
+        rng.lognormal(mean=np.log(4500), sigma=0.55, size=households), 3423, 60_000
+    )
     pay = np.round(pay, 2)
     persons = {
         f"p{index}": {
-            "salaire_brut_global": {f"2025-{month:02d}": value for month in range(1, 13)},
+            "salaire_brut_global": {
+                f"2025-{month:02d}": value for month in range(1, 13)
+            },
             "salaire_brut": {f"2025-{month:02d}": value for month in range(1, 13)},
             "nombre_personnes_a_charge": {"2025": index % 4},
         }
@@ -47,7 +50,9 @@ def build_situation(households, seed=42):
     }
     return {
         "persons": persons,
-        "households": {f"h{index}": {"adults": [f"p{index}"]} for index in range(households)},
+        "households": {
+            f"h{index}": {"adults": [f"p{index}"]} for index in range(households)
+        },
     }
 
 
@@ -60,7 +65,9 @@ def measure(tax_benefit_system, households):
     build = time.perf_counter() - start
 
     start = time.perf_counter()
-    results = {name: simulation.calculate(name, period) for name, period in CALCULATIONS}
+    results = {
+        name: simulation.calculate(name, period) for name, period in CALCULATIONS
+    }
     calculate = time.perf_counter() - start
 
     _current, peak = tracemalloc.get_traced_memory()
@@ -88,7 +95,9 @@ def main() -> int:
 
     print(f"households:            {args.households}")
     print(f"build (median):        {build:.2f} s")
-    print(f"calculations (median): {calculate:.2f} s   ({', '.join(name for name, _ in CALCULATIONS)})")
+    print(
+        f"calculations (median): {calculate:.2f} s   ({', '.join(name for name, _ in CALCULATIONS)})"
+    )
     print(f"peak memory (max):     {peak:.0f} MB")
     print(f"mean annual IR:        {mean_ir:,.2f} DH")
     return 0

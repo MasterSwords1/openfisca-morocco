@@ -48,6 +48,19 @@ uv run --with jupyter jupyter lab docs/notebooks
 
 They can be regenerated from `scripts/build_notebooks.py`.
 
+### Documentation site
+
+The documentation is published as a site with MkDocs Material from `mkdocs.yml`
+(nav, theme, plugins). Build it locally with:
+
+```sh
+uvx --from mkdocs-material --with pymdown-extensions mkdocs build --strict
+```
+
+The `Documentation site` workflow builds it on every pull request touching
+`docs/` and deploys it to GitHub Pages on `main`
+(<https://masterswords1.github.io/openfisca-morocco/>).
+
 Once published, installation will be `uv add openfisca-morocco`.
 
 ## Use it
