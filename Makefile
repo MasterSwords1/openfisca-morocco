@@ -15,3 +15,6 @@ explorer-down:
 
 explorer-logs:
 	docker compose -f explorer/docker-compose.yml logs -f
+
+benchmark:
+	uv run python scripts/benchmark.py --households 10000 --repeat 3

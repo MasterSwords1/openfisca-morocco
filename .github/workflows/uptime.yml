@@ -1,0 +1,38 @@
+---
+name: Demo uptime
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-22.04
+    env:
+      EXPLORER_URL: ${{ vars.DEMO_EXPLORER_URL }}
+      API_URL: ${{ vars.DEMO_API_URL }}
+    steps:
+      - name: Check the demo endpoints
+        run: |
+          if [[ -z "$EXPLORER_URL" && -z "$API_URL" ]]
+          then
+            echo "DEMO_EXPLORER_URL / DEMO_API_URL are not set; nothing to check."
+            exit 0
+          fi
+          check() {
+            local label="$1" url="$2"
+            [[ -z "$url" ]] && return 0
+            local code
+            code="$(curl --silent --show-error --location --max-time 30 --retry 3 --retry-delay 5 --output /dev/null --write-out '%{http_code}' "$url" || true)"
+            echo "$label $url -> $code"
+            if [[ "$code" != "200" ]]
+            then
+              echo "::error::$label at $url answered $code"
+              return 1
+            fi
+          }
+          status=0
+          check "Explorer" "$EXPLORER_URL" || status=1
+          check "API" "$API_URL" || status=1
+          exit $status
