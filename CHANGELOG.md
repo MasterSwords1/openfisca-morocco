@@ -1,3 +1,12 @@
+## 0.18.16 - [#65](https://github.com/MasterSwords1/openfisca-morocco/issues/65)
+
+* Minor change.
+* Details:
+  - Add public anchors in `openfisca_morocco/tests/fixtures/public_anchors.yaml`:
+    six cases (IR, payslip, employer charges, TVA) whose inputs and expected
+    results come from published worked examples, each with its source and date.
+  - Document the fixture set in `docs/development.md` and refresh the test counts.
+
 ## 0.18.15 - [#83](https://github.com/MasterSwords1/openfisca-morocco/issues/83)
 
 * Documentation.
