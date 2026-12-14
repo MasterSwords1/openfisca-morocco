@@ -27,7 +27,7 @@ revenus_fonciers:
     unit: /1
     metadata:
       reference:
-        - title: Code Général des Impôts, article 64-II — abattement de 40 %
+        - title: Code Général des Impôts, article 64-II — abattement de 40 %, p. 33
           href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
     values:
       2026-01-01:
@@ -41,7 +41,7 @@ revenus_fonciers:
     unit: currency-MAD
     metadata:
       reference:
-        - title: Code Général des Impôts, article 73-II-B-5° et C-4°
+        - title: Code Général des Impôts, article 73-II-B-5° et C-4°, p. 36
           href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
     values:
       2026-01-01:
@@ -52,7 +52,7 @@ revenus_fonciers:
     unit: /1
     metadata:
       reference:
-        - title: Code Général des Impôts, article 73-II-B-5°
+        - title: Code Général des Impôts, article 73-II-B-5°, p. 36
           href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
     values:
       2026-01-01:
@@ -63,7 +63,7 @@ revenus_fonciers:
     unit: /1
     metadata:
       reference:
-        - title: Code Général des Impôts, article 73-II-C-4°
+        - title: Code Général des Impôts, article 73-II-C-4°, p. 36
           href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
     values:
       2026-01-01:
@@ -76,7 +76,7 @@ revenus_fonciers:
     unit: currency-MAD
     metadata:
       reference:
-        - title: Code Général des Impôts, article 160 bis
+        - title: Code Général des Impôts, article 160 bis, sans folio — l'article 160 bis ne figure pas dans le BO n° 5487 bis
           href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
     values:
       2026-01-01:
@@ -95,7 +95,7 @@ capitaux_mobiliers:
         - title: >-
             Code Général des Impôts, article 73-II-B-7° et article 247-XXXVII-C
             — 11,25 % pour les montants distribués à compter du 1er janvier 2026,
-            10 % à compter du 1er janvier 2027
+            10 % à compter du 1er janvier 2027, sans folio — le BO n° 7253 lié n'imprime pas la disposition citée
           href: https://www.sgg.gov.ma/BO/AR/3111/2023/BO_7253_Ar.pdf
     values:
       2026-01-01:
@@ -110,7 +110,7 @@ capitaux_mobiliers:
     unit: /1
     metadata:
       reference:
-        - title: Code Général des Impôts, article 73-II-G-3°
+        - title: Code Général des Impôts, article 73-II-G-3°, p. 36
           href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
     values:
       2026-01-01:
@@ -123,7 +123,7 @@ capitaux_mobiliers:
     unit: /1
     metadata:
       reference:
-        - title: Code Général des Impôts, article 73-II-C-1°
+        - title: Code Général des Impôts, article 73-II-C-1°, p. 36
           href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
     values:
       2026-01-01:
@@ -136,7 +136,7 @@ capitaux_mobiliers:
     unit: /1
     metadata:
       reference:
-        - title: Code Général des Impôts, article 73-II-F-2°
+        - title: Code Général des Impôts, article 73-II-F-2°, p. 36
           href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
     values:
       2026-01-01:

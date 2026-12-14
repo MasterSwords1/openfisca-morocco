@@ -22,7 +22,7 @@ electricite:
     unit: /1
     metadata:
       reference:
-        - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-B — énergie électrique 16 % / 18 % / 20 %
+        - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-B — énergie électrique 16 % / 18 % / 20 %, sans folio — le BO n° 7253 lié n'imprime pas la disposition citée
           href: https://www.sgg.gov.ma/BO/AR/3111/2023/BO_7253_Ar.pdf
     values:
       2024-01-01:
@@ -38,7 +38,7 @@ compteur_electricite:
     unit: /1
     metadata:
       reference:
-        - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-C — location du compteur d'électricité 11 % / 15 % / 20 %
+        - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-C — location du compteur d'électricité 11 % / 15 % / 20 %, sans folio — le BO n° 7253 lié n'imprime pas la disposition citée
           href: https://www.sgg.gov.ma/BO/AR/3111/2023/BO_7253_Ar.pdf
     values:
       2024-01-01:
@@ -54,7 +54,7 @@ electricite_renouvelable:
     unit: /1
     metadata:
       reference:
-        - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-D — électricité renouvelable 12 % / 10 %
+        - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-D — électricité renouvelable 12 % / 10 %, sans folio — le BO n° 7253 lié n'imprime pas la disposition citée
           href: https://www.sgg.gov.ma/BO/AR/3111/2023/BO_7253_Ar.pdf
     values:
       2024-01-01:
@@ -68,7 +68,7 @@ sucre:
     unit: /1
     metadata:
       reference:
-        - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-E — sucre 8 % / 9 % / 10 %
+        - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-E — sucre 8 % / 9 % / 10 %, sans folio — le BO n° 7253 lié n'imprime pas la disposition citée
           href: https://www.sgg.gov.ma/BO/AR/3111/2023/BO_7253_Ar.pdf
     values:
       2024-01-01:
@@ -84,7 +84,7 @@ transport_hors_urbain_et_routier:
     unit: /1
     metadata:
       reference:
-        - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-F — transport (hors urbain et routier) 16 % / 18 % / 20 %
+        - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-F — transport (hors urbain et routier) 16 % / 18 % / 20 %, sans folio — le BO n° 7253 lié n'imprime pas la disposition citée
           href: https://www.sgg.gov.ma/BO/AR/3111/2023/BO_7253_Ar.pdf
     values:
       2024-01-01:
@@ -100,7 +100,7 @@ transport_urbain_et_routier:
     unit: /1
     metadata:
       reference:
-        - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-G — transport urbain et routier 13 % / 12 % / 10 %
+        - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-G — transport urbain et routier 13 % / 12 % / 10 %, sans folio — le BO n° 7253 lié n'imprime pas la disposition citée
           href: https://www.sgg.gov.ma/BO/AR/3111/2023/BO_7253_Ar.pdf
     values:
       2024-01-01:
@@ -116,7 +116,7 @@ courtier_assurances:
     unit: /1
     metadata:
       reference:
-        - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-H — courtiers d'assurances 12 % / 10 %
+        - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-H — courtiers d'assurances 12 % / 10 %, sans folio — le BO n° 7253 lié n'imprime pas la disposition citée
           href: https://www.sgg.gov.ma/BO/AR/3111/2023/BO_7253_Ar.pdf
     values:
       2024-01-01:

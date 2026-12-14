@@ -60,8 +60,10 @@ latest finance law modelled:
 - Each of the 20 parameter files was read against its recorded references; the
   values are dated and every file cites at least one official source.
 - What the review surfaced, and its state:
-  - 158 of 159 SGG references have no printed *Bulletin Officiel* folio in
-    their title (#77). The links are correct; the printed page is missing.
+  - 158 of 159 SGG references had no printed *Bulletin Officiel* folio in
+    their title (#77, resolved: 144 now carry a checked folio, the 15 others
+    state why in one line). The links were correct; the printed page was
+    missing from the title.
   - The packaged TVA catalogs had drifted from the corpus (#105, fixed).
   - Several references still point at the generic `BulletinOfficiel.aspx`
     index rather than a specific issue; that is allowed but less useful.

@@ -22,9 +22,12 @@ Variable `reference` attributes follow the same no-corpus rule. They may cite
 the competent public authority (SGG, DGI `tax.gov.ma`, ANSS, CNSS, emploi,
 MALOI, ACAPS) when no gazette URL is encoded.
 
-Current coverage: 159 SGG parameter references, one with a printed folio
-(`p. 10239`); the other 158 cite the BO/PDF without a printed page. Adding the
-remaining folios is a follow-up, not a claim of full page coverage.
+Current coverage: 159 SGG parameter references. 144 carry a printed folio
+(`p. N`), each checked against the page of the cited article in the linked
+Bulletin Officiel. The other 15 say in one line why no folio is given: 2 point
+at the BO landing page, which names no issue, 12 at BO n° 7253, which does not
+print the cited finance-law provision, and 1 at article 160 bis, absent from
+the 2007 CGI consolidation. Every href is unchanged and official.
 
 Before deployment, check every reference URL and require an HTTP 200 response.
 The reference tests enforce the host allowlist, block corpus links, check SGG

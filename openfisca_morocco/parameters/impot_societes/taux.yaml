@@ -26,7 +26,7 @@ taux_normal:
   metadata:
     reference:
       - title: >-
-          Loi de finances n° 50-22 pour 2023, BO n° 7154 bis — taux de 20 %
+          Loi de finances n° 50-22 pour 2023, BO n° 7154 bis — taux de 20 %, p. 2153
         href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
   values:
     2026-01-01:
@@ -38,7 +38,7 @@ taux_eleve:
   metadata:
     reference:
       - title: >-
-          Loi de finances n° 50-22 pour 2023, BO n° 7154 bis — taux de 35 %
+          Loi de finances n° 50-22 pour 2023, BO n° 7154 bis — taux de 35 %, p. 2153
         href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
   values:
     2026-01-01:
@@ -52,7 +52,7 @@ taux_financier:
   metadata:
     reference:
       - title: >-
-          Loi de finances n° 50-22 pour 2023, BO n° 7154 bis — taux de 40 %
+          Loi de finances n° 50-22 pour 2023, BO n° 7154 bis — taux de 40 %, p. 2153
         href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
   values:
     2026-01-01:
@@ -65,7 +65,7 @@ seuil_taux_eleve:
     reference:
       - title: >-
           Loi de finances n° 50-22 pour 2023, BO n° 7154 bis — seuil de
-          100 000 000 DH du taux de 35 %
+          100 000 000 DH du taux de 35 %, p. 2153
         href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
   values:
     2026-01-01:

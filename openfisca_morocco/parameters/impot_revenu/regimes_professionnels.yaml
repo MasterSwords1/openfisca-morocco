@@ -24,7 +24,7 @@ net_simplifie:
     unit: /1
     metadata:
       reference:
-        - title: Code Général des Impôts, article 38-III — abattement de 15 %
+        - title: Code Général des Impôts, article 38-III — abattement de 15 %, p. 25
           href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
     values:
       2026-01-01:
@@ -38,7 +38,7 @@ cpu:
     unit: /1
     metadata:
       reference:
-        - title: Code Général des Impôts, article 73-II-B-6°
+        - title: Code Général des Impôts, article 73-II-B-6°, p. 36
           href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
     values:
       2026-01-01:
@@ -49,7 +49,7 @@ cpu:
     unit: currency-MAD
     metadata:
       reference:
-        - title: Code Général des Impôts, article 41-II-A — 2 000 000 DH
+        - title: Code Général des Impôts, article 41-II-A — 2 000 000 DH, p. 26
           href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
     values:
       2026-01-01:
@@ -60,7 +60,7 @@ cpu:
     unit: currency-MAD
     metadata:
       reference:
-        - title: Code Général des Impôts, article 41-II-A — 500 000 DH
+        - title: Code Général des Impôts, article 41-II-A — 500 000 DH, p. 26
           href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
     values:
       2026-01-01:
@@ -70,13 +70,13 @@ cpu:
     description: Coefficients par catégorie de professions (article 40-I)
     metadata:
       reference:
-        - title: Code Général des Impôts, article 40-I — tableau des coefficients
+        - title: Code Général des Impôts, article 40-I — tableau des coefficients, p. 25
           href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
     alimentation_generale:
       description: Coefficient de la contribution professionnelle unique pour « Commerce — alimentation générale » (article 40-I)
       metadata:
         reference:
-          - title: Code Général des Impôts, article 40-I — coefficient de la catégorie alimentation_generale
+          - title: Code Général des Impôts, article 40-I — coefficient de la catégorie alimentation_generale, p. 25
             href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
       unit: /1
       values:
@@ -85,7 +85,7 @@ cpu:
       description: Coefficient de la contribution professionnelle unique pour « Commerce — autres produits alimentaires » (article 40-I)
       metadata:
         reference:
-          - title: Code Général des Impôts, article 40-I — coefficient de la catégorie autres_produits_alimentaires
+          - title: Code Général des Impôts, article 40-I — coefficient de la catégorie autres_produits_alimentaires, p. 25
             href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
       unit: /1
       values:
@@ -94,7 +94,7 @@ cpu:
       description: Coefficient de la contribution professionnelle unique pour « Commerce — matières premières » (article 40-I)
       metadata:
         reference:
-          - title: Code Général des Impôts, article 40-I — coefficient de la catégorie matieres_premieres
+          - title: Code Général des Impôts, article 40-I — coefficient de la catégorie matieres_premieres, p. 25
             href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
       unit: /1
       values:
@@ -103,7 +103,7 @@ cpu:
       description: Coefficient de la contribution professionnelle unique pour « Commerce — matériaux de construction » (article 40-I)
       metadata:
         reference:
-          - title: Code Général des Impôts, article 40-I — coefficient de la catégorie materiaux_construction
+          - title: Code Général des Impôts, article 40-I — coefficient de la catégorie materiaux_construction, p. 25
             href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
       unit: /1
       values:
@@ -112,7 +112,7 @@ cpu:
       description: Coefficient de la contribution professionnelle unique pour « Commerce — produits chimiques et engrais » (article 40-I)
       metadata:
         reference:
-          - title: Code Général des Impôts, article 40-I — coefficient de la catégorie produits_chimiques
+          - title: Code Général des Impôts, article 40-I — coefficient de la catégorie produits_chimiques, p. 25
             href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
       unit: /1
       values:
@@ -121,7 +121,7 @@ cpu:
       description: Coefficient de la contribution professionnelle unique pour « Commerce — autres produits non alimentaires » (article 40-I)
       metadata:
         reference:
-          - title: Code Général des Impôts, article 40-I — coefficient de la catégorie autres_produits_non_alimentaires
+          - title: Code Général des Impôts, article 40-I — coefficient de la catégorie autres_produits_non_alimentaires, p. 25
             href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
       unit: /1
       values:
@@ -130,7 +130,7 @@ cpu:
       description: Coefficient de la contribution professionnelle unique pour « Services — restauration légère ou rapide » (article 40-I)
       metadata:
         reference:
-          - title: Code Général des Impôts, article 40-I — coefficient de la catégorie restauration_rapide
+          - title: Code Général des Impôts, article 40-I — coefficient de la catégorie restauration_rapide, p. 25
             href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
       unit: /1
       values:
@@ -139,7 +139,7 @@ cpu:
       description: Coefficient de la contribution professionnelle unique pour « Services — restaurant et débit de boissons » (article 40-I)
       metadata:
         reference:
-          - title: Code Général des Impôts, article 40-I — coefficient de la catégorie restaurant_debit_boissons
+          - title: Code Général des Impôts, article 40-I — coefficient de la catégorie restaurant_debit_boissons, p. 25
             href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
       unit: /1
       values:
@@ -148,7 +148,7 @@ cpu:
       description: Coefficient de la contribution professionnelle unique pour « Services — transport de personnes et de marchandises » (article 40-I)
       metadata:
         reference:
-          - title: Code Général des Impôts, article 40-I — coefficient de la catégorie transport
+          - title: Code Général des Impôts, article 40-I — coefficient de la catégorie transport, p. 25
             href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
       unit: /1
       values:
@@ -157,7 +157,7 @@ cpu:
       description: Coefficient de la contribution professionnelle unique pour « Services — activités d'entretien » (article 40-I)
       metadata:
         reference:
-          - title: Code Général des Impôts, article 40-I — coefficient de la catégorie entretien
+          - title: Code Général des Impôts, article 40-I — coefficient de la catégorie entretien, p. 25
             href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
       unit: /1
       values:
@@ -166,7 +166,7 @@ cpu:
       description: Coefficient de la contribution professionnelle unique pour « Services — location de biens meubles » (article 40-I)
       metadata:
         reference:
-          - title: Code Général des Impôts, article 40-I — coefficient de la catégorie location_biens_meubles
+          - title: Code Général des Impôts, article 40-I — coefficient de la catégorie location_biens_meubles, p. 25
             href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
       unit: /1
       values:
@@ -175,7 +175,7 @@ cpu:
       description: Coefficient de la contribution professionnelle unique pour « Services — autres locations et gestion » (article 40-I)
       metadata:
         reference:
-          - title: Code Général des Impôts, article 40-I — coefficient de la catégorie autres_locations_gestion
+          - title: Code Général des Impôts, article 40-I — coefficient de la catégorie autres_locations_gestion, p. 25
             href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
       unit: /1
       values:
@@ -184,7 +184,7 @@ cpu:
       description: Coefficient de la contribution professionnelle unique pour « Services — coiffure et esthétique » (article 40-I)
       metadata:
         reference:
-          - title: Code Général des Impôts, article 40-I — coefficient de la catégorie coiffure_esthetique
+          - title: Code Général des Impôts, article 40-I — coefficient de la catégorie coiffure_esthetique, p. 25
             href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
       unit: /1
       values:
@@ -193,7 +193,7 @@ cpu:
       description: Coefficient de la contribution professionnelle unique pour « Services — mécanicien, réparateur électronique, activités artistiques, moulin » (article 40-I)
       metadata:
         reference:
-          - title: Code Général des Impôts, article 40-I — coefficient de la catégorie metiers_techniques
+          - title: Code Général des Impôts, article 40-I — coefficient de la catégorie metiers_techniques, p. 25
             href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
       unit: /1
       values:
@@ -202,7 +202,7 @@ cpu:
       description: Coefficient de la contribution professionnelle unique pour « Services — autres artisans de services » (article 40-I)
       metadata:
         reference:
-          - title: Code Général des Impôts, article 40-I — coefficient de la catégorie autres_artisans_services
+          - title: Code Général des Impôts, article 40-I — coefficient de la catégorie autres_artisans_services, p. 25
             href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
       unit: /1
       values:
@@ -211,7 +211,7 @@ cpu:
       description: Coefficient de la contribution professionnelle unique pour « Services — courtiers » (article 40-I)
       metadata:
         reference:
-          - title: Code Général des Impôts, article 40-I — coefficient de la catégorie courtiers
+          - title: Code Général des Impôts, article 40-I — coefficient de la catégorie courtiers, p. 25
             href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
       unit: /1
       values:
@@ -220,7 +220,7 @@ cpu:
       description: Coefficient de la contribution professionnelle unique pour « Services — autres prestations » (article 40-I)
       metadata:
         reference:
-          - title: Code Général des Impôts, article 40-I — coefficient de la catégorie autres_prestations
+          - title: Code Général des Impôts, article 40-I — coefficient de la catégorie autres_prestations, p. 25
             href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
       unit: /1
       values:
@@ -229,7 +229,7 @@ cpu:
       description: Coefficient de la contribution professionnelle unique pour « Fabrication — produits alimentaires » (article 40-I)
       metadata:
         reference:
-          - title: Code Général des Impôts, article 40-I — coefficient de la catégorie fabrication_alimentaire
+          - title: Code Général des Impôts, article 40-I — coefficient de la catégorie fabrication_alimentaire, p. 25
             href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
       unit: /1
       values:
@@ -238,7 +238,7 @@ cpu:
       description: Coefficient de la contribution professionnelle unique pour « Fabrication — produits non alimentaires » (article 40-I)
       metadata:
         reference:
-          - title: Code Général des Impôts, article 40-I — coefficient de la catégorie fabrication_non_alimentaire
+          - title: Code Général des Impôts, article 40-I — coefficient de la catégorie fabrication_non_alimentaire, p. 25
             href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
       unit: /1
       values:
@@ -247,7 +247,7 @@ cpu:
       description: Coefficient de la contribution professionnelle unique pour « Commerces spécifiques — chevillard » (article 40-I)
       metadata:
         reference:
-          - title: Code Général des Impôts, article 40-I — coefficient de la catégorie chevillard
+          - title: Code Général des Impôts, article 40-I — coefficient de la catégorie chevillard, p. 25
             href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
       unit: /1
       values:
@@ -256,7 +256,7 @@ cpu:
       description: Coefficient de la contribution professionnelle unique pour « Commerces spécifiques — marchand de tabac » (article 40-I)
       metadata:
         reference:
-          - title: Code Général des Impôts, article 40-I — coefficient de la catégorie marchand_tabac
+          - title: Code Général des Impôts, article 40-I — coefficient de la catégorie marchand_tabac, p. 25
             href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
       unit: /1
       values:
@@ -265,7 +265,7 @@ cpu:
       description: Coefficient de la contribution professionnelle unique pour « Commerces spécifiques — marchand de gaz » (article 40-I)
       metadata:
         reference:
-          - title: Code Général des Impôts, article 40-I — coefficient de la catégorie marchand_gaz
+          - title: Code Général des Impôts, article 40-I — coefficient de la catégorie marchand_gaz, p. 25
             href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
       unit: /1
       values:
@@ -274,7 +274,7 @@ cpu:
       description: Coefficient de la contribution professionnelle unique pour « Commerces spécifiques — marchand de farine » (article 40-I)
       metadata:
         reference:
-          - title: Code Général des Impôts, article 40-I — coefficient de la catégorie marchand_farine
+          - title: Code Général des Impôts, article 40-I — coefficient de la catégorie marchand_farine, p. 25
             href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
       unit: /1
       values:
@@ -283,7 +283,7 @@ cpu:
       description: Coefficient de la contribution professionnelle unique pour « Commerces spécifiques — armateur ou fermier de pêche » (article 40-I)
       metadata:
         reference:
-          - title: Code Général des Impôts, article 40-I — coefficient de la catégorie armateur_peche
+          - title: Code Général des Impôts, article 40-I — coefficient de la catégorie armateur_peche, p. 25
             href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
       unit: /1
       values:
@@ -292,7 +292,7 @@ cpu:
       description: Coefficient de la contribution professionnelle unique pour « Commerces spécifiques — boulanger » (article 40-I)
       metadata:
         reference:
-          - title: Code Général des Impôts, article 40-I — coefficient de la catégorie boulanger
+          - title: Code Général des Impôts, article 40-I — coefficient de la catégorie boulanger, p. 25
             href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
       unit: /1
       values:
@@ -302,13 +302,13 @@ cpu:
     description: Droits complémentaires annuels selon le montant des droits dus (article 73-II-B-6°)
     metadata:
       reference:
-        - title: Code Général des Impôts, article 73-II-B-6° — table des droits complémentaires
+        - title: Code Général des Impôts, article 73-II-B-6° — table des droits complémentaires, p. 36
           href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
     seuil_1:
       description: Seuil n° 1 de la table des droits complémentaires, en dirhams de droits dus (article 73-II-B-6°)
       metadata:
         reference:
-          - title: Code Général des Impôts, article 73-II-B-6° — seuils et montants annuels des droits complémentaires
+          - title: Code Général des Impôts, article 73-II-B-6° — seuils et montants annuels des droits complémentaires, p. 36
             href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
       unit: currency-MAD
       values:
@@ -317,7 +317,7 @@ cpu:
       description: Seuil n° 2 de la table des droits complémentaires, en dirhams de droits dus (article 73-II-B-6°)
       metadata:
         reference:
-          - title: Code Général des Impôts, article 73-II-B-6° — seuils et montants annuels des droits complémentaires
+          - title: Code Général des Impôts, article 73-II-B-6° — seuils et montants annuels des droits complémentaires, p. 36
             href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
       unit: currency-MAD
       values:
@@ -326,7 +326,7 @@ cpu:
       description: Seuil n° 3 de la table des droits complémentaires, en dirhams de droits dus (article 73-II-B-6°)
       metadata:
         reference:
-          - title: Code Général des Impôts, article 73-II-B-6° — seuils et montants annuels des droits complémentaires
+          - title: Code Général des Impôts, article 73-II-B-6° — seuils et montants annuels des droits complémentaires, p. 36
             href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
       unit: currency-MAD
       values:
@@ -335,7 +335,7 @@ cpu:
       description: Seuil n° 4 de la table des droits complémentaires, en dirhams de droits dus (article 73-II-B-6°)
       metadata:
         reference:
-          - title: Code Général des Impôts, article 73-II-B-6° — seuils et montants annuels des droits complémentaires
+          - title: Code Général des Impôts, article 73-II-B-6° — seuils et montants annuels des droits complémentaires, p. 36
             href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
       unit: currency-MAD
       values:
@@ -344,7 +344,7 @@ cpu:
       description: Seuil n° 5 de la table des droits complémentaires, en dirhams de droits dus (article 73-II-B-6°)
       metadata:
         reference:
-          - title: Code Général des Impôts, article 73-II-B-6° — seuils et montants annuels des droits complémentaires
+          - title: Code Général des Impôts, article 73-II-B-6° — seuils et montants annuels des droits complémentaires, p. 36
             href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
       unit: currency-MAD
       values:
@@ -353,7 +353,7 @@ cpu:
       description: Seuil n° 6 de la table des droits complémentaires, en dirhams de droits dus (article 73-II-B-6°)
       metadata:
         reference:
-          - title: Code Général des Impôts, article 73-II-B-6° — seuils et montants annuels des droits complémentaires
+          - title: Code Général des Impôts, article 73-II-B-6° — seuils et montants annuels des droits complémentaires, p. 36
             href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
       unit: currency-MAD
       values:
@@ -362,7 +362,7 @@ cpu:
       description: Seuil n° 7 de la table des droits complémentaires, en dirhams de droits dus (article 73-II-B-6°)
       metadata:
         reference:
-          - title: Code Général des Impôts, article 73-II-B-6° — seuils et montants annuels des droits complémentaires
+          - title: Code Général des Impôts, article 73-II-B-6° — seuils et montants annuels des droits complémentaires, p. 36
             href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
       unit: currency-MAD
       values:
@@ -371,7 +371,7 @@ cpu:
       description: Montant n° 1 de la table des droits complémentaires (article 73-II-B-6°)
       metadata:
         reference:
-          - title: Code Général des Impôts, article 73-II-B-6° — seuils et montants annuels des droits complémentaires
+          - title: Code Général des Impôts, article 73-II-B-6° — seuils et montants annuels des droits complémentaires, p. 36
             href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
       unit: currency-MAD
       values:
@@ -380,7 +380,7 @@ cpu:
       description: Montant n° 2 de la table des droits complémentaires (article 73-II-B-6°)
       metadata:
         reference:
-          - title: Code Général des Impôts, article 73-II-B-6° — seuils et montants annuels des droits complémentaires
+          - title: Code Général des Impôts, article 73-II-B-6° — seuils et montants annuels des droits complémentaires, p. 36
             href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
       unit: currency-MAD
       values:
@@ -389,7 +389,7 @@ cpu:
       description: Montant n° 3 de la table des droits complémentaires (article 73-II-B-6°)
       metadata:
         reference:
-          - title: Code Général des Impôts, article 73-II-B-6° — seuils et montants annuels des droits complémentaires
+          - title: Code Général des Impôts, article 73-II-B-6° — seuils et montants annuels des droits complémentaires, p. 36
             href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
       unit: currency-MAD
       values:
@@ -398,7 +398,7 @@ cpu:
       description: Montant n° 4 de la table des droits complémentaires (article 73-II-B-6°)
       metadata:
         reference:
-          - title: Code Général des Impôts, article 73-II-B-6° — seuils et montants annuels des droits complémentaires
+          - title: Code Général des Impôts, article 73-II-B-6° — seuils et montants annuels des droits complémentaires, p. 36
             href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
       unit: currency-MAD
       values:
@@ -407,7 +407,7 @@ cpu:
       description: Montant n° 5 de la table des droits complémentaires (article 73-II-B-6°)
       metadata:
         reference:
-          - title: Code Général des Impôts, article 73-II-B-6° — seuils et montants annuels des droits complémentaires
+          - title: Code Général des Impôts, article 73-II-B-6° — seuils et montants annuels des droits complémentaires, p. 36
             href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
       unit: currency-MAD
       values:
@@ -416,7 +416,7 @@ cpu:
       description: Montant n° 6 de la table des droits complémentaires (article 73-II-B-6°)
       metadata:
         reference:
-          - title: Code Général des Impôts, article 73-II-B-6° — seuils et montants annuels des droits complémentaires
+          - title: Code Général des Impôts, article 73-II-B-6° — seuils et montants annuels des droits complémentaires, p. 36
             href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
       unit: currency-MAD
       values:
@@ -425,7 +425,7 @@ cpu:
       description: Montant n° 7 de la table des droits complémentaires (article 73-II-B-6°)
       metadata:
         reference:
-          - title: Code Général des Impôts, article 73-II-B-6° — seuils et montants annuels des droits complémentaires
+          - title: Code Général des Impôts, article 73-II-B-6° — seuils et montants annuels des droits complémentaires, p. 36
             href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
       unit: currency-MAD
       values:
@@ -434,7 +434,7 @@ cpu:
       description: Montant n° 8 de la table des droits complémentaires (article 73-II-B-6°)
       metadata:
         reference:
-          - title: Code Général des Impôts, article 73-II-B-6° — seuils et montants annuels des droits complémentaires
+          - title: Code Général des Impôts, article 73-II-B-6° — seuils et montants annuels des droits complémentaires, p. 36
             href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
       unit: currency-MAD
       values:
@@ -448,7 +448,7 @@ auto_entrepreneur:
     unit: /1
     metadata:
       reference:
-        - title: Code Général des Impôts, article 73-III — 0,5 %
+        - title: Code Général des Impôts, article 73-III — 0,5 %, p. 36
           href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
     values:
       2026-01-01:
@@ -459,7 +459,7 @@ auto_entrepreneur:
     unit: /1
     metadata:
       reference:
-        - title: Code Général des Impôts, article 73-III — 1 %
+        - title: Code Général des Impôts, article 73-III — 1 %, p. 36
           href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
     values:
       2026-01-01:
@@ -470,7 +470,7 @@ auto_entrepreneur:
     unit: currency-MAD
     metadata:
       reference:
-        - title: Code Général des Impôts, article 73-III — 500 000 DH
+        - title: Code Général des Impôts, article 73-III — 500 000 DH, p. 36
           href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
     values:
       2026-01-01:
@@ -481,7 +481,7 @@ auto_entrepreneur:
     unit: currency-MAD
     metadata:
       reference:
-        - title: Code Général des Impôts, article 73-III — 200 000 DH
+        - title: Code Général des Impôts, article 73-III — 200 000 DH, p. 36
           href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
     values:
       2026-01-01:

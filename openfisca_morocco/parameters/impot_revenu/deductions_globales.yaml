@@ -16,7 +16,7 @@ taux_plafond_logement:
   unit: /1
   metadata:
     reference:
-      - title: Code Général des Impôts, article 28-II — limite de 10 %
+      - title: Code Général des Impôts, article 28-II — limite de 10 %, p. 22
         href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
   values:
     2026-01-01:
@@ -29,7 +29,7 @@ taux_plafond_retraite:
   unit: /1
   metadata:
     reference:
-      - title: Code Général des Impôts, article 28-III-A — limite de 10 %
+      - title: Code Général des Impôts, article 28-III-A — limite de 10 %, p. 22
         href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
   values:
     2026-01-01:
@@ -42,7 +42,7 @@ taux_plafond_retraite_salaire:
   unit: /1
   metadata:
     reference:
-      - title: Code Général des Impôts, article 28-III-A — limite de 50 % du salaire net
+      - title: Code Général des Impôts, article 28-III-A — limite de 50 % du salaire net, p. 22
         href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
   values:
     2026-01-01:
@@ -53,9 +53,9 @@ taux_foncier_liberatoire:
   unit: /1
   metadata:
     reference:
-      - title: Code Général des Impôts, article 64-IV — option libératoire
+      - title: Code Général des Impôts, article 64-IV — option libératoire, p. 33
         href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
-      - title: Code Général des Impôts, article 73-II-F-12° — taux de 20 %
+      - title: Code Général des Impôts, article 73-II-F-12° — taux de 20 %, p. 36
         href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
   values:
     2026-01-01:
