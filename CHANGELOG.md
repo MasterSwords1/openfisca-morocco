@@ -1,3 +1,17 @@
+## 0.18.18 - [#77](https://github.com/MasterSwords1/openfisca-morocco/issues/77)
+
+* Minor change.
+* Details:
+  - Give every parameter reference the printed folio of the provision it
+    cites: 144 of the 159 SGG references now carry a `p. N`, each checked
+    against the page of the cited article in the linked Bulletin Officiel.
+  - The 15 references still without a folio say why in one line: the BO
+    landing page has no issue number (2), the linked BO n° 7253 does not
+    print the cited finance-law provision (12), and article 160 bis is not
+    in the 2007 CGI consolidation (1).
+  - Folios are written in the title, never as a `#page=` URL fragment, and
+    every href is unchanged.
+
 ## 0.18.17 - [#82](https://github.com/MasterSwords1/openfisca-morocco/issues/82)
 
 * Minor change.

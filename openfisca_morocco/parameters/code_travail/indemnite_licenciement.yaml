@@ -18,7 +18,7 @@ anciennete_minimale_mois:
   unit: month
   metadata:
     reference:
-      - title: Code du travail, article 52 (Loi n° 65-99)
+      - title: Code du travail, article 52 (Loi n° 65-99), p. 3992
         href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
   values:
     2004-07-01:
@@ -28,7 +28,7 @@ heures_par_annee_1_5:
   unit: hour
   metadata:
     reference:
-      - title: Code du travail, article 53 (Loi n° 65-99)
+      - title: Code du travail, article 53 (Loi n° 65-99), p. 3992
         href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
   values:
     2004-07-01:
@@ -38,7 +38,7 @@ heures_par_annee_6_10:
   unit: hour
   metadata:
     reference:
-      - title: Code du travail, article 53 (Loi n° 65-99)
+      - title: Code du travail, article 53 (Loi n° 65-99), p. 3992
         href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
   values:
     2004-07-01:
@@ -48,7 +48,7 @@ heures_par_annee_11_15:
   unit: hour
   metadata:
     reference:
-      - title: Code du travail, article 53 (Loi n° 65-99)
+      - title: Code du travail, article 53 (Loi n° 65-99), p. 3992
         href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
   values:
     2004-07-01:
@@ -58,7 +58,7 @@ heures_par_annee_16_plus:
   unit: hour
   metadata:
     reference:
-      - title: Code du travail, article 53 (Loi n° 65-99)
+      - title: Code du travail, article 53 (Loi n° 65-99), p. 3992
         href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
   values:
     2004-07-01:

@@ -23,7 +23,7 @@ seuil_2_ans:
   unit: year
   metadata:
     reference:
-      - title: Code du travail, article 350 (Loi n° 65-99)
+      - title: Code du travail, article 350 (Loi n° 65-99), p. 4069
         href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
   values:
     2004-07-01:
@@ -33,7 +33,7 @@ taux_2_ans:
   unit: /1
   metadata:
     reference:
-      - title: Code du travail, article 350 (Loi n° 65-99)
+      - title: Code du travail, article 350 (Loi n° 65-99), p. 4069
         href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
   values:
     2004-07-01:
@@ -43,7 +43,7 @@ seuil_5_ans:
   unit: year
   metadata:
     reference:
-      - title: Code du travail, article 350 (Loi n° 65-99)
+      - title: Code du travail, article 350 (Loi n° 65-99), p. 4069
         href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
   values:
     2004-07-01:
@@ -53,7 +53,7 @@ taux_5_ans:
   unit: /1
   metadata:
     reference:
-      - title: Code du travail, article 350 (Loi n° 65-99)
+      - title: Code du travail, article 350 (Loi n° 65-99), p. 4069
         href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
   values:
     2004-07-01:
@@ -63,7 +63,7 @@ seuil_12_ans:
   unit: year
   metadata:
     reference:
-      - title: Code du travail, article 350 (Loi n° 65-99)
+      - title: Code du travail, article 350 (Loi n° 65-99), p. 4069
         href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
   values:
     2004-07-01:
@@ -73,7 +73,7 @@ taux_12_ans:
   unit: /1
   metadata:
     reference:
-      - title: Code du travail, article 350 (Loi n° 65-99)
+      - title: Code du travail, article 350 (Loi n° 65-99), p. 4069
         href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
   values:
     2004-07-01:
@@ -83,7 +83,7 @@ seuil_20_ans:
   unit: year
   metadata:
     reference:
-      - title: Code du travail, article 350 (Loi n° 65-99)
+      - title: Code du travail, article 350 (Loi n° 65-99), p. 4069
         href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
   values:
     2004-07-01:
@@ -93,7 +93,7 @@ taux_20_ans:
   unit: /1
   metadata:
     reference:
-      - title: Code du travail, article 350 (Loi n° 65-99)
+      - title: Code du travail, article 350 (Loi n° 65-99), p. 4069
         href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
   values:
     2004-07-01:
@@ -103,7 +103,7 @@ seuil_25_ans:
   unit: year
   metadata:
     reference:
-      - title: Code du travail, article 350 (Loi n° 65-99)
+      - title: Code du travail, article 350 (Loi n° 65-99), p. 4069
         href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
   values:
     2004-07-01:
@@ -113,7 +113,7 @@ taux_25_ans:
   unit: /1
   metadata:
     reference:
-      - title: Code du travail, article 350 (Loi n° 65-99)
+      - title: Code du travail, article 350 (Loi n° 65-99), p. 4069
         href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
   values:
     2004-07-01:
