@@ -639,7 +639,7 @@ index 0000000..045d88e
 +
 +export default injectIntl(ParameterTimeline)
 diff --git a/src/components/parameter.jsx b/src/components/parameter.jsx
-index 97e5307..e4ddd62 100644
+index 97e5307..186eb8b 100644
 --- a/src/components/parameter.jsx
 +++ b/src/components/parameter.jsx
 @@ -6,6 +6,7 @@ import PropTypes from 'prop-types'
@@ -660,8 +660,16 @@ index 97e5307..e4ddd62 100644
 
      return (
        <DocumentTitle title={parameter.id + ' — ' + this.props.intl.formatMessage({ id: 'appName' })}>
-@@ -36,8 +40,19 @@ class Parameter extends React.Component {
-               <p className="documentation">{ parameter.documentation }</p>
+@@ -30,14 +34,25 @@ class Parameter extends React.Component {
+             ? <p className="description">{parameter.description}</p>
+             : <em><FormattedMessage id="noDescription"/></em>
+           }
+-          { parameter.documentation &&
++          { (parameter.documentation || (parameter.metadata && parameter.metadata.documentation)) &&
+             (<div>
+               <h4 className="message documentation-title"><FormattedMessage id="documentation"/></h4>
+-              <p className="documentation">{ parameter.documentation }</p>
++              <p className="documentation">{ parameter.documentation || parameter.metadata.documentation }</p>
              </div>)
            }
 +          { references.length > 0 &&
