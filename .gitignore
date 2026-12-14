@@ -25,3 +25,6 @@ dist
 
 # Agent tooling state (never commit)
 .lcm/
+
+# Node modules of the Explorer accessibility audit
+explorer/a11y/node_modules/

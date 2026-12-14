@@ -1,3 +1,18 @@
+## 0.18.17 - [#82](https://github.com/MasterSwords1/openfisca-morocco/issues/82)
+
+* Minor change.
+* Details:
+  - Audit the Legislation Explorer against WCAG 2.1 AA with axe-core and fix
+    every finding: add `lang` to `<html>`, allow pinch zoom, raise the contrast
+    of the jumbotron links and of the highlighted code (strings and comments).
+    The fixes live in `explorer/patches/legislation-explorer.patch`.
+  - Add `explorer/a11y/` (audit script) and the `Explorer accessibility`
+    workflow, which builds the Explorer, audits the home, parameter and
+    variable pages, and fails on a critical or serious finding.
+  - Record the audit and the Arabic/RTL decision in
+    `docs/explorer-accessibility.md`: RTL is out of scope for now, with the
+    cost listed.
+
 ## 0.18.16 - [#65](https://github.com/MasterSwords1/openfisca-morocco/issues/65)
 
 * Minor change.

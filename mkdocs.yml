@@ -43,6 +43,7 @@ nav:
   - Legislation Explorer:
       - Explorer: explorer.md
       - Reference links: explorer-links.md
+      - Accessibility: explorer-accessibility.md
   - API:
       - Overview: api.md
       - Versioning: api-versioning.md
