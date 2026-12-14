@@ -1,3 +1,13 @@
+## 0.18.14 - [#84](https://github.com/MasterSwords1/openfisca-morocco/issues/84)
+
+* Minor change.
+* Details:
+  - Add a result stamp: package version, OpenFisca Core version and a
+    SHA-256 of the parameter tree (`openfisca_morocco/reproducibility.py`).
+  - Serve it at `GET /stamp` through `openfisca_morocco/api.py`, used by the
+    Explorer API container.
+  - Test that the stamp is stable and changes when a parameter changes.
+
 ## 0.18.13 - [#80](https://github.com/MasterSwords1/openfisca-morocco/issues/80)
 
 * Minor change.
