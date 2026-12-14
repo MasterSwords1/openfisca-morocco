@@ -1,3 +1,16 @@
+## 0.18.19 - [#75](https://github.com/MasterSwords1/openfisca-morocco/issues/75)
+
+* Minor change.
+* Details:
+  - Assess survey-based microsimulation in
+    `docs/microsimulation-assessment.md`: the HCP open-data surveys (ENCDM
+    2014, ENNVM 2007, ENET 2012, RGPH 2014), their access and licence terms,
+    what the data support (TVA and benefit incidence) and what they cannot
+    (IR and CNSS/AMO, which have no income variables in the public files).
+  - Estimate a first incidence study at 23–34 person-days and recommend
+    no-go for a full CEQ-style exercise; a TVA-only pilot would cost 15–20
+    person-days.
+
 ## 0.18.18 - [#77](https://github.com/MasterSwords1/openfisca-morocco/issues/77)
 
 * Minor change.

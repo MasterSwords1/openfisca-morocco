@@ -55,6 +55,7 @@ nav:
       - Releasing: releasing.md
   - Project:
       - Roadmap: roadmap.md
+      - Microsimulation assessment: microsimulation-assessment.md
       - Contributing: contributing.md
       - Contribuer (français): contributing-fr.md
       - Changelog: https://github.com/MasterSwords1/openfisca-morocco/blob/main/CHANGELOG.md
