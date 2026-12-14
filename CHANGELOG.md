@@ -1,3 +1,13 @@
+## 0.18.13 - [#80](https://github.com/MasterSwords1/openfisca-morocco/issues/80)
+
+* Minor change.
+* Details:
+  - Record the verification date of every parameter file against the latest
+    finance law (`openfisca_morocco/data/parameter_vintage.json`), with a test
+    that fails when a file is missing or stale.
+  - Add the annual-update runbook (`docs/annual-update.md`), with the record of
+    its exercise on LF 2026.
+
 ## 0.18.12
 
 * Minor change.

@@ -124,6 +124,7 @@ for deployment, public hosting and legal-link guidance.
 | [`docs/releasing.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/releasing.md) | PyPI trusted publishing, dispatch and verification |
 | [`docs/coverage-matrix.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/coverage-matrix.md) | Instrument-level register: modeled, planned and excluded |
 | [`docs/notebooks/`](https://github.com/MasterSwords1/openfisca-morocco/tree/main/docs/notebooks) | Runnable tutorials: simulation, reform comparison, Web API |
+| [`docs/annual-update.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/annual-update.md) | Keeping the model current with the finance law |
 | [`docs/performance.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/performance.md) | Benchmark and limits for a hosted demo |
 | [`docs/coverage.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/coverage.md) | What is modelled, sources and limitations |
 | [`docs/explorer-links.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/explorer-links.md) | Public reference link policy for the Legislation Explorer |
