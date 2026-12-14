@@ -119,7 +119,8 @@ docker compose -f explorer/docker-compose.yml up --build -d
 ```
 
 Le site est disponible sur <http://localhost:2020> et la spécification de
-l'API sur <http://localhost:5000/spec>. Consultez
+l'API sur <http://localhost:5000/spec>. Aucune démo publique n'est hébergée
+actuellement. Consultez
 [`explorer/README.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/explorer/README.md)
 pour le déploiement, l'hébergement public et les liens juridiques.
 
@@ -132,7 +133,7 @@ pour le déploiement, l'hébergement public et les liens juridiques.
 | [`docs/coverage-matrix.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/coverage-matrix.md) | Registre par impôt/prestation : modélisé, prévu, exclu |
 | [`CONTRIBUTING.fr.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/CONTRIBUTING.fr.md) | Guide de contribution en français |
 | [`docs/notebooks/`](https://github.com/MasterSwords1/openfisca-morocco/tree/main/docs/notebooks) | Tutoriels exécutables : simulation, comparaison de réforme, API Web |
-| [`docs/performance.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/performance.md) | Mesures de performance et limites de la démo en ligne |
+| [`docs/performance.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/performance.md) | Mesures de performance et limites d'une démo en ligne |
 | [`docs/coverage.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/coverage.md) | Périmètre, sources et limites |
 | [`docs/tva-prorata.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/tva-prorata.md) | Prorata annuel de déduction TVA selon l'article 104-I du CGI |
 | [`docs/development.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/development.md) | Installation, usage, exemples, arborescence, publication |

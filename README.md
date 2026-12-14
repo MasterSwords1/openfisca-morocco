@@ -112,7 +112,7 @@ docker compose -f explorer/docker-compose.yml up --build -d
 ```
 
 The website is at <http://localhost:2020> and the API specification is at
-<http://localhost:5000/spec>. See
+<http://localhost:5000/spec>. No public demo is hosted at the moment. See
 [`explorer/README.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/explorer/README.md)
 for deployment, public hosting and legal-link guidance.
 
@@ -124,7 +124,7 @@ for deployment, public hosting and legal-link guidance.
 | [`docs/releasing.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/releasing.md) | PyPI trusted publishing, dispatch and verification |
 | [`docs/coverage-matrix.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/coverage-matrix.md) | Instrument-level register: modeled, planned and excluded |
 | [`docs/notebooks/`](https://github.com/MasterSwords1/openfisca-morocco/tree/main/docs/notebooks) | Runnable tutorials: simulation, reform comparison, Web API |
-| [`docs/performance.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/performance.md) | Benchmark and hosted-demo envelope |
+| [`docs/performance.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/performance.md) | Benchmark and limits for a hosted demo |
 | [`docs/coverage.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/coverage.md) | What is modelled, sources and limitations |
 | [`docs/explorer-links.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/explorer-links.md) | Public reference link policy for the Legislation Explorer |
 | [`docs/tva-prorata.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/tva-prorata.md) | Annual TVA deduction prorata under CGI Article 104-I |

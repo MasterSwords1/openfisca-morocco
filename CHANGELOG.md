@@ -1,3 +1,10 @@
+## 0.18.12
+
+* Minor change.
+* Details:
+  - Remove the personal demo URL from the documentation: no public demo is
+    hosted at the moment.
+
 ## 0.18.11 - [#85](https://github.com/MasterSwords1/openfisca-morocco/issues/85)
 
 * Minor change.

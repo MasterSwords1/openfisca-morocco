@@ -45,7 +45,6 @@ nav:
       - Reference links: explorer-links.md
   - API:
       - Overview: api.md
-      - OpenAPI specification: https://masterswords.tail7630b6.ts.net:10000/spec
       - Versioning: api-versioning.md
   - Operations:
       - Performance: performance.md
