@@ -37,5 +37,9 @@ you know and `null` for the ones you want back.
 
 The response returns `{"persons": {"Salarie": {"impot_sur_le_revenu": {"2025": 7218.7197}}}}` (7218.72 rounded to the centime).
 
+The API version is the package version, reported in `GET /spec` as
+`info.version`. What counts as a breaking change, and how names are
+deprecated, is described in [Versioning](api-versioning.md).
+
 The API is read-only over public legislation and stores no personal data. See
 the [performance envelope](performance.md) before exposing it publicly.
