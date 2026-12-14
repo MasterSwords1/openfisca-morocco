@@ -1,0 +1,82 @@
+site_name: OpenFisca Morocco
+site_description: Moroccan tax and benefit rules as code
+site_url: https://masterswords1.github.io/openfisca-morocco/
+repo_url: https://github.com/MasterSwords1/openfisca-morocco
+repo_name: MasterSwords1/openfisca-morocco
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  language: en
+  features:
+    - navigation.sections
+    - navigation.indexes
+    - content.code.copy
+    - search.suggest
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+nav:
+  - Home: index.md
+  - Getting started: development.md
+  - Model:
+      - Coverage: coverage.md
+      - Coverage matrix: coverage-matrix.md
+      - Income categories: impot-revenu-categories.md
+      - Corporate tax: impot-societes.md
+      - VAT prorata: tva-prorata.md
+      - VAT source review: tva-source-review.md
+      - Labour code: code-travail.md
+      - Direct social assistance: aide-sociale-directe.md
+      - Registration duties: enregistrement.md
+  - Legislation Explorer:
+      - Explorer: explorer.md
+      - Reference links: explorer-links.md
+  - API:
+      - Overview: api.md
+      - OpenAPI specification: https://masterswords.tail7630b6.ts.net:10000/spec
+  - Operations:
+      - Performance: performance.md
+      - Releasing: releasing.md
+  - Project:
+      - Roadmap: roadmap.md
+      - Contributing: contributing.md
+      - Contribuer (français): contributing-fr.md
+      - Changelog: https://github.com/MasterSwords1/openfisca-morocco/blob/main/CHANGELOG.md
+      - Code of conduct: https://github.com/MasterSwords1/openfisca-morocco/blob/main/CODE_OF_CONDUCT.md
+      - Security: https://github.com/MasterSwords1/openfisca-morocco/blob/main/SECURITY.md
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.inlinehilite
+  - pymdownx.snippets:
+      base_path: ["."]
+
+plugins:
+  - search
+
+strict: true
+
+validation:
+  # The docs link to repository files outside docs/ (README, CONTRIBUTING,
+  # ROADMAP) that are not part of the site.
+  omitted_files: ignore
+  not_found: ignore
+  absolute_links: ignore
+  unrecognized_links: ignore
