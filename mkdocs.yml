@@ -48,6 +48,8 @@ nav:
       - Versioning: api-versioning.md
   - Operations:
       - Performance: performance.md
+  - Project:
+      - Licence: licensing.md
       - Annual finance law: annual-update.md
       - Releasing: releasing.md
   - Project:
