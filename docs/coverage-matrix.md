@@ -28,7 +28,7 @@ Statuses:
 | Foreign income | `modeled` | `revenu_etranger_imposable` (gross) | CGI art. 25 | 2026+ |
 | Professional regimes (net réel, net simplifié, CPU, auto-entrepreneur) | `partial` | `regime_professionnel` → `impot_regimes_professionnels` | CGI arts. 40-I, 73-III | #91 for the social contributions; regimes other than net réel are 2026+ |
 | Retirement income | `planned` | — | CGI pension provisions | #70, #92 |
-| Agricultural income | `undecided` | — | Agricultural regime | #95 |
+| Agricultural income | `excluded` | — | CGI arts. 46–51 (forfait fixed by communal commissions) and 91-I-A (VAT exemption); see [`agriculture.md`](agriculture.md) | #95 |
 
 ## Corporate tax
 
