@@ -9,7 +9,11 @@
 # - Décret n° 2-01-2723 du 12 mars 2002, article 1, tel que modifié par le
 #   décret n° 2-08-359 — cotisation patronale allocations familiales de 6,40 %
 #   à compter du 1er janvier 2009
-# - Loi n° 30-97 relative à la taxe de formation professionnelle (1,60 %)
+# - Décret n° 2-73-633 du 22 mai 1974 relatif à la taxe de formation
+#   professionnelle : article 3 (taux de 1,60 %, tel que modifié par le
+#   décret n° 2-86-820 du 31 décembre 1986), article 4 (assiette :
+#   rémunération brute, avantages en nature et pourboires), article 5
+#   (charge exclusive de l'employeur), article 6 (recouvrement par la CNSS)
 
 description: Cotisations de sécurité sociale (CNSS) et taxes annexes
 documentation: |-
@@ -121,8 +125,12 @@ taxe_formation_professionnelle:
     unit: /1
     metadata:
       reference:
-        - title: Loi n° 30-97 relative à la taxe de formation professionnelle (1,60 %)
-          href: https://www.cnss.ma/
+        - title: >-
+            Décret n° 2-73-633 du 22 mai 1974 (BO n° 3213), article 3 modifié
+            par le Décret n° 2-86-820 du 31 décembre 1986 — taux de 1,60 % ;
+            assiette de l'article 4, charge de l'employeur (article 5),
+            recouvrement par la CNSS (article 6)
+          href: https://www.sgg.gov.ma/BO/bo_fr/1974/BO_3213_fr.pdf
     values:
       1997-01-01:
         value: 0.016

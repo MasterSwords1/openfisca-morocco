@@ -1,3 +1,22 @@
+## 0.18.32 - [#131](https://github.com/MasterSwords1/openfisca-morocco/issues/131)
+
+* Minor change.
+* Details:
+  - Cite the primary texts of the ASD floor and flat allowance: article 2,
+    second paragraph, and annex point b) of Décret 2-23-1067 (BO n° 7253), and
+    raise both from 500 to 600 DH on 1 January 2027 with Décret 2-26-838
+    (BO n° 7567 of 7 December 2026). The decree fixes no effective date: the
+    announced date is a documented modelling choice. Add 2027 cases to the ASD
+    tests.
+  - Attribute the six-child cap of the school-return allowance to Loi 58-23,
+    article 2, and the ANSS page; Décret 2-24-706 does not state it.
+  - Complete the SMIG decree references with the verified BO numbers and
+    folios, flag the four decrees whose BO number could not be verified, and
+    point decree 2.24.1122 at BO n° 7367 instead of a ministry page.
+  - Document the professional training tax with Décret 2-73-633 (BO n° 3213):
+    the 1,60 % rate of article 3 as amended by 2-86-820, the basis (article 4),
+    the employer charge (article 5) and CNSS collection (article 6).
+
 ## 0.18.31 - [#92](https://github.com/MasterSwords1/openfisca-morocco/issues/92)
 
 * Minor change.

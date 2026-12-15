@@ -1,6 +1,6 @@
 # Morocco — Loi 58-23 (Aide Sociale Directe) and Décret 2-23-1067: amendments and consolidated status through 2026
 
-Research cut-off: **16 November 2026**. Status labels used throughout: **[VERIFIED]** = read in a primary text or on an official site; **[INFERRED]** = derived from cited evidence; **[NOT CHECKED]** = could not be confirmed.
+Research cut-off: **16 November 2026**. **Update (15 December 2026):** Décret n° 2.26.838 was published in **BO n° 7567 of 7 December 2026, p. 8986**. Article 1 rewrites article 2 ¶2 of Décret 2.23.1067 (minimum raised to 600 DH/month) and article 2 rewrites annex point b) (flat allowance 600 DH). The decree itself fixes no effective date: the 1 January 2027 entry used by the model is the date announced by the government, applied as a modelling choice. Statements below that still describe 2.26.838 as a draft or as unpublished record the 16 November 2026 state and are superseded by this update. Status labels used throughout: **[VERIFIED]** = read in a primary text or on an official site; **[INFERRED]** = derived from cited evidence; **[NOT CHECKED]** = could not be confirmed.
 
 Primary portals used: ANSS (`anss.gov.ma/fr/lois-decrets`, `/fr/typologies-d-aides`, `/fr/conditions-d-eligibilite`), Bulletin Officiel PDFs served by ANSS, and the Conseil de gouvernement communiqués relayed by MAP/Hespress/Médias24.
 
@@ -122,7 +122,7 @@ BO 7253 annex page. Corrections are stated here rather than silently rewritten.
 ### Gaps
 - **BO publication of Décret 2.26.838 not found** as of 16 Nov 2026; the legal effective date of 1 Jan 2027 is stated by the government but can still be affected by the published text.
 - Whether 2.26.838 raises **only** the minimum or also adjusts the flat allowance article separately (they are arguably the same 500 in practice), and whether it adds a new 2027/2028 column to the annex, is **NOT CHECKED**.
-- The **500 DH floor has no verified primary-text basis.** The annex page carries only the 500 DH **flat allowance** (`ب) مبلغ الإعانة الجزافية: 500 درهم`); the floor rule ("systématiquement revalorisé à 500 DH dans le cas où le total est inférieur") appears only in ANSS's published guidance. No article or clause stating a floor was located, so the parameter now cites the ANSS page and says the primary basis is unverified. **NOT CHECKED.**
+- ~~The **500 DH floor has no verified primary-text basis.**~~ **CORRECTED (15 December 2026):** the floor is article 2, second paragraph, of Décret 2.23.1067 (BO n° 7253, p. 10237), read in the BO; the parameter cites it. The annex point b) carries the separate 500 DH flat allowance.
 
 ---
 
@@ -137,6 +137,6 @@ BO 7253 annex page. Corrections are stated here rather than silently rewritten.
 | Décret 2.25.1064 | 23 Dec 2025 | BO 7468, 25 Dec 2025 | special allowance 500 DH/month for institutionalised orphans; in force +3 months |
 | Loi 41.26 (dahir 1.26.23) | 25 Jun 2026 | BO 7523, 6 Jul 2026 | adds Arts. 16 bis / 16 bis bis; rewrites Art. 17 |
 | Décret 2-26-434 | 23 Jul 2026 | BO 7530, 30 Jul 2026 | Art. 10 bis: exceptional allowance duration = 12 months |
-| Décret 2.26.838 (projet) | approved 12 Nov 2026 | not yet identified | floor/forfait 500 → 600 from 1 Jan 2027 |
+| Décret 2.26.838 | approved 12 Nov 2026 | BO 7567, 7 Dec 2026, p. 8986 | floor/forfait 500 → 600 from 1 Jan 2027 |
 
 Working copies downloaded for this research (outside the project tree): `/tmp/opencode/asd/` — `loi41-26.pdf` (text), `d2-26-434.pdf` (text), `d251064.pdf` (text), `d23231067.pdf`, `d24706.pdf`, `loi5823.pdf` (all three image-only).

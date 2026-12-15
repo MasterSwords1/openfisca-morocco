@@ -16,8 +16,9 @@ documentation: |-
   allocation de rentrée scolaire et prime exceptionnelle. Le modèle calcule une
   estimation statutaire à partir d'entrées fournies (score RSU, composition du
   ménage) : il ne reproduit ni les registres administratifs ni la décision
-  individuelle de l'ANSS. Le plancher mensuel de 500 DH vient d'une page ANSS non
-  vérifiée au texte primaire.
+  individuelle de l'ANSS. Le plancher mensuel et l'allocation forfaitaire viennent
+  de l'article 2 et de l'annexe du Décret 2-23-1067 (500 DH), portés à 600 DH par
+  le Décret 2-26-838 publié au BO n° 7567 du 7 décembre 2026.
 
 # Modèle des montants publiés. L'accès effectif dépend aussi des conditions
 # individuelles, de l'inscription au RSU et de l'examen du dossier par l'ANSS.
@@ -47,14 +48,21 @@ plancher_mensuel:
   metadata:
     reference:
       - title: >-
-          ANSS, typologies des aides — « Le montant des aides sociales directes
-          mensuelles est systématiquement revalorisé à 500 DH dans le cas où le
-          total est inférieur à ce seuil » (le texte primaire de cette clause
-          n'a pas été vérifié)
-        href: https://www.anss.gov.ma/fr/typologies-d-aides
+          Décret n° 2-23-1067, article 2, deuxième paragraphe (BO n° 7253 du
+          4 décembre 2023, p. 10237) — « le montant accordé au chef de ménage ne
+          peut être inférieur à 500 DH par mois »
+        href: https://www.sgg.gov.ma/BO/AR/3111/2023/BO_7253_Ar.pdf
+      - title: >-
+          Décret n° 2-26-838, article 1 (BO n° 7567 du 7 décembre 2026,
+          p. 8986) — minimum porté à 600 DH par mois ; le décret ne fixe pas
+          de date d'effet, le modèle applique le 1er janvier 2027 annoncé par
+          le gouvernement
+        href: https://www.sgg.gov.ma/BO/AR/3111/2026/BO_7567_Ar.pdf
   values:
     2023-12-01:
       value: 500.0
+    2027-01-01:
+      value: 600.0
 
 montant_enfant_scolarise_ou_moins_de_6_ans:
   description: >-
@@ -162,12 +170,21 @@ aide_forfaitaire_mensuelle:
   metadata:
     reference:
       - title: >-
-          Loi n° 58-23, article 4 et Décret n° 2-23-1067 — allocation forfaitaire
-          de 500 DH par mois et par ménage
-        href: https://www.anss.gov.ma/fr/typologies-d-aides
+          Loi n° 58-23, article 4 et Décret n° 2-23-1067, annexe, point b) (BO
+          n° 7253 du 4 décembre 2023, p. 10238) — allocation forfaitaire de
+          500 DH par mois et par ménage
+        href: https://www.sgg.gov.ma/BO/AR/3111/2023/BO_7253_Ar.pdf
+      - title: >-
+          Décret n° 2-26-838, article 2 (BO n° 7567 du 7 décembre 2026,
+          p. 8986) — allocation forfaitaire portée à 600 DH ; date d'effet
+          appliquée au 1er janvier 2027 (choix de modélisation, le décret n'en
+          fixe aucune)
+        href: https://www.sgg.gov.ma/BO/AR/3111/2026/BO_7567_Ar.pdf
   values:
     2023-12-01:
       value: 500.0
+    2027-01-01:
+      value: 600.0
 
 plafond_enfants:
   description: >-
@@ -204,10 +221,10 @@ prime_naissance_deuxieme_enfant:
     2023-12-01:
       value: 1000.0
 
-# Non modélisé : le projet de décret n° 2.26.838, adopté en Conseil de
-# gouvernement le 12 novembre 2026 mais non publié au Bulletin Officiel à la
-# date de cette version, porte le plancher et l'aide forfaitaire de 500 à
-# 600 DH à compter du 1er janvier 2027. Ne pas l'appliquer avant publication.
+# Décret n° 2.26.838 (BO n° 7567 du 7 décembre 2026, p. 8986) : le plancher
+# (art. 1) et l'aide forfaitaire (art. 2) passent de 500 à 600 DH. Le décret ne
+# fixe aucune date d'effet ; le modèle applique le 1er janvier 2027 annoncé par
+# le gouvernement, et non la date de publication.
 # Les trois aides suivantes (rentrée scolaire, enfants placés, prime
 # exceptionnelle) sont définies plus bas dans ce fichier.
 
@@ -261,8 +278,10 @@ aide_rentree_scolaire:
     metadata:
       reference:
         - title: >-
-            Décret n° 2-24-706 (BO n° 7321 du 29 juillet 2024) et ANSS — aide
-            attribuée dans la limite de six enfants scolarisés par ménage
+            ANSS, typologies des aides — aide attribuée dans la limite de six
+            enfants scolarisés par ménage ; le Décret n° 2-24-706 (BO n° 7321
+            du 29 juillet 2024) fixe les montants mais n'énonce pas ce plafond,
+            qui reprend le plafond de six enfants de la Loi n° 58-23, article 2
           href: https://www.anss.gov.ma/fr/typologies-d-aides
     values:
       2023-12-01:
