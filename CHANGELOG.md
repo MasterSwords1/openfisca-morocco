@@ -1,3 +1,18 @@
+## 0.18.34 - [#131](https://github.com/MasterSwords1/openfisca-morocco/issues/131)
+
+* Minor change.
+* Details:
+  - Professional-regime references now point at the finance laws that set
+    them instead of the 2007 CGI issue: loi 65-20 (BO 6944 bis) for the CPU
+    rate, thresholds and additional duties, loi 76-21 (BO 7049 bis) for the
+    coefficients, loi 80-18 (BO 6736 bis) for the auto-entrepreneur rates and
+    thresholds; the management-centre abatement keeps BO 5487 bis.
+  - VAT cites BO 7259 bis with folios (art. 99 p. 2931, transitional rates
+    p. 2938-2939) and the 7 % rate is on p. 2127.
+  - Dividends and the article 160 bis threshold cite BO 7362 with folios
+    (p. 2989 and 2986); the rental 20 % option and the 40 000 DH threshold are
+    dated 1 January 2025, their legal effective date.
+
 ## 0.18.33 - [#131](https://github.com/MasterSwords1/openfisca-morocco/issues/131)
 
 * Minor change.
