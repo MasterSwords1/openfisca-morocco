@@ -27,6 +27,7 @@
   "prestations_sociales/allocations_familiales/cnss.yaml": "2026-12-13",
   "prestations_sociales/cotisations/amo.yaml": "2026-12-13",
   "prestations_sociales/cotisations/cnss.yaml": "2026-12-13",
+  "prestations_sociales/cotisations/independants.yaml": "2026-12-15",
   "prestations_sociales/indemnite_perte_emploi.yaml": "2026-12-15",
   "taxes_locales/taxe_habitation.yaml": "2026-12-15",
   "taxes_locales/taxe_professionnelle.yaml": "2026-12-15",

@@ -1,0 +1,195 @@
+# Cotisations sociales des indépendants (AMO et retraite) par régime.
+#
+# Schémas testés :
+# - net réel et net simplifié : AMO 6,37 % et retraite 10 % du revenu
+#   forfaitaire de la catégorie (décrets 2.18.623 art. 1er et 2.18.625 art. 2) ;
+# - CPU et auto-entrepreneur : AMO = droits complémentaires de l'article
+#   73-II-B-6° du CGI, retraite = 1,57 × AMO (décrets 2.21.928 art. 4 et
+#   2.21.749 art. 3).
+
+- name: Auto-entrepreneur commercial à 100 000 DH — AMO, retraite et revenu net
+  period: 2026
+  absolute_error_margin: 0.01
+  input:
+    persons:
+      contribuable:
+        regime_professionnel: auto_entrepreneur
+        nature_activite_professionnelle: commercial
+        chiffre_affaires_professionnel: 100000
+    households:
+      menage:
+        adults: [contribuable]
+  output:
+    persons:
+      contribuable:
+        impot_liberatoire_auto_entrepreneur: 500  # 100 000 × 0,5 %
+        impot_auto_entrepreneur: 2060  # 500 + 1 560 de droits complémentaires
+        amo_independant: 1560  # droits complémentaires (décret 2.21.928, art. 4)
+        retraite_independant: 2449.2  # 1 560 × 1,57
+        cotisations_independant: 4009.2
+        revenu_net_auto_entrepreneur: 95490.8  # 100 000 − 500 − 4 009,2
+
+- name: Auto-entrepreneur de services au plafond de 200 000 DH
+  period: 2026
+  absolute_error_margin: 0.01
+  input:
+    persons:
+      contribuable:
+        regime_professionnel: auto_entrepreneur
+        nature_activite_professionnelle: services
+        chiffre_affaires_professionnel: 200000
+    households:
+      menage:
+        adults: [contribuable]
+  output:
+    persons:
+      contribuable:
+        impot_liberatoire_auto_entrepreneur: 2000  # 200 000 × 1 %
+        impot_auto_entrepreneur: 4280  # 2 000 + 2 280
+        amo_independant: 2280
+        retraite_independant: 3579.6
+        cotisations_independant: 5859.6
+        revenu_net_auto_entrepreneur: 192140.4  # 200 000 − 2 000 − 5 859,6
+
+- name: Auto-entrepreneur au-delà du plafond de services — aucune cotisation
+  period: 2026
+  input:
+    persons:
+      contribuable:
+        regime_professionnel: auto_entrepreneur
+        nature_activite_professionnelle: services
+        chiffre_affaires_professionnel: 250000
+    households:
+      menage:
+        adults: [contribuable]
+  output:
+    persons:
+      contribuable:
+        amo_independant: 0
+        retraite_independant: 0
+        revenu_net_auto_entrepreneur: 0
+
+- name: Auto-entrepreneur avec revenu forfaitaire fourni — le forfait ne s'applique pas
+  period: 2026
+  absolute_error_margin: 0.01
+  input:
+    persons:
+      contribuable:
+        regime_professionnel: auto_entrepreneur
+        nature_activite_professionnelle: commercial
+        chiffre_affaires_professionnel: 100000
+        revenu_forfaitaire_independant: 50000
+    households:
+      menage:
+        adults: [contribuable]
+  output:
+    persons:
+      contribuable:
+        amo_independant: 1560  # droits complémentaires, et non 50 000 × 6,37 %
+        retraite_independant: 2449.2  # 1 560 × 1,57, et non 50 000 × 10 %
+
+- name: CPU alimentation générale à 100 000 DH
+  period: 2026
+  absolute_error_margin: 0.01
+  input:
+    persons:
+      contribuable:
+        regime_professionnel: cpu
+        categorie_professionnelle: alimentation_generale
+        chiffre_affaires_professionnel: 100000
+    households:
+      menage:
+        adults: [contribuable]
+  output:
+    persons:
+      contribuable:
+        amo_independant: 1560
+        retraite_independant: 2449.2
+        cotisations_independant: 4009.2
+
+- name: CPU courtiers à 200 000 DH
+  period: 2026
+  absolute_error_margin: 0.01
+  input:
+    persons:
+      contribuable:
+        regime_professionnel: cpu
+        categorie_professionnelle: courtiers
+        chiffre_affaires_professionnel: 200000
+    households:
+      menage:
+        adults: [contribuable]
+  output:
+    persons:
+      contribuable:
+        amo_independant: 4200  # droits de 9 000 DH → 5e bande
+        retraite_independant: 6594  # 4 200 × 1,57
+
+- name: Net réel avec revenu forfaitaire de 50 000 DH
+  period: 2026
+  absolute_error_margin: 0.01
+  input:
+    persons:
+      contribuable:
+        regime_professionnel: net_reel
+        revenu_forfaitaire_independant: 50000
+    households:
+      menage:
+        adults: [contribuable]
+  output:
+    persons:
+      contribuable:
+        amo_independant: 3185  # 50 000 × 6,37 %
+        retraite_independant: 5000  # 50 000 × 10 %
+        cotisations_independant: 8185
+
+- name: Net simplifié avec revenu forfaitaire de 100 000 DH
+  period: 2026
+  absolute_error_margin: 0.01
+  input:
+    persons:
+      contribuable:
+        regime_professionnel: net_simplifie
+        revenu_forfaitaire_independant: 100000
+    households:
+      menage:
+        adults: [contribuable]
+  output:
+    persons:
+      contribuable:
+        amo_independant: 6370
+        retraite_independant: 10000
+        cotisations_independant: 16370
+
+- name: Net réel sans revenu forfaitaire fourni — aucune cotisation
+  period: 2026
+  input:
+    persons:
+      contribuable:
+        regime_professionnel: net_reel
+    households:
+      menage:
+        adults: [contribuable]
+  output:
+    persons:
+      contribuable:
+        amo_independant: 0
+        retraite_independant: 0
+        cotisations_independant: 0
+
+- name: Net réel avec revenu forfaitaire en 2025 — le schéma forfaitaire précède 2026
+  period: 2025
+  absolute_error_margin: 0.01
+  input:
+    persons:
+      contribuable:
+        regime_professionnel: net_reel
+        revenu_forfaitaire_independant: 50000
+    households:
+      menage:
+        adults: [contribuable]
+  output:
+    persons:
+      contribuable:
+        amo_independant: 3185
+        retraite_independant: 5000
