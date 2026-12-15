@@ -12,7 +12,7 @@ historical scales in [coverage](coverage.md)).
 | Rental | `revenus_fonciers_bruts` | Gross rents; 40 % abatement gives `revenu_foncier_net` (art. 64-II) |
 | Rental withholding | `retenue_fonciere` | 10 % below 120,000 DH gross, 15 % at or above; none at or below 40,000 DH (arts. 73-II-B-5°, C-4°, 160 bis) |
 | Pensions | `pension_nette_imposable_annuelle` | Base-scheme (CNSS, RCAR) and CIMR group-contract pensions exempt; other schemes taxed after the 70 %/40 % abatement (arts. 57-27°, 60-I, 73-I) |
-| Dividends | `dividendes_bruts` | 11.25 % liberatory in 2026, 10 % from 2027 (art. 73-II-B-7° and the art. 247-XXXVII-C schedule) |
+| Dividends | `dividendes_bruts` | 12.5 % from 2025, 11.25 % in 2026, 10 % from 2027 (art. 73-II-B-7° and the art. 247-XXXVII-C schedule; capital income is computed from 2026) |
 | Fixed-income interest | `interets_bruts` | 30 % liberatory (art. 73-II-G-3°) |
 | Listed shares | `plus_values_actions_cotees` | 15 % (art. 73-II-C-1°) |
 | Unlisted securities | `plus_values_titres_non_cotes` | 20 % (art. 73-II-F-2°) |
