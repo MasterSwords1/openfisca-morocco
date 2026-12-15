@@ -6,6 +6,8 @@
   "autres_droits/timbre.yaml": "2026-12-15",
   "code_travail/conge_paye.yaml": "2026-12-15",
   "code_travail/heures_supplementaires.yaml": "2026-12-15",
+  "prestations_sociales/retraites/cnss.yaml": "2026-12-15",
+  "prestations_sociales/retraites/rcar.yaml": "2026-12-15",
   "code_travail/indemnite_licenciement.yaml": "2026-12-13",
   "code_travail/prime_anciennete.yaml": "2026-12-13",
   "code_travail/smig.yaml": "2026-12-13",

@@ -1,0 +1,119 @@
+# Pensions de retraite CNSS et RCAR.
+#
+# CNSS : dahir portant loi n° 1-72-184, articles 47 à 61.
+# RCAR : décret n° 2-77-551 modifié par le décret n° 2-20-935.
+
+- name: CNSS vieillesse, carrière complète plafonnée à 70 %
+  period: 2026-01
+  absolute_error_margin: 0.01
+  input:
+    birth: 1966-01-01
+    duree_assurance_retraite:
+      2026: 14400
+    salaire_moyen_reference_retraite: 6000
+  output:
+    pension_vieillesse_cnss: 4200  # 6 000 × 70 %
+
+- name: CNSS vieillesse, carrière courte au taux de base
+  period: 2026-01
+  absolute_error_margin: 0.01
+  input:
+    birth: 1966-01-01
+    duree_assurance_retraite:
+      2026: 3240
+    salaire_moyen_reference_retraite: 3000
+  output:
+    pension_vieillesse_cnss: 1500  # 3 000 × 50 %
+
+- name: CNSS vieillesse, une tranche de 216 jours au-delà du seuil
+  period: 2026-01
+  absolute_error_margin: 0.01
+  input:
+    birth: 1966-01-01
+    duree_assurance_retraite:
+      2026: 3456
+    salaire_moyen_reference_retraite: 3000
+  output:
+    pension_vieillesse_cnss: 1530  # 3 000 × 51 %
+
+- name: CNSS vieillesse, le minimum légal relève la pension
+  period: 2026-01
+  absolute_error_margin: 0.01
+  input:
+    birth: 1966-01-01
+    duree_assurance_retraite:
+      2026: 3240
+    salaire_moyen_reference_retraite: 100
+  output:
+    pension_vieillesse_cnss: 600  # minimum de 600 DH depuis 2002
+
+- name: CNSS invalidité, tierce personne incluse
+  period: 2026-01
+  absolute_error_margin: 0.01
+  input:
+    birth: 1986-01-01
+    invalidite_reconnue: true
+    duree_assurance_retraite:
+      2026: 1080
+    jours_assurance_douze_mois_invalidite:
+      2026: 108
+    assistance_tierce_personne: true
+    salaire_moyen_reference_retraite: 2000
+  output:
+    pension_invalidite_cnss: 1200  # 2 000 × (50 % + 10 %)
+
+- name: CNSS survivants, conjoint et orphelins plafonnés à la pension du défunt
+  period: 2026-01
+  absolute_error_margin: 0.01
+  input:
+    pension_reference_survivants: 3000
+    nombre_conjoints_survivants: 1
+    nombre_orphelins_pere_et_mere: 1
+    nombre_orphelins_pere_ou_mere: 1
+  output:
+    pension_survivants_cnss: 3000  # 50 % + 50 % + 25 % ramenés à 100 %
+
+- name: RCAR retraite normale, 30 ans de services
+  period: 2026-01
+  absolute_error_margin: 0.01
+  input:
+    type_liquidation_rcar:
+      2026: normale
+    salaire_annuel_moyen_carriere_rcar:
+      2026: 120000
+    annees_services_valables_rcar:
+      2026: 30
+    age_liquidation_rcar:
+      2026: 60
+  output:
+    pension_retraite_rcar: 6000  # 120 000 × 60 % / 12
+
+- name: RCAR retraite anticipée de deux ans
+  period: 2026-01
+  absolute_error_margin: 0.01
+  input:
+    type_liquidation_rcar:
+      2026: anticipee
+    salaire_annuel_moyen_carriere_rcar:
+      2026: 120000
+    annees_services_valables_rcar:
+      2026: 30
+    age_liquidation_rcar:
+      2026: 58
+  output:
+    pension_retraite_rcar: 5280  # 6 000 × (1 − 24 × 0,5 %)
+
+- name: RCAR invalidité, années restantes jusqu'à 60 ans
+  period: 2026-01
+  absolute_error_margin: 0.01
+  input:
+    type_liquidation_rcar:
+      2026: invalidite
+    salaire_annuel_moyen_carriere_rcar:
+      2026: 120000
+    annees_services_valables_rcar:
+      2026: 10
+    age_liquidation_rcar:
+      2026: 50
+  output:
+    pension_retraite_rcar: 4000  # 120 000 × (2 % × 20) / 12

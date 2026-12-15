@@ -1,0 +1,351 @@
+"""Retirement pensions: CNSS (private sector) and RCAR (public contract staff).
+
+The two schemes are separate rule sets with separate parameters:
+
+- CNSS, dahir portant loi n° 1-72-184 of 27 July 1972 (BO n° 3121), articles
+  47 to 61: invalidity, old-age and survivors' pensions, with the minimum
+  pension fixed by loi n° 18-96 and its decrees.
+- RCAR, dahir portant loi n° 1-77-216 of 4 October 1977 and its application
+  decree n° 2-77-551 (BO n° 3389 bis), modified by decree n° 2-20-935
+  (BO n° 7036). The liquidation rules summarised here are the ones published
+  by the RCAR on its "Régime général" page.
+
+Career reconstruction is out of scope: the caller supplies the reference
+salary and the number of valid days or years, and the package applies the
+statutory rate. ``docs/retraite.md`` states what is and is not modelled.
+"""
+
+from numpy import floor, maximum as max_, minimum as min_, select, where
+from openfisca_core.indexed_enums import Enum
+from openfisca_core.periods import MONTH, YEAR
+from openfisca_core.variables import Variable
+
+from openfisca_morocco.entities import Person
+
+CNSS = "https://www.cnss.ma/"  # Dahir 1-72-184, articles 47 to 61
+RCAR = "https://www.rcar.ma/fr/regime-general"  # RCAR régime général
+
+
+# ---------------------------------------------------------------------------
+# CNSS
+# ---------------------------------------------------------------------------
+
+
+class salaire_moyen_reference_retraite(Variable):
+    value_type = float
+    entity = Person
+    definition_period = MONTH
+    unit = "currency-MAD"
+    label = (
+        "Salaire mensuel moyen de référence de la pension CNSS (moyenne des "
+        "meilleures années, plafonnée à l'assiette de cotisation)"
+    )
+    reference = CNSS
+
+    # The average itself is reconstructed outside the package: the dahir
+    # (articles 50 and 55) defines it as the total of the salaries subject to
+    # contribution over the best 1 or 5 years (invalidity) or 3 or 5 years
+    # (old age), divided by 12, 36 or 60.
+
+
+class duree_assurance_retraite(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = "Durée d'assurance retraite, en jours (CNSS)"
+    reference = CNSS
+
+
+class invalidite_reconnue(Variable):
+    value_type = bool
+    entity = Person
+    definition_period = MONTH
+    default_value = False
+    label = "Invalidité permanente totale reconnue par la CNSS"
+    reference = CNSS
+
+
+class invalidite_origine_accident(Variable):
+    value_type = bool
+    entity = Person
+    definition_period = MONTH
+    default_value = False
+    label = "Invalidité consécutive à un accident (dispense de durée d'assurance)"
+    reference = CNSS
+
+
+class jours_assurance_douze_mois_invalidite(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    default_value = 0.0
+    label = (
+        "Jours d'assurance dans les douze mois précédant l'incapacité "
+        "(condition d'ouverture de la pension d'invalidité CNSS)"
+    )
+    reference = CNSS
+
+
+class assistance_tierce_personne(Variable):
+    value_type = bool
+    entity = Person
+    definition_period = MONTH
+    default_value = False
+    label = "Recours obligatoire à l'assistance permanente d'une tierce personne"
+    reference = CNSS
+
+
+class nombre_conjoints_survivants(Variable):
+    value_type = int
+    entity = Person
+    definition_period = MONTH
+    default_value = 0
+    label = "Nombre de conjoints survivants ouvrant droit à pension"
+    reference = CNSS
+
+
+class nombre_orphelins_pere_et_mere(Variable):
+    value_type = int
+    entity = Person
+    definition_period = MONTH
+    default_value = 0
+    label = "Nombre d'orphelins de père et de mère ouvrant droit à pension"
+    reference = CNSS
+
+
+class nombre_orphelins_pere_ou_mere(Variable):
+    value_type = int
+    entity = Person
+    definition_period = MONTH
+    default_value = 0
+    label = "Nombre d'orphelins de père ou de mère ouvrant droit à pension"
+    reference = CNSS
+
+
+class pension_reference_survivants(Variable):
+    value_type = float
+    entity = Person
+    definition_period = MONTH
+    unit = "currency-MAD"
+    label = (
+        "Pension d'invalidité ou de vieillesse du défunt servant de base à la "
+        "pension de survivants"
+    )
+    reference = CNSS
+
+
+def _taux_cnss(jours, parametres):
+    """Statutory rate: 50 % plus 1 % per 216-day period beyond 3 240 days."""
+    tranches = floor(
+        max_(jours - parametres.seuil_majoration_jours, 0) / parametres.tranche_jours
+    )
+    return min_(
+        parametres.taux_base + tranches * parametres.majoration_par_tranche,
+        parametres.taux_maximum,
+    )
+
+
+class pension_vieillesse_cnss(Variable):
+    value_type = float
+    entity = Person
+    definition_period = MONTH
+    unit = "currency-MAD"
+    label = "Pension de vieillesse mensuelle servie par la CNSS"
+    reference = CNSS
+
+    def formula(person, period, parameters):
+        parametres = parameters(period).prestations_sociales.retraites.cnss.vieillesse
+        age = person("age", period)
+        jours = person("duree_assurance_retraite", period.start.year)
+        salaire = person("salaire_moyen_reference_retraite", period)
+        minimum = parameters(period).prestations_sociales.retraites.cnss.minimum_mensuel
+        eligible = (age >= parametres.age_legal) & (
+            jours >= parametres.duree_minimum_jours
+        )
+        pension = max_(salaire * _taux_cnss(jours, parametres), minimum)
+        return where(eligible, pension, 0.0)
+
+
+class pension_invalidite_cnss(Variable):
+    value_type = float
+    entity = Person
+    definition_period = MONTH
+    unit = "currency-MAD"
+    label = "Pension d'invalidité mensuelle servie par la CNSS"
+    reference = CNSS
+
+    def formula(person, period, parameters):
+        parametres = parameters(period).prestations_sociales.retraites.cnss.invalidite
+        jours = person("duree_assurance_retraite", period.start.year)
+        jours_douze_mois = person(
+            "jours_assurance_douze_mois_invalidite", period.start.year
+        )
+        salaire = person("salaire_moyen_reference_retraite", period)
+        accident = person("invalidite_origine_accident", period)
+        age = person("age", period)
+        minimum = parameters(period).prestations_sociales.retraites.cnss.minimum_mensuel
+        # Article 47: at least 1 080 days of insurance, of which 108 in the
+        # twelve months before the incapacity, unless the invalidity results
+        # from an accident.
+        duree_requise = (jours >= parametres.duree_minimum_jours) & (
+            jours_douze_mois >= parametres.duree_minimum_douze_mois
+        )
+        eligible = (
+            person("invalidite_reconnue", period)
+            & (age < parametres.age_legal)
+            & (accident | duree_requise)
+        )
+        taux = _taux_cnss(jours, parametres)
+        taux = taux + where(
+            person("assistance_tierce_personne", period),
+            parametres.majoration_tierce_personne,
+            0.0,
+        )
+        pension = max_(salaire * taux, minimum)
+        return where(eligible, pension, 0.0)
+
+
+class pension_survivants_cnss(Variable):
+    value_type = float
+    entity = Person
+    definition_period = MONTH
+    unit = "currency-MAD"
+    label = "Pension de survivants mensuelle servie par la CNSS"
+    reference = CNSS
+
+    def formula(person, period, parameters):
+        parametres = parameters(period).prestations_sociales.retraites.cnss.survivants
+        conjoints = person("nombre_conjoints_survivants", period)
+        doubles = person("nombre_orphelins_pere_et_mere", period)
+        simples = person("nombre_orphelins_pere_ou_mere", period)
+        parts = (
+            where(conjoints > 0, parametres.part_conjoint, 0.0)
+            + doubles * parametres.part_orphelin_pere_et_mere
+            + simples * parametres.part_orphelin_pere_ou_mere
+        )
+        # Article 61: the total may not exceed the deceased's pension; each
+        # category is reduced proportionally when the shares exceed 100 %.
+        reduction = where(parts > 1, 1 / max_(parts, 1), 1.0)
+        return person("pension_reference_survivants", period) * parts * reduction
+
+
+# ---------------------------------------------------------------------------
+# RCAR
+# ---------------------------------------------------------------------------
+
+
+class TypeLiquidationRcar(Enum):
+    normale = "Retraite normale"
+    proportionnelle = "Retraite proportionnelle"
+    anticipee = "Retraite anticipée"
+    invalidite = "Pension d'invalidité"
+
+
+class type_liquidation_rcar(Variable):
+    value_type = Enum
+    entity = Person
+    definition_period = YEAR
+    possible_values = TypeLiquidationRcar
+    default_value = TypeLiquidationRcar.normale
+    label = "Type de liquidation de la pension RCAR"
+    reference = RCAR
+
+
+class salaire_annuel_moyen_carriere_rcar(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    unit = "currency-MAD"
+    label = "Salaire annuel moyen de carrière revalorisé (SAMCR) du régime RCAR"
+    reference = RCAR
+
+
+class annees_services_valables_rcar(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = "Années de services valables au RCAR (affiliation, validation, rachat)"
+    reference = RCAR
+
+
+class annees_validation_services_anterieurs_rcar(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    default_value = 0.0
+    label = "Années de validation de services antérieurs au RCAR"
+    reference = RCAR
+
+
+class age_liquidation_rcar(Variable):
+    value_type = int
+    entity = Person
+    definition_period = YEAR
+    label = "Âge à la liquidation de la pension RCAR"
+    reference = RCAR
+
+
+class pension_retraite_rcar(Variable):
+    value_type = float
+    entity = Person
+    definition_period = MONTH
+    unit = "currency-MAD"
+    label = "Pension mensuelle du régime général du RCAR"
+    reference = RCAR
+
+    def formula(person, period, parameters):
+        parametres = parameters(period).prestations_sociales.retraites.rcar
+        samcr = person("salaire_annuel_moyen_carriere_rcar", period.start.year)
+        annees = person("annees_services_valables_rcar", period.start.year)
+        validation = person(
+            "annees_validation_services_anterieurs_rcar", period.start.year
+        )
+        age = person("age_liquidation_rcar", period.start.year)
+        type_liquidation = person("type_liquidation_rcar", period.start.year)
+
+        # 2 % per valid year, plus 1 % per validated prior year once the rate
+        # exceeds 60 % (RCAR régime général).
+        taux = parametres.taux_par_annee * annees
+        taux = taux + where(
+            taux > parametres.seuil_taux_validation,
+            parametres.taux_par_annee_validation * validation,
+            0.0,
+        )
+
+        annees_invalidite = annees + max_(parametres.age_legal - age, 0)
+        taux_invalidite = min_(
+            parametres.taux_par_annee * annees_invalidite,
+            parametres.taux_maximum_invalidite,
+        )
+
+        mois_anticipation = max_((parametres.age_legal - age) * 12, 0)
+        abattement_anticipation = min_(
+            mois_anticipation * parametres.reduction_anticipation_par_mois,
+            parametres.reduction_anticipation_maximum,
+        )
+
+        pension_normale = samcr * taux / 12
+        pension_proportionnelle = (
+            samcr * taux * (1 - parametres.abattement_proportionnelle) / 12
+        )
+        pension_anticipee = pension_normale * (1 - abattement_anticipation)
+        pension_invalidite = samcr * taux_invalidite / 12
+
+        pension = select(
+            [
+                type_liquidation == TypeLiquidationRcar.normale,
+                type_liquidation == TypeLiquidationRcar.proportionnelle,
+                type_liquidation == TypeLiquidationRcar.anticipee,
+                type_liquidation == TypeLiquidationRcar.invalidite,
+            ],
+            [
+                pension_normale,
+                pension_proportionnelle,
+                pension_anticipee,
+                pension_invalidite,
+            ],
+            default=0.0,
+        )
+        # Below three years of valid service the RCAR pays a pécule, not a
+        # pension; the pécule is not modelled (see docs/retraite.md).
+        return where(annees >= parametres.duree_minimum_annees, pension, 0.0)

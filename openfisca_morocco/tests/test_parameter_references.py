@@ -11,6 +11,7 @@ ALLOWED_PARAMETER_HOSTS = {
     "www.sgg.gov.ma",
     "www.anss.gov.ma",
     "www.cnss.ma",
+    "www.rcar.ma",
     "www.emploi.gov.ma",
 }
 # Variables may cite the competent public authority when no gazette URL is
