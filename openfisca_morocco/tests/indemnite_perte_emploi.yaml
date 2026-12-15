@@ -1,0 +1,229 @@
+# Indemnité pour perte d'emploi (IPE) - loi n° 03-14, articles 46 bis à 46
+# quinquies (BO n° 6292). 70 % du salaire moyen déclaré sur 36 mois, plafonné
+# au SMIG (3 422,72 DH par mois en 2026), pendant 6 mois sans dégressivité.
+
+- name: Éligible - 70 % de 4 000 DH, sous le plafond du SMIG
+  period: 2026-03
+  absolute_error_margin: 0.01
+  input:
+    persons:
+      Salarie:
+        salaire_moyen_ipe_36_mois: 4000
+        jours_assurance_ipe_36_mois: 780
+        jours_assurance_ipe_12_mois: 260
+        perte_emploi_involontaire: true
+        inscrit_anapec: true
+        date_perte_emploi: {ETERNITY: "2026-03-10"}
+  output:
+    eligible_ipe: true
+    salaire_reference_ipe: 2800
+    indemnite_perte_emploi_mensuelle: 2800
+    mois_restants_ipe: 6
+
+- name: Plafonné au SMIG - 70 % de 6 000 DH dépasserait le salaire minimum légal
+  period: 2026-03
+  absolute_error_margin: 0.01
+  input:
+    persons:
+      Salarie:
+        salaire_moyen_ipe_36_mois: 6000
+        jours_assurance_ipe_36_mois: 780
+        jours_assurance_ipe_12_mois: 260
+        perte_emploi_involontaire: true
+        inscrit_anapec: true
+        date_perte_emploi: {ETERNITY: "2026-03-10"}
+  output:
+    salaire_reference_ipe: 3422.72
+    indemnite_perte_emploi_mensuelle: 3422.72
+
+- name: Plafond atteint exactement - 70 % de 4 889,60 DH = SMIG
+  period: 2026-03
+  absolute_error_margin: 0.01
+  input:
+    persons:
+      Salarie:
+        salaire_moyen_ipe_36_mois: 4889.6
+        jours_assurance_ipe_36_mois: 780
+        jours_assurance_ipe_12_mois: 260
+        perte_emploi_involontaire: true
+        inscrit_anapec: true
+        date_perte_emploi: {ETERNITY: "2026-03-10"}
+  output:
+    salaire_reference_ipe: 3422.72
+
+- name: Inéligible - 779 jours d'assurance sur 36 mois
+  period: 2026-03
+  absolute_error_margin: 0.01
+  input:
+    persons:
+      Salarie:
+        salaire_moyen_ipe_36_mois: 4000
+        jours_assurance_ipe_36_mois: 779
+        jours_assurance_ipe_12_mois: 260
+        perte_emploi_involontaire: true
+        inscrit_anapec: true
+        date_perte_emploi: {ETERNITY: "2026-03-10"}
+  output:
+    eligible_ipe: false
+    indemnite_perte_emploi_mensuelle: 0
+
+- name: Inéligible - 259 jours d'assurance sur les 12 derniers mois
+  period: 2026-03
+  absolute_error_margin: 0.01
+  input:
+    persons:
+      Salarie:
+        salaire_moyen_ipe_36_mois: 4000
+        jours_assurance_ipe_36_mois: 780
+        jours_assurance_ipe_12_mois: 259
+        perte_emploi_involontaire: true
+        inscrit_anapec: true
+        date_perte_emploi: {ETERNITY: "2026-03-10"}
+  output:
+    eligible_ipe: false
+    indemnite_perte_emploi_mensuelle: 0
+
+- name: Inéligible - perte d'emploi volontaire
+  period: 2026-03
+  absolute_error_margin: 0.01
+  input:
+    persons:
+      Salarie:
+        salaire_moyen_ipe_36_mois: 4000
+        jours_assurance_ipe_36_mois: 780
+        jours_assurance_ipe_12_mois: 260
+        perte_emploi_involontaire: false
+        inscrit_anapec: true
+        date_perte_emploi: {ETERNITY: "2026-03-10"}
+  output:
+    eligible_ipe: false
+    indemnite_perte_emploi_mensuelle: 0
+
+- name: Inéligible - non inscrit à l'ANAPEC
+  period: 2026-03
+  absolute_error_margin: 0.01
+  input:
+    persons:
+      Salarie:
+        salaire_moyen_ipe_36_mois: 4000
+        jours_assurance_ipe_36_mois: 780
+        jours_assurance_ipe_12_mois: 260
+        perte_emploi_involontaire: true
+        inscrit_anapec: false
+        date_perte_emploi: {ETERNITY: "2026-03-10"}
+  output:
+    eligible_ipe: false
+    indemnite_perte_emploi_mensuelle: 0
+
+- name: Inéligible - inapte au travail
+  period: 2026-03
+  absolute_error_margin: 0.01
+  input:
+    persons:
+      Salarie:
+        salaire_moyen_ipe_36_mois: 4000
+        jours_assurance_ipe_36_mois: 780
+        jours_assurance_ipe_12_mois: 260
+        perte_emploi_involontaire: true
+        inscrit_anapec: true
+        apte_au_travail: false
+        date_perte_emploi: {ETERNITY: "2026-03-10"}
+  output:
+    eligible_ipe: false
+    indemnite_perte_emploi_mensuelle: 0
+
+- name: Inéligible - titulaire d'une pension d'invalidité ou de vieillesse
+  period: 2026-03
+  absolute_error_margin: 0.01
+  input:
+    persons:
+      Salarie:
+        salaire_moyen_ipe_36_mois: 4000
+        jours_assurance_ipe_36_mois: 780
+        jours_assurance_ipe_12_mois: 260
+        perte_emploi_involontaire: true
+        inscrit_anapec: true
+        titulaire_pension_invalidite_vieillesse: true
+        date_perte_emploi: {ETERNITY: "2026-03-10"}
+  output:
+    eligible_ipe: false
+    indemnite_perte_emploi_mensuelle: 0
+
+- name: Fin du droit - six mois complets après la perte d'emploi
+  period: 2026-03
+  absolute_error_margin: 0.01
+  input:
+    persons:
+      Salarie:
+        salaire_moyen_ipe_36_mois: 4000
+        jours_assurance_ipe_36_mois: 780
+        jours_assurance_ipe_12_mois: 260
+        perte_emploi_involontaire: true
+        inscrit_anapec: true
+        date_perte_emploi: {ETERNITY: "2025-09-10"}
+  output:
+    eligible_ipe: false
+    indemnite_perte_emploi_mensuelle: 0
+    mois_restants_ipe: 0
+
+- name: Dernière mensualité - cinquième mois après la perte d'emploi
+  period: 2026-03
+  absolute_error_margin: 0.01
+  input:
+    persons:
+      Salarie:
+        salaire_moyen_ipe_36_mois: 4000
+        jours_assurance_ipe_36_mois: 780
+        jours_assurance_ipe_12_mois: 260
+        perte_emploi_involontaire: true
+        inscrit_anapec: true
+        date_perte_emploi: {ETERNITY: "2025-10-10"}
+  output:
+    eligible_ipe: true
+    indemnite_perte_emploi_mensuelle: 2800
+    mois_restants_ipe: 1
+
+- name: Reprise d'emploi - le droit s'éteint
+  period: 2026-03
+  absolute_error_margin: 0.01
+  input:
+    persons:
+      Salarie:
+        salaire_moyen_ipe_36_mois: 4000
+        jours_assurance_ipe_36_mois: 780
+        jours_assurance_ipe_12_mois: 260
+        perte_emploi_involontaire: true
+        inscrit_anapec: true
+        reprise_emploi: true
+        date_perte_emploi: {ETERNITY: "2026-03-10"}
+  output:
+    eligible_ipe: false
+    indemnite_perte_emploi_mensuelle: 0
+
+- name: Avant la perte d'emploi - aucune indemnité
+  period: 2026-03
+  absolute_error_margin: 0.01
+  input:
+    persons:
+      Salarie:
+        salaire_moyen_ipe_36_mois: 4000
+        jours_assurance_ipe_36_mois: 780
+        jours_assurance_ipe_12_mois: 260
+        perte_emploi_involontaire: true
+        inscrit_anapec: true
+        date_perte_emploi: {ETERNITY: "2026-04-10"}
+  output:
+    eligible_ipe: false
+    indemnite_perte_emploi_mensuelle: 0
+
+- name: Aucune entrée IPE - zéro
+  period: 2026-03
+  absolute_error_margin: 0.01
+  input:
+    persons:
+      Salarie: {}
+  output:
+    eligible_ipe: false
+    salaire_reference_ipe: 0
+    indemnite_perte_emploi_mensuelle: 0
+    mois_restants_ipe: 0

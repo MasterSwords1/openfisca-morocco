@@ -51,7 +51,7 @@ Statuses:
 | CNSS and AMO contributions, employer charges, TFP | `modeled` | `cotisation_cnss_*`, `cotisation_amo_*`, `cotisations_sociales_*` | Dahir 1-72-184, Loi 65-00, Décret 2-02-175 | — |
 | Family allowances (CNSS) | `modeled` | `allocations_familiales` | Dahir 1-72-184 arts. 38–41 | 2019-07+ |
 | Direct social assistance (ASD) and school allowance | `modeled` | `aide_sociale_directe`, `aide_rentree_scolaire`, `prime_exceptionnelle_asd` | Loi 58-23, Décrets 2-23-1067/1068 | 2023-12+ |
-| Unemployment benefit (IPE) | `planned` | The contribution is modeled; the benefit is not | Loi 03-14 arts. 46 bis–sexies, Décret 2-14-540 | #66 |
+| Unemployment benefit (IPE) | `modeled` | `eligible_ipe`, `salaire_reference_ipe`, `indemnite_perte_emploi_mensuelle`, `mois_restants_ipe` | Loi 03-14 arts. 46 bis–sexies, Décret 2-14-540 | #66 |
 | Self-employed social contributions (AMO/CNSS, Loi 98-15) | `planned` | — | Loi 98-15 | #91 |
 | CNSS short-term benefits (sickness, maternity, death grant) | `undecided` | The contributions are modeled; the benefits are not | Dahir 1-72-184 | Candidate in ROADMAP.md |
 
