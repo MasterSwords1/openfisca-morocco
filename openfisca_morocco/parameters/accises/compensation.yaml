@@ -1,0 +1,229 @@
+# Compensation des prix (butane, sucre, farine).
+#
+# La Caisse de compensation verse aux distributeurs et aux producteurs la
+# différence entre le coût réel et le prix de vente administré. Le site de la
+# Caisse n'est pas joignable depuis cet environnement ; les valeurs ci-dessous
+# sont lues dans le rapport thématique de la Cour des comptes « Le système de
+# compensation au Maroc » (2014), qui cite lui-même la Caisse de compensation.
+# Chaque valeur datée reste en vigueur jusqu'à la suivante : une subvention
+# remplacée garde sa dernière valeur pour les périodes passées.
+
+description: Compensation des prix du butane, du sucre et de la farine
+documentation: |-
+  Subventions à la consommation lues dans le rapport thématique de la Cour des
+  comptes « Le système de compensation au Maroc » (2014). Les montants sont
+  exprimés en dirhams (unit: currency-MAD) et le dénominateur (kg, tonne ou
+  quintal) est indiqué dans chaque description. Les séries annuelles sont
+  datées au 1er janvier de l'année qu'elles couvrent. Aucune de ces trois
+  subventions n'a pris fin à la date du rapport ; une valeur remplacée reste
+  déclarée pour les périodes antérieures au lieu d'être supprimée.
+
+butane:
+  taux_subvention_prix_vente:
+    description: >-
+      Subvention moyenne du gaz butane rapportée au prix de vente public
+      (part du prix de vente couverte par la compensation), en proportion
+    unit: /1
+    metadata:
+      reference:
+        - title: >-
+            Cour des comptes, Rapport thématique « Le système de compensation
+            au Maroc », 2014, tableau 3 p. 14 et figure 6 p. 39
+          href: >-
+            https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+    values:
+      2008-01-01:
+        value: 1.57
+      2009-01-01:
+        value: 0.91
+      2010-01-01:
+        value: 1.61
+      2011-01-01:
+        value: 2.1
+      2012-01-01:
+        value: 2.24
+      2013-01-01:
+        value: 2.01
+  charge_annuelle:
+    description: >-
+      Charge de compensation du gaz butane, en dirhams par an
+    unit: currency-MAD
+    metadata:
+      reference:
+        - title: >-
+            Cour des comptes, Rapport thématique « Le système de compensation
+            au Maroc », 2014, tableau 21 p. 38
+          href: >-
+            https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+    values:
+      2008-01-01:
+        value: 9360000000
+      2009-01-01:
+        value: 5497000000
+      2010-01-01:
+        value: 9978000000
+      2011-01-01:
+        value: 13155000000
+      2012-01-01:
+        value: 15795000000
+      2013-01-01:
+        value: 15200000000
+
+sucre:
+  subvention_unitaire:
+    description: >-
+      Subvention unitaire moyenne du sucre, en dirhams par kg
+    unit: currency-MAD
+    metadata:
+      reference:
+        - title: >-
+            Cour des comptes, Rapport thématique « Le système de compensation
+            au Maroc », 2014, tableau 53 p. 72
+          href: >-
+            https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+    values:
+      2000-01-01:
+        value: 2
+      2006-01-01:
+        value: 2.3
+      2008-01-01:
+        value: 2.1
+      2009-01-01:
+        value: 2.3
+      2010-01-01:
+        value: 2.8
+      2011-01-01:
+        value: 4.1
+      2012-01-01:
+        value: 4.1
+      2013-01-01:
+        value: 2.9
+  charge_annuelle:
+    description: >-
+      Charge de compensation du sucre, en dirhams par an
+    unit: currency-MAD
+    metadata:
+      reference:
+        - title: >-
+            Cour des comptes, Rapport thématique « Le système de compensation
+            au Maroc », 2014, tableau 53 p. 72
+          href: >-
+            https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+    values:
+      2000-01-01:
+        value: 1902000000
+      2006-01-01:
+        value: 2550000000
+      2008-01-01:
+        value: 2445000000
+      2009-01-01:
+        value: 2649000000
+      2010-01-01:
+        value: 3263000000
+      2011-01-01:
+        value: 4998000000
+      2012-01-01:
+        value: 5027000000
+      2013-01-01:
+        value: 3590000000
+  subvention_forfaitaire:
+    description: >-
+      Subvention forfaitaire du sucre, en dirhams par tonne, aux dates des
+      décisions qui l'ont fixée
+    unit: currency-MAD
+    metadata:
+      reference:
+        - title: >-
+            Cour des comptes, Rapport thématique « Le système de compensation
+            au Maroc », 2014, tableau 56 p. 75
+          href: >-
+            https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+    values:
+      1996-08-30:
+        value: 2000
+      2011-10-27:
+        value: 2140
+      2011-11-27:
+        value: 2366
+      2012-12-31:
+        value: 2661
+
+farine:
+  subvention_unitaire_fnbt:
+    description: >-
+      Subvention unitaire de la farine nationale de blé tendre (FNBT) hors
+      provinces du Sud, en dirhams par quintal ; valeur constatée dans le
+      rapport publié en 2014, datée à sa publication faute de date d'effet
+    unit: currency-MAD
+    metadata:
+      reference:
+        - title: >-
+            Cour des comptes, Rapport thématique « Le système de compensation
+            au Maroc », 2014, p. 93
+          href: >-
+            https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+    values:
+      2014-01-01:
+        value: 143.375
+  subvention_unitaire_fnbt_provinces_sud:
+    description: >-
+      Subvention unitaire de la FNBT destinée aux provinces du Sud, en
+      dirhams par quintal ; valeur constatée dans le rapport publié en 2014
+    unit: currency-MAD
+    metadata:
+      reference:
+        - title: >-
+            Cour des comptes, Rapport thématique « Le système de compensation
+            au Maroc », 2014, p. 93
+          href: >-
+            https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+    values:
+      2014-01-01:
+        value: 238.375
+  subvention_unitaire_fsbt_provinces_sud:
+    description: >-
+      Subvention unitaire de la farine spéciale de blé tendre (FSBT)
+      destinée aux provinces du Sud, en dirhams par quintal ; valeur
+      constatée dans le rapport publié en 2014
+    unit: currency-MAD
+    metadata:
+      reference:
+        - title: >-
+            Cour des comptes, Rapport thématique « Le système de compensation
+            au Maroc », 2014, p. 93
+          href: >-
+            https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+    values:
+      2014-01-01:
+        value: 255.432
+  charge_annuelle_fnbt:
+    description: >-
+      Charge de compensation de la FNBT et des farines spéciales, en
+      dirhams par an
+    unit: currency-MAD
+    metadata:
+      reference:
+        - title: >-
+            Cour des comptes, Rapport thématique « Le système de compensation
+            au Maroc », 2014, tableau 67 p. 87
+          href: >-
+            https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+    values:
+      2001-01-01:
+        value: 1519000000
+      2004-01-01:
+        value: 1522000000
+      2006-01-01:
+        value: 1519000000
+      2007-01-01:
+        value: 1529000000
+      2008-01-01:
+        value: 1445000000
+      2009-01-01:
+        value: 1370000000
+      2010-01-01:
+        value: 1338000000
+      2011-01-01:
+        value: 1351000000
+      2012-01-01:
+        value: 1377000000

@@ -951,7 +951,7 @@ web-api = [
 
 [[package]]
 name = "openfisca-morocco"
-version = "0.18.35"
+version = "0.18.36"
 source = { editable = "." }
 dependencies = [
     { name = "openfisca-core", extra = ["web-api"] },

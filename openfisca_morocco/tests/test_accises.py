@@ -1,0 +1,104 @@
+"""Quotités de la TIC et gating temporel."""
+
+import pytest
+from openfisca_core.errors import ParameterNotFoundError
+
+from openfisca_morocco import CountryTaxBenefitSystem
+
+SYSTEM = CountryTaxBenefitSystem()
+
+
+def _tic(period):
+    return SYSTEM.parameters(period).accises.tic
+
+
+def _compensation(period):
+    return SYSTEM.parameters(period).accises.compensation
+
+
+def test_cigarette_schedule_is_dated():
+    cigarettes = _tic("2022-01-01").tabacs.cigarettes
+    assert cigarettes.specifique == 100
+    assert cigarettes.ad_valorem == pytest.approx(0.67)
+    assert cigarettes.minimum_perception == pytest.approx(710.2)
+
+    cigarettes = _tic("2026-01-01").tabacs.cigarettes
+    assert cigarettes.specifique == 550
+    assert cigarettes.ad_valorem == pytest.approx(0.565)
+    assert cigarettes.minimum_perception == pytest.approx(953)
+
+
+def test_cigarette_schedule_changes_on_january_first():
+    before = _tic("2025-12-31").tabacs.cigarettes
+    after = _tic("2026-01-01").tabacs.cigarettes
+    assert before.specifique == 400
+    assert before.ad_valorem == pytest.approx(0.61)
+    assert before.minimum_perception == pytest.approx(900.9)
+    assert after.specifique == 550
+    assert after.ad_valorem == pytest.approx(0.565)
+    assert after.minimum_perception == pytest.approx(953)
+
+
+def test_drinks_rates_from_2024():
+    drinks = _tic("2024-01-01").boissons_alcools
+    assert drinks.biere == 1550
+    assert drinks.vin == 1150
+    assert drinks.alcool_ethylique_spiritueux == 25500
+    assert drinks.eaux_et_limonades.sucre_5g_ou_moins_100ml == 30
+    assert drinks.eaux_et_limonades.sucre_plus_de_5g_moins_de_10g_100ml == 40
+    assert drinks.eaux_et_limonades.sucre_10g_ou_plus_100ml == 45
+    assert drinks.eaux_et_limonades.autres == 20
+
+
+def test_energy_rates_from_2025():
+    energy = _tic("2025-01-01").produits_energetiques
+    assert energy.fuel_oil_lourd == pytest.approx(24.24)
+    assert energy.fuel_oil_recycle == pytest.approx(24.24)
+    assert energy.houille == pytest.approx(12.48)
+    assert energy.bitume == 51
+    assert energy.huiles_lubrifiantes == 234
+
+
+def test_butane_compensation_keeps_dated_history():
+    butane = _compensation("2013-01-01").butane
+    assert butane.taux_subvention_prix_vente == pytest.approx(2.01)
+    assert butane.charge_annuelle == 15200000000
+    assert _compensation(
+        "2008-01-01"
+    ).butane.taux_subvention_prix_vente == pytest.approx(1.57)
+    assert _compensation(
+        "2012-01-01"
+    ).butane.taux_subvention_prix_vente == pytest.approx(2.24)
+
+
+def test_sugar_compensation_series_and_forfait_history():
+    assert _compensation("2000-01-01").sucre.subvention_unitaire == pytest.approx(2.0)
+    assert _compensation("2011-01-01").sucre.subvention_unitaire == pytest.approx(4.1)
+    assert _compensation("2013-01-01").sucre.subvention_unitaire == pytest.approx(2.9)
+    assert _compensation("2013-01-01").sucre.charge_annuelle == 3590000000
+
+    # La décision du 27 novembre 2011 reste la valeur applicable jusqu'à celle
+    # du 31 décembre 2012 : elle n'est pas supprimée quand elle est remplacée.
+    assert _compensation("2012-12-30").sucre.subvention_forfaitaire == 2366
+    assert _compensation("2012-12-31").sucre.subvention_forfaitaire == 2661
+
+
+def test_flour_compensation_values():
+    farine = _compensation("2014-01-01").farine
+    assert farine.subvention_unitaire_fnbt == pytest.approx(143.375)
+    assert farine.subvention_unitaire_fnbt_provinces_sud == pytest.approx(238.375)
+    assert farine.subvention_unitaire_fsbt_provinces_sud == pytest.approx(255.432)
+    assert _compensation("2012-01-01").farine.charge_annuelle_fnbt == 1377000000
+
+
+def test_unverified_period_raises_instead_of_guessing():
+    with pytest.raises(ParameterNotFoundError):
+        _ = _tic("2023-12-31").boissons_alcools.biere
+    with pytest.raises(ParameterNotFoundError):
+        _ = _tic("2024-12-31").produits_energetiques.bitume
+    with pytest.raises(ParameterNotFoundError):
+        _ = _tic("2021-12-31").tabacs.cigarettes.specifique
+    with pytest.raises(ParameterNotFoundError):
+        _ = _compensation("1999-12-31").sucre.subvention_unitaire
+    with pytest.raises(ParameterNotFoundError):
+        _ = _compensation("2007-12-31").butane.taux_subvention_prix_vente
