@@ -19,7 +19,7 @@ Statuses:
 
 | Instrument | Status | Modeled as | Source | Issue |
 |---|---|---|---|---|
-| Salaries and assimilated income, progressive scale, family deduction | `partial` | `salaire_brut_imposable` → `impot_sur_le_revenu` (2010+) | CGI arts. 56–74 | #90 for overtime, allowances, benefits in kind |
+| Salaries and assimilated income, progressive scale, family deduction | `partial` | `salaire_brut_imposable` → `impot_sur_le_revenu` (2010+), including overtime, allowances and benefits in kind | CGI arts. 56–74 | Art. 59 B/C forfait categories not modelled |
 | Monthly payroll withholding | `modeled` | `ir_prelevement_source_mensuel` (2016+) | CGI arts. 73-I, 74 | — |
 | Professional expenses (forfait) | `modeled` | `frais_professionnels`, `frais_professionnels_mensuel` | CGI art. 59 | — |
 | Rental income and withholding | `modeled` | `revenus_fonciers_bruts`, `retenue_fonciere` | CGI arts. 64-II, 160 bis | — |
@@ -60,7 +60,7 @@ Statuses:
 | Instrument | Status | Modeled as | Source | Issue |
 |---|---|---|---|---|
 | SMIG floor, seniority bonus, legal severance | `modeled` | `salaire_conforme_smig`, `prime_anciennete_legale`, `indemnite_licenciement_legale` (2004-07+) | Code du travail arts. 350, 353, 356, 52–53 | — |
-| Overtime, allowances, benefits in kind, paid leave | `planned` | The seniority-bonus base notes overtime but does not compute it | Code du travail | #90 |
+| Overtime, allowances, benefits in kind, paid leave | `modeled` | `remuneration_heures_supplementaires`, `heures_supplementaires_conformes`, `conges_jours_acquis`; benefits and allowances enter `salaire_brut_global` (2004-07+) | Code du travail arts. 196–202, 231–232, 238; Décret 2-04-570 | — |
 
 ## Registration duties
 

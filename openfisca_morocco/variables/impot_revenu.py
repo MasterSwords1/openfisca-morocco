@@ -2,8 +2,12 @@
 
 Pipeline encoded from the Code Général des Impôts (Loi n° 43-06):
 
-- article 56: salarial income subject to the IR
-- article 59: forfaitary professional-expense deduction on gross taxable pay
+- article 56: salarial income subject to the IR (salary, allowances, benefits in
+  cash or in kind)
+- article 57-1°: justified professional-expense allowances are exempt
+- article 58: benefits in kind are assessed at their real value
+- article 59: forfaitary professional-expense deduction on gross taxable pay,
+  the base excluding benefits in cash or in kind
   (20 % capped at 30 000 DH from 2010 to 2022; 35 % up to 78 000 DH of gross
   annual pay, 25 % above, both capped at 35 000 DH from 2023); social
   contributions are deducted separately, not from the forfait base
@@ -45,10 +49,52 @@ class salaire_brut_global(Variable):
     def formula(person, period, parameters):
         # La prime d'ancienneté légale est un élément du salaire brut. Si
         # l'appelant fournit directement `salaire_brut_global`, son entrée
-        # remplace cette formule : il doit alors y inclure la prime.
-        return person("salaire_de_base", period) + person(
-            "prime_anciennete_legale", period
+        # remplace cette formule : il doit alors y inclure la prime, les
+        # heures supplémentaires, les avantages en nature et l'indemnité de
+        # frais professionnels.
+        return (
+            person("salaire_de_base", period)
+            + person("prime_anciennete_legale", period)
+            + person("remuneration_heures_supplementaires", period)
+            + person("avantages_en_nature", period)
+            + person("indemnite_frais_professionnels", period)
         )
+
+
+class avantages_en_nature(Variable):
+    value_type = float
+    entity = Person
+    definition_period = MONTH
+    set_input = set_input_divide_by_period
+    unit = "currency-MAD"
+    label = (
+        "Avantages en nature mensuels (logement, véhicule, nourriture...), "
+        "évalués à leur valeur réelle"
+    )
+    reference = "https://www.tax.gov.ma"  # CGI, articles 56 et 58
+
+    # Entrée : la valeur réelle est déclarée par l'employeur (art. 58-I) ; la
+    # retenue éventuelle opérée sur le salaire s'en déduit. L'avantage entre
+    # dans le revenu brut imposable mais pas dans l'assiette du forfait de
+    # l'article 59.
+
+
+class indemnite_frais_professionnels(Variable):
+    value_type = float
+    entity = Person
+    definition_period = MONTH
+    set_input = set_input_divide_by_period
+    unit = "currency-MAD"
+    label = (
+        "Indemnité mensuelle destinée à couvrir des frais professionnels "
+        "justifiés, exonérée de l'IR"
+    )
+    reference = "https://www.tax.gov.ma"  # CGI, article 57-1°
+
+    # Entrée : seule la fraction justifiée est exonérée. L'exception des
+    # titulaires du forfait de l'article 59-I-B/C ne s'applique pas ici, ces
+    # catégories professionnelles n'étant pas modélisées. L'indemnité fait
+    # partie du brut : ne pas la compter aussi dans `elements_exoneres`.
 
 
 class elements_exoneres(Variable):
@@ -59,6 +105,9 @@ class elements_exoneres(Variable):
     unit = "currency-MAD"
     label = "Éléments mensuels de rémunération exonérés de l'IR"
     reference = "https://www.tax.gov.ma"  # CGI, article 57
+
+    # Entrée : autres éléments exonérés que l'indemnité de frais
+    # professionnels, qui a sa propre variable.
 
 
 class cotisations_sociales_obligatoires(Variable):
@@ -95,14 +144,22 @@ class salaire_brut_imposable(Variable):
         months = period.get_subperiods(MONTH)
         # Annual totals split into float32 months can accumulate rounding error.
         # Sum in float64 before OpenFisca casts the annual result to float32.
-        return sum_(
-            [person("salaire_brut_global", month) for month in months],
-            axis=0,
-            dtype=float64,
-        ) - sum_(
-            [person("elements_exoneres", month) for month in months],
-            axis=0,
-            dtype=float64,
+        return (
+            sum_(
+                [person("salaire_brut_global", month) for month in months],
+                axis=0,
+                dtype=float64,
+            )
+            - sum_(
+                [person("elements_exoneres", month) for month in months],
+                axis=0,
+                dtype=float64,
+            )
+            - sum_(
+                [person("indemnite_frais_professionnels", month) for month in months],
+                axis=0,
+                dtype=float64,
+            )
         )
 
 
@@ -119,9 +176,16 @@ class frais_professionnels(Variable):
             raise ValueError("The IR pipeline is only modelled from 2010.")
         params = parameters(period).impot_revenu.frais_professionnels
         # Art. 59-I: the forfait applies to the gross art. 56 income less the
-        # art. 57 exempt elements. Social contributions are deducted separately
-        # (art. 59-II), not from the forfait base.
-        base = person("salaire_brut_imposable", period)
+        # art. 57 exempt elements, excluding benefits in cash or in kind.
+        # Social contributions are deducted separately (art. 59-II), not from
+        # the forfait base.
+        mois = period.get_subperiods(MONTH)
+        avantages = sum_(
+            [person("avantages_en_nature", month) for month in mois],
+            axis=0,
+            dtype=float64,
+        )
+        base = person("salaire_brut_imposable", period) - avantages
         if period.start.year < 2023:
             taux = params.taux_2010_2022
         else:
@@ -460,8 +524,10 @@ class salaire_brut_imposable_mensuel(Variable):
     reference = "https://www.tax.gov.ma"  # CGI, articles 56 à 58
 
     def formula(person, period, parameters):
-        return person("salaire_brut_global", period) - person(
-            "elements_exoneres", period
+        return (
+            person("salaire_brut_global", period)
+            - person("elements_exoneres", period)
+            - person("indemnite_frais_professionnels", period)
         )
 
 
@@ -477,7 +543,10 @@ class frais_professionnels_mensuel(Variable):
         if period.start.year < 2010:
             raise ValueError("The IR pipeline is only modelled from 2010.")
         params = parameters(period).impot_revenu.frais_professionnels
-        base = person("salaire_brut_imposable_mensuel", period)
+        # Art. 59-I: benefits in cash or in kind are outside the forfait base.
+        base = person("salaire_brut_imposable_mensuel", period) - person(
+            "avantages_en_nature", period
+        )
         if period.start.year < 2023:
             taux = params.taux_2010_2022
         else:

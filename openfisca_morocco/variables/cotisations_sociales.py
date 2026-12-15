@@ -30,8 +30,17 @@ class salaire_brut(Variable):
     definition_period = MONTH
     set_input = set_input_divide_by_period
     unit = "currency-MAD"
-    label = "Rémunération brute mensuelle soumise à cotisations sociales"
+    label = (
+        "Rémunération brute mensuelle soumise à cotisations sociales, y compris "
+        "indemnités, primes et avantages en argent ou en nature"
+    )
     reference = "https://www.cnss.ma/"  # Dahir 1-72-184, art. 19
+
+    # Entrée : l'article 19 assied les cotisations sur l'ensemble des
+    # rémunérations, y compris les indemnités, primes, gratifications et tous
+    # autres avantages en argent ou en nature. Contrairement à l'IR, aucune
+    # indemnité de frais n'est écartée de cette assiette ; l'appelant y agrège
+    # donc le brut complet, plafond appliqué ensuite par les formules.
 
 
 class cotisation_cnss_salarie(Variable):
