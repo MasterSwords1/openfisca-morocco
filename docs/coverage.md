@@ -642,5 +642,7 @@ Stated plainly, because they determine what you may conclude from a simulation:
   survey or administrative dataset. The survey data available for a future
   incidence layer are assessed in
   [microsimulation-assessment.md](microsimulation-assessment.md).
-- **Not published on PyPI yet.** Install from source (see [development](development.md)) until issue
-  [#12](https://github.com/MasterSwords1/openfisca-morocco/issues/12) is closed.
+- **Pre-1.0 API.** The package is published on PyPI as `openfisca-morocco`; the
+  API may still change until 1.0
+  ([#12](https://github.com/MasterSwords1/openfisca-morocco/issues/12)). See
+  [development](development.md) for installation.
