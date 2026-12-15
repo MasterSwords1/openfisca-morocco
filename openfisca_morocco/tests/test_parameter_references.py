@@ -9,6 +9,7 @@ from openfisca_morocco import CountryTaxBenefitSystem
 PARAMETERS = Path(__file__).parents[1] / "parameters"
 ALLOWED_PARAMETER_HOSTS = {
     "www.sgg.gov.ma",
+    "www.courdescomptes.ma",
     "www.anss.gov.ma",
     "www.cnss.ma",
     "www.rcar.ma",

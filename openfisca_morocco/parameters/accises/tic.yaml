@@ -83,6 +83,63 @@ tabacs:
           value: 953
 
 boissons_alcools:
+  eaux_et_limonades:
+    sucre_5g_ou_moins_100ml:
+      description: >-
+        Eaux gazéifiées ou non, eaux minérales et de table, limonades
+        préparées avec du jus de citron (tableau A-I-a) - dirhams par
+        hectolitre, contenant 5 g/100 ml de sucre ou moins
+      unit: currency-MAD
+      metadata:
+        reference:
+          - title: >-
+              Loi de finances n° 55-23 pour 2024, BO n° 7259 bis, article 5,
+              tableau A-I-a, p. 2926
+            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
+      values:
+        2024-01-01:
+          value: 30
+    sucre_plus_de_5g_moins_de_10g_100ml:
+      description: >-
+        Mêmes produits (tableau A-I-a) - dirhams par hectolitre, contenant
+        plus de 5 g/100 ml et moins de 10 g/100 ml de sucre
+      unit: currency-MAD
+      metadata:
+        reference:
+          - title: >-
+              Loi de finances n° 55-23 pour 2024, BO n° 7259 bis, article 5,
+              tableau A-I-a, p. 2926
+            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
+      values:
+        2024-01-01:
+          value: 40
+    sucre_10g_ou_plus_100ml:
+      description: >-
+        Mêmes produits (tableau A-I-a) - dirhams par hectolitre, contenant
+        10 g/100 ml de sucre ou plus
+      unit: currency-MAD
+      metadata:
+        reference:
+          - title: >-
+              Loi de finances n° 55-23 pour 2024, BO n° 7259 bis, article 5,
+              tableau A-I-a, p. 2926
+            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
+      values:
+        2024-01-01:
+          value: 45
+    autres:
+      description: >-
+        Autres eaux et limonades du tableau A-I - dirhams par hectolitre
+      unit: currency-MAD
+      metadata:
+        reference:
+          - title: >-
+              Loi de finances n° 55-23 pour 2024, BO n° 7259 bis, article 5,
+              tableau A-I, p. 2926
+            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
+      values:
+        2024-01-01:
+          value: 20
   biere:
     description: >-
       Bières (tableau A-II) - dirhams par hectolitre
@@ -129,6 +186,19 @@ produits_energetiques:
     description: >-
       Fuel oils lourds (FO n° 2) et fuel oils récupérés (tableau C) - dirhams
       par 100 kg
+    unit: currency-MAD
+    metadata:
+      reference:
+        - title: >-
+            Loi de finances n° 60-24 pour 2025, BO n° 7362, article 5,
+            tableau C, p. 2976
+          href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7362_fr.pdf
+    values:
+      2025-01-01:
+        value: 24.24
+  fuel_oil_recycle:
+    description: >-
+      Fuel oils récupérés (tableau C) - dirhams par 100 kg
     unit: currency-MAD
     metadata:
       reference:

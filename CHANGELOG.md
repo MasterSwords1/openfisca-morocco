@@ -1,3 +1,16 @@
+## 0.18.36 - [#74](https://github.com/MasterSwords1/openfisca-morocco/issues/74)
+
+* Minor change.
+* Details:
+  - Encodes more TIC lines read in the finance laws: sweetened waters and
+    lemonades (tableau A-I, BO n° 7259 bis) and recovered fuel oils
+    (tableau C, BO n° 7362).
+  - Adds `accises/compensation.yaml` with the dated butane, sugar and flour
+    compensation values published by the Cour des comptes in its 2014 report,
+    so a replaced subsidy keeps its value for past periods.
+  - Extends `docs/accises.md` with the compensation perimeter, the remaining
+    gaps and why household incidence needs consumption data.
+
 ## 0.18.35 - [#131](https://github.com/MasterSwords1/openfisca-morocco/issues/131)
 
 * Minor change.
