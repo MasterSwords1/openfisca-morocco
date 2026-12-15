@@ -13,11 +13,16 @@ documentation: |-
   (décret 2.25.983). Le SMIG agricole et les secteurs à régime particulier ne
   sont pas modélisés.
 heures_mensuelles:
-  description: Heures mensuelles de référence pour le SMIG
+  description: >-
+    Heures mensuelles de référence pour le SMIG : 191, arrondi de
+    2 288 / 12 = 190,67 heures
   unit: hour
   metadata:
     reference:
-      - title: Code du travail, article 356 (Loi n° 65-99) et passage aux 44 heures hebdomadaires, p. 4071
+      - title: >-
+          Code du travail (Loi n° 65-99), article 356 pour le SMIG, p. 4071, et
+          article 184 pour la durée du travail (2 288 heures par an, 44 heures par
+          semaine), p. 4027
         href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
   values:
     2004-07-01:

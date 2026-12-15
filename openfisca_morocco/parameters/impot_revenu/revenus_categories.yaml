@@ -76,8 +76,8 @@ revenus_fonciers:
     unit: currency-MAD
     metadata:
       reference:
-        - title: Code Général des Impôts, article 160 bis, sans folio — l'article 160 bis ne figure pas dans le BO n° 5487 bis
-          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+        - title: Code Général des Impôts, article 160 bis, tel que modifié par la Loi de finances n° 60-24 pour 2025 (seuil de 40 000 DH), BO n° 7362 du 19 décembre 2024
+          href: https://www.sgg.gov.ma/BO/AR/3111/2024/BO_7362_Ar.pdf
     values:
       2026-01-01:
         value: 40000.0
@@ -94,10 +94,13 @@ capitaux_mobiliers:
       reference:
         - title: >-
             Code Général des Impôts, article 73-II-B-7° et article 247-XXXVII-C
-            — 11,25 % pour les montants distribués à compter du 1er janvier 2026,
-            10 % à compter du 1er janvier 2027, sans folio — le BO n° 7253 lié n'imprime pas la disposition citée
-          href: https://www.sgg.gov.ma/BO/AR/3111/2023/BO_7253_Ar.pdf
+            (Loi de finances n° 60-24 pour 2025) — 12,5 % pour les montants
+            distribués à compter du 1er janvier 2025, puis barème dégressif de
+            11,25 % en 2026 et 10 % en 2027, BO n° 7362 du 19 décembre 2024
+          href: https://www.sgg.gov.ma/BO/AR/3111/2024/BO_7362_Ar.pdf
     values:
+      2025-01-01:
+        value: 0.125
       2026-01-01:
         value: 0.1125
       2027-01-01:

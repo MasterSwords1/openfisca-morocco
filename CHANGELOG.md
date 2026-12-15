@@ -1,3 +1,15 @@
+## 0.18.33 - [#131](https://github.com/MasterSwords1/openfisca-morocco/issues/131)
+
+* Minor change.
+* Details:
+  - Point the VAT and dividend references at the Finance Act issues that
+    print them (BO n° 7259 for loi 55-23, BO n° 7362 for loi 60-24) instead of
+    BO n° 7253, and add the 12.5 % dividend rate that applies from 2025.
+  - Correct the 7 % VAT folio (BO n° 5278 bis, p. 2127) and cite BO n° 7362
+    for the 40 000 DH article 160 bis withholding threshold.
+  - Reference article 184 of the Labour Code for the working time behind
+    `heures_mensuelles` and document 191 as the rounding of 2 288 / 12.
+
 ## 0.18.32 - [#131](https://github.com/MasterSwords1/openfisca-morocco/issues/131)
 
 * Minor change.
