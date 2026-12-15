@@ -79,7 +79,9 @@ def test_minimum_pension_floors_a_low_pension():
         duree_assurance_retraite=("year", 3240),
         salaire_moyen_reference_retraite=("month", 100),
     )
-    minimum = SYSTEM.parameters(PERIOD).prestations_sociales.retraites.cnss.minimum_mensuel
+    minimum = SYSTEM.parameters(
+        PERIOD
+    ).prestations_sociales.retraites.cnss.minimum_mensuel
     assert _value(simulation, "pension_vieillesse_cnss") == pytest.approx(minimum)
 
 
@@ -218,6 +220,6 @@ def test_revalorisation_parameters_are_dated():
 
 def test_a_period_before_the_dahir_raises_instead_of_guessing():
     with pytest.raises(ParameterNotFoundError):
-        SYSTEM.parameters(
+        _ = SYSTEM.parameters(
             "1970-01-01"
         ).prestations_sociales.retraites.cnss.vieillesse.taux_base

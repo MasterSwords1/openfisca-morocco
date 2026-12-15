@@ -158,9 +158,7 @@ class pension_vieillesse_cnss(Variable):
         age = person("age", period)
         jours = person("duree_assurance_retraite", period.start.year)
         salaire = person("salaire_moyen_reference_retraite", period)
-        minimum = parameters(
-            period
-        ).prestations_sociales.retraites.cnss.minimum_mensuel
+        minimum = parameters(period).prestations_sociales.retraites.cnss.minimum_mensuel
         eligible = (age >= parametres.age_legal) & (
             jours >= parametres.duree_minimum_jours
         )
@@ -177,9 +175,7 @@ class pension_invalidite_cnss(Variable):
     reference = CNSS
 
     def formula(person, period, parameters):
-        parametres = parameters(
-            period
-        ).prestations_sociales.retraites.cnss.invalidite
+        parametres = parameters(period).prestations_sociales.retraites.cnss.invalidite
         jours = person("duree_assurance_retraite", period.start.year)
         jours_douze_mois = person(
             "jours_assurance_douze_mois_invalidite", period.start.year
@@ -187,9 +183,7 @@ class pension_invalidite_cnss(Variable):
         salaire = person("salaire_moyen_reference_retraite", period)
         accident = person("invalidite_origine_accident", period)
         age = person("age", period)
-        minimum = parameters(
-            period
-        ).prestations_sociales.retraites.cnss.minimum_mensuel
+        minimum = parameters(period).prestations_sociales.retraites.cnss.minimum_mensuel
         # Article 47: at least 1 080 days of insurance, of which 108 in the
         # twelve months before the incapacity, unless the invalidity results
         # from an accident.
@@ -262,9 +256,7 @@ class salaire_annuel_moyen_carriere_rcar(Variable):
     entity = Person
     definition_period = YEAR
     unit = "currency-MAD"
-    label = (
-        "Salaire annuel moyen de carrière revalorisé (SAMCR) du régime RCAR"
-    )
+    label = "Salaire annuel moyen de carrière revalorisé (SAMCR) du régime RCAR"
     reference = RCAR
 
 
