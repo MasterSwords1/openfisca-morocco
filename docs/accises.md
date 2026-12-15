@@ -28,12 +28,16 @@ its effective date, and the Bulletin Officiel reference that prints it.
 | Coal | DH per 100 kg | 12.48 from 2025 |
 | Bitumen | DH per 100 kg | 51 from 2025 |
 | Lubricating oils | DH per 100 kg | 234 from 2025 |
+| Gasoil | DH per hectolitre | 222.20 from 1995 |
+| Supercarburant, including unleaded | DH per hectolitre | 376.40 from 1995 |
 
 The cigarette schedule is the only entry with a full five-year history: the
 2022 finance law (BO n° 7049 bis, p. 2617) sets the 2022 rate and prints the
 years 2023 to 2026 in the same table. The drinks rates come from the 2024
 finance law (BO n° 7259 bis, p. 2926) and the energy rates from the 2025
-finance law (BO n° 7362, p. 2976).
+finance law (BO n° 7362, p. 2976). The gasoil and supercarburant quotités are
+the tableaux A and C values set by the 1995 finance law (BO n° 4287 bis,
+p. 698), read from the page image because that issue's text layer is unusable.
 
 A simulation before the first encoded date of an entry raises
 `ParameterNotFoundError` instead of applying an unverified rate.
@@ -52,8 +56,9 @@ leaves the rest out:
   tobacco, heated tobacco, e-liquids);
 - other drinks rows (cider, denatured alcohol) and the sugar-content table
   (tableau L), whose 2024 columns are hard to read line by line;
-- most energy products, in particular gasoil and supercarburant, whose current
-  quotités are not printed in the finance laws read;
+- most energy products: gasoil and supercarburant are anchored at their 1995
+  values only, and the current quotités are not printed in the finance laws
+  read;
 - electrical appliances, tyres and the other product tables.
 
 ## Price compensation

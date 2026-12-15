@@ -1,3 +1,16 @@
+## 0.18.37 - [#140](https://github.com/MasterSwords1/openfisca-morocco/issues/140)
+
+* Minor change.
+* Details:
+  - Anchors the gasoil (222.20 DH/hL) and supercarburant, including
+    unleaded (376.40 DH/hL), TIC quotités at 1 January 1995, read from
+    tableau C of the 1995 finance law (BO n° 4287 bis, p. 698, loi n° 42-94,
+    article 10).
+  - The issue's text layer is unusable, so the values were read from the
+    printed page; they are dated historical parameters, not current rates.
+  - Updates `docs/accises.md` to distinguish the 1995 anchor from the
+    still-missing current quotités.
+
 ## 0.18.36 - [#74](https://github.com/MasterSwords1/openfisca-morocco/issues/74)
 
 * Minor change.

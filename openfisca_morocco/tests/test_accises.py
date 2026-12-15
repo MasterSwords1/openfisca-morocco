@@ -59,6 +59,16 @@ def test_energy_rates_from_2025():
     assert energy.huiles_lubrifiantes == 234
 
 
+def test_1995_petroleum_rates_are_dated():
+    energy = _tic("1995-01-01").produits_energetiques
+    assert energy.gasoil == pytest.approx(222.20)
+    assert energy.supercarburant == pytest.approx(376.40)
+
+    # Avant la loi de finances 1995, la quotité n'est pas vérifiée.
+    with pytest.raises(ParameterNotFoundError):
+        _ = _tic("1994-12-31").produits_energetiques.gasoil
+
+
 def test_butane_compensation_keeps_dated_history():
     butane = _compensation("2013-01-01").butane
     assert butane.taux_subvention_prix_vente == pytest.approx(2.01)
