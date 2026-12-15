@@ -11,7 +11,9 @@ for **monthly** or **annual** periods from **July 2004**:
 
 The rules are encoded from Loi n° 65-99 portant Code du travail (BO n° 5167 du
 8 décembre 2003, complété par le BO n° 5210) and décret n° 2-04-570 du
-29 décembre 2004 (BO n° 5280). The SMIG series is taken from the decrees fixing
+29 décembre 2004 (BO n° 5280). The Code entered into force on **8 June 2004**,
+six months after publication (article 589); the model starts in July 2004, the
+first full month and the start of the SMIG series. The SMIG series is taken from the decrees fixing
 the non-agricultural minimum wage, including décret n° 2.24.1122 for 2025
 (BO n° 7367) and décret n° 2.25.983 for 2026 (BO n° 7469).
 

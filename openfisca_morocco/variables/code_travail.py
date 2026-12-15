@@ -1,7 +1,10 @@
 """Code du travail — primes, indemnités et temps de travail.
 
 Règles encodées à partir de la Loi n° 65-99 portant Code du travail
-(BO n° 5167 du 8 décembre 2003, complété par le BO n° 5210) :
+(BO n° 5167 du 8 décembre 2003, complété par le BO n° 5210). Le Code est entré
+en vigueur le 8 juin 2004, six mois après sa publication (article 589) ; le
+modèle commence en juillet 2004, premier mois complet et début de la série du
+SMIG :
 
 - article 350 : prime d'ancienneté de 5 % après deux ans, 10 % après cinq ans,
   15 % après douze ans, 20 % après vingt ans et 25 % après vingt-cinq ans ;
@@ -50,7 +53,12 @@ _CENTIME_TOLERANCE = 0.005
 
 
 def _check_labor_period(period):
-    """The Code du travail and the SMIG series are modelled from July 2004."""
+    """The Code du travail and the SMIG series are modelled from July 2004.
+
+    The Code entered into force on 8 June 2004, six months after its
+    publication (article 589, BO n° 5167); July 2004 is the first full month
+    and the start of the SMIG series.
+    """
     if (period.start.year, period.start.month) < (2004, 7):
         raise ValueError("The Code du travail is only modelled from July 2004.")
 

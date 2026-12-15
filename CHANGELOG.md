@@ -1,3 +1,11 @@
+## 0.18.35 - [#131](https://github.com/MasterSwords1/openfisca-morocco/issues/131)
+
+* Minor change.
+* Details:
+  - The labour-code documentation records the entry into force on 8 June
+    2004 (article 589 of Loi 65-99, BO n° 5167) and why the model starts in
+    July 2004: the first full month, and the start of the SMIG series.
+
 ## 0.18.34 - [#131](https://github.com/MasterSwords1/openfisca-morocco/issues/131)
 
 * Minor change.
