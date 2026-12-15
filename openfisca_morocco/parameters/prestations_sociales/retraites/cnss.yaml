@@ -1,0 +1,284 @@
+# Pensions servies par la Caisse nationale de sécurité sociale (CNSS).
+#
+# Sources :
+# - Dahir portant loi n° 1-72-184 du 15 joumada II 1392 (27 juillet 1972)
+#   relatif au régime de sécurité sociale, BO n° 3121 du 23 août 1972,
+#   articles 47 à 61 (invalidité, vieillesse, survivants).
+# - Loi n° 18-96 du 7 août 1996 instituant un montant minimum des pensions
+#   d'invalidité ou de vieillesse, BO n° 4432.
+# - Décret n° 2-96-318 du 14 octobre 1996 fixant ce montant minimum,
+#   BO n° 4432.
+# - Décret n° 2-01-2847 du 12 mars 2002 portant augmentation du montant
+#   minimum, BO n° 4988.
+# - Décret n° 2-22-910 du 25 novembre 2022 relatif à l'augmentation des
+#   pensions versées par la CNSS (5 % à compter du 1er janvier 2020, avec un
+#   minimum de 100 DH par mois), BO n° 7344, p. 2501.
+#
+# Le plafond de l'assiette de cotisation (6 000 DH par mois) est encodé dans
+# prestations_sociales/cotisations/cnss.yaml ; il plafonne aussi le salaire de
+# référence de la pension.
+
+description: Pensions d'invalidité, de vieillesse et de survivants de la CNSS
+documentation: |-
+  Règles de liquidation du régime général (dahir 1-72-184) : taux de base de
+  50 % du salaire mensuel moyen de référence, majoré de 1 % par période de
+  216 jours d'assurance au-delà de 3 240 jours, sans dépasser 70 %. La pension
+  d'invalidité ouvre à 1 080 jours d'assurance (dont 108 dans les douze mois
+  précédents), sauf accident, et subit une majoration de 10 % du salaire moyen
+  en cas d'assistance d'une tierce personne. Les pensions de survivants sont
+  de 50 % pour l'ensemble des conjoints, 50 % par orphelin de père et de mère
+  et 25 % par orphelin de père ou de mère, le total ne pouvant dépasser la
+  pension du défunt. Le montant minimum des pensions est fixé par décret.
+
+minimum_mensuel:
+  description: Montant mensuel minimum des pensions d'invalidité ou de vieillesse
+  documentation: |-
+    Fixé à 500 DH par le décret 2-96-318 (1996). Le décret 2-01-2847 ajoute
+    100 DH à toutes les pensions d'invalidité ou de vieillesse servies par la
+    CNSS, ce qui porte le minimum servi à 600 DH.
+  unit: currency-MAD
+  metadata:
+    reference:
+      - title: >-
+          Loi n° 18-96 et décret n° 2-96-318 du 14 octobre 1996, BO n° 4432
+        href: https://www.sgg.gov.ma/BO/bo_fr/1996/bo_4432_fr.pdf
+      - title: >-
+          Décret n° 2-01-2847 du 12 mars 2002 portant augmentation du montant
+          minimum, BO n° 4988
+        href: https://www.sgg.gov.ma/BO/bo_fr/2002/bo_4988_fr.pdf
+  values:
+    1996-10-14:
+      value: 500
+    2002-03-12:
+      value: 600
+
+revalorisation_2020:
+  description: Revalorisation des pensions en vigueur avant le 1er janvier 2020
+  taux:
+    description: Taux d'augmentation des pensions (5 %)
+    unit: /1
+    metadata:
+      reference:
+        - title: >-
+            Décret n° 2-22-910 du 25 novembre 2022, article premier, BO n° 7344,
+            p. 2501
+          href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7344_fr.pdf
+    values:
+      2020-01-01:
+        value: 0.05
+  minimum_mensuel:
+    description: Augmentation minimale par mois (100 DH)
+    unit: currency-MAD
+    metadata:
+      reference:
+        - title: >-
+            Décret n° 2-22-910 du 25 novembre 2022, article premier, BO n° 7344,
+            p. 2501
+          href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7344_fr.pdf
+    values:
+      2020-01-01:
+        value: 100
+
+vieillesse:
+  age_legal:
+    description: Âge légal d'ouverture du droit à la pension de vieillesse
+    unit: year
+    metadata:
+      reference:
+        - title: >-
+            Dahir n° 1-72-184, article 53 - 60 ans (55 ans pour les mineurs ayant
+            travaillé au fond pendant cinq ans)
+          href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+    values:
+      1972-07-27:
+        value: 60
+  duree_minimum_jours:
+    description: Durée d'assurance minimale en jours (3 240 jours, soit 9 ans)
+    unit: /1
+    metadata:
+      reference:
+        - title: Dahir n° 1-72-184, article 53 - au moins 3 240 jours d'assurance
+          href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+    values:
+      1972-07-27:
+        value: 3240
+  seuil_majoration_jours:
+    description: Durée d'assurance au-delà de laquelle le taux est majoré (3 240 jours)
+    unit: /1
+    metadata:
+      reference:
+        - title: Dahir n° 1-72-184, article 56 - majoration au-delà de 3 240 jours
+          href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+    values:
+      1972-07-27:
+        value: 3240
+  taux_base:
+    description: Taux de base de la pension (50 % du salaire moyen)
+    unit: /1
+    metadata:
+      reference:
+        - title: Dahir n° 1-72-184, article 55 - 50 % du salaire moyen
+          href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+    values:
+      1972-07-27:
+        value: 0.5
+  tranche_jours:
+    description: Durée d'une tranche d'assurance donnant lieu à majoration (216 jours)
+    unit: /1
+    metadata:
+      reference:
+        - title: Dahir n° 1-72-184, article 56 - 1 % par période de 216 jours
+          href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+    values:
+      1972-07-27:
+        value: 216
+  majoration_par_tranche:
+    description: Majoration du taux par tranche de 216 jours au-delà de 3 240 jours (1 %)
+    unit: /1
+    metadata:
+      reference:
+        - title: Dahir n° 1-72-184, article 56 - 1 % par période de 216 jours
+          href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+    values:
+      1972-07-27:
+        value: 0.01
+  taux_maximum:
+    description: Taux maximal de la pension de vieillesse (70 %)
+    unit: /1
+    metadata:
+      reference:
+        - title: Dahir n° 1-72-184, article 56 - sans dépasser 70 %
+          href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+    values:
+      1972-07-27:
+        value: 0.7
+
+invalidite:
+  age_legal:
+    description: Âge de fin de la pension d'invalidité, remplacée par la pension de vieillesse
+    unit: year
+    metadata:
+      reference:
+        - title: >-
+            Dahir n° 1-72-184, articles 47 et 49 - invalidité ouverte avant l'âge
+            de la retraite, remplacée à cet âge
+          href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+    values:
+      1972-07-27:
+        value: 60
+  duree_minimum_jours:
+    description: Durée d'assurance minimale en jours (1 080 jours)
+    unit: /1
+    metadata:
+      reference:
+        - title: Dahir n° 1-72-184, article 47 - au moins 1 080 jours d'assurance
+          href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+    values:
+      1972-07-27:
+        value: 1080
+  duree_minimum_douze_mois:
+    description: Jours d'assurance requis dans les douze mois précédant l'incapacité (108)
+    unit: /1
+    metadata:
+      reference:
+        - title: >-
+            Dahir n° 1-72-184, article 47 - dont 108 pendant les douze mois
+            civils qui précèdent
+          href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+    values:
+      1972-07-27:
+        value: 108
+  seuil_majoration_jours:
+    description: Durée d'assurance au-delà de laquelle le taux est majoré (3 240 jours)
+    unit: /1
+    metadata:
+      reference:
+        - title: Dahir n° 1-72-184, article 51 - majoration au-delà de 3 240 jours
+          href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+    values:
+      1972-07-27:
+        value: 3240
+  taux_base:
+    description: Taux de base de la pension d'invalidité (50 %)
+    unit: /1
+    metadata:
+      reference:
+        - title: Dahir n° 1-72-184, article 50 - 50 % du salaire mensuel moyen
+          href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+    values:
+      1972-07-27:
+        value: 0.5
+  tranche_jours:
+    description: Durée d'une tranche d'assurance donnant lieu à majoration (216 jours)
+    unit: /1
+    metadata:
+      reference:
+        - title: Dahir n° 1-72-184, article 51 - 1 % par période de 216 jours
+          href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+    values:
+      1972-07-27:
+        value: 216
+  majoration_par_tranche:
+    description: Majoration du taux par tranche de 216 jours au-delà de 3 240 jours (1 %)
+    unit: /1
+    metadata:
+      reference:
+        - title: Dahir n° 1-72-184, article 51 - 1 % par période de 216 jours
+          href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+    values:
+      1972-07-27:
+        value: 0.01
+  taux_maximum:
+    description: Taux maximal de la pension d'invalidité (70 %)
+    unit: /1
+    metadata:
+      reference:
+        - title: Dahir n° 1-72-184, article 51 - sans dépasser 70 %
+          href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+    values:
+      1972-07-27:
+        value: 0.7
+  majoration_tierce_personne:
+    description: Majoration du taux en cas d'assistance d'une tierce personne (10 % du salaire moyen)
+    unit: /1
+    metadata:
+      reference:
+        - title: >-
+            Dahir n° 1-72-184, article 52 - majoration de 10 % du salaire mensuel
+            moyen
+          href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+    values:
+      1972-07-27:
+        value: 0.1
+
+survivants:
+  part_conjoint:
+    description: Part de la pension attribuée à l'ensemble des conjoints survivants (50 %)
+    unit: /1
+    metadata:
+      reference:
+        - title: Dahir n° 1-72-184, article 60 - 50 % pour le conjoint ou l'ensemble des épouses
+          href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+    values:
+      1972-07-27:
+        value: 0.5
+  part_orphelin_pere_et_mere:
+    description: Part par orphelin de père et de mère (50 %)
+    unit: /1
+    metadata:
+      reference:
+        - title: Dahir n° 1-72-184, article 60 - 50 % pour l'orphelin de père et de mère
+          href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+    values:
+      1972-07-27:
+        value: 0.5
+  part_orphelin_pere_ou_mere:
+    description: Part par orphelin de père ou de mère (25 %)
+    unit: /1
+    metadata:
+      reference:
+        - title: Dahir n° 1-72-184, article 60 - 25 % pour l'orphelin de père ou de mère
+          href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+    values:
+      1972-07-27:
+        value: 0.25

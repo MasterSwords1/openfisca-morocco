@@ -27,7 +27,7 @@ Statuses:
 | Real-estate capital gains | `modeled` | `impot_plus_value_immobiliere` | CGI | 2026+ |
 | Foreign income | `modeled` | `revenu_etranger_imposable` (gross) | CGI art. 25 | 2026+ |
 | Professional regimes (net réel, net simplifié, CPU, auto-entrepreneur) | `partial` | `regime_professionnel` → `impot_regimes_professionnels` | CGI arts. 40-I, 73-III | #91 for the social contributions; regimes other than net réel are 2026+ |
-| Retirement income | `planned` | — | CGI pension provisions | #70, #92 |
+| Retirement income | `partial` | Gross pensions `pension_vieillesse_cnss`, `pension_invalidite_cnss`, `pension_survivants_cnss`, `pension_retraite_rcar`; the IR treatment of pensions is still planned | Dahir 1-72-184; décret 2-77-551 | #92 for the IR on pensions |
 | Agricultural income | `excluded` | — | CGI arts. 46–51 (forfait fixed by communal commissions) and 91-I-A (VAT exemption); see [`agriculture.md`](agriculture.md) | #95 |
 
 ## Corporate tax
@@ -80,7 +80,7 @@ Statuses:
 
 | Instrument | Status | Modeled as | Source | Issue |
 |---|---|---|---|---|
-| CNSS and RCAR pensions, survivors, disability | `planned` | Only the IR deduction for retirement premiums is modeled | Dahir 1-72-184 arts. 47–74; RCAR texts | #70 |
+| CNSS and RCAR pensions, survivors, disability | `partial` | `pension_vieillesse_cnss`, `pension_invalidite_cnss`, `pension_survivants_cnss`, `pension_retraite_rcar` | Dahir 1-72-184 arts. 47–61; décret 2-77-551; décret 2-20-935 | career reconstruction and revalorisation of pensions in payment are not modelled |
 
 ## Explicitly excluded
 

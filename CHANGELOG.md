@@ -1,3 +1,16 @@
+## 0.18.29 - [#70](https://github.com/MasterSwords1/openfisca-morocco/issues/70)
+
+* Minor change.
+* Details:
+  - Model CNSS invalidity, old-age and survivors' pensions
+    (`prestations_sociales/retraites/cnss.yaml`) from dahir 1-72-184,
+    the minimum pension decrees (loi 18-96, décrets 2-96-318 and
+    2-01-2847) and the 2020 revalorisation (décret 2-22-910).
+  - Model RCAR régime général pensions (`prestations_sociales/retraites/rcar.yaml`)
+    from décret 2-77-551 modified by 2-20-935 and the RCAR liquidation rules:
+    normal, proportional, early, disability and the 50/50 death split.
+  - Document the perimeter in `docs/retraite.md` and record the decision to
+    keep both schemes in the core package rather than an extension.
 ## 0.18.27 - [#90](https://github.com/MasterSwords1/openfisca-morocco/issues/90)
 
 * Minor change.

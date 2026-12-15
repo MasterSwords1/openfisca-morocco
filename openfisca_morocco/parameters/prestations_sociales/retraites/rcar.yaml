@@ -1,0 +1,235 @@
+# Régime collectif d'allocation de retraite (RCAR), régime général.
+#
+# Sources :
+# - Dahir portant loi n° 1-77-216 du 20 chaoual 1397 (4 octobre 1977)
+#   instituant le RCAR.
+# - Décret n° 2-77-551 du 20 chaoual 1397 (4 octobre 1977) fixant les
+#   modalités d'application du régime général, BO n° 3389 bis.
+# - Décret n° 2-20-935 du 16 hija 1442 (27 juillet 2021) modifiant et
+#   complétant le décret n° 2-77-551, BO n° 7036, p. 2169-2171.
+# - RCAR, page officielle « Régime général » (mise à jour du 1er avril 2023),
+#   https://www.rcar.ma/fr/regime-general : règles de liquidation en vigueur.
+
+description: Paramètres du régime général du RCAR
+documentation: |-
+  Taux et conditions de liquidation du régime général du RCAR. La pension
+  annuelle brute est le produit du salaire annuel moyen de carrière
+  revalorisé (SAMCR) par le taux de pension : 2 % par année de service
+  valable, majoré de 1 % par année de validation de services antérieurs
+  lorsque le taux dépasse 60 %. La retraite proportionnelle subit un
+  abattement de 30 % et la retraite anticipée une réduction de 0,5 % par mois
+  d'anticipation, plafonnée à 30 %. La pension d'invalidité ajoute au taux les
+  années restant à courir jusqu'à 60 ans, sans dépasser 60 %. Les pensions de
+  décès sont réparties à parts égales entre les conjoints (50 %) et les
+  orphelins (50 %).
+
+age_legal:
+  description: Âge normal de jouissance de l'allocation de retraite RCAR
+  unit: year
+  metadata:
+    reference:
+      - title: >-
+          Dahir portant loi n° 1-77-216, article 19 et décret n° 2-77-551,
+          article 19, BO n° 3389 bis
+        href: https://www.sgg.gov.ma/BO/bo_fr/1977/bo_3389-bis_fr.pdf
+  values:
+    1977-10-04:
+      value: 60
+
+age_anticipe:
+  description: Âge minimal de jouissance de la retraite anticipée RCAR
+  unit: year
+  metadata:
+    reference:
+      - title: >-
+          RCAR, Régime général (page mise à jour le 1er avril 2023) - retraite
+          anticipée à compter de 55 ans
+        href: https://www.rcar.ma/fr/regime-general
+  values:
+    1977-10-04:
+      value: 55
+
+duree_minimum_annees:
+  description: Durée minimale de services valables ouvrant droit à une pension RCAR
+  unit: year
+  metadata:
+    reference:
+      - title: >-
+          Décret n° 2-77-551, article 21 (3 années au moins de services
+          valables), BO n° 3389 bis
+        href: https://www.sgg.gov.ma/BO/bo_fr/1977/bo_3389-bis_fr.pdf
+  values:
+    1977-10-04:
+      value: 3
+
+taux_par_annee:
+  description: Taux de pension par année de service valable (2 %)
+  unit: /1
+  metadata:
+    reference:
+      - title: >-
+          RCAR, Régime général (page mise à jour le 1er avril 2023) -
+          2 % par année de service valable
+        href: https://www.rcar.ma/fr/regime-general
+  values:
+    1977-10-04:
+      value: 0.02
+
+seuil_taux_validation:
+  description: Taux au-delà duquel la validation de services antérieurs est majorée (60 %)
+  unit: /1
+  metadata:
+    reference:
+      - title: >-
+          RCAR, Régime général (page mise à jour le 1er avril 2023) - 1 % par
+          année de validation lorsque le taux dépasse 60 %
+        href: https://www.rcar.ma/fr/regime-general
+  values:
+    1977-10-04:
+      value: 0.6
+
+taux_par_annee_validation:
+  description: Taux de pension par année de validation de services antérieurs (1 %)
+  unit: /1
+  metadata:
+    reference:
+      - title: >-
+          RCAR, Régime général (page mise à jour le 1er avril 2023) - 1 % par
+          année de validation lorsque le taux dépasse 60 %
+        href: https://www.rcar.ma/fr/regime-general
+  values:
+    1977-10-04:
+      value: 0.01
+
+taux_maximum_invalidite:
+  description: Taux maximal de la pension d'invalidité (60 %)
+  unit: /1
+  metadata:
+    reference:
+      - title: >-
+          Décret n° 2-77-551, article 31, BO n° 3389 bis - plafond de 60 %
+        href: https://www.sgg.gov.ma/BO/bo_fr/1977/bo_3389-bis_fr.pdf
+  values:
+    1977-10-04:
+      value: 0.6
+
+abattement_proportionnelle:
+  description: Abattement appliqué à la retraite proportionnelle (30 %)
+  unit: /1
+  metadata:
+    reference:
+      - title: >-
+          RCAR, Régime général (page mise à jour le 1er avril 2023) - retraite
+          proportionnelle calculée à 70 % de la pension normale
+        href: https://www.rcar.ma/fr/regime-general
+  values:
+    1977-10-04:
+      value: 0.3
+
+reduction_anticipation_par_mois:
+  description: Réduction de la pension par mois d'anticipation (0,5 %)
+  unit: /1
+  metadata:
+    reference:
+      - title: >-
+          RCAR, Régime général (page mise à jour le 1er avril 2023) - 0,5 %
+          par mois anticipé avant 60 ans
+        href: https://www.rcar.ma/fr/regime-general
+  values:
+    1977-10-04:
+      value: 0.005
+
+reduction_anticipation_maximum:
+  description: Réduction maximale pour anticipation (30 %)
+  unit: /1
+  metadata:
+    reference:
+      - title: >-
+          RCAR, Régime général (page mise à jour le 1er avril 2023) - réduction
+          maximale de 30 %
+        href: https://www.rcar.ma/fr/regime-general
+  values:
+    1977-10-04:
+      value: 0.3
+
+part_conjoint:
+  description: Part de la pension de décès attribuée à l'ensemble des conjoints (50 %)
+  unit: /1
+  metadata:
+    reference:
+      - title: >-
+          RCAR, Régime général (page mise à jour le 1er avril 2023) - 50 %
+          aux conjoints, 50 % aux orphelins
+        href: https://www.rcar.ma/fr/regime-general
+  values:
+    1977-10-04:
+      value: 0.5
+
+part_orphelins:
+  description: Part de la pension de décès attribuée aux orphelins (50 %)
+  unit: /1
+  metadata:
+    reference:
+      - title: >-
+          RCAR, Régime général (page mise à jour le 1er avril 2023) - 50 %
+          aux conjoints, 50 % aux orphelins
+        href: https://www.rcar.ma/fr/regime-general
+  values:
+    1977-10-04:
+      value: 0.5
+
+taux_capitalisation_pecule:
+  description: Taux annuel de capitalisation du pécule RCAR (4,75 %)
+  unit: /1
+  metadata:
+    reference:
+      - title: >-
+          RCAR, Régime général (page mise à jour le 1er avril 2023) - pécule
+          capitalisé à 4,75 % par an
+        href: https://www.rcar.ma/fr/regime-general
+  values:
+    1977-10-04:
+      value: 0.0475
+
+salaire_annuel_moyen_regime_initial:
+  description: Salaire annuel moyen du régime à la première année d'application
+  unit: currency-MAD
+  metadata:
+    reference:
+      - title: >-
+          Décret n° 2-20-935, article 2, BO n° 7036 - salaire annuel moyen fixé
+          à 9 000 DH la première année
+        href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7036_fr.pdf
+  values:
+    1977-10-04:
+      value: 9000
+
+revalorisation:
+  description: Taux annuel de revalorisation du régime
+  documentation: |-
+    Le taux est égal aux deux tiers du taux d'évolution du salaire annuel
+    moyen du régime, plafonné par l'évolution de l'indice des prix à la
+    consommation, sans pouvoir être négatif (décret 2-20-935, article 35).
+    Il n'est pas appliqué par les formules : les séries annuelles du régime et
+    de l'IPC ne sont pas des données publiques du package, et le SAMCR fourni
+    par l'appelant est déjà revalorisé.
+  fraction_salaire:
+    description: Fraction du taux d'évolution du salaire annuel moyen retenue (2/3)
+    unit: /1
+    metadata:
+      reference:
+        - title: Décret n° 2-20-935, article 35, BO n° 7036
+          href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7036_fr.pdf
+    values:
+      2021-07-27:
+        value: 0.6666666667
+  plancher:
+    description: Taux plancher de revalorisation (0)
+    unit: /1
+    metadata:
+      reference:
+        - title: Décret n° 2-20-935, article 35, BO n° 7036
+          href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7036_fr.pdf
+    values:
+      2021-07-27:
+        value: 0
