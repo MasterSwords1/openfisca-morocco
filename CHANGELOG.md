@@ -1,3 +1,20 @@
+## 0.18.30 - [#91](https://github.com/MasterSwords1/openfisca-morocco/issues/91)
+
+* Minor change.
+* Details:
+  - Model the AMO and pension contributions of the self-employed
+    (`amo_independant`, `retraite_independant`, `cotisations_independant`) for
+    the four professional regimes. Net réel and net simplifié use 6,37 % and
+    10 % of the category's forfait income (`revenu_forfaitaire_independant`, a
+    caller input fixed by decree); CPU and auto-entrepreneur use the
+    complementary duty of article 73-II-B-6° as AMO and 1,57 times it as
+    pension (décrets 2.21.928 and 2.21.749).
+  - Add `impot_liberatoire_auto_entrepreneur` (the 0,5 %/1 % tax alone) and
+    `revenu_net_auto_entrepreneur` (turnover less that tax and less the two
+    contributions). The existing tax variables keep their values: they still
+    collect the AMO with the tax, which the documentation now states.
+  - Add `parameters/prestations_sociales/cotisations/independants.yaml` with
+    dated, cited rates, and a YAML test per regime.
 ## 0.18.29 - [#70](https://github.com/MasterSwords1/openfisca-morocco/issues/70)
 
 * Minor change.

@@ -280,7 +280,7 @@ index b9f3b67..f26f45c 100644
              }
            </section>
          </div>
-@@ -124,6 +126,355 @@
+@@ -124,6 +126,361 @@
    }
  }
  
@@ -315,6 +315,7 @@ index b9f3b67..f26f45c 100644
 +  'aide_speciale_accordee': 'prestations_sociales',
 +  'aide_speciale_enfant_place': 'prestations_sociales',
 +  'allocations_familiales': 'prestations_sociales',
++  'amo_independant': 'prestations_sociales',
 +  'anciennete_annees': 'code_travail',
 +  'annees_depuis_achevement_construction': 'taxes_locales',
 +  'annees_detention_habitation': 'impot_revenu',
@@ -362,6 +363,7 @@ index b9f3b67..f26f45c 100644
 +  'cotisation_cnss_employeur': 'prestations_sociales',
 +  'cotisation_cnss_salarie': 'prestations_sociales',
 +  'cotisation_minimale': 'impot_societes',
++  'cotisations_independant': 'prestations_sociales',
 +  'cotisations_sociales_employeur': 'prestations_sociales',
 +  'cotisations_sociales_obligatoires': 'impot_revenu',
 +  'cotisations_sociales_salarie': 'prestations_sociales',
@@ -430,6 +432,7 @@ index b9f3b67..f26f45c 100644
 +  'impot_dividendes': 'impot_revenu',
 +  'impot_foncier_liberatoire': 'impot_revenu',
 +  'impot_interets': 'impot_revenu',
++  'impot_liberatoire_auto_entrepreneur': 'impot_revenu',
 +  'impot_plus_value_immobiliere': 'impot_revenu',
 +  'impot_plus_values': 'impot_revenu',
 +  'impot_regimes_professionnels': 'impot_revenu',
@@ -498,10 +501,13 @@ index b9f3b67..f26f45c 100644
 +  'remuneration_heures_supplementaires': 'code_travail',
 +  'reprise_emploi': 'prestations_sociales',
 +  'retenue_fonciere': 'impot_revenu',
++  'retraite_independant': 'prestations_sociales',
 +  'revenu_etranger_imposable': 'impot_revenu',
 +  'revenu_foncier_net': 'impot_revenu',
++  'revenu_forfaitaire_independant': 'prestations_sociales',
 +  'revenu_global_imposable': 'impot_revenu',
 +  'revenu_imposable_apres_deductions': 'impot_revenu',
++  'revenu_net_auto_entrepreneur': 'impot_revenu',
 +  'revenu_professionnel_imposable': 'impot_revenu',
 +  'revenu_professionnel_net': 'impot_revenu',
 +  'revenus_capitaux_etrangers_bruts': 'impot_revenu',

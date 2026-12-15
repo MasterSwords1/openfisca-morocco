@@ -73,6 +73,35 @@ Above its art. 41-II ceiling the CPU regime does not apply and the tax is zero,
 as for the auto-entrepreneur. Both taxes are liberatory: they are reported
 separately and added to the household total, not to the global base.
 
+## Social contributions of the self-employed
+
+The AMO and pension contributions of the self-employed (lois 98-15 and 99-15)
+follow two schemes, selected by `regime_professionnel`:
+
+- **net réel and net simplifié** — AMO of 6.37 % (décret 2.18.623, art. 1) and
+  pension of 10 % (décret 2.18.625, art. 2) of `revenu_forfaitaire_independant`,
+  the category's forfait income. The forfait is fixed by decree, category by
+  category, as multiples of the SMIG: the model takes it as an input and does
+  not reconstruct the multiples. The 2019 decrees set no ceiling: each
+  contribution is the rate times the forfait income;
+- **CPU and auto-entrepreneur** — the AMO equals the complementary duty of
+  art. 73-II-B-6° (décret 2.21.928, art. 4 for the auto-entrepreneur; décret
+  2.21.749, art. 3 for the CPU) and the pension is 1.57 times that AMO.
+
+`amo_independant` and `retraite_independant` expose the two contributions and
+`cotisations_independant` their sum. For the CPU and the auto-entrepreneur the
+AMO is already included in `impot_contribution_professionnelle_unique` and
+`impot_auto_entrepreneur` (which collect the complementary duty with the tax):
+`amo_independant` repeats that amount for analysis and must not be added to
+those tax variables. `impot_liberatoire_auto_entrepreneur` isolates the 0.5 %/1 %
+tax itself, and `revenu_net_auto_entrepreneur` is the turnover less that tax and
+less the two contributions.
+
+Two features of the scheme are not modelled: the option to pay no pension when
+the forfait income is below the threshold of art. 5 of loi 99-15 (amount fixed
+by art. 1 of décret 2.18.625), and the choice of a contribution base above the
+forfait (art. 15 of loi 99-15).
+
 ## Article 28 deductions and the rental option
 
 `deductions_revenu_global` sums donations (no ceiling in art. 28-I for individuals;
@@ -123,6 +152,9 @@ marginal rate for the household.
 - Professional net income under the *résultat net réel* regime is accepted
   before 2026, because that regime and the barème exist; the simplified, CPU and
   auto-entrepreneur regimes raise.
+- The AMO and pension contributions on forfait income are modelled from 2019
+  (décrets 2.18.623 and 2.18.625); the CPU and auto-entrepreneur contributions
+  follow the 2026 regimes.
 - The default CNSS/AMO chain starts in 2016. For 2010–2015, supply
   `cotisations_sociales_obligatoires` explicitly; otherwise the contribution
   layer raises before the IR is calculated.

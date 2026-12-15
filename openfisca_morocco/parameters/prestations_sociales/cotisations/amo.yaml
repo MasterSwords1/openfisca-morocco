@@ -14,7 +14,8 @@ documentation: |-
   Taux de l'AMO de base (article 114 de la loi 65-00 ; décret 2-05-734 modifié
   par 2-14-707) : 2,26 % salarié et 2,26 % employeur, plus 1,85 % de solidarité
   patronale, sans plafond. Les taux sont ceux du secteur privé salarié ; les
-  régimes des indépendants et des retraités ne sont pas inclus (issue #91).
+  régimes des indépendants sont dans `independants.yaml` ; celui des
+  retraités n'est pas inclus.
 
 base:
   description: Cotisation AMO de base sans plafond pour les salariés du secteur privé

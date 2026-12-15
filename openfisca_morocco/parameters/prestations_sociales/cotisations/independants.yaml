@@ -1,0 +1,77 @@
+# Cotisations sociales des travailleurs indépendants : AMO et retraite.
+#
+# Deux schémas distincts, selon le régime professionnel :
+# - revenu forfaitaire (net réel, net simplifié) : 6,37 % d'AMO (décret
+#   n° 2.18.623) et 10 % de retraite (décret n° 2.18.625) sur le revenu
+#   forfaitaire de la catégorie, fixé par décret ;
+# - droits complémentaires (CPU, auto-entrepreneur) : l'AMO est égale aux
+#   droits complémentaires de l'article 73-II-B-6° du CGI et la retraite vaut
+#   1,57 fois l'AMO (décrets n° 2.21.928 et n° 2.21.749).
+#
+# Les décrets de 2019 sont datés du 17 janvier 2019 et publiés au BO n° 6745 du
+# 21 janvier 2019. Les valeurs annuelles ci-dessous sont datées du 1er janvier
+# 2019 (premier exercice modélisé) pour que la variable annuelle les lise.
+
+description: Cotisations AMO et retraite des travailleurs indépendants
+documentation: |-
+  Taux des régimes des professionnels, travailleurs indépendants et personnes
+  non salariées (lois n° 98-15 et n° 99-15), par régime :
+  - net réel et net simplifié : AMO de 6,37 % et retraite de 10 % du revenu
+    forfaitaire de la catégorie (décrets n° 2.18.623 art. 1er et n° 2.18.625
+    art. 2) ;
+  - CPU et auto-entrepreneur : AMO égale aux droits complémentaires de
+    l'article 73-II-B-6° et retraite de 1,57 fois l'AMO (décrets n° 2.21.928
+    art. 4 et n° 2.21.749 art. 3).
+  Le revenu forfaitaire est une entrée de l'appelant : le modèle ne
+  reconstitue pas les multiples du SMIG fixés catégorie par catégorie.
+  L'optionalité de l'affiliation à la retraite sous le seuil de l'article 5 de
+  la loi n° 99-15 (montant fixé par l'article 1er du décret n° 2.18.625) n'est
+  pas modélisée : la cotisation est appliquée dès qu'un revenu forfaitaire est
+  fourni.
+
+amo:
+  description: Assurance Maladie Obligatoire des indépendants
+
+  taux_forfaitaire:
+    description: >-
+      Taux de la cotisation AMO des indépendants assise sur le revenu
+      forfaitaire de la catégorie (décret n° 2.18.623, article 1er)
+    unit: /1
+    metadata:
+      reference:
+        - title: Décret n° 2.18.623 du 17 janvier 2019, article 1er (6,37 % du revenu forfaitaire), BO n° 6745, p. 151
+          href: https://www.sgg.gov.ma/BO/bo_ar/2019/BO_6745_Ar.pdf
+    values:
+      2019-01-01:
+        value: 0.0637
+
+retraite:
+  description: Régime de pensions des indépendants (loi n° 99-15)
+
+  taux_forfaitaire:
+    description: >-
+      Taux de la cotisation au régime de pensions des indépendants assise sur
+      le revenu forfaitaire de la catégorie (décret n° 2.18.625, article 2,
+      pris pour l'application de l'article 16 de la loi n° 99-15)
+    unit: /1
+    metadata:
+      reference:
+        - title: Décret n° 2.18.625 du 17 janvier 2019, article 2 (10 % du revenu forfaitaire), BO n° 6745, p. 153
+          href: https://www.sgg.gov.ma/BO/bo_ar/2019/BO_6745_Ar.pdf
+    values:
+      2019-01-01:
+        value: 0.10
+
+  coefficient_droits:
+    description: >-
+      Coefficient appliqué à la cotisation AMO (elle-même égale aux droits
+      complémentaires) pour obtenir la cotisation de retraite des régimes CPU
+      et auto-entrepreneur
+    unit: /1
+    metadata:
+      reference:
+        - title: Décret n° 2.21.928 du 29 novembre 2021, article 4 (retraite = 1,57 × AMO), modifié par le décret n° 2.22.208 ; décret n° 2.21.749, article 3 (CPU)
+          href: https://www.cnss.ma/
+    values:
+      2022-01-01:
+        value: 1.57
