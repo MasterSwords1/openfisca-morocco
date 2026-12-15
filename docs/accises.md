@@ -36,8 +36,11 @@ The cigarette schedule is the only entry with a full five-year history: the
 years 2023 to 2026 in the same table. The drinks rates come from the 2024
 finance law (BO n° 7259 bis, p. 2926) and the energy rates from the 2025
 finance law (BO n° 7362, p. 2976). The gasoil and supercarburant quotités are
-the tableaux A and C values set by the 1995 finance law (BO n° 4287 bis,
+the tableau C values set by the 1995 finance law (BO n° 4287 bis,
 p. 698), read from the page image because that issue's text layer is unusable.
+They are the only verified values for these lines: no later date is encoded,
+so OpenFisca applies them to every later period, and they must not be read as
+the current rates.
 
 A simulation before the first encoded date of an entry raises
 `ParameterNotFoundError` instead of applying an unverified rate.

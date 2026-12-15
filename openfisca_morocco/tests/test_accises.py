@@ -67,6 +67,8 @@ def test_1995_petroleum_rates_are_dated():
     # Avant la loi de finances 1995, la quotité n'est pas vérifiée.
     with pytest.raises(ParameterNotFoundError):
         _ = _tic("1994-12-31").produits_energetiques.gasoil
+    with pytest.raises(ParameterNotFoundError):
+        _ = _tic("1994-12-31").produits_energetiques.supercarburant
 
 
 def test_butane_compensation_keeps_dated_history():
