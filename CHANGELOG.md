@@ -1,3 +1,15 @@
+## 0.18.20 - [#62](https://github.com/MasterSwords1/openfisca-morocco/issues/62)
+
+* Minor change.
+* Details:
+  - The package is published on PyPI as `openfisca-morocco` (0.18.19):
+    add the PyPI badge and the `pip install` / `uv add` instructions to
+    `README.md` and `README.fr.md`, and refresh the development, index and
+    coverage pages that still said it was unpublished.
+  - Verified the published wheel in a clean virtual environment: install
+    `openfisca-morocco==0.18.19`, then the YAML scenarios, 625 OpenFisca
+    checks passed.
+
 ## 0.18.19 - [#75](https://github.com/MasterSwords1/openfisca-morocco/issues/75)
 
 * Minor change.

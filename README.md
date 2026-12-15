@@ -1,6 +1,7 @@
 # OpenFisca Morocco
 
 [![CI](https://github.com/MasterSwords1/openfisca-morocco/actions/workflows/ci.yaml/badge.svg)](https://github.com/MasterSwords1/openfisca-morocco/actions/workflows/ci.yaml)
+[![PyPI](https://img.shields.io/pypi/v/openfisca-morocco)](https://pypi.org/project/openfisca-morocco/)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/)
 [![Licence: AGPL-3.0-or-later](https://img.shields.io/badge/licence-AGPL--3.0--or--later-blue.svg)](https://github.com/MasterSwords1/openfisca-morocco/blob/main/LICENSE)
 
@@ -10,10 +11,10 @@
 system. It computes taxes and benefits on the situations you describe — a
 person, a household or a company — for the periods the package covers.
 
-> **Status: early, community-maintained.** The package is not yet on PyPI. The
-> public release and the listing on the OpenFisca website are on hold until the
-> remaining release blockers are closed ([#12](https://github.com/MasterSwords1/openfisca-morocco/issues/12),
-> [#13](https://github.com/MasterSwords1/openfisca-morocco/issues/13)).
+> **Status: early, community-maintained.** The package is published on PyPI.
+> The 1.0 release and the listing on the OpenFisca website are still tracked in
+> [#12](https://github.com/MasterSwords1/openfisca-morocco/issues/12) and
+> [#13](https://github.com/MasterSwords1/openfisca-morocco/issues/13).
 
 ## What it covers
 
@@ -41,9 +42,16 @@ The detailed scope, legal references and known limits are in
 
 ## Install
 
-The package is not on PyPI yet. You need Python 3.11+ and
-[uv](https://docs.astral.sh/uv/). From a checkout (the project started from
-the [OpenFisca Country Template](https://github.com/openfisca/country-template)):
+You need Python 3.11+:
+
+```sh
+pip install openfisca-morocco
+# or, with uv:
+uv add openfisca-morocco
+```
+
+For development, work from a checkout (the project started from the
+[OpenFisca Country Template](https://github.com/openfisca/country-template)):
 
 ```sh
 git clone https://github.com/MasterSwords1/openfisca-morocco.git

@@ -46,5 +46,6 @@ print(simulation.calculate("impot_sur_le_revenu", "2025"))  # [7218.72]
 | [API](api.md) | The OpenFisca Web API endpoints. |
 | [Roadmap](roadmap.md) | Milestones and the definition of done. |
 
-The package is licensed AGPL-3.0-or-later. It is not yet published on PyPI
-(see the [roadmap](roadmap.md)).
+The package is licensed AGPL-3.0-or-later. It is published on PyPI as
+[`openfisca-morocco`](https://pypi.org/project/openfisca-morocco/); the 1.0
+release is tracked in the [roadmap](roadmap.md).

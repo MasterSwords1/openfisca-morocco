@@ -9,7 +9,9 @@ for the short overview and [coverage](coverage.md) for the modelled scope.
 Requires Python 3.11 or later (CI runs 3.13) and
 [uv](https://docs.astral.sh/uv/).
 
-The package is not on PyPI yet, so install it from source:
+Install the published package with `uv add openfisca-morocco` (or
+`pip install openfisca-morocco`). To work on the package itself, install it
+from source:
 
 ```sh
 git clone https://github.com/MasterSwords1/openfisca-morocco.git
@@ -66,7 +68,8 @@ The `Documentation site` workflow builds it on every pull request touching
 `docs/` and deploys it to GitHub Pages on `main`
 (<https://masterswords1.github.io/openfisca-morocco/>).
 
-Once published, installation will be `uv add openfisca-morocco`.
+The published package installs with `uv add openfisca-morocco` (or
+`pip install openfisca-morocco`).
 
 ## Use it
 
@@ -356,14 +359,12 @@ on.
 
 ## Publishing a release
 
-The first public release is postponed; see the
+Releases are published to PyPI with the `cd.yaml` workflow and trusted
+publishing. The 1.0 release is tracked in the
 [release issue](https://github.com/MasterSwords1/openfisca-morocco/issues/12).
-Resolve the release blockers with the maintainers before changing repository
-visibility or publishing.
 
-1. Review the full Git history for secrets and check the licence and template
-   attribution before making the repository public.
-2. Configure PyPI Trusted Publishing for this repository, the `cd.yaml`
+1. Check the licence and template attribution; the repository is public.
+2. PyPI Trusted Publishing is configured for this repository, the `cd.yaml`
    workflow, and the `pypi` GitHub environment.
 3. Once the release commit is on public `main`, run **Continuous deployment**
    from the Actions tab on that branch. Verify that the PyPI release is
@@ -382,9 +383,7 @@ visibility or publishing.
    PyPI badge below, and submit Morocco (`MA`) to the
    [OpenFisca packages listing](https://openfisca.org/en/packages/).
 
-<!-- Enable after the first PyPI release:
 [![PyPI](https://img.shields.io/pypi/v/openfisca-morocco)](https://pypi.org/project/openfisca-morocco/)
--->
 
 ## Contributing
 

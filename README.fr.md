@@ -1,6 +1,7 @@
 # OpenFisca Maroc
 
 [![CI](https://github.com/MasterSwords1/openfisca-morocco/actions/workflows/ci.yaml/badge.svg)](https://github.com/MasterSwords1/openfisca-morocco/actions/workflows/ci.yaml)
+[![PyPI](https://img.shields.io/pypi/v/openfisca-morocco)](https://pypi.org/project/openfisca-morocco/)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/)
 [![Licence : AGPL-3.0-or-later](https://img.shields.io/badge/licence-AGPL--3.0--or--later-blue.svg)](https://github.com/MasterSwords1/openfisca-morocco/blob/main/LICENSE)
 
@@ -11,11 +12,11 @@ Le paquet calcule les impôts et prestations sur les situations que vous
 décrivez — une personne, un ménage ou une entreprise — pour les périodes
 couvertes.
 
-> **Statut : préliminaire, maintenu par la communauté.** Le paquet n'est pas
-> encore publié sur PyPI. La publication publique et le référencement sur le
-> site OpenFisca sont en attente de la levée des derniers blocages de publication
-> ([#12](https://github.com/MasterSwords1/openfisca-morocco/issues/12),
-> [#13](https://github.com/MasterSwords1/openfisca-morocco/issues/13)).
+> **Statut : préliminaire, maintenu par la communauté.** Le paquet est publié
+> sur PyPI. La version 1.0 et le référencement sur le site OpenFisca restent
+> suivis dans
+> [#12](https://github.com/MasterSwords1/openfisca-morocco/issues/12) et
+> [#13](https://github.com/MasterSwords1/openfisca-morocco/issues/13).
 
 ## Ce qui est modélisé
 
@@ -45,9 +46,16 @@ dans [`docs/coverage.md`](https://github.com/MasterSwords1/openfisca-morocco/blo
 
 ## Installation
 
-Le paquet n'est pas encore sur PyPI. Il faut Python 3.11+ et
-[uv](https://docs.astral.sh/uv/). Depuis un dépôt cloné (le projet est issu
-du [modèle de pays OpenFisca](https://github.com/openfisca/country-template)) :
+Il faut Python 3.11+ :
+
+```sh
+pip install openfisca-morocco
+# ou, avec uv :
+uv add openfisca-morocco
+```
+
+Pour développer, travaillez depuis un dépôt cloné (le projet est issu du
+[modèle de pays OpenFisca](https://github.com/openfisca/country-template)) :
 
 ```sh
 git clone https://github.com/MasterSwords1/openfisca-morocco.git
