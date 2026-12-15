@@ -278,7 +278,7 @@ index b9f3b67..f26f45c 100644
              }
            </section>
          </div>
-@@ -124,6 +126,300 @@ class SearchResults extends React.Component {
+@@ -124,6 +126,313 @@ class SearchResults extends React.Component {
    }
  }
  
@@ -316,6 +316,7 @@ index b9f3b67..f26f45c 100644
 +  'apport_capital_non_exonere': 'enregistrement',
 +  'apport_capital_numeraires': 'enregistrement',
 +  'apport_capital_total': 'enregistrement',
++  'apte_au_travail': 'prestations_sociales',
 +  'base_imposable_transmission': 'enregistrement',
 +  'base_cotisation_minimale': 'impot_societes',
 +  'benefice_atteint_100m': 'impot_societes',
@@ -357,6 +358,7 @@ index b9f3b67..f26f45c 100644
 +  'credit_tva_anterieur': 'tva',
 +  'date_acte_enregistrement': 'enregistrement',
 +  'date_acte_enregistrement_societe': 'enregistrement',
++  'date_perte_emploi': 'prestations_sociales',
 +  'deduction_charges_famille': 'impot_revenu',
 +  'deduction_charges_famille_mensuelle': 'impot_revenu',
 +  'deductions_revenu_global': 'impot_revenu',
@@ -373,6 +375,7 @@ index b9f3b67..f26f45c 100644
 +  'droits_transmission_gratuite': 'enregistrement',
 +  'elements_exoneres': 'impot_revenu',
 +  'eligible_aide_forfaitaire_asd': 'prestations_sociales',
++  'eligible_ipe': 'prestations_sociales',
 +  'enfant_apprenti_cnss': 'prestations_sociales',
 +  'enfant_eligible_asd': 'prestations_sociales',
 +  'enfant_etudes_superieures_cnss': 'prestations_sociales',
@@ -412,6 +415,8 @@ index b9f3b67..f26f45c 100644
 +  'impot_sur_le_revenu': 'impot_revenu',
 +  'impot_sur_le_revenu_menage': 'impot_revenu',
 +  'indemnite_licenciement_legale': 'code_travail',
++  'indemnite_perte_emploi_mensuelle': 'prestations_sociales',
++  'inscrit_anapec': 'prestations_sociales',
 +  'interets_bruts': 'impot_revenu',
 +  'interets_pret_logement': 'impot_revenu',
 +  'ir_brut': 'impot_revenu',
@@ -420,8 +425,11 @@ index b9f3b67..f26f45c 100644
 +  'is_du_brut': 'impot_societes',
 +  'is_net_a_payer': 'impot_societes',
 +  'is_theorique': 'impot_societes',
++  'jours_assurance_ipe_12_mois': 'prestations_sociales',
++  'jours_assurance_ipe_36_mois': 'prestations_sociales',
 +  'licenciement_sans_faute': 'code_travail',
 +  'lien_parente_donateur': 'enregistrement',
++  'mois_restants_ipe': 'prestations_sociales',
 +  'mois_restants_prime_exceptionnelle': 'prestations_sociales',
 +  'montant_asd_avant_perte': 'prestations_sociales',
 +  'nature_activite_professionnelle': 'impot_revenu',
@@ -434,6 +442,7 @@ index b9f3b67..f26f45c 100644
 +  'paiement_par_moyen_tracable': 'enregistrement',
 +  'paiement_par_moyen_tracable_societe': 'enregistrement',
 +  'passif_successoral': 'enregistrement',
++  'perte_emploi_involontaire': 'prestations_sociales',
 +  'plus_value_immobiliere_imposable': 'impot_revenu',
 +  'plus_values_actions_cotees': 'impot_revenu',
 +  'plus_values_titres_non_cotes': 'impot_revenu',
@@ -450,6 +459,7 @@ index b9f3b67..f26f45c 100644
 +  'quantites_article100_hors_periode': 'tva',
 +  'rang_enfant_asd': 'prestations_sociales',
 +  'regime_professionnel': 'impot_revenu',
++  'reprise_emploi': 'prestations_sociales',
 +  'retenue_fonciere': 'impot_revenu',
 +  'revenu_etranger_imposable': 'impot_revenu',
 +  'revenu_foncier_net': 'impot_revenu',
@@ -466,9 +476,11 @@ index b9f3b67..f26f45c 100644
 +  'salaire_brut_imposable_mensuel': 'impot_revenu',
 +  'salaire_conforme_smig': 'code_travail',
 +  'salaire_de_base': 'code_travail',
++  'salaire_moyen_ipe_36_mois': 'prestations_sociales',
 +  'salaire_net_a_payer': 'impot_revenu',
 +  'salaire_net_imposable': 'impot_revenu',
 +  'salaire_net_imposable_mensuel': 'impot_revenu',
++  'salaire_reference_ipe': 'prestations_sociales',
 +  'scolarise_etablissement_public': 'prestations_sociales',
 +  'score_rsu': 'prestations_sociales',
 +  'superficie_terrain_urbain_non_bati': 'taxes_locales',
@@ -481,6 +493,7 @@ index b9f3b67..f26f45c 100644
 +  'taxe_professionnelle': 'taxes_locales',
 +  'taxe_services_communaux': 'taxes_locales',
 +  'taxe_terrains_urbains_non_batis': 'taxes_locales',
++  'titulaire_pension_invalidite_vieillesse': 'prestations_sociales',
 +  'total_cessions_immobilieres_annee': 'impot_revenu',
 +  'tva_collectee_article100': 'tva',
 +  'tva_collectee_taux_10': 'tva',

@@ -1,3 +1,20 @@
+## 0.18.24 - [#66](https://github.com/MasterSwords1/openfisca-morocco/issues/66)
+
+* Minor change.
+* Details:
+  - Model the indemnité pour perte d'emploi (IPE) from loi n° 03-14,
+    articles 46 bis to 46 quinquies (BO n° 6292): involuntary job loss, 780
+    insured days over 36 months including 260 over the last 12, ANAPEC
+    registration and fitness for work; holders of an invalidity or old-age
+    pension are excluded and a return to employment ends the right.
+  - The benefit is 70 % of the average monthly declared salary over 36
+    months, capped at the non-agricultural SMIG (3 422,72 DH in 2026), served
+    for six months without a waiting period or degressivity.
+  - Add the parameter file `prestations_sociales/indemnite_perte_emploi.yaml`
+    citing the law and the implementing decree n° 2-14-540.
+  - 14 YAML scenarios cover eligibility, the cap and the end of the
+    entitlement; guard tests cover the months before December 2014.
+  - Document the modelled perimeter and its gaps in `docs/indemnite-perte-emploi.md`.
 ## 0.18.23 - [#67](https://github.com/MasterSwords1/openfisca-morocco/issues/67)
 
 * Minor change.

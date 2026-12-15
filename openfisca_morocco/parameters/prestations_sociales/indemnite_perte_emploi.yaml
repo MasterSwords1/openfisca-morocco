@@ -1,0 +1,100 @@
+# Indemnité pour perte d'emploi (IPE) servie par la CNSS.
+#
+# Sources : dahir portant loi n° 1-72-184 du 27 juillet 1972 relatif au régime
+# de sécurité sociale, chapitre IV bis (articles 46 bis à 46 quinquies) ajouté
+# par la loi n° 03-14, BO n° 6292 du 18 septembre 2014, p. 4086 (texte vérifié
+# dans le PDF officiel) ; décret n° 2-14-540 pour les modalités d'application.
+#
+# Aucun délai de carence ni aucune dégressivité : l'indemnité est servie
+# pendant six mois à compter du lendemain de la perte d'emploi, au taux de
+# 70 % du salaire mensuel moyen déclaré sur les 36 derniers mois, plafonné au
+# salaire minimum légal (SMIG non agricole, paramètre
+# code_travail/smig.yaml).
+
+description: Indemnité pour perte d'emploi (IPE)
+documentation: |-
+  Conditions, taux et durée de l'indemnité pour perte d'emploi (loi n° 03-14,
+  articles 46 bis à 46 quinquies) : 780 jours d'assurance sur 36 mois dont
+  260 sur les 12 derniers, perte involontaire d'emploi, inscription à l'ANAPEC,
+  aptitude au travail ; 70 % du salaire mensuel moyen déclaré sur 36 mois,
+  plafonné au salaire minimum légal, pendant 6 mois. Aucun délai de carence et
+  aucune dégressivité ne sont prévus par la loi.
+
+taux_remplacement:
+  description: Taux de remplacement appliqué au salaire mensuel moyen déclaré
+  unit: /1
+  metadata:
+    reference:
+      - title: >-
+          Loi n° 03-14, article 46 ter (70 % du salaire mensuel moyen déclaré
+          sur 36 mois, sans excéder le salaire minimum légal), BO n° 6292 du
+          18 septembre 2014, p. 4086
+        href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6292_fr.pdf
+      - title: >-
+          Décret n° 2-14-540 relatif aux modalités d'application de
+          l'indemnité pour perte d'emploi, sans folio vérifié
+        href: https://www.sgg.gov.ma/BulletinOfficiel.aspx
+  values:
+    2014-12-01:
+      value: 0.7
+
+duree_indemnisation_mois:
+  description: Durée maximale de service de l'indemnité, en mois
+  unit: month
+  metadata:
+    reference:
+      - title: >-
+          Loi n° 03-14, article 46 ter (indemnité octroyée pendant 6 mois à
+          compter du jour suivant la perte d'emploi), BO n° 6292, p. 4086
+        href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6292_fr.pdf
+      - title: >-
+          Décret n° 2-14-540 relatif aux modalités d'application de
+          l'indemnité pour perte d'emploi, sans folio vérifié
+        href: https://www.sgg.gov.ma/BulletinOfficiel.aspx
+  values:
+    2014-12-01:
+      value: 6
+
+jours_assurance_requis_36_mois:
+  description: >-
+    Jours d'assurance requis sur les 36 mois précédant la perte d'emploi
+    (l'assurance volontaire ne compte pas)
+  unit: day
+  metadata:
+    reference:
+      - title: >-
+          Loi n° 03-14, article 46 bis (au moins 780 jours sur les trois
+          années précédentes), BO n° 6292, p. 4086
+        href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6292_fr.pdf
+  values:
+    2014-12-01:
+      value: 780
+
+jours_assurance_requis_12_mois:
+  description: >-
+    Jours d'assurance requis sur les 12 mois précédant la perte d'emploi
+  unit: day
+  metadata:
+    reference:
+      - title: >-
+          Loi n° 03-14, article 46 bis (dont 260 jours durant les douze
+          derniers mois), BO n° 6292, p. 4086
+        href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6292_fr.pdf
+  values:
+    2014-12-01:
+      value: 260
+
+delai_demande_jours:
+  description: >-
+    Délai de dépôt de la demande auprès de la CNSS après la perte d'emploi,
+    sous peine de forclusion
+  unit: day
+  metadata:
+    reference:
+      - title: >-
+          Loi n° 03-14, article 46 quater (soixante jours), BO n° 6292,
+          p. 4086
+        href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6292_fr.pdf
+  values:
+    2014-12-01:
+      value: 60
