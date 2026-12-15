@@ -37,8 +37,8 @@ ASD eligibility inputs and registry limitations are documented in
 | Country | Morocco |
 | Currency | dirham (MAD), `currency-MAD` |
 | Entities | `Person`, `Household`, `Company` |
-| Periods | `YEAR` (IR assessment, IS/CM, registration duties), `MONTH` (IR withholding, TVA, social contributions, family allowances, direct social assistance, Code du travail) |
-| First modelled period | 2004-01-01 (TVA), 2004-07-01 (Code du travail), 2010-01-01 (IR with supplied contributions), 2016-01-01 (CNSS/AMO employee and employer, monthly IR withholding), 2019-07-01 (family-allowance amounts), 2023-12-01 (direct social assistance), 2026-01-01 (IS/CM, registration duties) |
+| Periods | `YEAR` (IR assessment, IS/CM, registration duties, local taxes), `MONTH` (IR withholding, TVA, social contributions, family allowances, direct social assistance, Code du travail) |
+| First modelled period | 2004-01-01 (TVA), 2004-07-01 (Code du travail), 2008-01-01 (local taxes), 2010-01-01 (IR with supplied contributions), 2016-01-01 (CNSS/AMO employee and employer, monthly IR withholding), 2019-07-01 (family-allowance amounts), 2023-12-01 (direct social assistance), 2026-01-01 (IS/CM, registration duties) |
 | Licence | AGPL-3.0-or-later |
 
 ## What is modelled
@@ -502,6 +502,52 @@ should only contain quantities the caller has determined fall under Article
 100. The total declaration includes their calculated tax for the verified
 2007–2019 period.
 
+## What is modelled — local taxes
+
+Three taxes of the loi n° 47-06 on the `Household` and `Company` entities, for
+**annual** periods from 1 January 2008: the taxe d'habitation (TH), the taxe de
+services communaux (TSC) and the taxe professionnelle (TP).
+
+The law fixes the rates, scales, floors and franchises throughout Morocco; the
+communes only value the property and delimit their urban perimeter. The package
+therefore encodes the national framework with its dates and takes the local
+elements as inputs:
+
+```
+valeur_locative (input, commune valuation)                (arts. 8, 23, 32)
+    × (1 − 75 % for the main residence)                    (art. 24)
+    → TH marginal scale                                   (art. 27)
+    → Tanger half-reduction, 5-year new-build exemption    (arts. 22-I-B, 22-II)
+    → 0 below the franchise                               (art. 28)
+
+valeur_locative (same base, exemptions included)          (art. 35)
+    × 10.50 % or 6.50 %                                   (art. 36)
+
+valeur_locative_professionnelle × class rate              (art. 9-I)
+    → at least the minimum when paid in advance           (arts. 9-II, 10-I-2°-b)
+    → 0 below the franchise                               (art. 10-II)
+```
+
+| 47-06 article | Provision | Variables | Parameters | From |
+|---|---|---|---|---|
+| 23, 32 | Valeur locative set by the commune | `valeur_locative_logement` (input) | — | 2008-01-01 |
+| 24 | 75 % abatement for the main residence | `habitation_principale` (input) | `taxe_habitation.abattement_residence_principale` | 2008-01-01 |
+| 27 | Marginal TH scale (0 / 10 / 20 / 30 %) | `taxe_habitation` | `taxe_habitation.bareme` | 2008-01-01 |
+| 28 | TH franchise (100 DH, then 200 DH in 2021) | `taxe_habitation` | `taxe_habitation.franchise` | 2008-01-01 |
+| 22-I-B | Half-reduction in the ex-province of Tanger | `immeuble_ex_province_tanger` (input) | `taxe_habitation.reduction_ex_province_tanger` | 2008-01-01 |
+| 22-II | Five-year exemption of new main residences | `annees_depuis_achevement_construction` (input) | `taxe_habitation.duree_exoneration_construction_neuve` | 2008-01-01 |
+| 35, 36 | TSC base and rates (10.50 % / 6.50 %) | `taxe_services_communaux`, `bien_situe_zone_peripherique` (input) | `taxe_services_communaux.taux_urbain`, `taux_peripherie` | 2008-01-01 |
+| 8 | Professional valeur locative | `valeur_locative_professionnelle` (input) | — | 2008-01-01 |
+| 5 | Activity class (annexed nomenclature) | `classe_taxe_professionnelle` (input) | — | 2008-01-01 |
+| 9-I | TP rates (C3 10 %, C2 20 %, C1 30 %) | `taxe_professionnelle` | `taxe_professionnelle.taux_classe_3`, `taux_classe_2`, `taux_classe_1` | 2008-01-01 |
+| 9-II | Minimum due on advance payment | `paiement_anticipe_taxe_professionnelle`, `commune_avec_perimetre_urbain` (inputs) | `taxe_professionnelle.minimum_*` | 2008-01-01 |
+| 10-II | TP franchise (100 DH, then 200 DH in 2021) | `taxe_professionnelle` | `taxe_professionnelle.franchise` | 2008-01-01 |
+
+The commune-rate gap is explicit: no commune rate, no sample valeur locative
+and no reference commune is embedded. See
+[`taxes-locales.md`](taxes-locales.md) for the tables, the worked DGI examples
+and what is not modelled.
+
 ## Provenance
 
 Every modelled figure is traceable to a published text, and every input variable
@@ -524,6 +570,7 @@ names the article it comes from.
 | Social contributions (CNSS & AMO) | `morocco-holy-graph`, module `ma_social_protection` (CSOC), dataset `laws/ma_social_protection/data/social_security_rates.json` citing Dahir 1-72-184, Décret 2-02-175, Loi 03-14, Loi 30-97, Loi 65-00 et Décrets 2-05-734 / 2-14-707 |
 | Allocations familiales (CNSS) | Dahir portant loi n° 1-72-184 (articles 40 et 41), Décret n° 2-72-541 art. 6 (âges), Décret n° 2-08-358 modifié par les décrets n° 2-19-750 et n° 2-23-715 (montants) |
 | Registration duties and conservation fees | CGI 2026 arts. 127–155 (BO n° 5487 bis codification) with rates from Lois 38-07 (BO n° 5591 bis), 22-12 (BO n° 6048), 73-16 (BO n° 6577 bis), 115-12 (BO n° 6113 bis), 65-20 (BO n° 6944 bis) and 50-25 (BO n° 7465 bis); Décret n° 2-16-375 (BO n° 6484) for conservation; 4 % built, 5 % vacant land, 6 % fonds de commerce, 0.5 %/1,000 DH capital, 1.5 % + 100 DH conservation (500 DH minimum) |
+| Local taxes (TH, TSC, TP) | Loi n° 47-06 relative à la fiscalité des collectivités territoriales, BO n° 5584 du 6 décembre 2007, arts. 5–10 (TP), 19–32 (TH) and 33–38 (TSC), pp. 1264–1269; amended by loi n° 07-20, BO n° 7014 du 19 août 2021, p. 1191; TH abatement and scale also in the DGI brochure « Taxe d'habitation et taxe de services communaux ». The valeur locative is set by the commune's recensement commission and is a caller input |
 | Monthly IR withholding | CGI art. 73-I (annual barème divided by twelve) and art. 74, with the LF 2010 and LF 2025 scales; monthly professional expenses and family deduction are the annual amounts divided by twelve |
 | Code du travail benefits | Loi n° 65-99, arts. 52–53 and 350–356 (BO n° 5167 (8 décembre 2003)); SMIG décrets 2.04.421, 2.08.292, 2.11.247, 2.14.343, 2.19.424, 2.22.606, 2.23.799, 2.24.1122 (2025) and 2.25.983 (2026, BO n° 7469) |
 | IR categories | CGI 2026 arts. 12, 25, 28, 30–44, 61–65, 66–69, 73 and 160 bis, read in the 2026 consolidated edition; category parameters start in 2026, professional net-réel income whenever the barème exists (2010 onward) |
@@ -626,6 +673,12 @@ Stated plainly, because they determine what you may conclude from a simulation:
   deed's stated payment modalities, the bank-credit / article 193-deposit
   carve-outs and the share premium are not modelled; see
   [`enregistrement.md`](enregistrement.md).
+- **Local taxes model the national framework, not a commune's roll.** The
+  TH/TSC/TP rates, scales and floors are the law's; the valeur locative, the
+  urban-perimeter classification and the activity class are caller inputs, and
+  no commune rate or sample valuation is embedded. The permanent exemptions,
+  the roll's issuance, penalties and reliefs, and the 2 %/5-year valuation
+  revision are not modelled. See [`taxes-locales.md`](taxes-locales.md).
 - **TVA before 2004 is not modelled.** The rate dataset starts on 1 January
   2004; before that date the rate lookup raises.
 - **No import or export VAT.** Domestic VAT is modelled; import/export

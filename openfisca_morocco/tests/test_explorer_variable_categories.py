@@ -23,6 +23,7 @@ CATEGORIES = {
     "prestations_sociales",
     "code_travail",
     "enregistrement",
+    "taxes_locales",
     "demographie",
 }
 ENTRY = re.compile(r"^\s+'([a-z0-9_]+)': '([a-z0-9_]+)',$")

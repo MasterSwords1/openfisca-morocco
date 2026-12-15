@@ -35,7 +35,7 @@ index 909ec65..c6c3d92 100644
    "aYear": "of a year",
    "aMonth": "of a month",
    "forEternity": "which is the eternity. Its value is constant over time",
-@@ -71,9 +66,22 @@
+@@ -71,9 +66,23 @@
    "improveThisApp": "Improve this application",
    "find": "Find",
    "keyword": "Keyword",
@@ -54,6 +54,7 @@ index 909ec65..c6c3d92 100644
 +  "category_code_travail": "Labour code",
 +  "category_prestations_sociales": "Social benefits",
 +  "category_enregistrement": "Registration duties",
++  "category_taxes_locales": "Local taxes",
 +  "category_variables": "Variables",
 +  "category_entities": "Entities",
 +  "category_autres": "Other",
@@ -99,7 +100,7 @@ index aebb380..e95757c 100644
    "aYear": "d'un an",
    "aMonth": "d'un mois",
    "forEternity": "qui est l'éternité. Sa valeur est constante dans le temps",
-@@ -71,9 +66,22 @@
+@@ -71,9 +66,23 @@
    "improveThisApp": "Améliorer cette application",
    "find": "Trouver",
    "keyword": "Identifiant",
@@ -118,6 +119,7 @@ index aebb380..e95757c 100644
 +  "category_code_travail": "Code du travail",
 +  "category_prestations_sociales": "Prestations sociales",
 +  "category_enregistrement": "Droits d'enregistrement",
++  "category_taxes_locales": "Taxes locales",
 +  "category_variables": "Variables",
 +  "category_entities": "Entités",
 +  "category_autres": "Autres",
@@ -276,7 +278,7 @@ index b9f3b67..f26f45c 100644
              }
            </section>
          </div>
-@@ -124,6 +126,272 @@ class SearchResults extends React.Component {
+@@ -124,6 +126,285 @@ class SearchResults extends React.Component {
    }
  }
  
@@ -290,6 +292,7 @@ index b9f3b67..f26f45c 100644
 +  'code_travail',
 +  'prestations_sociales',
 +  'enregistrement',
++  'taxes_locales',
 +  'demographie',
 +  'autres',
 +  'variables',
@@ -308,6 +311,7 @@ index b9f3b67..f26f45c 100644
 +  'aide_speciale_enfant_place': 'prestations_sociales',
 +  'allocations_familiales': 'prestations_sociales',
 +  'anciennete_annees': 'code_travail',
++  'annees_depuis_achevement_construction': 'taxes_locales',
 +  'annees_detention_habitation': 'impot_revenu',
 +  'apport_capital_non_exonere': 'enregistrement',
 +  'apport_capital_numeraires': 'enregistrement',
@@ -316,6 +320,7 @@ index b9f3b67..f26f45c 100644
 +  'benefice_atteint_100m': 'impot_societes',
 +  'benefice_fiscal': 'impot_societes',
 +  'benefice_sous_seuil_trois_ans': 'impot_societes',
++  'bien_situe_zone_peripherique': 'taxes_locales',
 +  'birth': 'demographie',
 +  'categorie_professionnelle': 'impot_revenu',
 +  'chiffre_affaires_annuel': 'impot_societes',
@@ -334,6 +339,8 @@ index b9f3b67..f26f45c 100644
 +  'chiffre_affaires_taxable_annuel': 'tva',
 +  'chiffre_affaires_taxable_autres': 'tva',
 +  'chiffre_affaires_total_declare': 'tva',
++  'classe_taxe_professionnelle': 'taxes_locales',
++  'commune_avec_perimetre_urbain': 'taxes_locales',
 +  'conditions_administratives_asd_remplies': 'prestations_sociales',
 +  'cotisation_amo_employeur': 'prestations_sociales',
 +  'cotisation_amo_salarie': 'prestations_sociales',
@@ -386,7 +393,9 @@ index b9f3b67..f26f45c 100644
 +  'frais_professionnels_mensuel': 'impot_revenu',
 +  'grammes_argent_article100': 'tva',
 +  'grammes_or_platine_article100': 'tva',
++  'habitation_principale': 'taxes_locales',
 +  'habitation_principale_cedee': 'impot_revenu',
++  'immeuble_ex_province_tanger': 'taxes_locales',
 +  'impot_auto_entrepreneur': 'impot_revenu',
 +  'impot_capitaux_etrangers': 'impot_revenu',
 +  'impot_capitaux_mobiliers': 'impot_revenu',
@@ -416,6 +425,7 @@ index b9f3b67..f26f45c 100644
 +  'nombre_enfants': 'prestations_sociales',
 +  'nombre_personnes_a_charge': 'impot_revenu',
 +  'option_foncier_liberatoire': 'impot_revenu',
++  'paiement_anticipe_taxe_professionnelle': 'taxes_locales',
 +  'paiement_par_moyen_tracable': 'enregistrement',
 +  'paiement_par_moyen_tracable_societe': 'enregistrement',
 +  'plus_value_immobiliere_imposable': 'impot_revenu',
@@ -456,6 +466,9 @@ index b9f3b67..f26f45c 100644
 +  'scolarise_etablissement_public': 'prestations_sociales',
 +  'score_rsu': 'prestations_sociales',
 +  'taux_is_applique': 'impot_societes',
++  'taxe_habitation': 'taxes_locales',
++  'taxe_professionnelle': 'taxes_locales',
++  'taxe_services_communaux': 'taxes_locales',
 +  'total_cessions_immobilieres_annee': 'impot_revenu',
 +  'tva_collectee_article100': 'tva',
 +  'tva_collectee_taux_10': 'tva',
@@ -474,6 +487,8 @@ index b9f3b67..f26f45c 100644
 +  'type_acquisition_immobiliere_societe': 'enregistrement',
 +  'valeur_bien_acquis': 'enregistrement',
 +  'valeur_bien_acquis_societe': 'enregistrement',
++  'valeur_locative_logement': 'taxes_locales',
++  'valeur_locative_professionnelle': 'taxes_locales',
 +  'volume_vins_boissons_alcoolisees_article100': 'tva',
 +}
 +

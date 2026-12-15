@@ -1,0 +1,46 @@
+# Taxe de services communaux (loi n° 47-06, articles 33 à 38).
+#
+# Sources : loi n° 47-06 relative à la fiscalité des collectivités
+# territoriales, BO n° 5584 du 6 décembre 2007 (dahir n° 1-07-195), articles
+# 35 (base) et 36 (taux), p. 1269.
+#
+# La base est la valeur locative servant au calcul de la taxe d'habitation ou
+# de la taxe professionnelle (article 35). L'abattement de 75 % de l'habitation
+# principale s'y applique aussi (brochure DGI « Taxe d'habitation et taxe de
+# services communaux »). Les taux sont nationaux : la commune ne fixe pas le
+# taux de cette taxe.
+
+description: Taxe de services communaux
+documentation: |-
+  Taux proportionnels appliqués à la même valeur locative que la taxe
+  d'habitation, y compris pour les immeubles exonérés de celle-ci
+  (article 35) : 10,5 % dans les périmètres urbains, centres délimités et
+  stations, 6,5 % dans les zones périphériques des communes urbaines.
+
+taux_urbain:
+  description: >-
+    Taux applicable aux biens situés dans le périmètre des communes urbaines,
+    des centres délimités et des stations
+  unit: /1
+  metadata:
+    reference:
+      - title: >-
+          Loi n° 47-06 relative à la fiscalité des collectivités territoriales,
+          BO n° 5584 du 6 décembre 2007, article 36, p. 1269
+        href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
+  values:
+    2008-01-01:
+      value: 0.105
+
+taux_peripherie:
+  description: Taux applicable aux biens situés dans les zones périphériques des communes urbaines
+  unit: /1
+  metadata:
+    reference:
+      - title: >-
+          Loi n° 47-06 relative à la fiscalité des collectivités territoriales,
+          BO n° 5584 du 6 décembre 2007, article 36, p. 1269
+        href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
+  values:
+    2008-01-01:
+      value: 0.065
