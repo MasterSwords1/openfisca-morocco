@@ -22,8 +22,8 @@ electricite:
     unit: /1
     metadata:
       reference:
-        - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-B — énergie électrique 16 % / 18 % / 20 %; BO n° 7259 du 25 décembre 2023
-          href: https://www.sgg.gov.ma/BO/AR/3111/2023/BO_7259_Ar.pdf
+        - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-B — énergie électrique 16 % / 18 % / 20 %; BO n° 7259 bis du 25 décembre 2023, p. 2938-2939
+          href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
     values:
       2024-01-01:
         value: 0.16
@@ -38,8 +38,8 @@ compteur_electricite:
     unit: /1
     metadata:
       reference:
-        - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-C — location du compteur d'électricité 11 % / 15 % / 20 %; BO n° 7259 du 25 décembre 2023
-          href: https://www.sgg.gov.ma/BO/AR/3111/2023/BO_7259_Ar.pdf
+        - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-C — location du compteur d'électricité 11 % / 15 % / 20 %; BO n° 7259 bis du 25 décembre 2023, p. 2938-2939
+          href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
     values:
       2024-01-01:
         value: 0.11
@@ -54,8 +54,8 @@ electricite_renouvelable:
     unit: /1
     metadata:
       reference:
-        - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-D — électricité renouvelable 12 % / 10 %; BO n° 7259 du 25 décembre 2023
-          href: https://www.sgg.gov.ma/BO/AR/3111/2023/BO_7259_Ar.pdf
+        - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-D — électricité renouvelable 12 % / 10 %; BO n° 7259 bis du 25 décembre 2023, p. 2938-2939
+          href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
     values:
       2024-01-01:
         value: 0.12
@@ -68,8 +68,8 @@ sucre:
     unit: /1
     metadata:
       reference:
-        - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-E — sucre 8 % / 9 % / 10 %; BO n° 7259 du 25 décembre 2023
-          href: https://www.sgg.gov.ma/BO/AR/3111/2023/BO_7259_Ar.pdf
+        - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-E — sucre 8 % / 9 % / 10 %; BO n° 7259 bis du 25 décembre 2023, p. 2938-2939
+          href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
     values:
       2024-01-01:
         value: 0.08
@@ -84,8 +84,8 @@ transport_hors_urbain_et_routier:
     unit: /1
     metadata:
       reference:
-        - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-F — transport (hors urbain et routier) 16 % / 18 % / 20 %; BO n° 7259 du 25 décembre 2023
-          href: https://www.sgg.gov.ma/BO/AR/3111/2023/BO_7259_Ar.pdf
+        - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-F — transport (hors urbain et routier) 16 % / 18 % / 20 %; BO n° 7259 bis du 25 décembre 2023, p. 2938-2939
+          href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
     values:
       2024-01-01:
         value: 0.16
@@ -100,8 +100,8 @@ transport_urbain_et_routier:
     unit: /1
     metadata:
       reference:
-        - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-G — transport urbain et routier 13 % / 12 % / 10 %; BO n° 7259 du 25 décembre 2023
-          href: https://www.sgg.gov.ma/BO/AR/3111/2023/BO_7259_Ar.pdf
+        - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-G — transport urbain et routier 13 % / 12 % / 10 %; BO n° 7259 bis du 25 décembre 2023, p. 2938-2939
+          href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
     values:
       2024-01-01:
         value: 0.13
@@ -116,8 +116,8 @@ courtier_assurances:
     unit: /1
     metadata:
       reference:
-        - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-H — courtiers d'assurances 12 % / 10 %; BO n° 7259 du 25 décembre 2023
-          href: https://www.sgg.gov.ma/BO/AR/3111/2023/BO_7259_Ar.pdf
+        - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-H — courtiers d'assurances 12 % / 10 %; BO n° 7259 bis du 25 décembre 2023, p. 2938-2939
+          href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
     values:
       2024-01-01:
         value: 0.12
