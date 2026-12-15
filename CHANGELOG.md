@@ -1,3 +1,22 @@
+## 0.18.27 - [#90](https://github.com/MasterSwords1/openfisca-morocco/issues/90)
+
+* Minor change.
+* Details:
+  - Model the payroll perimeter of the Code du travail: overtime in four
+    article 201 bands (day/night, weekly-rest day/night) with the hourly rate
+    computed on the caller-supplied article 202 base over 191 monthly hours
+    (art. 238), and the annual cap of 80 hours, or 100 with the delegates'
+    agreement (décret n° 2-04-570, art. 2).
+  - Add `avantages_en_nature` and `indemnite_frais_professionnels` to the IR
+    pipeline: benefits in kind enter the article 56 gross and are excluded
+    from the article 59 forfait base; the justified expense allowance enters
+    gross and is exempt (art. 57-1°).
+  - Accrue paid leave (`conges_jours_acquis`, arts. 231–232) for a full year
+    of service, with the under-18 rate, the five-year increase and the 30-day
+    cap.
+  - Document which base each pay item enters (gross, IR forfait, CNSS) in
+    `docs/code-travail.md`, and test a worked payslip with overtime, an
+    allowance and a benefit in kind.
 ## 0.18.26 - [#95](https://github.com/MasterSwords1/openfisca-morocco/issues/95)
 
 * Minor change.

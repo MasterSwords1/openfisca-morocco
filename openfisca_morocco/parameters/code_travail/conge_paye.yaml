@@ -1,0 +1,80 @@
+# Congé annuel payé - Code du travail, articles 231 à 252 (Loi n° 65-99).
+#
+# Article 231 : après six mois de service continu, un jour et demi de travail
+# effectif par mois de service (deux jours pour les salariés de moins de dix-
+# huit ans). Article 232 : un jour et demi de plus par période entière de cinq
+# années de service, sans que la durée totale dépasse trente jours. Article
+# 238 : un mois de travail correspond à vingt-six jours de travail effectif.
+# Article 249 : l'indemnité de congé est équivalente à la rémunération que le
+# salarié aurait perçue s'il était en service ; l'article 250 y inclut le
+# salaire et ses accessoires, matériels ou en nature.
+#
+# Les éditions numérisées du BO n° 5167 n'ont pas de couche texte : les
+# références au Code du travail n'indiquent donc pas de folio.
+description: Congé annuel payé - acquisition et indemnité
+documentation: |-
+  Droits acquis de l'article 231 (1,5 jour par mois, 2 jours pour un mineur,
+  après 6 mois de service), majoration de l'article 232 (1,5 jour par période
+  de 5 ans, plafond de 30 jours) et base de l'indemnité des articles 238 à 250
+  (26 jours ouvrables par mois). L'indemnité est au moins égale à la
+  rémunération qu'aurait perçue le salarié en service.
+mois_ouverture_droit:
+  description: Service continu minimal ouvrant droit au congé annuel
+  unit: month
+  metadata:
+    reference:
+      - title: Code du travail, article 231 (Loi n° 65-99), sans folio
+        href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+  values:
+    2004-07-01:
+      value: 6
+jours_par_mois:
+  description: Jours de congé acquis par mois de service
+  unit: day
+  metadata:
+    reference:
+      - title: Code du travail, article 231 (Loi n° 65-99), sans folio
+        href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+  values:
+    2004-07-01:
+      value: 1.5
+jours_par_mois_mineur:
+  description: Jours de congé acquis par mois pour un salarié de moins de 18 ans
+  unit: day
+  metadata:
+    reference:
+      - title: Code du travail, article 231 (Loi n° 65-99), sans folio
+        href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+  values:
+    2004-07-01:
+      value: 2.0
+annees_par_periode_supplementaire:
+  description: Années de service par période ouvrant droit à la majoration
+  unit: year
+  metadata:
+    reference:
+      - title: Code du travail, article 232 (Loi n° 65-99), sans folio
+        href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+  values:
+    2004-07-01:
+      value: 5
+jours_supplementaires_par_periode:
+  description: Jours de congé ajoutés par période de cinq années de service
+  unit: day
+  metadata:
+    reference:
+      - title: Code du travail, article 232 (Loi n° 65-99), sans folio
+        href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+  values:
+    2004-07-01:
+      value: 1.5
+plafond_jours:
+  description: Durée totale maximale du congé annuel payé
+  unit: day
+  metadata:
+    reference:
+      - title: Code du travail, article 232 (Loi n° 65-99), sans folio
+        href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+  values:
+    2004-07-01:
+      value: 30

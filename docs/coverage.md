@@ -26,8 +26,9 @@ is declared by an enterprise for **monthly** periods, with dated rates running
 **2004–2026**. **Registration duties and land-conservation fees** on real-estate
 acquisitions and company capital, and the **impôt sur les sociétés (IS)** and
 **cotisation minimale (CM)** on the `Company` entity, start in 2026. The
-**Code du travail** benefits — seniority bonus, severance and the SMIG floor —
-are modelled for **monthly** periods from **July 2004**.
+**Code du travail** pay items — seniority bonus, severance, overtime, paid
+leave and the SMIG floor — are modelled for **monthly** (and, for paid leave,
+**annual**) periods from **July 2004**.
 
 ASD eligibility inputs and registry limitations are documented in
 [`aide-sociale-directe.md`](aide-sociale-directe.md).
@@ -101,8 +102,8 @@ linearly; with variable pay they do not.
 
 | CGI article | Provision | Variables | Parameters | From |
 |---|---|---|---|---|
-| 56 | Salaries, wages, benefits in cash or in kind | `salaire_brut_global` (input, or `salaire_de_base` + seniority bonus) | `code_travail.prime_anciennete` | 2010-01-01 |
-| 57 | Exempt elements of pay | `elements_exoneres` (input) | — | 2010-01-01 |
+| 56 | Salaries, wages, benefits in cash or in kind | `salaire_brut_global` (input, or `salaire_de_base` + seniority bonus + overtime + `avantages_en_nature` + expense allowance) | `code_travail.prime_anciennete`, `code_travail.heures_supplementaires` | 2010-01-01 |
+| 57 | Exempt elements of pay | `elements_exoneres` and `indemnite_frais_professionnels` (inputs) | — | 2010-01-01 |
 | 58 | Compulsory social contributions borne by the employee | `cotisations_sociales_obligatoires` (input) | — | 2010-01-01 |
 | 56–58 | Gross taxable pay | `salaire_brut_imposable` | — | 2010-01-01 |
 | 59 | Forfaitary professional-expense deduction | `frais_professionnels` | `impot_revenu.frais_professionnels` | 2010-01-01 |
@@ -140,17 +141,23 @@ build on them.
 
 ## What is modelled — Code du travail
 
-The statutory payroll benefits on the `Person` entity, for **monthly** periods
-from July 2004:
+The statutory payroll items on the `Person` entity, for **monthly** periods
+from July 2004 (paid-leave accrual is annual):
 
 ```
 salaire_de_base × taux d'ancienneté                   (arts. 350, 353)
     = prime_anciennete_legale
+assiette (art. 202) / 191 h × heures × (1 + majoration)  (art. 201)
+    = remuneration_heures_supplementaires
 salaire_brut_global = salaire_de_base + prime_anciennete_legale
+                   + remuneration_heures_supplementaires
+                   + avantages_en_nature + indemnite_frais_professionnels
 heures (art. 53) × max(salaire_brut_global, SMIG) / 191
     = indemnite_licenciement_legale
 salaire_brut_global >= smig_mensuel
     = salaire_conforme_smig                            (art. 356)
+jours acquis = 1,5 (ou 2) × 12 + 1,5 × périodes de 5 ans, ≤ 30
+    = conges_jours_acquis                              (arts. 231, 232)
 ```
 
 | Labour Code article | Provision | Variables | Parameters | From |
@@ -158,10 +165,14 @@ salaire_brut_global >= smig_mensuel
 | 350, 353 | Seniority bonus and its base | `prime_anciennete_legale`, `salaire_de_base` (input) | `code_travail.prime_anciennete` | 2004-07-01 |
 | 52–53 | Severance after six months, 96/144/192/240 hours per year | `indemnite_licenciement_legale`, `anciennete_annees` and `licenciement_sans_faute` (inputs) | `code_travail.indemnite_licenciement` | 2004-07-01 |
 | 356 | SMIG floor and compliance check | `salaire_conforme_smig` | `code_travail.smig` | 2004-07-01 |
+| 196–202 | Overtime increases by band, article 202 base | `heures_supplementaires_*`, `taux_horaire_heures_supplementaires`, `majoration_heures_supplementaires`, `remuneration_heures_supplementaires`, `assiette_heures_supplementaires` (input) | `code_travail.heures_supplementaires` | 2004-07-01 |
+| Décret 2-04-570, art. 2 | Annual overtime cap, 80 h or 100 h with the delegates' agreement | `heures_supplementaires_annuelles`, `heures_supplementaires_conformes`, `accord_delegues_heures_supplementaires` (input) | `code_travail.heures_supplementaires` | 2004-07-01 |
+| 231, 232, 238 | Paid-leave accrual, five-year increase, 30-day cap | `conges_jours_acquis`, `anciennete_annees` and `birth` (inputs) | `code_travail.conge_paye` | 2004-07-01 |
 
-The bonus is included in `salaire_brut_global` unless the caller supplies that
-variable directly. The severance reference is the month's gross salary, floored
-at the SMIG; the 52-week average of article 55 is approximated by that month.
+The bonus, overtime pay, benefits in kind and the expense allowance are
+included in `salaire_brut_global` unless the caller supplies that variable
+directly. The severance reference is the month's gross salary, floored at the
+SMIG; the 52-week average of article 55 is approximated by that month.
 See [`code-travail.md`](code-travail.md) for the rates, the hour schedule and
 the limits.
 
@@ -648,12 +659,11 @@ Stated plainly, because they determine what you may conclude from a simulation:
   is 36 DH/month from 2019-07 to 2022-12 and 100 DH/month from 2023-01-01,
   following the retroactive effect of Décret n° 2-23-715 (BO n° 7453); the
   maximum for six children is therefore 1,200 DH/month from 2023.
-- **Professional-expense special categories and benefits in kind are not
-  modelled.** Every salaried person gets the general 20 % / 35 % / 25 % rate;
-  the art. 59 B/C rates for casino staff, journalists, sales representatives,
-  merchant navy and similar categories are absent. The forfait base is the
-  whole gross taxable pay, although art. 59 excludes benefits in cash or in
-  kind from that base.
+- **Professional-expense special categories are not modelled.** Every salaried
+  person gets the general 20 % / 35 % / 25 % rate; the art. 59 B/C rates for
+  casino staff, journalists, sales representatives, merchant navy and similar
+  categories are absent. Benefits in cash or in kind are excluded from the
+  forfait base (art. 59-I-A).
 - **IR before 2010 is not modelled.** Earlier scales, rates and thresholds are
   not encoded; an IR simulation for 2009 or before raises an error.
 - **IS/CM inputs and caller assertions.** `benefice_fiscal` is supplied, not

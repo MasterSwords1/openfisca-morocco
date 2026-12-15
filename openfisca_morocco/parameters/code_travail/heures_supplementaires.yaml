@@ -1,0 +1,86 @@
+# Heures supplémentaires - Code du travail, articles 196 à 202 (Loi n° 65-99)
+# et décret n° 2-04-570 du 29 décembre 2004 fixant les conditions d'emploi des
+# salariés au-delà de la durée normale de travail.
+#
+# Article 201 : majoration de 25 % entre 6 h et 21 h et de 50 % entre 21 h et
+# 6 h dans les activités non agricoles ; portée respectivement à 50 % et 100 %
+# le jour du repos hebdomadaire. Article 202 : la rémunération est calculée sur
+# le salaire et ses accessoires, à l'exclusion des allocations familiales, des
+# pourboires et des indemnités de remboursement de frais. Article 238 : 191
+# heures correspondent à un mois de travail dans les activités non agricoles.
+#
+# Décret n° 2-04-570, article 2 : le total des heures supplémentaires ne peut
+# dépasser 80 heures par an et par salarié ; 20 heures de plus peuvent être
+# effectuées après consultation des délégués des salariés, sans dépasser
+# 100 heures par an.
+#
+# Les éditions numérisées du BO n° 5167 n'ont pas de couche texte : les
+# références au Code du travail n'indiquent donc pas de folio.
+description: Heures supplémentaires - majorations, heures mensuelles et plafond annuel
+documentation: |-
+  Majorations des heures supplémentaires de l'article 201 du Code du travail
+  (25 % le jour, 50 % la nuit, 50 % et 100 % le jour du repos hebdomadaire),
+  sur la base de 191 heures par mois (article 238). Le plafond annuel de
+  80 heures, porté à 100 heures avec l'accord des délégués, vient de l'article
+  2 du décret n° 2-04-570. Les travaux d'intérêt national (article 1 du décret,
+  limite de dix heures par jour) ne sont pas modélisés.
+majoration_jour:
+  description: Majoration des heures supplémentaires effectuées de 6 h à 21 h
+  unit: /1
+  metadata:
+    reference:
+      - title: Code du travail, article 201 (Loi n° 65-99), sans folio
+        href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+  values:
+    2004-07-01:
+      value: 0.25
+majoration_nuit:
+  description: Majoration des heures supplémentaires effectuées de 21 h à 6 h
+  unit: /1
+  metadata:
+    reference:
+      - title: Code du travail, article 201 (Loi n° 65-99), sans folio
+        href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+  values:
+    2004-07-01:
+      value: 0.50
+majoration_repos_jour:
+  description: Majoration des heures supplémentaires du jour de repos hebdomadaire, de 6 h à 21 h
+  unit: /1
+  metadata:
+    reference:
+      - title: Code du travail, article 201 (Loi n° 65-99), sans folio
+        href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+  values:
+    2004-07-01:
+      value: 0.50
+majoration_repos_nuit:
+  description: Majoration des heures supplémentaires du jour de repos hebdomadaire, de 21 h à 6 h
+  unit: /1
+  metadata:
+    reference:
+      - title: Code du travail, article 201 (Loi n° 65-99), sans folio
+        href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+  values:
+    2004-07-01:
+      value: 1.00
+plafond_annuel:
+  description: Plafond annuel d'heures supplémentaires par salarié
+  unit: hour
+  metadata:
+    reference:
+      - title: Décret n° 2-04-570 du 29 décembre 2004, article 2, BO n° 5280, p. 29
+        href: https://www.sgg.gov.ma/BO/bo_fr/2005/BO_5280_fr.pdf
+  values:
+    2004-07-01:
+      value: 80
+plafond_annuel_avec_accord:
+  description: Plafond annuel après consultation des délégués des salariés
+  unit: hour
+  metadata:
+    reference:
+      - title: Décret n° 2-04-570 du 29 décembre 2004, article 2, BO n° 5280, p. 29
+        href: https://www.sgg.gov.ma/BO/bo_fr/2005/BO_5280_fr.pdf
+  values:
+    2004-07-01:
+      value: 100

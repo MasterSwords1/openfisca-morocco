@@ -105,3 +105,38 @@
     salaire_brut_global: 6600
     indemnite_licenciement_legale: 0
     salaire_conforme_smig: true
+
+# --- Heures supplémentaires (articles 201 et 202, décret n° 2-04-570) ------
+
+- name: Heures supplémentaires — 8 h de jour et 4 h de nuit
+  period: 2026-01
+  absolute_error_margin: 0.01
+  input:
+    assiette_heures_supplementaires: 4775
+    heures_supplementaires_jour: 8
+    heures_supplementaires_nuit: 4
+  output:
+    taux_horaire_heures_supplementaires: 25
+    majoration_heures_supplementaires: 100
+    remuneration_heures_supplementaires: 400
+
+- name: Plafond annuel d'heures supplémentaires — 100 h avec accord des délégués
+  period: 2026
+  input:
+    heures_supplementaires_jour:
+      2026-01: 60
+      2026-02: 40
+    accord_delegues_heures_supplementaires: true
+  output:
+    heures_supplementaires_annuelles: 100
+    heures_supplementaires_conformes: true
+
+- name: Plafond annuel d'heures supplémentaires — 81 h sans accord, dépassement
+  period: 2026
+  input:
+    heures_supplementaires_jour:
+      2026-01: 40
+      2026-02: 41
+  output:
+    heures_supplementaires_annuelles: 81
+    heures_supplementaires_conformes: false

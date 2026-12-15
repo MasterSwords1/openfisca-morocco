@@ -1,4 +1,4 @@
-"""Code du travail — primes et indemnités légales.
+"""Code du travail — primes, indemnités et temps de travail.
 
 Règles encodées à partir de la Loi n° 65-99 portant Code du travail
 (BO n° 5167 du 8 décembre 2003, complété par le BO n° 5210) :
@@ -11,7 +11,14 @@ Règles encodées à partir de la Loi n° 65-99 portant Code du travail
   à raison de 96, 144, 192 ou 240 heures de salaire par année ou fraction
   d'année selon la tranche ;
 - article 356 : salaire minimum légal, dont le SMIG non agricole est fixé par
-  décret et calculé sur 191 heures par mois.
+  décret et calculé sur 191 heures par mois ;
+- articles 196 à 202 : heures supplémentaires, majorées de 25 % ou 50 % selon
+  l'horaire et portées à 50 % ou 100 % le jour du repos hebdomadaire ;
+- décret n° 2-04-570 : plafond annuel de 80 heures supplémentaires, porté à
+  100 heures après consultation des délégués des salariés ;
+- articles 231, 232 et 238 : congé annuel payé de un jour et demi par mois de
+  service (deux jours avant dix-huit ans), majoré de un jour et demi par
+  période de cinq années, dans la limite de trente jours.
 
 L'assiette de la prime est l'entrée `salaire_de_base` : l'appelant y agrège
 les éléments retenus par l'article 353. `salaire_brut_global` est ensuite
@@ -26,9 +33,10 @@ majoration de 100 % des délégués (art. 58) et l'indemnité de perte d'emploi
 ne sont pas modélisées.
 """
 
-from numpy import ceil, maximum as max_, minimum as min_, where
+from numpy import ceil, floor, maximum as max_, minimum as min_, where
 from openfisca_core.holders import set_input_divide_by_period
-from openfisca_core.periods import MONTH
+from openfisca_core.model_api import ADD
+from openfisca_core.periods import MONTH, YEAR
 from openfisca_core.variables import Variable
 
 from openfisca_morocco.entities import Person
@@ -176,4 +184,229 @@ class salaire_conforme_smig(Variable):
         smig = parameters(period).code_travail.smig
         return person("salaire_brut_global", period) >= (
             smig.smig_mensuel - _CENTIME_TOLERANCE
+        )
+
+
+# --- Heures supplémentaires (articles 196 à 202, décret n° 2-04-570) ---------
+
+_DECRET_HEURES_SUPPLEMENTAIRES = "https://www.sgg.gov.ma/BO/bo_fr/2005/BO_5280_fr.pdf"
+
+
+class assiette_heures_supplementaires(Variable):
+    value_type = float
+    entity = Person
+    definition_period = MONTH
+    set_input = set_input_divide_by_period
+    unit = "currency-MAD"
+    label = (
+        "Assiette mensuelle des heures supplémentaires : salaire et accessoires, "
+        "hors allocations familiales, pourboires et remboursements de frais "
+        "(article 202)"
+    )
+    reference = _CODE_DU_TRAVAIL
+
+    # Entrée : l'appelant agrège les éléments retenus par l'article 202.
+
+
+class heures_supplementaires_jour(Variable):
+    value_type = float
+    entity = Person
+    definition_period = MONTH
+    unit = "hour"
+    label = (
+        "Heures supplémentaires effectuées de 6 h à 21 h, hors jour de repos "
+        "hebdomadaire (article 201)"
+    )
+    reference = _CODE_DU_TRAVAIL
+
+
+class heures_supplementaires_nuit(Variable):
+    value_type = float
+    entity = Person
+    definition_period = MONTH
+    unit = "hour"
+    label = (
+        "Heures supplémentaires effectuées de 21 h à 6 h, hors jour de repos "
+        "hebdomadaire (article 201)"
+    )
+    reference = _CODE_DU_TRAVAIL
+
+
+class heures_supplementaires_repos_jour(Variable):
+    value_type = float
+    entity = Person
+    definition_period = MONTH
+    unit = "hour"
+    label = (
+        "Heures supplémentaires effectuées de 6 h à 21 h le jour du repos "
+        "hebdomadaire (article 201)"
+    )
+    reference = _CODE_DU_TRAVAIL
+
+
+class heures_supplementaires_repos_nuit(Variable):
+    value_type = float
+    entity = Person
+    definition_period = MONTH
+    unit = "hour"
+    label = (
+        "Heures supplémentaires effectuées de 21 h à 6 h le jour du repos "
+        "hebdomadaire (article 201)"
+    )
+    reference = _CODE_DU_TRAVAIL
+
+
+class taux_horaire_heures_supplementaires(Variable):
+    value_type = float
+    entity = Person
+    definition_period = MONTH
+    unit = "currency-MAD"
+    label = (
+        "Taux horaire des heures supplémentaires : assiette de l'article 202 "
+        "divisée par la durée mensuelle légale"
+    )
+    reference = _CODE_DU_TRAVAIL
+
+    def formula(person, period, parameters):
+        _check_labor_period(period)
+        # Article 238 : 191 heures par mois dans les activités non agricoles,
+        # paramètre déjà porté par le SMIG.
+        heures_mensuelles = parameters(period).code_travail.smig.heures_mensuelles
+        return person("assiette_heures_supplementaires", period) / heures_mensuelles
+
+
+class majoration_heures_supplementaires(Variable):
+    value_type = float
+    entity = Person
+    definition_period = MONTH
+    unit = "currency-MAD"
+    label = "Majoration légale des heures supplémentaires du mois (article 201)"
+    reference = _CODE_DU_TRAVAIL
+
+    def formula(person, period, parameters):
+        _check_labor_period(period)
+        params = parameters(period).code_travail.heures_supplementaires
+        taux = person("taux_horaire_heures_supplementaires", period)
+        return taux * (
+            person("heures_supplementaires_jour", period) * params.majoration_jour
+            + person("heures_supplementaires_nuit", period) * params.majoration_nuit
+            + person("heures_supplementaires_repos_jour", period)
+            * params.majoration_repos_jour
+            + person("heures_supplementaires_repos_nuit", period)
+            * params.majoration_repos_nuit
+        )
+
+
+class remuneration_heures_supplementaires(Variable):
+    value_type = float
+    entity = Person
+    definition_period = MONTH
+    unit = "currency-MAD"
+    label = (
+        "Rémunération des heures supplémentaires : heures au taux normal plus "
+        "majoration (articles 201 et 202)"
+    )
+    reference = _CODE_DU_TRAVAIL
+
+    def formula(person, period, parameters):
+        _check_labor_period(period)
+        heures = (
+            person("heures_supplementaires_jour", period)
+            + person("heures_supplementaires_nuit", period)
+            + person("heures_supplementaires_repos_jour", period)
+            + person("heures_supplementaires_repos_nuit", period)
+        )
+        return heures * person("taux_horaire_heures_supplementaires", period) + person(
+            "majoration_heures_supplementaires", period
+        )
+
+
+class accord_delegues_heures_supplementaires(Variable):
+    value_type = bool
+    entity = Person
+    definition_period = YEAR
+    label = (
+        "Accord des délégués des salariés pour porter le plafond annuel "
+        "d'heures supplémentaires à 100 heures (décret n° 2-04-570, article 2)"
+    )
+    reference = _DECRET_HEURES_SUPPLEMENTAIRES
+
+
+class heures_supplementaires_annuelles(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    unit = "hour"
+    label = "Total annuel des heures supplémentaires effectuées"
+    reference = _CODE_DU_TRAVAIL
+
+    def formula(person, period, parameters):
+        return (
+            person("heures_supplementaires_jour", period, options=[ADD])
+            + person("heures_supplementaires_nuit", period, options=[ADD])
+            + person("heures_supplementaires_repos_jour", period, options=[ADD])
+            + person("heures_supplementaires_repos_nuit", period, options=[ADD])
+        )
+
+
+class heures_supplementaires_conformes(Variable):
+    value_type = bool
+    entity = Person
+    definition_period = YEAR
+    label = (
+        "Le total annuel des heures supplémentaires respecte-t-il le plafond "
+        "légal de 80 heures, porté à 100 heures avec l'accord des délégués ?"
+    )
+    reference = _DECRET_HEURES_SUPPLEMENTAIRES
+
+    def formula(person, period, parameters):
+        params = parameters(period).code_travail.heures_supplementaires
+        plafond = where(
+            person("accord_delegues_heures_supplementaires", period),
+            params.plafond_annuel_avec_accord,
+            params.plafond_annuel,
+        )
+        return person("heures_supplementaires_annuelles", period) <= plafond
+
+
+# --- Congé annuel payé (articles 231, 232 et 238) ---------------------------
+
+# Article 231 : le taux majoré s'applique aux salariés âgés de moins de
+# dix-huit ans.
+_AGE_MINEUR = 18
+
+
+class conges_jours_acquis(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    unit = "day"
+    label = (
+        "Jours de congé annuel payé acquis pour une année de service "
+        "(articles 231 et 232)"
+    )
+    reference = _CODE_DU_TRAVAIL
+
+    def formula(person, period, parameters):
+        _check_labor_period(period)
+        params = parameters(period).code_travail.conge_paye
+        # L'ancienneté et l'âge sont appréciés au premier mois de l'année de
+        # congé ; l'année de service est supposée complète.
+        debut = period.first_month
+        anciennete = person("anciennete_annees", debut)
+        age = person("age", debut)
+        jours_par_mois = where(
+            age < _AGE_MINEUR, params.jours_par_mois_mineur, params.jours_par_mois
+        )
+        # Douze mois de service dans l'année (art. 231), majorés d'un jour et
+        # demi par période entière de cinq années (art. 232).
+        droits = (
+            12 * jours_par_mois
+            + floor(anciennete / params.annees_par_periode_supplementaire)
+            * params.jours_supplementaires_par_periode
+        )
+        return where(
+            anciennete >= params.mois_ouverture_droit / 12,
+            min_(droits, params.plafond_jours),
+            0.0,
         )

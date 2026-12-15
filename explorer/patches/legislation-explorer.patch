@@ -280,7 +280,7 @@ index b9f3b67..f26f45c 100644
              }
            </section>
          </div>
-@@ -124,6 +126,322 @@
+@@ -124,6 +126,336 @@
    }
  }
  
@@ -306,6 +306,7 @@ index b9f3b67..f26f45c 100644
 +// directory for variables, so this map mirrors the module that defines them
 +// (kept in sync by openfisca_morocco/tests/test_explorer_variable_categories.py).
 +const VARIABLE_CATEGORIES = {
++  'accord_delegues_heures_supplementaires': 'code_travail',
 +  'adherent_centre_gestion': 'impot_revenu',
 +  'age': 'demographie',
 +  'aide_rentree_scolaire': 'prestations_sociales',
@@ -320,7 +321,9 @@ index b9f3b67..f26f45c 100644
 +  'apport_capital_numeraires': 'enregistrement',
 +  'apport_capital_total': 'enregistrement',
 +  'apte_au_travail': 'prestations_sociales',
++  'assiette_heures_supplementaires': 'code_travail',
 +  'assurance_exoneree': 'autres_droits',
++  'avantages_en_nature': 'impot_revenu',
 +  'base_imposable_transmission': 'enregistrement',
 +  'base_cotisation_minimale': 'impot_societes',
 +  'benefice_atteint_100m': 'impot_societes',
@@ -349,6 +352,7 @@ index b9f3b67..f26f45c 100644
 +  'classe_taxe_professionnelle': 'taxes_locales',
 +  'commune_avec_perimetre_urbain': 'taxes_locales',
 +  'conditions_administratives_asd_remplies': 'prestations_sociales',
++  'conges_jours_acquis': 'code_travail',
 +  'cotisation_amo_employeur': 'prestations_sociales',
 +  'cotisation_amo_salarie': 'prestations_sociales',
 +  'cotisation_cnss_employeur': 'prestations_sociales',
@@ -407,6 +411,12 @@ index b9f3b67..f26f45c 100644
 +  'grammes_or_platine_article100': 'tva',
 +  'habitation_principale': 'taxes_locales',
 +  'habitation_principale_cedee': 'impot_revenu',
++  'heures_supplementaires_annuelles': 'code_travail',
++  'heures_supplementaires_conformes': 'code_travail',
++  'heures_supplementaires_jour': 'code_travail',
++  'heures_supplementaires_nuit': 'code_travail',
++  'heures_supplementaires_repos_jour': 'code_travail',
++  'heures_supplementaires_repos_nuit': 'code_travail',
 +  'immeuble_ex_province_tanger': 'taxes_locales',
 +  'impot_auto_entrepreneur': 'impot_revenu',
 +  'impot_capitaux_etrangers': 'impot_revenu',
@@ -420,6 +430,7 @@ index b9f3b67..f26f45c 100644
 +  'impot_regimes_professionnels': 'impot_revenu',
 +  'impot_sur_le_revenu': 'impot_revenu',
 +  'impot_sur_le_revenu_menage': 'impot_revenu',
++  'indemnite_frais_professionnels': 'impot_revenu',
 +  'indemnite_licenciement_legale': 'code_travail',
 +  'indemnite_perte_emploi_mensuelle': 'prestations_sociales',
 +  'inscrit_anapec': 'prestations_sociales',
@@ -435,6 +446,7 @@ index b9f3b67..f26f45c 100644
 +  'jours_assurance_ipe_36_mois': 'prestations_sociales',
 +  'licenciement_sans_faute': 'code_travail',
 +  'lien_parente_donateur': 'enregistrement',
++  'majoration_heures_supplementaires': 'code_travail',
 +  'mois_restants_ipe': 'prestations_sociales',
 +  'mois_restants_prime_exceptionnelle': 'prestations_sociales',
 +  'montant_asd_avant_perte': 'prestations_sociales',
@@ -467,6 +479,7 @@ index b9f3b67..f26f45c 100644
 +  'quantites_article100_hors_periode': 'tva',
 +  'rang_enfant_asd': 'prestations_sociales',
 +  'regime_professionnel': 'impot_revenu',
++  'remuneration_heures_supplementaires': 'code_travail',
 +  'reprise_emploi': 'prestations_sociales',
 +  'retenue_fonciere': 'impot_revenu',
 +  'revenu_etranger_imposable': 'impot_revenu',
@@ -494,6 +507,7 @@ index b9f3b67..f26f45c 100644
 +  'superficie_terrain_urbain_non_bati': 'taxes_locales',
 +  'taux_communal_tub': 'taxes_locales',
 +  'taux_communal_tub_dans_intervalle_legal': 'taxes_locales',
++  'taux_horaire_heures_supplementaires': 'code_travail',
 +  'taux_is_applique': 'impot_societes',
 +  'taux_tub_legal_maximum': 'taxes_locales',
 +  'taux_tub_legal_minimum': 'taxes_locales',
