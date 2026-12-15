@@ -1,3 +1,20 @@
+## 0.18.21 - [#71](https://github.com/MasterSwords1/openfisca-morocco/issues/71)
+
+* Minor change.
+* Details:
+  - Model the three local taxes of loi n° 47-06 (BO n° 5584): the taxe
+    d'habitation (75 % main-residence abatement, 0/10/20/30 % marginal scale,
+    100 → 200 DH franchise in 2021, half-reduction in the ex-province of
+    Tanger, five-year new-build exemption), the taxe de services communaux
+    (10.5 % / 6.5 %) and the taxe professionnelle (10/20/30 % by class, the
+    2008 and 2021 minimum tables, 100 → 200 DH franchise).
+  - Add `openfisca_morocco/parameters/taxes_locales/` with dated values and
+    Bulletin Officiel references, `openfisca_morocco/variables/taxes_locales.py`
+    and 14 YAML scenarios covering each tax.
+  - Document the commune gap in `docs/taxes-locales.md`: the valeur locative,
+    the urban-perimeter classification and the activity class are caller
+    inputs; no commune rate or sample valuation is embedded.
+
 ## 0.18.20 - [#62](https://github.com/MasterSwords1/openfisca-morocco/issues/62)
 
 * Minor change.
