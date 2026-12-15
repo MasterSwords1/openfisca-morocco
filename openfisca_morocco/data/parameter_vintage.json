@@ -2,6 +2,7 @@
  "latest_finance_law": "2026-01-01",
  "latest_finance_law_source": "Loi de finances n° 50-25 pour 2026, BO n° 7465 bis, en vigueur le 1er janvier 2026",
  "verified": {
+  "accises/tic.yaml": "2026-12-15",
   "autres_droits/taxe_assurance.yaml": "2026-12-15",
   "autres_droits/timbre.yaml": "2026-12-15",
   "code_travail/conge_paye.yaml": "2026-12-15",

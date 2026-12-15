@@ -1,0 +1,183 @@
+# Taxe intérieure de consommation (TIC).
+#
+# Le dahir portant loi n° 1-77-340 du 25 chaoual 1397 (9 octobre 1977) fixe
+# les quotités à son article 9. Aucun document officiel accessible ne consolide
+# cette table : seules les lignes réimprimées par une loi de finances lue sont
+# encodées ici, avec leur date d'effet. Le périmètre et ses lacunes sont décrits
+# dans docs/accises.md.
+
+description: Taxe intérieure de consommation (TIC)
+documentation: |-
+  Quotités de la TIC (dahir n° 1-77-340, article 9) encodées depuis les
+  réimpressions officielles des lois de finances. Chaque entrée indique son
+  unité de perception (hectolitre, 1000 cigarettes, 100 kg) et sa date d'effet.
+  Une simulation antérieure à la première date encodée d'une ligne lève une
+  erreur plutôt que d'appliquer une quotité non vérifiée.
+
+tabacs:
+  cigarettes:
+    specifique:
+      description: >-
+        Cigarettes (tableau G) - quotité spécifique en dirhams par 1000
+        cigarettes
+      unit: currency-MAD
+      metadata:
+        reference:
+          - title: >-
+              Loi de finances n° 76-21 pour 2022, BO n° 7049 bis, article 5,
+              tableau G-I et paragraphe III, p. 2617
+            href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf
+      values:
+        2022-01-01:
+          value: 100
+        2023-01-01:
+          value: 175
+        2024-01-01:
+          value: 275
+        2025-01-01:
+          value: 400
+        2026-01-01:
+          value: 550
+    ad_valorem:
+      description: >-
+        Cigarettes - quotité ad valorem du prix de vente public hors TVA et
+        TIC spécifique
+      unit: /1
+      metadata:
+        reference:
+          - title: >-
+              Loi de finances n° 76-21 pour 2022, BO n° 7049 bis, article 5,
+              tableau G-I et paragraphe III, p. 2617
+            href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf
+      values:
+        2022-01-01:
+          value: 0.67
+        2023-01-01:
+          value: 0.66
+        2024-01-01:
+          value: 0.64
+        2025-01-01:
+          value: 0.61
+        2026-01-01:
+          value: 0.565
+    minimum_perception:
+      description: >-
+        Cigarettes - minimum de perception en dirhams par 1000 cigarettes
+      unit: currency-MAD
+      metadata:
+        reference:
+          - title: >-
+              Loi de finances n° 76-21 pour 2022, BO n° 7049 bis, article 5,
+              tableau G-I et paragraphe III, p. 2617
+            href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf
+      values:
+        2022-01-01:
+          value: 710.2
+        2023-01-01:
+          value: 782.1
+        2024-01-01:
+          value: 826.7
+        2025-01-01:
+          value: 900.9
+        2026-01-01:
+          value: 953
+
+boissons_alcools:
+  biere:
+    description: >-
+      Bières (tableau A-II) - dirhams par hectolitre
+    unit: currency-MAD
+    metadata:
+      reference:
+        - title: >-
+            Loi de finances n° 55-23 pour 2024, BO n° 7259 bis, article 5,
+            tableau A-II, p. 2926
+          href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
+    values:
+      2024-01-01:
+        value: 1550
+  vin:
+    description: >-
+      Vins (tableau A-III) - dirhams par hectolitre
+    unit: currency-MAD
+    metadata:
+      reference:
+        - title: >-
+            Loi de finances n° 55-23 pour 2024, BO n° 7259 bis, article 5,
+            tableau A-III, p. 2926
+          href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
+    values:
+      2024-01-01:
+        value: 1150
+  alcool_ethylique_spiritueux:
+    description: >-
+      Alcools destinés aux eaux-de-vie, liqueurs, apéritifs et autres
+      spiritueux (tableau A-IV-d) - dirhams par hectolitre d'alcool pur
+    unit: currency-MAD
+    metadata:
+      reference:
+        - title: >-
+            Loi de finances n° 55-23 pour 2024, BO n° 7259 bis, article 5,
+            tableau A-IV-d, p. 2926
+          href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
+    values:
+      2024-01-01:
+        value: 25500
+
+produits_energetiques:
+  fuel_oil_lourd:
+    description: >-
+      Fuel oils lourds (FO n° 2) et fuel oils récupérés (tableau C) - dirhams
+      par 100 kg
+    unit: currency-MAD
+    metadata:
+      reference:
+        - title: >-
+            Loi de finances n° 60-24 pour 2025, BO n° 7362, article 5,
+            tableau C, p. 2976
+          href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7362_fr.pdf
+    values:
+      2025-01-01:
+        value: 24.24
+  houille:
+    description: >-
+      Houilles, briquettes et combustibles solides similaires (tableau C) -
+      dirhams par 100 kg nets
+    unit: currency-MAD
+    metadata:
+      reference:
+        - title: >-
+            Loi de finances n° 60-24 pour 2025, BO n° 7362, article 5,
+            tableau C, p. 2976
+          href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7362_fr.pdf
+    values:
+      2025-01-01:
+        value: 12.48
+  bitume:
+    description: >-
+      Bitumes, asphaltes et mélanges bitumineux (tableau C) - dirhams par
+      100 kg
+    unit: currency-MAD
+    metadata:
+      reference:
+        - title: >-
+            Loi de finances n° 60-24 pour 2025, BO n° 7362, article 5,
+            tableau C, p. 2976
+          href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7362_fr.pdf
+    values:
+      2025-01-01:
+        value: 51
+  huiles_lubrifiantes:
+    description: >-
+      Huiles lubrifiantes et préparations similaires (tableau C) - dirhams par
+      100 kg
+    unit: currency-MAD
+    metadata:
+      reference:
+        - title: >-
+            Loi de finances n° 60-24 pour 2025, BO n° 7362, article 5,
+            tableau C, p. 2976
+          href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7362_fr.pdf
+    values:
+      2025-01-01:
+        value: 234
