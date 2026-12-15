@@ -52,8 +52,8 @@ def test_energy_rates_from_2025():
 
 def test_unverified_period_raises_instead_of_guessing():
     with pytest.raises(ParameterNotFoundError):
-        _tic("2023-12-31").boissons_alcools.biere
+        _ = _tic("2023-12-31").boissons_alcools.biere
     with pytest.raises(ParameterNotFoundError):
-        _tic("2024-12-31").produits_energetiques.bitume
+        _ = _tic("2024-12-31").produits_energetiques.bitume
     with pytest.raises(ParameterNotFoundError):
-        _tic("2021-12-31").tabacs.cigarettes.specifique
+        _ = _tic("2021-12-31").tabacs.cigarettes.specifique
