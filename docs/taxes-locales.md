@@ -1,17 +1,19 @@
 # Taxes locales sur les immeubles et les activités
 
-Le package modélise trois taxes de la loi n° 47-06 relative à la fiscalité des
+Le package modélise quatre taxes de la loi n° 47-06 relative à la fiscalité des
 collectivités territoriales (dahir n° 1-07-195, *Bulletin Officiel* n° 5584 du
 6 décembre 2007) :
 
 - la **taxe d'habitation** (articles 19 à 32) ;
 - la **taxe de services communaux** (articles 33 à 38) ;
-- la **taxe professionnelle** (articles 5 à 18).
+- la **taxe professionnelle** (articles 5 à 18) ;
+- la **taxe sur les terrains urbains non bâtis** (articles 39 à 49).
 
-Les taux, barèmes, planchers et franchises sont nationaux : ils sont encodés
-dans `openfisca_morocco/parameters/taxes_locales/`, avec leur date d'application
-et leur source au Bulletin Officiel. La valeur locative, elle, est fixée
-localement : c'est une **entrée** du modèle, jamais un paramètre national.
+Les taux, barèmes, planchers, fourchettes et franchises sont fixés par la loi :
+ils sont encodés dans `openfisca_morocco/parameters/taxes_locales/`, avec leur
+date d'application et leur source au Bulletin Officiel. La valeur locative et
+le tarif communal de la TUB, eux, sont fixés localement : ce sont des
+**entrées** du modèle, jamais des paramètres nationaux.
 
 ## Ce qui est national, ce qui est local
 
@@ -22,6 +24,7 @@ localement : c'est une **entrée** du modèle, jamais un paramètre national.
 | Valeur locative professionnelle | Mêmes règles pour les immeubles, le matériel et l'outillage (art. 8) | Entrée `valeur_locative_professionnelle` |
 | Périmètre urbain, zone périphérique | Délimitation du ressort de la commune | Booléens `commune_avec_perimetre_urbain`, `bien_situe_zone_peripherique` |
 | Classe professionnelle | Nomenclature annexée à l'article 5 | Énumération `classe_taxe_professionnelle` |
+| Tarif de la TUB | Délibération du conseil communal, dans la fourchette de l'article 45 | Entrée `taux_communal_tub` ; fourchette dans les paramètres |
 
 Aucune commune n'est nommée et aucune valeur locative d'exemple n'est
 embarquée : un résultat ne vaut que pour la valeur locative que vous fournissez.
@@ -109,17 +112,57 @@ Ces montants sont ceux de 2021 (BO n° 7014, p. 1191). Dans le texte de 2007
 200 et 400 DH pour C3, C2 et C1 ; l'urbain était déjà à 300, 600 et 1 200 DH.
 La franchise de l'article 10-II est passée de 100 à 200 DH le 1er janvier 2021.
 
+## Taxe sur les terrains urbains non bâtis (articles 39 à 49)
+
+```
+superficie du terrain non bâti, arrondie au m² entier   (art. 43)
+    × tarif communal                                    (art. 45)
+    → 0 si la taxe est inférieure à la franchise         (art. 45)
+```
+
+Le tarif n'est pas national : l'article 45 renvoie aux « formes et conditions
+prévues à l'article 168 », c'est-à-dire à une délibération du conseil communal.
+La loi ne fixe qu'une fourchette par zone :
+
+| Zone | Fourchette | Période |
+|---|---:|---|
+| Zone immeuble | 4 à 20 DH/m² | 2008 au 2 juillet 2025 |
+| Zone villa, logement individuel et autres zones | 2 à 12 DH/m² | 2008 au 2 juillet 2025 |
+| Zone équipée (services et réseaux essentiels) | 15 à 30 DH/m² | depuis le 3 juillet 2025 |
+| Zone à équipement intermédiaire (voirie, électricité, eau) | 5 à 15 DH/m² | depuis le 3 juillet 2025 |
+| Zone à équipement faible | 0,5 à 2 DH/m² | depuis le 3 juillet 2025 |
+
+Depuis 2025, les zones sont délimitées par décision du président du conseil
+communal, visée par le gouverneur. La **franchise** est de 100 DH jusqu'au
+31 décembre 2020 puis de 200 DH (loi n° 07-20). La taxe est due pour l'année
+entière d'après les faits existants au 1er janvier (art. 44).
+
+Vous fournissez `superficie_terrain_urbain_non_bati` (la surface taxable, après
+application des exclusions de l'article 39 : terrains affectés à une
+exploitation professionnelle ou agricole dans la limite de cinq fois la
+superficie exploitée, terrains dépendants des constructions au-delà de cinq fois
+la surface couverte), `zone_tub` et `taux_communal_tub`. Les variables
+`taux_tub_legal_minimum` et `taux_tub_legal_maximum` donnent la fourchette
+applicable à la zone et à la période, et `taux_communal_tub_dans_intervalle_legal`
+signale un tarif fourni hors fourchette (il est faux aussi quand la zone
+n'existe pas pour la période).
+
+Un terrain entièrement bâti n'est pas un terrain urbain non bâti : laissez
+`superficie_terrain_urbain_non_bati` à zéro et la taxe vaut zéro.
+
 ## Ce qui n'est pas modélisé
 
 - l'émission du rôle, les échéances de paiement, les pénalités et intérêts de
   retard, les réclamations et dégrèvements (art. 15, 26, 31) ;
 - la révision de 2 % tous les cinq ans de la valeur locative : fournissez la
   valeur locative en vigueur pour l'année simulée ;
-- les exonérations permanentes de la TH et de la TP (art. 20, 22-I) et celles
-  de la taxe de services communaux (art. 34) ;
-- la classification des activités professionnelles : la classe est une entrée ;
-- le taux communal de la taxe sur les terrains urbains non bâtis, qui est
-  documenté séparément avec la taxe concernée.
+- les exonérations permanentes et temporaires de la TH et de la TP (art. 20,
+  22-I) et celles de la taxe de services communaux (art. 34) ;
+- les exonérations de la TUB (art. 41 et 42) et la détermination
+  administrative de la surface taxable : la surface fournie doit déjà tenir
+  compte des exclusions de l'article 39 ;
+- le recouvrement de la TUB (paiement spontané avant le 1er mars, art. 46) ;
+- la classification des activités professionnelles : la classe est une entrée.
 
 ## Sources
 
@@ -128,5 +171,7 @@ La franchise de l'article 10-II est passée de 100 à 200 DH le 1er janvier 2021
   <https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf>
 - Loi n° 07-20 modifiant et complétant la loi n° 47-06, BO n° 7014 du
   19 août 2021 : <https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7014_fr.pdf>
+- Loi n° 14-25 modifiant et complétant la loi n° 47-06, BO n° 7418 du
+  3 juillet 2025 : <https://www.sgg.gov.ma/BO/bo_fr/2025/BO_7418_fr.pdf>
 - Direction générale des impôts, brochure « Taxe d'habitation et taxe de
   services communaux ».

@@ -224,3 +224,202 @@
       Societe:
         # 10 % de 1 000 = 100 DH, inférieur à la franchise de 200 DH.
         taxe_professionnelle: 0
+
+# Taxe sur les terrains urbains non bâtis (loi 47-06, articles 39 à 49).
+
+- name: TUB — terrain entièrement bâti, aucune surface non bâtie
+  period: 2026
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        valeur_locative_logement: {2026: 36000}
+        habitation_principale: {2026: true}
+  output:
+    households:
+      Menage:
+        taxe_habitation: 400
+        # Un terrain bâti n'est pas un terrain urbain non bâti (art. 39).
+        taxe_terrains_urbains_non_batis: 0
+
+- name: TUB — terrain non bâti en zone équipée, tarif communal de 20 DH/m²
+  period: 2026
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        superficie_terrain_urbain_non_bati: {2026: 500}
+        zone_tub: {2026: zone_equipee}
+        taux_communal_tub: {2026: 20}
+  output:
+    households:
+      Menage:
+        taux_tub_legal_minimum: 15
+        taux_tub_legal_maximum: 30
+        taux_communal_tub_dans_intervalle_legal: true
+        taxe_terrains_urbains_non_batis: 10000
+
+- name: TUB — zone à équipement intermédiaire, tarif communal de 10 DH/m²
+  period: 2026
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        superficie_terrain_urbain_non_bati: {2026: 500}
+        zone_tub: {2026: zone_intermediaire}
+        taux_communal_tub: {2026: 10}
+  output:
+    households:
+      Menage:
+        taux_tub_legal_minimum: 5
+        taux_tub_legal_maximum: 15
+        taux_communal_tub_dans_intervalle_legal: true
+        taxe_terrains_urbains_non_batis: 5000
+
+- name: TUB — zone à équipement faible, tarif communal de 1 DH/m²
+  period: 2026
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        superficie_terrain_urbain_non_bati: {2026: 1000}
+        zone_tub: {2026: zone_faible}
+        taux_communal_tub: {2026: 1}
+  output:
+    households:
+      Menage:
+        taux_tub_legal_minimum: 0.5
+        taux_tub_legal_maximum: 2
+        taux_communal_tub_dans_intervalle_legal: true
+        taxe_terrains_urbains_non_batis: 1000
+
+- name: TUB — tarif communal hors fourchette signalé, taxe calculée
+  period: 2026
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        superficie_terrain_urbain_non_bati: {2026: 500}
+        zone_tub: {2026: zone_equipee}
+        taux_communal_tub: {2026: 40}
+  output:
+    households:
+      Menage:
+        taux_communal_tub_dans_intervalle_legal: false
+        taxe_terrains_urbains_non_batis: 20000
+
+- name: TUB — zone de 2025 utilisée en 2024, hors période
+  period: 2024
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        superficie_terrain_urbain_non_bati: {2024: 500}
+        zone_tub: {2024: zone_equipee}
+        taux_communal_tub: {2024: 10}
+  output:
+    households:
+      Menage:
+        taux_tub_legal_minimum: 0
+        taux_tub_legal_maximum: 0
+        taux_communal_tub_dans_intervalle_legal: false
+        taxe_terrains_urbains_non_batis: 5000
+
+- name: TUB — ancienne zone immeuble en 2024, tarif communal de 10 DH/m²
+  period: 2024
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        superficie_terrain_urbain_non_bati: {2024: 500}
+        zone_tub: {2024: zone_immeuble}
+        taux_communal_tub: {2024: 10}
+  output:
+    households:
+      Menage:
+        taux_tub_legal_minimum: 4
+        taux_tub_legal_maximum: 20
+        taux_communal_tub_dans_intervalle_legal: true
+        taxe_terrains_urbains_non_batis: 5000
+
+- name: TUB — ancienne zone villa en 2008, tarif communal de 3 DH/m²
+  period: 2008
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        superficie_terrain_urbain_non_bati: {2008: 1000}
+        zone_tub: {2008: zone_villa_et_autres}
+        taux_communal_tub: {2008: 3}
+  output:
+    households:
+      Menage:
+        taux_tub_legal_minimum: 2
+        taux_tub_legal_maximum: 12
+        taux_communal_tub_dans_intervalle_legal: true
+        taxe_terrains_urbains_non_batis: 3000
+
+- name: TUB — franchise de 100 DH en 2008, taxe égale au seuil
+  period: 2008
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        superficie_terrain_urbain_non_bati: {2008: 100}
+        zone_tub: {2008: zone_immeuble}
+        taux_communal_tub: {2008: 1}
+  output:
+    households:
+      Menage:
+        taxe_terrains_urbains_non_batis: 100
+
+- name: TUB — franchise portée à 200 DH en 2026
+  period: 2026
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        superficie_terrain_urbain_non_bati: {2026: 100}
+        zone_tub: {2026: zone_equipee}
+        taux_communal_tub: {2026: 1}
+  output:
+    households:
+      Menage:
+        taxe_terrains_urbains_non_batis: 0
+
+- name: TUB — fraction de mètre carré comptée pour un mètre carré entier
+  period: 2026
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        superficie_terrain_urbain_non_bati: {2026: 10.2}
+        zone_tub: {2026: zone_equipee}
+        taux_communal_tub: {2026: 20}
+  output:
+    households:
+      Menage:
+        # 11 m² × 20 DH (article 43), au-dessus de la franchise.
+        taxe_terrains_urbains_non_batis: 220

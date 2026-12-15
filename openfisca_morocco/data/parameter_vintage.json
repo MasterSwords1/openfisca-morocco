@@ -23,6 +23,7 @@
   "taxes_locales/taxe_habitation.yaml": "2026-12-15",
   "taxes_locales/taxe_professionnelle.yaml": "2026-12-15",
   "taxes_locales/taxe_services_communaux.yaml": "2026-12-15",
+  "taxes_locales/taxe_terrains_urbains_non_batis.yaml": "2026-12-15",
   "tva/taux.yaml": "2026-12-13",
   "tva/transitoires.yaml": "2026-12-13"
  }
