@@ -1,0 +1,190 @@
+# Droits de timbre (CGI art. 252) et taxe sur les contrats d'assurances
+# (CGI art. 284) - édition 2026.
+
+- name: Timbre - passeport
+  period: 2026-01
+  absolute_error_margin: 0.01
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        type_document_timbre: passeport
+  output:
+    households:
+      Menage:
+        droit_timbre: 500
+
+- name: Timbre - CNIE d'un enfant de moins de 12 ans
+  period: 2026-01
+  absolute_error_margin: 0.01
+  input:
+    persons:
+      Enfant: {}
+    households:
+      Menage:
+        adults: []
+        children: [Enfant]
+        type_document_timbre: carte_nationale_identite_enfant
+  output:
+    households:
+      Menage:
+        droit_timbre: 50
+
+- name: Timbre - quittance en espèces à 0,25 %
+  period: 2026-01
+  absolute_error_margin: 0.01
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        type_document_timbre: quittance_especes
+        valeur_document_timbre: 10000
+  output:
+    households:
+      Menage:
+        droit_timbre: 25
+
+- name: Timbre - annonce publicitaire sur écran à 5 %
+  period: 2026-01
+  absolute_error_margin: 0.01
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        type_document_timbre: annonce_publicitaire_ecran
+        valeur_document_timbre: 2000
+  output:
+    households:
+      Menage:
+        droit_timbre: 100
+
+- name: Timbre - carte grise de 6 chevaux-vapeur
+  period: 2026-01
+  absolute_error_margin: 0.01
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        type_document_timbre: carte_grise
+        puissance_fiscale_vehicule: 6
+  output:
+    households:
+      Menage:
+        droit_timbre: 300
+
+- name: Timbre - effet de commerce
+  period: 2026-01
+  absolute_error_margin: 0.01
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        type_document_timbre: effet_commerce
+  output:
+    households:
+      Menage:
+        droit_timbre: 5
+
+- name: Timbre - aucun document
+  period: 2026-01
+  absolute_error_margin: 0.01
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+  output:
+    households:
+      Menage:
+        droit_timbre: 0
+
+- name: Assurance - véhicule terrestre à 14 %
+  period: 2026-01
+  absolute_error_margin: 0.01
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        branche_assurance: autres
+        prime_assurance: 3000
+  output:
+    households:
+      Menage:
+        taxe_assurance: 420
+
+- name: Assurance - corps de navires à 7 %
+  period: 2026-01
+  absolute_error_margin: 0.01
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        branche_assurance: corps_navires
+        prime_assurance: 10000
+  output:
+    households:
+      Menage:
+        taxe_assurance: 700
+
+- name: Assurance - temporaire décès au bénéfice du prêteur à 10 %
+  period: 2026-01
+  absolute_error_margin: 0.01
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        branche_assurance: temporaire_deces_pret
+        prime_assurance: 500
+  output:
+    households:
+      Menage:
+        taxe_assurance: 50
+
+- name: Assurance - contrat exonéré
+  period: 2026-01
+  absolute_error_margin: 0.01
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        branche_assurance: autres
+        prime_assurance: 3000
+        assurance_exoneree: true
+  output:
+    households:
+      Menage:
+        taxe_assurance: 0
+
+- name: Assurance - aucune branche
+  period: 2026-01
+  absolute_error_margin: 0.01
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        prime_assurance: 3000
+  output:
+    households:
+      Menage:
+        taxe_assurance: 0

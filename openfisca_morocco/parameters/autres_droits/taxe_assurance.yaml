@@ -1,0 +1,54 @@
+# Taxe sur les contrats d'assurances - Code Général des Impôts, articles 283 à 284.
+#
+# Seule l'édition 2026 du CGI est encodée (BO n° 7465 bis). L'article 284 fixe
+# trois taux : 7 % (corps de navires et responsabilité civile des véhicules
+# fluviaux et maritimes), 10 % (assurances temporaires décès au bénéfice des
+# organismes prêteurs ou banques participatives) et 14 % (toutes les autres
+# opérations, y compris la réassurance).
+
+description: Taxe sur les contrats d'assurances (CGI, articles 283 et 284)
+documentation: |-
+  Taxe due sur les primes, surprimes et cotisations des contrats d'assurance :
+  7 % pour les corps de navires et la responsabilité civile des véhicules
+  fluviaux et maritimes, 10 % pour les assurances temporaires décès au
+  bénéfice des prêteurs, 14 % pour les autres branches (véhicules terrestres,
+  crédit, incendie, santé, assistance, réassurance, etc.). Les exonérations
+  de l'article 283 (accidents du travail, risques de guerre, maladie-maternité
+  des travailleurs indépendants, nuptialité-natalité) sont saisies par un
+  booléen. Édition 2026 du CGI uniquement.
+metadata:
+  reference:
+    - title: Code Général des Impôts, édition 2026, articles 283 et 284 (BO n° 7465 bis)
+      href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
+
+taux:
+  corps_navires:
+    description: Corps de navires et responsabilité civile des véhicules fluviaux et maritimes (art. 284-1°)
+    unit: /1
+    metadata:
+      reference:
+        - title: CGI 2026, article 284-1°
+          href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
+    values:
+      2026-01-01:
+        value: 0.07
+  temporaire_deces_pret:
+    description: Assurance temporaire décès au bénéfice des organismes prêteurs ou banques participatives (art. 284-2°)
+    unit: /1
+    metadata:
+      reference:
+        - title: CGI 2026, article 284-2°
+          href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
+    values:
+      2026-01-01:
+        value: 0.10
+  autres:
+    description: Autres opérations d'assurance et de réassurance (art. 284-3°)
+    unit: /1
+    metadata:
+      reference:
+        - title: CGI 2026, article 284-3°
+          href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
+    values:
+      2026-01-01:
+        value: 0.14
