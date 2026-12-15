@@ -12,7 +12,10 @@ documentation: |-
   réimpressions officielles des lois de finances. Chaque entrée indique son
   unité de perception (hectolitre, 1000 cigarettes, 100 kg) et sa date d'effet.
   Une simulation antérieure à la première date encodée d'une ligne lève une
-  erreur plutôt que d'appliquer une quotité non vérifiée.
+  erreur plutôt que d'appliquer une quotité non vérifiée. À l'inverse, une
+  période postérieure applique la dernière valeur connue : pour le gasoil et
+  le supercarburant, la seule valeur vérifiée est celle de 1995, qui ne doit
+  pas être lue comme la quotité actuelle.
 
 tabacs:
   cigarettes:
@@ -251,3 +254,30 @@ produits_energetiques:
     values:
       2025-01-01:
         value: 234
+  gasoil:
+    description: >-
+      Gasoil (huiles lourdes, tableau C) - dirhams par hectolitre
+    unit: currency-MAD
+    metadata:
+      reference:
+        - title: >-
+            Loi de finances n° 42-94 pour 1995, BO n° 4287 bis, article 10,
+            tableau C, p. 698
+          href: https://www.sgg.gov.ma/BO/bo_fr/1994/BO_4287-bis_Fr.pdf
+    values:
+      1995-01-01:
+        value: 222.20
+  supercarburant:
+    description: >-
+      Supercarburants, même sans plomb (huiles légères, tableau C) - dirhams
+      par hectolitre
+    unit: currency-MAD
+    metadata:
+      reference:
+        - title: >-
+            Loi de finances n° 42-94 pour 1995, BO n° 4287 bis, article 10,
+            tableau C, p. 698
+          href: https://www.sgg.gov.ma/BO/bo_fr/1994/BO_4287-bis_Fr.pdf
+    values:
+      1995-01-01:
+        value: 376.40
