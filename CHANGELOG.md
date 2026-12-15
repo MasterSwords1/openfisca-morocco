@@ -1,3 +1,18 @@
+## 0.18.26 - [#95](https://github.com/MasterSwords1/openfisca-morocco/issues/95)
+
+* Minor change.
+* Details:
+  - Assess the agricultural IR and VAT regime and record the decision in
+    `docs/agriculture.md`.
+  - IR: permanent exemption below 5,000,000 DH of turnover for three
+    consecutive years (art. 47-I), forfait by default, mandatory net réel
+    above 2,000,000 DH (art. 48). The forfait base is hectares × a rate fixed
+    annually by communal commissions (art. 49-II), and no public dataset of
+    those rates exists. VAT: the farm and food products of art. 91-I-A are
+    exempt without deduction.
+  - Decision: exclude the agricultural tax from the package, because the
+    decisive base is not publicly available and a threshold-only proxy would
+    mislead. The coverage matrix records it as `excluded`.
 ## 0.18.25 - [#94](https://github.com/MasterSwords1/openfisca-morocco/issues/94)
 
 * Minor change.
