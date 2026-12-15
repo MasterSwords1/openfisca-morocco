@@ -153,3 +153,250 @@
         droits_enregistrement: 0
         frais_conservation_fonciere: 0
         frais_acquisition_immobiliere_totaux: 0
+
+# Transmissions à titre gratuit et actes de succession (CGI, art. 132, 133, 135).
+# Aucun droit de mutation par décès n'existe au Maroc.
+
+- name: Succession de l'époux survivant — aucun droit de mutation par décès
+  period: 2026
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+  output:
+    households:
+      Menage:
+        droits_mutation_par_deces: 0
+
+- name: Succession d'un enfant héritier en ligne directe — aucun droit de mutation par décès
+  period: 2026
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        valeur_biens_transmis: {2026: 2000000}
+  output:
+    households:
+      Menage:
+        droits_mutation_par_deces: 0
+
+- name: Succession d'un collatéral et d'un bénéficiaire non apparenté — aucun droit de mutation par décès
+  period: 2026
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        lien_parente_donateur: {2026: autres}
+        valeur_biens_transmis: {2026: 2000000}
+  output:
+    households:
+      Menage:
+        droits_mutation_par_deces: 0
+
+- name: Partage successoral de 1 000 000 DH avec 200 000 DH de dettes — 1,5 % sur l'actif net
+  period: 2026
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        type_acte_transmission: {2026: partage_successoral}
+        valeur_biens_transmis: {2026: 1000000}
+        passif_successoral: {2026: 200000}
+  output:
+    households:
+      Menage:
+        base_imposable_transmission: 800000
+        droits_transmission_gratuite: 12000
+
+- name: Inventaire après décès de 1 000 000 DH avec dettes — 1 % sur l'actif brut, dettes non déduites
+  period: 2026
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        type_acte_transmission: {2026: inventaire_apres_deces}
+        valeur_biens_transmis: {2026: 1000000}
+        passif_successoral: {2026: 200000}
+  output:
+    households:
+      Menage:
+        base_imposable_transmission: 1000000
+        droits_transmission_gratuite: 10000
+
+- name: Délivrance de legs de 500 000 DH — 1 %
+  period: 2026
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        type_acte_transmission: {2026: delivrance_legs}
+        valeur_biens_transmis: {2026: 500000}
+  output:
+    households:
+      Menage:
+        droits_transmission_gratuite: 5000
+
+- name: Testament — droit fixe de 200 DH
+  period: 2026
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        type_acte_transmission: {2026: testament}
+  output:
+    households:
+      Menage:
+        droits_transmission_gratuite: 200
+
+- name: Donation à un enfant (ligne directe) d'un immeuble de 1 000 000 DH — 1,5 %
+  period: 2026
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        type_acte_transmission: {2026: donation}
+        lien_parente_donateur: {2026: ligne_directe}
+        nature_bien_transmis: {2026: immeuble_bati}
+        valeur_biens_transmis: {2026: 1000000}
+        passif_successoral: {2026: 200000}
+  output:
+    households:
+      Menage:
+        # La valeur des biens donnés se prend sans déduction des charges (art. 132-I-4°).
+        base_imposable_transmission: 1000000
+        droits_transmission_gratuite: 15000
+
+- name: Donation à l'époux d'un immeuble de 1 000 000 DH — 1,5 %
+  period: 2026
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        type_acte_transmission: {2026: donation}
+        lien_parente_donateur: {2026: conjoint}
+        nature_bien_transmis: {2026: immeuble_bati}
+        valeur_biens_transmis: {2026: 1000000}
+  output:
+    households:
+      Menage:
+        droits_transmission_gratuite: 15000
+
+- name: Donation à un frère d'un immeuble de 1 000 000 DH — 1,5 %
+  period: 2026
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        type_acte_transmission: {2026: donation}
+        lien_parente_donateur: {2026: fratrie}
+        nature_bien_transmis: {2026: immeuble_bati}
+        valeur_biens_transmis: {2026: 1000000}
+  output:
+    households:
+      Menage:
+        droits_transmission_gratuite: 15000
+
+- name: Donation à un tiers d'un immeuble bâti de 1 000 000 DH — 4 %
+  period: 2026
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        type_acte_transmission: {2026: donation}
+        lien_parente_donateur: {2026: autres}
+        nature_bien_transmis: {2026: immeuble_bati}
+        valeur_biens_transmis: {2026: 1000000}
+  output:
+    households:
+      Menage:
+        droits_transmission_gratuite: 40000
+
+- name: Donation à un tiers d'un terrain nu de 1 000 000 DH — 5 %
+  period: 2026
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        type_acte_transmission: {2026: donation}
+        lien_parente_donateur: {2026: autres}
+        nature_bien_transmis: {2026: terrain_nu}
+        valeur_biens_transmis: {2026: 1000000}
+  output:
+    households:
+      Menage:
+        droits_transmission_gratuite: 50000
+
+- name: Donation à un tiers de meubles de 1 000 000 DH — 3 %
+  period: 2026
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        type_acte_transmission: {2026: donation}
+        lien_parente_donateur: {2026: autres}
+        nature_bien_transmis: {2026: biens_meubles}
+        valeur_biens_transmis: {2026: 1000000}
+  output:
+    households:
+      Menage:
+        droits_transmission_gratuite: 30000
+
+- name: Donation familiale de 1 000 DH — minimum de perception de 100 DH
+  period: 2026
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        type_acte_transmission: {2026: donation}
+        lien_parente_donateur: {2026: ligne_directe}
+        nature_bien_transmis: {2026: biens_meubles}
+        valeur_biens_transmis: {2026: 1000}
+  output:
+    households:
+      Menage:
+        # 1 000 × 1,5 % = 15 DH, relevé au minimum de 100 DH (art. 133-II).
+        droits_transmission_gratuite: 100
+
+- name: Donation sans lien de parenté renseigné — aucun taux, aucun droit
+  period: 2026
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        type_acte_transmission: {2026: donation}
+        nature_bien_transmis: {2026: immeuble_bati}
+        valeur_biens_transmis: {2026: 1000000}
+  output:
+    households:
+      Menage:
+        droits_transmission_gratuite: 0

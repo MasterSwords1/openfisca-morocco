@@ -278,7 +278,7 @@ index b9f3b67..f26f45c 100644
              }
            </section>
          </div>
-@@ -124,6 +126,292 @@ class SearchResults extends React.Component {
+@@ -124,6 +126,300 @@ class SearchResults extends React.Component {
    }
  }
  
@@ -316,6 +316,7 @@ index b9f3b67..f26f45c 100644
 +  'apport_capital_non_exonere': 'enregistrement',
 +  'apport_capital_numeraires': 'enregistrement',
 +  'apport_capital_total': 'enregistrement',
++  'base_imposable_transmission': 'enregistrement',
 +  'base_cotisation_minimale': 'impot_societes',
 +  'benefice_atteint_100m': 'impot_societes',
 +  'benefice_fiscal': 'impot_societes',
@@ -368,6 +369,8 @@ index b9f3b67..f26f45c 100644
 +  'droits_enregistrement': 'enregistrement',
 +  'droits_enregistrement_constitution_societe': 'enregistrement',
 +  'droits_enregistrement_societe': 'enregistrement',
++  'droits_mutation_par_deces': 'enregistrement',
++  'droits_transmission_gratuite': 'enregistrement',
 +  'elements_exoneres': 'impot_revenu',
 +  'eligible_aide_forfaitaire_asd': 'prestations_sociales',
 +  'enfant_apprenti_cnss': 'prestations_sociales',
@@ -418,9 +421,11 @@ index b9f3b67..f26f45c 100644
 +  'is_net_a_payer': 'impot_societes',
 +  'is_theorique': 'impot_societes',
 +  'licenciement_sans_faute': 'code_travail',
++  'lien_parente_donateur': 'enregistrement',
 +  'mois_restants_prime_exceptionnelle': 'prestations_sociales',
 +  'montant_asd_avant_perte': 'prestations_sociales',
 +  'nature_activite_professionnelle': 'impot_revenu',
++  'nature_bien_transmis': 'enregistrement',
 +  'niveau_scolaire_asd': 'prestations_sociales',
 +  'nombre_enfants': 'prestations_sociales',
 +  'nombre_personnes_a_charge': 'impot_revenu',
@@ -428,6 +433,7 @@ index b9f3b67..f26f45c 100644
 +  'paiement_anticipe_taxe_professionnelle': 'taxes_locales',
 +  'paiement_par_moyen_tracable': 'enregistrement',
 +  'paiement_par_moyen_tracable_societe': 'enregistrement',
++  'passif_successoral': 'enregistrement',
 +  'plus_value_immobiliere_imposable': 'impot_revenu',
 +  'plus_values_actions_cotees': 'impot_revenu',
 +  'plus_values_titres_non_cotes': 'impot_revenu',
@@ -491,8 +497,10 @@ index b9f3b67..f26f45c 100644
 +  'tva_taux_transitoire': 'tva',
 +  'type_acquisition_immobiliere': 'enregistrement',
 +  'type_acquisition_immobiliere_societe': 'enregistrement',
++  'type_acte_transmission': 'enregistrement',
 +  'valeur_bien_acquis': 'enregistrement',
 +  'valeur_bien_acquis_societe': 'enregistrement',
++  'valeur_biens_transmis': 'enregistrement',
 +  'valeur_locative_logement': 'taxes_locales',
 +  'valeur_locative_professionnelle': 'taxes_locales',
 +  'volume_vins_boissons_alcoolisees_article100': 'tva',
