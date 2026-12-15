@@ -1,0 +1,150 @@
+# IR sur les pensions de retraite et rentes viagères (CGI 2026).
+#
+# Article 57-27° : exonération des pensions des régimes de base (CNSS, RCAR)
+# et des contrats de groupe de la CIMR. Article 60-I : abattement de 70 % sur
+# la fraction annuelle jusqu'à 168 000 DH, 40 % au-delà. Articles 73-I et 74 :
+# barème progressif et déduction pour charges de famille.
+
+# --- Pension de base exonérée -------------------------------------------------
+
+- name: Pension CNSS de base seule, exonérée d'IR en 2026
+  period: 2026
+  absolute_error_margin: 0.01
+  input:
+    birth: 1966-01-01
+    duree_assurance_retraite:
+      2026: 14400
+    salaire_moyen_reference_retraite:
+      2026-01: 6000
+      2026-02: 6000
+      2026-03: 6000
+      2026-04: 6000
+      2026-05: 6000
+      2026-06: 6000
+      2026-07: 6000
+      2026-08: 6000
+      2026-09: 6000
+      2026-10: 6000
+      2026-11: 6000
+      2026-12: 6000
+  output:
+    pension_regimes_base_annuelle: 50400  # 4 200 × 12
+    pension_brute_annuelle: 50400
+    pension_exoneree_annuelle: 50400
+    pension_imposable_brute_annuelle: 0
+    abattement_pension_annuel: 0
+    pension_nette_imposable_annuelle: 0
+    retenue_pension_annuelle: 0
+    pension_nette_annuelle: 50400
+    impot_sur_le_revenu: 0
+
+# --- Pension imposable : célibataire puis marié -------------------------------
+
+- name: Pension imposable de 240 000 DH, célibataire
+  period: 2026
+  absolute_error_margin: 0.01
+  input:
+    pension_autre_regime_annuelle: 240000
+    nombre_personnes_a_charge: 0
+  output:
+    pension_brute_annuelle: 240000
+    pension_exoneree_annuelle: 0
+    pension_imposable_brute_annuelle: 240000
+    abattement_pension_annuel: 146400  # 168 000 × 70 % + 72 000 × 40 %
+    pension_nette_imposable_annuelle: 93600
+    ir_brut: 10080  # 30 % × 93 600 − 18 000
+    retenue_pension_annuelle: 10080
+    pension_nette_annuelle: 229920
+    impot_sur_le_revenu: 10080
+
+- name: Pension imposable de 240 000 DH, marié avec une personne à charge
+  period: 2026
+  absolute_error_margin: 0.01
+  input:
+    pension_autre_regime_annuelle: 240000
+    nombre_personnes_a_charge: 1
+  output:
+    abattement_pension_annuel: 146400
+    pension_nette_imposable_annuelle: 93600
+    deduction_charges_famille: 600
+    retenue_pension_annuelle: 9480  # 10 080 − 600
+    pension_nette_annuelle: 230520
+    impot_sur_le_revenu: 9480
+
+# --- Autres régimes ----------------------------------------------------------
+
+- name: Pension de groupe de la CIMR exonérée en 2026
+  period: 2026
+  absolute_error_margin: 0.01
+  input:
+    pension_complementaire_cimr_annuelle: 120000
+  output:
+    pension_brute_annuelle: 120000
+    pension_exoneree_annuelle: 120000
+    pension_imposable_brute_annuelle: 0
+    retenue_pension_annuelle: 0
+    pension_nette_annuelle: 120000
+    impot_sur_le_revenu: 0
+
+- name: Pension complémentaire hors CIMR imposable et abattue
+  period: 2026
+  absolute_error_margin: 0.01
+  input:
+    pension_autre_regime_annuelle: 100000
+    nombre_personnes_a_charge: 0
+  output:
+    abattement_pension_annuel: 70000  # 100 000 × 70 %
+    pension_nette_imposable_annuelle: 30000
+    retenue_pension_annuelle: 0  # 30 000 est dans la tranche exonérée
+    pension_nette_annuelle: 100000
+
+# --- Interaction avec les autres revenus -------------------------------------
+
+- name: Pension imposable et revenus fonciers sur la même personne
+  period: 2026
+  absolute_error_margin: 0.01
+  input:
+    pension_autre_regime_annuelle: 240000
+    revenus_fonciers_bruts: 100000
+    nombre_personnes_a_charge: 1
+  output:
+    pension_nette_imposable_annuelle: 93600
+    revenu_foncier_net: 60000
+    revenu_global_imposable: 153600
+    ir_brut: 30224  # 34 % × 153 600 − 22 000
+    deduction_charges_famille: 600
+    retenue_fonciere: 10000
+    impot_sur_le_revenu: 19624  # 30 224 − 600 − 10 000
+    retenue_pension_annuelle: 9480
+    pension_nette_annuelle: 230520
+
+# --- Ménage mixte : retraité et conjoint salarié ------------------------------
+
+- name: Ménage d'un retraité et d'un conjoint salarié
+  period: 2026
+  absolute_error_margin: 0.01
+  input:
+    persons:
+      Retraite:
+        pension_autre_regime_annuelle: 240000
+        nombre_personnes_a_charge: 1
+      Conjoint:
+        salaire_brut_global: 120000
+        elements_exoneres: 0
+        cotisations_sociales_obligatoires: 0
+        nombre_personnes_a_charge: 0
+    households:
+      Menage:
+        adults: [Retraite, Conjoint]
+  output:
+    persons:
+      Retraite:
+        pension_nette_imposable_annuelle: 93600
+        retenue_pension_annuelle: 9480
+        impot_sur_le_revenu: 9480
+      Conjoint:
+        salaire_net_imposable: 90000
+        impot_sur_le_revenu: 9000
+    households:
+      Menage:
+        impot_sur_le_revenu_menage: 18480

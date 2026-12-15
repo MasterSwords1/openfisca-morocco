@@ -280,7 +280,7 @@ index b9f3b67..f26f45c 100644
              }
            </section>
          </div>
-@@ -124,6 +126,361 @@
+@@ -124,6 +126,372 @@
    }
  }
  
@@ -306,6 +306,7 @@ index b9f3b67..f26f45c 100644
 +// directory for variables, so this map mirrors the module that defines them
 +// (kept in sync by openfisca_morocco/tests/test_explorer_variable_categories.py).
 +const VARIABLE_CATEGORIES = {
++  'abattement_pension_annuel': 'impot_revenu',
 +  'accord_delegues_heures_supplementaires': 'code_travail',
 +  'adherent_centre_gestion': 'impot_revenu',
 +  'age': 'demographie',
@@ -364,6 +365,7 @@ index b9f3b67..f26f45c 100644
 +  'cotisation_cnss_salarie': 'prestations_sociales',
 +  'cotisation_minimale': 'impot_societes',
 +  'cotisations_independant': 'prestations_sociales',
++  'cotisations_pensions': 'impot_revenu',
 +  'cotisations_sociales_employeur': 'prestations_sociales',
 +  'cotisations_sociales_obligatoires': 'impot_revenu',
 +  'cotisations_sociales_salarie': 'prestations_sociales',
@@ -474,8 +476,16 @@ index b9f3b67..f26f45c 100644
 +  'paiement_par_moyen_tracable': 'enregistrement',
 +  'paiement_par_moyen_tracable_societe': 'enregistrement',
 +  'passif_successoral': 'enregistrement',
++  'pension_autre_regime_annuelle': 'impot_revenu',
++  'pension_brute_annuelle': 'impot_revenu',
++  'pension_complementaire_cimr_annuelle': 'impot_revenu',
++  'pension_exoneree_annuelle': 'impot_revenu',
++  'pension_imposable_brute_annuelle': 'impot_revenu',
 +  'pension_invalidite_cnss': 'prestations_sociales',
++  'pension_nette_annuelle': 'impot_revenu',
++  'pension_nette_imposable_annuelle': 'impot_revenu',
 +  'pension_reference_survivants': 'prestations_sociales',
++  'pension_regimes_base_annuelle': 'impot_revenu',
 +  'pension_retraite_rcar': 'prestations_sociales',
 +  'pension_survivants_cnss': 'prestations_sociales',
 +  'pension_vieillesse_cnss': 'prestations_sociales',
@@ -501,6 +511,7 @@ index b9f3b67..f26f45c 100644
 +  'remuneration_heures_supplementaires': 'code_travail',
 +  'reprise_emploi': 'prestations_sociales',
 +  'retenue_fonciere': 'impot_revenu',
++  'retenue_pension_annuelle': 'impot_revenu',
 +  'retraite_independant': 'prestations_sociales',
 +  'revenu_etranger_imposable': 'impot_revenu',
 +  'revenu_foncier_net': 'impot_revenu',

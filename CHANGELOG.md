@@ -1,3 +1,18 @@
+## 0.18.31 - [#92](https://github.com/MasterSwords1/openfisca-morocco/issues/92)
+
+* Minor change.
+* Details:
+  - Model the IR on pensions and life annuities (`impot_pensions.py`) from
+    CGI 2026 articles 56, 57-27°, 59-III/IV, 60-I, 73-I, 74 and 156: the
+    base-scheme (CNSS, RCAR) and CIMR group-contract pensions are exempt,
+    other schemes are taxed after the 70 %/40 % abatement
+    (`impot_revenu/pensions.yaml`) and the progressive scale.
+  - Add the pension withholding and net pension, and include the net
+    taxable pension in `revenu_global_imposable`.
+  - Cover a pension-only household (single and married) and a mixed
+    pension/salary/rental household in `impot_pensions.yaml`, and gate
+    pre-2026 pension income, whose rules are not encoded.
+
 ## 0.18.30 - [#91](https://github.com/MasterSwords1/openfisca-morocco/issues/91)
 
 * Minor change.

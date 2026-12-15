@@ -27,7 +27,7 @@ Statuses:
 | Real-estate capital gains | `modeled` | `impot_plus_value_immobiliere` | CGI | 2026+ |
 | Foreign income | `modeled` | `revenu_etranger_imposable` (gross) | CGI art. 25 | 2026+ |
 | Professional regimes (net réel, net simplifié, CPU, auto-entrepreneur) | `partial` | `regime_professionnel` → `impot_regimes_professionnels`, `cotisations_independant` | CGI arts. 40-I, 73-III ; lois 98-15, 99-15 | the forfait income is a caller input (`revenu_forfaitaire_independant`); the pension opt-in threshold is not modelled; regimes other than net réel are 2026+ |
-| Retirement income | `partial` | Gross pensions `pension_vieillesse_cnss`, `pension_invalidite_cnss`, `pension_survivants_cnss`, `pension_retraite_rcar`; the IR treatment of pensions is still planned | Dahir 1-72-184; décret 2-77-551 | #92 for the IR on pensions |
+| Retirement income | `partial` | Gross pensions `pension_vieillesse_cnss`, `pension_invalidite_cnss`, `pension_survivants_cnss`, `pension_retraite_rcar`; IR on pensions via `pension_nette_imposable_annuelle` (2026+); career reconstruction and revalorisation not modelled | Dahir 1-72-184; décret 2-77-551; CGI arts. 57-27°, 60-I | 2026+ for the IR on pensions |
 | Agricultural income | `excluded` | — | CGI arts. 46–51 (forfait fixed by communal commissions) and 91-I-A (VAT exemption); see [`agriculture.md`](agriculture.md) | #95 |
 
 ## Corporate tax
