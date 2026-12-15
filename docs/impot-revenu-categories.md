@@ -11,11 +11,12 @@ historical scales in [coverage](coverage.md)).
 | Professional | `revenu_professionnel_net` | Net profit under the *résultat net réel* or *simplifié*, supplied as an input (CGI arts. 30–39) |
 | Rental | `revenus_fonciers_bruts` | Gross rents; 40 % abatement gives `revenu_foncier_net` (art. 64-II) |
 | Rental withholding | `retenue_fonciere` | 10 % below 120,000 DH gross, 15 % at or above; none at or below 40,000 DH (arts. 73-II-B-5°, C-4°, 160 bis) |
+| Pensions | `pension_nette_imposable_annuelle` | Base-scheme (CNSS, RCAR) and CIMR group-contract pensions exempt; other schemes taxed after the 70 %/40 % abatement (arts. 57-27°, 60-I, 73-I) |
 | Dividends | `dividendes_bruts` | 11.25 % liberatory in 2026, 10 % from 2027 (art. 73-II-B-7° and the art. 247-XXXVII-C schedule) |
 | Fixed-income interest | `interets_bruts` | 30 % liberatory (art. 73-II-G-3°) |
 | Listed shares | `plus_values_actions_cotees` | 15 % (art. 73-II-C-1°) |
 | Unlisted securities | `plus_values_titres_non_cotes` | 20 % (art. 73-II-F-2°) |
-| Global base | `revenu_global_imposable` | Salary net + professional net + rental net + foreign income, floored at zero (arts. 22, 25) |
+| Global base | `revenu_global_imposable` | Salary net + pension net + professional net + rental net + foreign income, floored at zero (arts. 22, 25) |
 | Global IR | `impot_sur_le_revenu` | Barème on the global base after article 28 deductions, less the family deduction, less the rental withholding (none under the 20 % option) |
 | Capital total | `impot_capitaux_mobiliers` | Sum of the three liberatory tax leaves (the plus-values leaf carries two rates) |
 | Household total | `impot_sur_le_revenu_menage` | Sum of members' global IR and capital taxes |
@@ -37,7 +38,7 @@ at 3,600 DH, from 2026 (Loi de finances n° 50-25, art. 7; art. 74).
 | 32–39 | modelled — net réel input, net simplifié with the 15 % centres-de-gestion abatement, loss carry-forward supplied as an input; the art. 39 turnover ceilings are not checked |
 | 40–42 bis | modelled — CPU coefficients, ceilings and annual duty table, auto-entrepreneur rates and ceilings; 42 ter out |
 | 43–55 | out — turnover options, agricultural regimes and related procedures |
-| 56–60 | modelled — existing salarial pipeline |
+| 56–60 | modelled — salarial pipeline and pensions (60-I abatement) |
 | 61-I | modelled — definition of rental income |
 | 61-II, 63, 65 | partial — profit on disposal, 15 % forfait, main-residence and 140,000 DH exemptions; other transactions and exemptions of 61-II/63 and 62 out |
 | 64 | modelled — 40 % abatement and the 20 % liberatory option of 64-IV |
@@ -47,7 +48,7 @@ at 3,600 DH, from 2026 (Loi de finances n° 50-25, art. 7; art. 74).
 | 71, 72 | out — tax period and place |
 | 73 | modelled — barème and specific rates |
 | 74 | modelled — family deduction; the dependent conditions in 74-II are inputs |
-| 75–81 | out — reductions conditions, foreign pensions and related rules |
+| 75–81 | partial — the family reductions are imputed on the pension withholding (75); other reductions, the 80 % foreign-pension reduction (76) and related rules out |
 | 82–86 | out — declaration and payment procedure |
 
 ## Professional regimes
@@ -118,6 +119,31 @@ deductions.
 them at 20 % (arts. 64-IV and 73-II-F-12°); the 10 %/15 % withholding is then not
 imputed. The request procedure is not modelled.
 
+## Pensions and life annuities
+
+Pensions and life annuities are salaried income (art. 56). The 2026 edition of
+article 57-27° exempts the pensions paid by the base schemes listed in
+article 59-II-A (CNSS, RCAR, civil and military pensions) and, for the private
+sector, the group contracts of the CIMR that meet the conditions of article
+28-III. Other complementary schemes and foreign pensions remain taxable.
+
+`pension_regimes_base_annuelle` sums twelve months of the CNSS old-age and
+RCAR pensions computed in the retirement model; `pension_complementaire_cimr_annuelle`
+and `pension_autre_regime_annuelle` are caller inputs, as are
+`cotisations_pensions` (art. 59-III/IV). The taxable amount gets a 70 %
+abatement up to 168,000 DH a year and 40 % above (art. 60-I), then the barème
+(art. 73-I) less the family deduction (art. 74), which gives
+`retenue_pension_annuelle`; `pension_nette_annuelle` is the pension after
+that withholding (art. 156). `pension_nette_imposable_annuelle` enters the
+global base, so the annual `impot_sur_le_revenu` regularises the withholding
+when the household also has other income.
+
+The 2026 version applies to pensions acquired from 1 January 2026 (Loi de
+finances n° 50-25, transitional provision; in 2025 a 50 % reduction applied to
+the IR on base-scheme pensions). Pension income before 2026 raises instead of
+being taxed with the 2026 rules, because the earlier abatement and exemption
+history is not encoded.
+
 ## Property gains and foreign income
 
 The taxable profit on a property disposal is the sale price less sale costs,
@@ -146,7 +172,8 @@ marginal rate for the household.
   capped at 30 000 DH (35 %/25 %, capped at 35 000 DH, from 2023; the
   78 000 DH threshold switches the whole forfait to 25 %) and a 360 DH family
   deduction, then the 2025 values. IR before 2010 is not modelled.
-- Rental, capital and foreign-income rules are encoded **from 2026 only**.
+- Rental, capital, foreign-income and pension rules are encoded **from 2026
+  only**.
   A simulation before 2026 that supplies rental, capital or foreign income
   **raises an error** instead of applying a 2026 rate to an earlier year.
 - Professional net income under the *résultat net réel* regime is accepted

@@ -310,7 +310,8 @@ class revenu_global_imposable(Variable):
     definition_period = YEAR
     unit = "currency-MAD"
     label = (
-        "Revenu global imposable au barème (salaires, professionnel, foncier, étranger)"
+        "Revenu global imposable au barème (salaires, pensions, professionnel, "
+        "foncier, étranger)"
     )
     reference = "https://www.tax.gov.ma"  # CGI, articles 22 et 25
 
@@ -320,6 +321,7 @@ class revenu_global_imposable(Variable):
         # `revenu_professionnel_imposable` applique déjà le report et le plancher.
         total = (
             person("salaire_net_imposable", period)
+            + person("pension_nette_imposable_annuelle", period)
             + person("revenu_professionnel_imposable", period)
             + where(
                 person("option_foncier_liberatoire", period),

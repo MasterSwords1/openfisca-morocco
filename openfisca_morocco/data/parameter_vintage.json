@@ -19,6 +19,7 @@
   "impot_revenu/deductions_globales.yaml": "2026-12-13",
   "impot_revenu/frais_professionnels.yaml": "2026-12-13",
   "impot_revenu/patrimoine.yaml": "2026-12-13",
+  "impot_revenu/pensions.yaml": "2026-12-15",
   "impot_revenu/regimes_professionnels.yaml": "2026-12-13",
   "impot_revenu/revenus_categories.yaml": "2026-12-13",
   "impot_societes/cotisation_minimale.yaml": "2026-12-13",

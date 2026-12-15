@@ -54,6 +54,14 @@ The RCAR rules implemented here are the ones published on its official
 - death: 50 % to the spouses together, 50 % to the orphans;
 - below 3 years, a lump-sum *pécule* replaces the pension.
 
+## IR on pensions
+
+The income-tax treatment is documented in
+[income categories](impot-revenu-categories.md#pensions-and-life-annuities):
+the CNSS and RCAR base pensions are exempt from 2026, other schemes are taxed
+after the article 60-I abatement, and the withholding is computed in
+`impot_pensions.py`. This page covers the pension amounts only.
+
 ## What is not modelled
 
 - **Career reconstruction.** The package does not rebuild a career from
