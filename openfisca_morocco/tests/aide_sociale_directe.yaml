@@ -660,3 +660,39 @@
     households:
       famille:
         aide_sociale_directe: 900.0
+
+- name: Aide forfaitaire en 2027 — 600 DH après le Décret 2-26-838
+  period: 2027-01
+  input:
+    persons:
+      adulte: {}
+    households:
+      famille:
+        adults: [adulte]
+        score_rsu: 9.743001
+        conditions_administratives_asd_remplies: true
+        eligible_aide_forfaitaire_asd: true
+  output:
+    households:
+      famille:
+        aide_sociale_directe: 600.0
+
+- name: Plancher en 2027 — 400 DH relevés à 600 DH
+  period: 2027-01
+  input:
+    persons:
+      parent: {}
+      enfant:
+        enfant_eligible_asd: true
+        enfant_handicape: true
+        rang_enfant_asd: 1
+    households:
+      famille:
+        adults: [parent]
+        children: [enfant]
+        score_rsu: 3.0
+        conditions_administratives_asd_remplies: true
+  output:
+    households:
+      famille:
+        aide_sociale_directe: 600.0

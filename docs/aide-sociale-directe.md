@@ -58,11 +58,15 @@ children in placement, and the exceptional allowance after a CNSS declaration.
   (`أو في وضعية إعاقة`), which is why a disabled child keeps the schooled /
   under-six base rate.
 - Where a child amount applies, a household total below 500 DH is raised to
-  500 DH. The floor is documented in ANSS's published guidance; the annex page
-  itself only carries the 500 DH flat allowance, so no primary article is cited
-  for the floor. The flat allowance for households without a child amount is a
-  separate 500 DH parameter (`aide_forfaitaire_mensuelle`), even though the two
-  amounts are currently equal.
+  500 DH. The floor is article 2, second paragraph, of Décret 2-23-1067 (BO
+  n° 7253 of 4 December 2023, p. 10237: the amount granted to the head of
+  household cannot be less than 500 DH per month). The flat allowance for
+  households without a child amount is a separate parameter
+  (`aide_forfaitaire_mensuelle`), set to the same 500 DH by point b) of the
+  annex (p. 10238). Décret n° 2-26-838 (BO n° 7567 of 7 December 2026,
+  p. 8986) raises both to 600 DH; the decree sets no effective date, so the
+  model applies the government's announced date of 1 January 2027. Both
+  parameters keep 500 DH through 2026.
 - Birth grants: 2,000 DH for the first birth and 1,000 DH for the second,
   added after the monthly calculation and only in the month supplied; they are
   not multiplied for multiple births.
@@ -186,6 +190,10 @@ calculation:
   16 bis and 16 bis bis into Loi 58-23, and Décret n° 2-26-434 of 23 July 2026
   (BO n° 7530 of 30 July 2026), fixing the exceptional allowance at twelve
   months.
+- Décret n° 2-26-838 of 2026 (BO n° 7567 of 7 December 2026, p. 8986),
+  raising the monthly minimum and the flat allowance from 500 to 600 DH;
+  applied from 1 January 2027, the date announced by the government, since
+  the decree itself fixes none.
 
 Parameter entries carry their own legal references in
 `openfisca_morocco/parameters/prestations_sociales/aide_sociale_directe.yaml`.
@@ -231,11 +239,13 @@ could not be read and the points left unverified.
   ANSS list of legal texts annotates no modification of it. This is supported by
   the official list and the absence of any trace elsewhere, not by a formal
   certificate of non-amendment.
-- The draft Décret n° 2.26.838, adopted by the Council of Government on
-  12 November 2026, would raise the floor and the flat allowance from 500 to
-  600 DH from 1 January 2027. It had no identified Bulletin Officiel
-  publication at the time of writing and is deliberately **not** parameterised.
-  A 2027 parameter set will need its own dated entries.
+- Décret n° 2.26.838, adopted by the Council of Government on 12 November
+  2026, was published in BO n° 7567 of 7 December 2026, p. 8986. Article 1
+  rewrites article 2, second paragraph, of Décret 2-23-1067 (minimum 600 DH per
+  month) and article 2 rewrites point b) of the annex (flat allowance 600 DH).
+  The decree fixes no effective date: the 1 January 2027 entry is the date
+  announced by the government, kept as a documented modelling choice rather
+  than read from the text. The 2026 values remain 500 DH.
 
 The rule tables are dates of legal effect, except the school-return entries,
 which carry its September payment dates (first in September 2024), not a claim
@@ -247,7 +257,8 @@ inferred.
 `openfisca_morocco/tests/aide_sociale_directe.yaml` covers the threshold
 boundary, missing administrative confirmation, the flat allowance, child tiers,
 explicit ranks, the orphan and disability complements (including ranks 4–6 and
-7+), birth grants, and the dated December 2023, 2025 and 2026 schedules.
+7+), birth grants, and the dated December 2023, 2025, 2026 and 2027
+schedules.
 
 Three further YAML suites and a sequence harness cover the related
 benefits:
