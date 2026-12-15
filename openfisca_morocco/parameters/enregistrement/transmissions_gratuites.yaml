@@ -1,0 +1,181 @@
+# Droits d'enregistrement sur les transmissions à titre gratuit et les actes
+# de succession.
+#
+# Sources : Code Général des Impôts (édition 2026), articles 127, 129, 132,
+# 133 et 135 ; texte de base au BO n° 5487 bis du 1er janvier 2007
+# (loi de finances n° 43-06), taux révisés par la loi de finances n° 38-07
+# pour 2008 (BO n° 5591 bis). Les taux ci-dessous sont ceux de 2026.
+#
+# Il n'existe pas de droit de mutation par décès au Maroc : le CGI 2026 ne
+# comporte aucun tarif de succession, et la dévolution héréditaire n'est pas
+# imposée. Les droits dus à l'occasion d'une succession portent sur les actes
+# qui la constatent : inventaire après décès (1 %, article 133-I-D-9°),
+# partage entre cohéritiers (1,5 %, article 133-I-C-6°), délivrance de legs
+# (1 %, article 133-I-D-4°) et testaments ou actes de libéralité à cause de
+# mort (droit fixe de 200 DH, article 135-II-2°). La donation entre vifs est
+# taxée à 1,5 % dans le cercle familial (article 133-I-C-4°) et, hors de ce
+# cercle, au taux de la nature du bien transmis (4 %, 5 %, 6 % ou 3 %).
+
+description: Droits d'enregistrement sur les transmissions à titre gratuit
+documentation: |-
+  Taux applicables aux donations entre vifs, aux partages successoraux, aux
+  inventaires après décès, aux délivrances de legs et aux testaments (CGI,
+  articles 132, 133 et 135). Aucun droit de mutation par décès n'existe.
+  Une opération est modélisée à la fois ; les exonérations propres à certains
+  actes ou bénéficiaires ne sont couvertes que lorsqu'elles sont encodées.
+
+taux:
+  description: Taux des droits proportionnels
+
+  donation_famille:
+    description: >-
+      Donation entre vifs en ligne directe, entre époux, frères et sœurs ou au
+      profit d'un enfant pris en charge par kafala (article 133-I-C-4°)
+    unit: /1
+    metadata:
+      reference:
+        - title: >-
+            Code Général des Impôts (édition 2026), article 133-I-C-4° ;
+            taux de 1,5 % applicable depuis la loi de finances n° 38-07 pour
+            2008, p. 63
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+    values:
+      2026-01-01:
+        value: 0.015
+
+  partage_successoral:
+    description: >-
+      Partage de biens meubles ou immeubles entre copropriétaires, cohéritiers
+      et coassociés, sur le montant de l'actif net à partager
+      (article 133-I-C-6°)
+    unit: /1
+    metadata:
+      reference:
+        - title: >-
+            Code Général des Impôts (édition 2026), article 133-I-C-6° ;
+            taux de 1,5 % applicable depuis la loi de finances n° 38-07 pour
+            2008, p. 63
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+    values:
+      2026-01-01:
+        value: 0.015
+
+  inventaire_apres_deces:
+    description: >-
+      Inventaire établi après décès, liquidé sur l'actif brut
+      (article 133-I-D-9°)
+    unit: /1
+    metadata:
+      reference:
+        - title: >-
+            Code Général des Impôts (édition 2026), article 133-I-D-9° ;
+            taux de 1 %, p. 63
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+    values:
+      2026-01-01:
+        value: 0.01
+
+  delivrance_legs:
+    description: >-
+      Délivrance de legs (article 133-I-D-4°)
+    unit: /1
+    metadata:
+      reference:
+        - title: >-
+            Code Général des Impôts (édition 2026), article 133-I-D-4° ;
+            taux de 1 %, p. 63
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+    values:
+      2026-01-01:
+        value: 0.01
+
+  donation_hors_famille:
+    description: >-
+      Donation entre vifs hors du cercle familial, au taux de la nature du bien
+      transmis
+
+    immeuble_bati:
+      description: Donation d'un immeuble bâti (article 133-I-F-1°)
+      unit: /1
+      metadata:
+        reference:
+          - title: >-
+              Code Général des Impôts (édition 2026), article 133-I-F-1° ;
+              taux de 4 % depuis la loi de finances n° 22-12 pour 2012
+            href: https://www.sgg.gov.ma/BO/bo_fr/2012/bo_6048_fr.pdf
+      values:
+        2026-01-01:
+          value: 0.04
+
+    terrain_nu:
+      description: >-
+        Donation d'un terrain nu ou d'une construction destinée à être démolie
+        (article 133-I-G-1°)
+      unit: /1
+      metadata:
+        reference:
+          - title: >-
+              Code Général des Impôts (édition 2026), article 133-I-G-1° ;
+              taux de 5 %
+            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+      values:
+        2026-01-01:
+          value: 0.05
+
+    fonds_commerce:
+      description: Donation d'un fonds de commerce ou d'une clientèle (article 133-I-A-1°)
+      unit: /1
+      metadata:
+        reference:
+          - title: >-
+              Code Général des Impôts (édition 2026), article 133-I-A-1° ;
+              taux de 6 %
+            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+      values:
+        2026-01-01:
+          value: 0.06
+
+    biens_meubles:
+      description: Donation de biens meubles (article 133-I-B-5°)
+      unit: /1
+      metadata:
+        reference:
+          - title: >-
+              Code Général des Impôts (édition 2026), article 133-I-B-5° ;
+              taux de 3 %
+            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+      values:
+        2026-01-01:
+          value: 0.03
+
+droit_fixe:
+  description: Droits fixes
+
+  testament:
+    description: >-
+      Testaments, révocations de testaments et actes de libéralité ne
+      contenant que des dispositions soumises à l'événement du décès
+      (article 135-II-2°)
+    unit: currency-MAD
+    metadata:
+      reference:
+        - title: >-
+            Loi de finances n° 38-07 pour 2008, BO n° 5591 bis ; droit fixe de
+            200 DH (CGI, article 135-II-2°)
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5591-bis_fr.pdf
+    values:
+      2026-01-01:
+        value: 200.0
+
+minimum_perception:
+  description: >-
+    Minimum de perception de 100 DH pour les actes et mutations passibles des
+    droits proportionnels (article 133-II)
+  unit: currency-MAD
+  metadata:
+    reference:
+      - title: Code Général des Impôts (édition 2026), article 133-II, p. 63
+        href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+  values:
+    2026-01-01:
+      value: 100.0

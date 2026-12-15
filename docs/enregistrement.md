@@ -1,8 +1,9 @@
 # Droits d'enregistrement et conservation foncière
 
-The package models registration duties on real-estate acquisitions and on
-company capital contributions, plus land-conservation fees. Rates are those of
-the 2026 CGI; the conservation tariff is Décret n° 2-16-375.
+The package models registration duties on real-estate acquisitions, on
+company capital contributions and on gratuitous transmissions (donations and
+succession acts), plus land-conservation fees. Rates are those of the 2026 CGI;
+the conservation tariff is Décret n° 2-16-375.
 
 ## Rates
 
@@ -38,6 +39,37 @@ it is not part of the inscription tariff.
 > simply 0.5 % — cash contributions are exempt and small non-exempt
 > contributions pay a 1,000 DH fixed duty.
 
+## Gratuitous transmissions and succession
+
+**There is no inheritance tax in Morocco.** The 2026 CGI contains no
+death-transfer tariff: the estate passes to the heirs without a mutation duty,
+whatever the degree of kinship. `droits_mutation_par_deces` is therefore always
+zero. The duties that arise on a death concern the acts that record it, and
+donations between living persons:
+
+| Act | Duty | Source |
+|---|---|---|
+| Testament, revocation, mortis causa gift | **200 DH fixed** | CGI art. 135-II-2° |
+| Inventory after death (gross assets) | **1 %** | CGI art. 133-I-D-9° |
+| Delivery of legacies | **1 %** | CGI art. 133-I-D-4° |
+| Partition between co-heirs (net assets) | **1.5 %** | CGI art. 133-I-C-6° |
+| Donation to direct line, spouse, siblings, kafala child | **1.5 %** | CGI art. 133-I-C-4° |
+| Donation to anyone else — built property | **4 %** | CGI art. 133-I-F-1° |
+| Donation to anyone else — vacant land | **5 %** | CGI art. 133-I-G-1° |
+| Donation to anyone else — *fonds de commerce* | **6 %** | CGI art. 133-I-A-1° |
+| Donation to anyone else — movable property | **3 %** | CGI art. 133-I-B-5° |
+
+The taxable base follows CGI art. 132: the **net assets** to partition for a
+partition (debts are deducted), the **value of the donated property without
+deduction of charges** for a donation, and the **gross assets** for an
+inventory after death. `valeur_biens_transmis` and `passif_successoral` are
+separate inputs so that this distinction is explicit:
+`base_imposable_transmission` deducts the liabilities only for a partition.
+
+Proportional duties keep the **100 DH minimum** (art. 133-II); the 200 DH
+testament duty is fixed. No abatement or allowance exists for donations: the
+family rate is a reduced rate, not an exemption.
+
 ## Variables
 
 Household:
@@ -46,7 +78,11 @@ Household:
   *fonds de commerce*; **no default**, an unset type yields 0);
 - `paiement_par_moyen_tracable`, `demande_certificat_propriete`;
 - `droits_enregistrement`, `frais_conservation_fonciere`,
-  `frais_acquisition_immobiliere_totaux`.
+  `frais_acquisition_immobiliere_totaux`;
+- for transmissions: `type_acte_transmission`, `valeur_biens_transmis`,
+  `passif_successoral`, `lien_parente_donateur`, `nature_bien_transmis`,
+  `base_imposable_transmission`, `droits_transmission_gratuite` and
+  `droits_mutation_par_deces` (always zero).
 
 Company: the same inputs and amounts with the `_societe` suffix, plus
 `apport_capital_numeraires` (exempt but counted in the 500,000 DH threshold),
@@ -71,6 +107,13 @@ Company: the same inputs and amounts with the `_societe` suffix, plus
 - multiple acquisitions in the same entity-year: one value and one type per
   entity and year;
 - lease agreements and the other fixed or proportional duties of arts. 127–135;
+- for transmissions: the institutional exemptions of CGI art. 129 (e.g. the
+  share-transfer exemption of 129-IV-25°, subject to an attestation), the
+  usufruct / bare-ownership valuation table of art. 132-I-4° (the value is an
+  input), the family home as a distinct asset (it has no special rule since
+  there is no death duty), the succession scale by kinship (none exists), and
+  the civil devolution of the estate (Moudawana), which the model does not
+  reconstruct: `valeur_biens_transmis` is the value declared for the act;
 - the rate history before 2026: the 2026 rules apply from 2026-01-01, except the
   2 % surcharge (acts from 2026-07-01). A lone pre-2026 act date is ignored; the
   value, type, payment or certificate input triggers the guard. Any pre-2026
@@ -104,8 +147,14 @@ Company: the same inputs and amounts with the `_societe` suffix, plus
 
 `openfisca_morocco/tests/enregistrement.yaml` covers built property with and
 without the certificate, vacant land, a *fonds de commerce*, the 100 DH and
-500 DH floors, the 2 % surcharge, an unset type and a zero acquisition;
+500 DH floors, the 2 % surcharge, an unset type and a zero acquisition, plus
+the transmission acts: no death duty for a spouse, a child, a collateral or an
+unrelated beneficiary, partition with liabilities, inventory without deduction
+of liabilities, delivery of a legacy, a testament, family donations (child,
+spouse, sibling), donations to third parties by asset nature, the 100 DH floor
+and an unset kinship;
 `openfisca_morocco/tests/test_enregistrement.py` covers company acquisitions,
 the certificate, the cash exemption, the fixed 1,000 DH band, the 0.5 % band,
-the pre-2026 guards, the 1 July 2026 surcharge start, the absence of a
-threshold for a *fonds de commerce* and the 300,000 DH boundary.
+the pre-2026 guards (including the transmission inputs), the 1 July 2026
+surcharge start, the absence of a threshold for a *fonds de commerce* and the
+300,000 DH boundary.

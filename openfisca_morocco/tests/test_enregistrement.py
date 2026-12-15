@@ -528,3 +528,25 @@ def test_company_untraceable_fonds_uses_the_act_date():
     assert simulation.calculate("droits_enregistrement_societe", "2026")[
         0
     ] == pytest.approx(12_000)
+
+
+@pytest.mark.parametrize(
+    ("input_name", "value"),
+    [
+        ("type_acte_transmission", "donation"),
+        ("valeur_biens_transmis", 1_000_000),
+        ("passif_successoral", 1_000),
+        ("lien_parente_donateur", "ligne_directe"),
+        ("nature_bien_transmis", "immeuble_bati"),
+    ],
+)
+def test_transmission_single_input_before_2026_raises(input_name, value):
+    simulation = _household_at(2025, **{input_name: value})
+    with pytest.raises(ValueError, match="Transmission duties"):
+        simulation.calculate("droits_transmission_gratuite", "2025")
+
+
+def test_transmission_without_input_before_2026_is_zero():
+    simulation = _household_at(2025)
+    assert float(simulation.calculate("droits_transmission_gratuite", "2025")[0]) == 0
+    assert float(simulation.calculate("droits_mutation_par_deces", "2025")[0]) == 0

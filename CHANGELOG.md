@@ -1,3 +1,22 @@
+## 0.18.23 - [#67](https://github.com/MasterSwords1/openfisca-morocco/issues/67)
+
+* Minor change.
+* Details:
+  - Model the registration duties on gratuitous transmissions. There is no
+    inheritance tax in Morocco: `droits_mutation_par_deces` is always zero,
+    whatever the degree of kinship. The acts of a succession are taxed:
+    1 % inventory after death (gross assets), 1.5 % partition between
+    co-heirs (net assets), 1 % delivery of legacies, and a 200 DH fixed duty
+    for a testament.
+  - Donations pay 1.5 % within the family circle (direct line, spouse,
+    siblings, kafala child) and, outside it, 4/5/6/3 % by the nature of the
+    asset (built property / vacant land / fonds de commerce / movables).
+  - The base follows article 132: liabilities are deducted for a partition
+    only, never for a donation or for the gross assets of an inventory.
+  - 15 YAML scenarios cover a spouse, a child, a collateral and an unrelated
+    beneficiary, the partition, the inventory, a legacy, a testament and
+    family or third-party donations.
+
 ## 0.18.22 - [#93](https://github.com/MasterSwords1/openfisca-morocco/issues/93)
 
 * Minor change.

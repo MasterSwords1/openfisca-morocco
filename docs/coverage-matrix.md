@@ -67,7 +67,7 @@ Statuses:
 | Instrument | Status | Modeled as | Source | Issue |
 |---|---|---|---|---|
 | Registration duties and land-conservation fees on acts, acquisitions and company capital | `modeled` | `droits_enregistrement*` (2026+) | CGI arts. 133, 135; Décret 2-16-375 | — |
-| Inheritance and donation duties | `planned` | — | CGI succession/donation provisions | #67 |
+| Inheritance and donation duties | `partial` | No inheritance tax exists; registration duties on donations and succession acts (1.5 %, 1 %, 200 DH fixed) | CGI 2026, arts. 127–135 | #67 |
 
 ## Local taxes
 
