@@ -35,7 +35,7 @@ index 909ec65..c6c3d92 100644
    "aYear": "of a year",
    "aMonth": "of a month",
    "forEternity": "which is the eternity. Its value is constant over time",
-@@ -71,9 +66,23 @@
+@@ -71,9 +66,24 @@
    "improveThisApp": "Improve this application",
    "find": "Find",
    "keyword": "Keyword",
@@ -54,6 +54,7 @@ index 909ec65..c6c3d92 100644
 +  "category_code_travail": "Labour code",
 +  "category_prestations_sociales": "Social benefits",
 +  "category_enregistrement": "Registration duties",
++  "category_autres_droits": "Other taxes",
 +  "category_taxes_locales": "Local taxes",
 +  "category_variables": "Variables",
 +  "category_entities": "Entities",
@@ -100,7 +101,7 @@ index aebb380..e95757c 100644
    "aYear": "d'un an",
    "aMonth": "d'un mois",
    "forEternity": "qui est l'éternité. Sa valeur est constante dans le temps",
-@@ -71,9 +66,23 @@
+@@ -71,9 +66,24 @@
    "improveThisApp": "Améliorer cette application",
    "find": "Trouver",
    "keyword": "Identifiant",
@@ -119,6 +120,7 @@ index aebb380..e95757c 100644
 +  "category_code_travail": "Code du travail",
 +  "category_prestations_sociales": "Prestations sociales",
 +  "category_enregistrement": "Droits d'enregistrement",
++  "category_autres_droits": "Autres droits et taxes",
 +  "category_taxes_locales": "Taxes locales",
 +  "category_variables": "Variables",
 +  "category_entities": "Entités",
@@ -278,7 +280,7 @@ index b9f3b67..f26f45c 100644
              }
            </section>
          </div>
-@@ -124,6 +126,313 @@ class SearchResults extends React.Component {
+@@ -124,6 +126,322 @@
    }
  }
  
@@ -292,6 +294,7 @@ index b9f3b67..f26f45c 100644
 +  'code_travail',
 +  'prestations_sociales',
 +  'enregistrement',
++  'autres_droits',
 +  'taxes_locales',
 +  'demographie',
 +  'autres',
@@ -317,6 +320,7 @@ index b9f3b67..f26f45c 100644
 +  'apport_capital_numeraires': 'enregistrement',
 +  'apport_capital_total': 'enregistrement',
 +  'apte_au_travail': 'prestations_sociales',
++  'assurance_exoneree': 'autres_droits',
 +  'base_imposable_transmission': 'enregistrement',
 +  'base_cotisation_minimale': 'impot_societes',
 +  'benefice_atteint_100m': 'impot_societes',
@@ -324,6 +328,7 @@ index b9f3b67..f26f45c 100644
 +  'benefice_sous_seuil_trois_ans': 'impot_societes',
 +  'bien_situe_zone_peripherique': 'taxes_locales',
 +  'birth': 'demographie',
++  'branche_assurance': 'autres_droits',
 +  'categorie_professionnelle': 'impot_revenu',
 +  'chiffre_affaires_annuel': 'impot_societes',
 +  'chiffre_affaires_exonere_avec_deduction': 'tva',
@@ -368,6 +373,7 @@ index b9f3b67..f26f45c 100644
 +  'depenses_investissement_immobilier': 'impot_revenu',
 +  'dividendes_bruts': 'impot_revenu',
 +  'dons_organismes': 'impot_revenu',
++  'droit_timbre': 'autres_droits',
 +  'droits_enregistrement': 'enregistrement',
 +  'droits_enregistrement_constitution_societe': 'enregistrement',
 +  'droits_enregistrement_societe': 'enregistrement',
@@ -447,6 +453,7 @@ index b9f3b67..f26f45c 100644
 +  'plus_values_actions_cotees': 'impot_revenu',
 +  'plus_values_titres_non_cotes': 'impot_revenu',
 +  'prime_anciennete_legale': 'code_travail',
++  'prime_assurance': 'autres_droits',
 +  'prime_exceptionnelle_asd': 'prestations_sociales',
 +  'prime_naissance_rang': 'prestations_sociales',
 +  'primes_assurance_retraite': 'impot_revenu',
@@ -456,6 +463,7 @@ index b9f3b67..f26f45c 100644
 +  'profits_capitaux_etrangers': 'impot_revenu',
 +  'prorata_deduction': 'tva',
 +  'prorata_deduction_calcule': 'tva',
++  'puissance_fiscale_vehicule': 'autres_droits',
 +  'quantites_article100_hors_periode': 'tva',
 +  'rang_enfant_asd': 'prestations_sociales',
 +  'regime_professionnel': 'impot_revenu',
@@ -489,6 +497,7 @@ index b9f3b67..f26f45c 100644
 +  'taux_is_applique': 'impot_societes',
 +  'taux_tub_legal_maximum': 'taxes_locales',
 +  'taux_tub_legal_minimum': 'taxes_locales',
++  'taxe_assurance': 'autres_droits',
 +  'taxe_habitation': 'taxes_locales',
 +  'taxe_professionnelle': 'taxes_locales',
 +  'taxe_services_communaux': 'taxes_locales',
@@ -511,9 +520,11 @@ index b9f3b67..f26f45c 100644
 +  'type_acquisition_immobiliere': 'enregistrement',
 +  'type_acquisition_immobiliere_societe': 'enregistrement',
 +  'type_acte_transmission': 'enregistrement',
++  'type_document_timbre': 'autres_droits',
 +  'valeur_bien_acquis': 'enregistrement',
 +  'valeur_bien_acquis_societe': 'enregistrement',
 +  'valeur_biens_transmis': 'enregistrement',
++  'valeur_document_timbre': 'autres_droits',
 +  'valeur_locative_logement': 'taxes_locales',
 +  'valeur_locative_professionnelle': 'taxes_locales',
 +  'volume_vins_boissons_alcoolisees_article100': 'tva',

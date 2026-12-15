@@ -1,3 +1,22 @@
+## 0.18.25 - [#94](https://github.com/MasterSwords1/openfisca-morocco/issues/94)
+
+* Minor change.
+* Details:
+  - Model the stamp duties (CGI arts. 249–253) for the document classes of
+    article 252: passport 500 DH, driving licence 300 DH, hunting licence
+    300 DH, national ID card 75 DH (50 DH under 12), vehicle inspection
+    certificate 50 DH, vehicle registration 50 DH per fiscal horsepower,
+    commercial paper 5 DH, deposit receipt 1 DH, plus 0.25 % on cash receipts
+    and 5 % on screen advertising.
+  - Model the tax on insurance contracts (CGI arts. 283–284) at 7 % for ship
+    hulls, 10 % for temporary death insurance for lenders and 14 % for all
+    other branches, with the article 283 exemptions as an input.
+  - Add `autres_droits/timbre.yaml` and `autres_droits/taxe_assurance.yaml`
+    with references to the 2026 CGI edition and the DGI page.
+  - 12 YAML scenarios cover one document and one insurance contract per class
+    family; guard tests cover the months before January 2026.
+  - Explain in `docs/autres-droits.md` that these are indirect taxes and fees,
+    not IR, and state the perimeter and its gaps.
 ## 0.18.24 - [#66](https://github.com/MasterSwords1/openfisca-morocco/issues/66)
 
 * Minor change.

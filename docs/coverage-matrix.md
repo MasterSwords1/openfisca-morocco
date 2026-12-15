@@ -42,7 +42,7 @@ Statuses:
 |---|---|---|---|---|
 | VAT rates, taxable base and deduction prorata | `modeled` | `tva_*` (2004–2026) | CGI arts. 88–106 | — |
 | Excise duties (tobacco, alcohol, fuel) and price compensation | `planned` | — | Finance laws, customs texts | #74 |
-| Stamp duties and insurance premium tax | `planned` | — | CGI | #94 |
+| Stamp duties and insurance premium tax | `modeled` | `droit_timbre`, `taxe_assurance` (2026+) | CGI arts. 249–253 and 283–284 | #94 |
 
 ## Social contributions and benefits
 

@@ -25,6 +25,7 @@ CATEGORIES = {
     "enregistrement",
     "taxes_locales",
     "demographie",
+    "autres_droits",
 }
 ENTRY = re.compile(r"^\s+'([a-z0-9_]+)': '([a-z0-9_]+)',$")
 

@@ -1,0 +1,128 @@
+# Droits de timbre - Code Général des Impôts, articles 249 à 253.
+#
+# Seule l'édition 2026 du CGI est encodée (BO n° 7465 bis) : les tarifs
+# antérieurs n'ont pas été reconstitués. Les montants fixes et les taux
+# proportionnels sont ceux de l'article 252.
+
+description: Droits de timbre (CGI, articles 249 à 253)
+documentation: |-
+  Droits de timbre dus sur les actes, documents et écrits visés à l'article
+  252 du CGI : droits fixes par classe de document et droits proportionnels
+  sur les quittances en espèces (0,25 %) et les annonces publicitaires sur
+  écran (5 %). Édition 2026 du CGI uniquement.
+metadata:
+  reference:
+    - title: Code Général des Impôts, édition 2026, articles 249 à 253 (BO n° 7465 bis)
+      href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
+
+documents:
+  passeport:
+    description: Passeport et chacune de ses prorogations (art. 252-II-B-3°)
+    unit: currency-MAD
+    metadata:
+      reference:
+        - title: CGI 2026, article 252-II-B-3°
+          href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
+    values:
+      2026-01-01:
+        value: 500
+  permis_conduire:
+    description: Permis de conduire, échange ou duplicata (art. 252-II-C-3°)
+    unit: currency-MAD
+    metadata:
+      reference:
+        - title: CGI 2026, article 252-II-C-3°
+          href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
+    values:
+      2026-01-01:
+        value: 300
+  permis_chasse:
+    description: Permis de chasse, par année de validité (art. 252-II-C-2°)
+    unit: currency-MAD
+    metadata:
+      reference:
+        - title: CGI 2026, article 252-II-C-2°
+          href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
+    values:
+      2026-01-01:
+        value: 300
+  carte_nationale_identite:
+    description: Carte nationale d'identité électronique, délivrance ou renouvellement (art. 252-II-F-1°)
+    unit: currency-MAD
+    metadata:
+      reference:
+        - title: CGI 2026, article 252-II-F-1°
+          href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
+    values:
+      2026-01-01:
+        value: 75
+  carte_nationale_identite_enfant:
+    description: Carte nationale d'identité électronique d'un enfant de moins de 12 ans (art. 252-II-G-5°)
+    unit: currency-MAD
+    metadata:
+      reference:
+        - title: CGI 2026, article 252-II-G-5°
+          href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
+    values:
+      2026-01-01:
+        value: 50
+  certificat_visite_periodique:
+    description: Certificat de visite périodique des véhicules (art. 252-II-G-1°)
+    unit: currency-MAD
+    metadata:
+      reference:
+        - title: CGI 2026, article 252-II-G-1°
+          href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
+    values:
+      2026-01-01:
+        value: 50
+  carte_grise_par_cheval_vapeur:
+    description: Récépissé de mise en circulation, par cheval-vapeur de puissance fiscale (art. 252-II-G-3°-1)
+    unit: currency-MAD
+    metadata:
+      reference:
+        - title: CGI 2026, article 252-II-G-3°-1
+          href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
+    values:
+      2026-01-01:
+        value: 50
+  effet_commerce:
+    description: Effets de commerce négociables (art. 252-II-J-1°)
+    unit: currency-MAD
+    metadata:
+      reference:
+        - title: CGI 2026, article 252-II-J-1°
+          href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
+    values:
+      2026-01-01:
+        value: 5
+  depot_especes:
+    description: Reçu de dépôt d'espèces dans un établissement de crédit (art. 252-II-K-2°)
+    unit: currency-MAD
+    metadata:
+      reference:
+        - title: CGI 2026, article 252-II-K-2°
+          href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
+    values:
+      2026-01-01:
+        value: 1
+  quittance_especes:
+    description: Taux sur les quittances pures et simples réglées en espèces (art. 252-I-B)
+    unit: /1
+    metadata:
+      reference:
+        - title: CGI 2026, article 252-I-B
+          href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
+    values:
+      2026-01-01:
+        value: 0.0025
+  annonce_publicitaire_ecran:
+    description: Taux sur les annonces publicitaires sur écran (art. 252-I-A-1°)
+    unit: /1
+    metadata:
+      reference:
+        - title: CGI 2026, article 252-I-A-1°
+          href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
+    values:
+      2026-01-01:
+        value: 0.05
