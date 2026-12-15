@@ -3,8 +3,10 @@
 # sociaux. Depuis le passage aux 44 heures hebdomadaires, le montant mensuel de
 # référence est calculé sur 191 heures.
 #
-# Série non agricole retenue de 2004 à 2026. Les montants mensuels sont ceux
-# publiés (heure × 191), arrondis au centime.
+# Série non agricole retenue de 2004 à 2026. Elle commence en juillet 2004,
+# premier mois complet après l'entrée en vigueur du Code du travail le 8 juin
+# 2004 (article 589). Les montants mensuels sont ceux publiés (heure × 191),
+# arrondis au centime.
 description: SMIG non agricole - article 356 du Code du travail
 documentation: |-
   SMIG non agricole (article 356 du Code du travail), sur la base de 191 heures
