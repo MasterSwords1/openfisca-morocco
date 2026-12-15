@@ -1,27 +1,32 @@
 """Taxes locales sur les immeubles et les activités (loi n° 47-06).
 
-Modèle des trois taxes locales de la loi n° 47-06 relative à la fiscalité des
+Modèle des quatre taxes locales de la loi n° 47-06 relative à la fiscalité des
 collectivités territoriales :
 
 - taxe d'habitation (articles 19 à 32) ;
 - taxe de services communaux (articles 33 à 38) ;
-- taxe professionnelle (articles 5 à 18).
+- taxe professionnelle (articles 5 à 18) ;
+- taxe sur les terrains urbains non bâtis (articles 39 à 49).
 
 La valeur locative n'est pas fixée par la loi : elle est déterminée localement
 par la commission de recensement de chaque commune (articles 23 et 32), d'après
 la moyenne des loyers pratiqués pour des habitations similaires, puis révisée de
 2 % tous les cinq ans. C'est donc une **entrée** du modèle, fournie par
 l'utilisateur, et non un paramètre national : le package ne contient aucun taux
-communal, aucune valeur locative d'exemple et aucune commune de référence.
+communal, aucune valeur locative d'exemple et aucune commune de référence. Le
+tarif de la taxe sur les terrains urbains non bâtis est lui aussi communal : la
+loi n'en fixe que la fourchette (article 45), et `taux_communal_tub` est
+l'entrée explicite de l'utilisateur.
 
 Les taux, barèmes, planchers et franchises sont en revanche nationaux et vivent
 dans ``parameters/taxes_locales`` avec leur date d'application et leur source
 au Bulletin officiel (BO n° 5584 du 6 décembre 2007 pour le texte de base,
 BO n° 7014 du 19 août 2021 pour les modifications de la loi n° 07-20, entrées
-en vigueur le 1er janvier 2021).
+en vigueur le 1er janvier 2021, et BO n° 7418 du 3 juillet 2025 pour la loi
+n° 14-25).
 """
 
-from numpy import maximum as max_, round as round_, select, where
+from numpy import ceil, maximum as max_, round as round_, select, where
 from openfisca_core.indexed_enums import Enum
 from openfisca_core.periods import YEAR
 from openfisca_core.variables import Variable
@@ -243,3 +248,164 @@ class taxe_professionnelle(Variable):
         non_renseignee = classe == ClasseTaxeProfessionnelle.non_renseignee
         taxe = round_(taxe, 2)
         return where(non_renseignee | (taxe < p.franchise), 0.0, taxe)
+
+
+class ZoneTub(Enum):
+    non_renseignee = "Non renseignée"
+    zone_immeuble = "Zone immeuble (avant 2025)"
+    zone_villa_et_autres = "Zone villa, logement individuel et autres (avant 2025)"
+    zone_equipee = "Zone équipée (depuis 2025)"
+    zone_intermediaire = "Zone à équipement intermédiaire (depuis 2025)"
+    zone_faible = "Zone à équipement faible (depuis 2025)"
+
+
+class superficie_terrain_urbain_non_bati(Variable):
+    value_type = float
+    entity = Household
+    definition_period = YEAR
+    unit = "m2"
+    default_value = 0.0
+    label = (
+        "Superficie imposable du terrain urbain non bâti en mètres carrés "
+        "(article 39 ; zéro pour un terrain entièrement bâti ou exonéré)"
+    )
+    reference = BO_5584
+
+
+class zone_tub(Variable):
+    value_type = Enum
+    entity = Household
+    definition_period = YEAR
+    possible_values = ZoneTub
+    default_value = ZoneTub.non_renseignee
+    label = (
+        "Zone du terrain pour la taxe sur les terrains urbains non bâtis (article 45)"
+    )
+    reference = BO_5584
+
+
+class taux_communal_tub(Variable):
+    value_type = float
+    entity = Household
+    definition_period = YEAR
+    unit = "currency-MAD/m2"
+    default_value = 0.0
+    label = (
+        "Tarif communal de la TUB en dirhams par mètre carré, fixé par "
+        "délibération du conseil communal dans la fourchette légale (article 45)"
+    )
+    reference = BO_5584
+
+
+class taux_tub_legal_minimum(Variable):
+    value_type = float
+    entity = Household
+    definition_period = YEAR
+    unit = "currency-MAD/m2"
+    label = "Tarif communal minimum légal de la TUB pour la zone (article 45)"
+    reference = BO_5584
+
+    def formula(menage, period, parameters):
+        p = parameters(
+            period
+        ).taxes_locales.taxe_terrains_urbains_non_batis.tarif_communal
+        zone = menage("zone_tub", period)
+        return select(
+            [zone == ZoneTub.zone_immeuble, zone == ZoneTub.zone_villa_et_autres],
+            [p.zone_immeuble.minimum, p.zone_villa_et_autres.minimum],
+            0.0,
+        )
+
+    def formula_2025_07_03(menage, period, parameters):
+        p = parameters(
+            period
+        ).taxes_locales.taxe_terrains_urbains_non_batis.tarif_communal
+        zone = menage("zone_tub", period)
+        return select(
+            [
+                zone == ZoneTub.zone_equipee,
+                zone == ZoneTub.zone_intermediaire,
+                zone == ZoneTub.zone_faible,
+            ],
+            [
+                p.zone_equipee.minimum,
+                p.zone_intermediaire.minimum,
+                p.zone_faible.minimum,
+            ],
+            0.0,
+        )
+
+
+class taux_tub_legal_maximum(Variable):
+    value_type = float
+    entity = Household
+    definition_period = YEAR
+    unit = "currency-MAD/m2"
+    label = "Tarif communal maximum légal de la TUB pour la zone (article 45)"
+    reference = BO_5584
+
+    def formula(menage, period, parameters):
+        p = parameters(
+            period
+        ).taxes_locales.taxe_terrains_urbains_non_batis.tarif_communal
+        zone = menage("zone_tub", period)
+        return select(
+            [zone == ZoneTub.zone_immeuble, zone == ZoneTub.zone_villa_et_autres],
+            [p.zone_immeuble.maximum, p.zone_villa_et_autres.maximum],
+            0.0,
+        )
+
+    def formula_2025_07_03(menage, period, parameters):
+        p = parameters(
+            period
+        ).taxes_locales.taxe_terrains_urbains_non_batis.tarif_communal
+        zone = menage("zone_tub", period)
+        return select(
+            [
+                zone == ZoneTub.zone_equipee,
+                zone == ZoneTub.zone_intermediaire,
+                zone == ZoneTub.zone_faible,
+            ],
+            [
+                p.zone_equipee.maximum,
+                p.zone_intermediaire.maximum,
+                p.zone_faible.maximum,
+            ],
+            0.0,
+        )
+
+
+class taux_communal_tub_dans_intervalle_legal(Variable):
+    value_type = bool
+    entity = Household
+    definition_period = YEAR
+    label = (
+        "Le tarif communal fourni est dans la fourchette légale de la zone ; "
+        "faux aussi quand la zone n'existe pas pour la période"
+    )
+    reference = BO_5584
+
+    def formula(menage, period):
+        zone = menage("zone_tub", period)
+        taux = menage("taux_communal_tub", period)
+        minimum = menage("taux_tub_legal_minimum", period)
+        maximum = menage("taux_tub_legal_maximum", period)
+        return (zone != ZoneTub.non_renseignee) & (taux >= minimum) & (taux <= maximum)
+
+
+class taxe_terrains_urbains_non_batis(Variable):
+    value_type = float
+    entity = Household
+    definition_period = YEAR
+    unit = "currency-MAD"
+    label = "Taxe sur les terrains urbains non bâtis annuelle"
+    reference = BO_5584
+
+    def formula(menage, period, parameters):
+        p = parameters(period).taxes_locales.taxe_terrains_urbains_non_batis
+        # Chaque fraction de mètre carré compte pour un mètre carré entier
+        # (article 43).
+        superficie = ceil(menage("superficie_terrain_urbain_non_bati", period))
+        taux = menage("taux_communal_tub", period)
+        taxe = round_(superficie * taux, 2)
+        return where(taxe < p.franchise, 0.0, taxe)

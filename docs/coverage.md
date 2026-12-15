@@ -504,9 +504,10 @@ should only contain quantities the caller has determined fall under Article
 
 ## What is modelled — local taxes
 
-Three taxes of the loi n° 47-06 on the `Household` and `Company` entities, for
-**annual** periods from 1 January 2008: the taxe d'habitation (TH), the taxe de
-services communaux (TSC) and the taxe professionnelle (TP).
+Four taxes of the loi n° 47-06, for **annual** periods from 1 January 2008:
+the taxe d'habitation (TH), the taxe de services communaux (TSC) and the taxe
+professionnelle (TP) on the `Household` and `Company` entities, and the taxe sur
+les terrains urbains non bâtis (TUB) on the `Household` entity.
 
 The law fixes the rates, scales, floors and franchises throughout Morocco; the
 communes only value the property and delimit their urban perimeter. The package
@@ -526,6 +527,10 @@ valeur_locative (same base, exemptions included)          (art. 35)
 valeur_locative_professionnelle × class rate              (art. 9-I)
     → at least the minimum when paid in advance           (arts. 9-II, 10-I-2°-b)
     → 0 below the franchise                               (art. 10-II)
+
+superficie_terrain_urbain_non_bati (m², rounded up)       (art. 43)
+    × taux_communal_tub (commune deliberation, legal range) (art. 45)
+    → 0 below the franchise                               (art. 45)
 ```
 
 | 47-06 article | Provision | Variables | Parameters | From |
@@ -542,6 +547,9 @@ valeur_locative_professionnelle × class rate              (art. 9-I)
 | 9-I | TP rates (C3 10 %, C2 20 %, C1 30 %) | `taxe_professionnelle` | `taxe_professionnelle.taux_classe_3`, `taux_classe_2`, `taux_classe_1` | 2008-01-01 |
 | 9-II | Minimum due on advance payment | `paiement_anticipe_taxe_professionnelle`, `commune_avec_perimetre_urbain` (inputs) | `taxe_professionnelle.minimum_*` | 2008-01-01 |
 | 10-II | TP franchise (100 DH, then 200 DH in 2021) | `taxe_professionnelle` | `taxe_professionnelle.franchise` | 2008-01-01 |
+| 39 | TUB scope: unbuilt urban land; the taxable surface is an input | `superficie_terrain_urbain_non_bati` (input) | — | 2008-01-01 |
+| 43 | TUB base: whole square metres | `taxe_terrains_urbains_non_batis` | — | 2008-01-01 |
+| 45 | TUB commune tariff within the legal bounds | `zone_tub`, `taux_communal_tub` (inputs), `taux_tub_legal_minimum`, `taux_tub_legal_maximum`, `taux_communal_tub_dans_intervalle_legal` | `taxe_terrains_urbains_non_batis.tarif_communal`, `franchise` | 2008-01-01 |
 
 The commune-rate gap is explicit: no commune rate, no sample valeur locative
 and no reference commune is embedded. See
@@ -570,7 +578,7 @@ names the article it comes from.
 | Social contributions (CNSS & AMO) | `morocco-holy-graph`, module `ma_social_protection` (CSOC), dataset `laws/ma_social_protection/data/social_security_rates.json` citing Dahir 1-72-184, Décret 2-02-175, Loi 03-14, Loi 30-97, Loi 65-00 et Décrets 2-05-734 / 2-14-707 |
 | Allocations familiales (CNSS) | Dahir portant loi n° 1-72-184 (articles 40 et 41), Décret n° 2-72-541 art. 6 (âges), Décret n° 2-08-358 modifié par les décrets n° 2-19-750 et n° 2-23-715 (montants) |
 | Registration duties and conservation fees | CGI 2026 arts. 127–155 (BO n° 5487 bis codification) with rates from Lois 38-07 (BO n° 5591 bis), 22-12 (BO n° 6048), 73-16 (BO n° 6577 bis), 115-12 (BO n° 6113 bis), 65-20 (BO n° 6944 bis) and 50-25 (BO n° 7465 bis); Décret n° 2-16-375 (BO n° 6484) for conservation; 4 % built, 5 % vacant land, 6 % fonds de commerce, 0.5 %/1,000 DH capital, 1.5 % + 100 DH conservation (500 DH minimum) |
-| Local taxes (TH, TSC, TP) | Loi n° 47-06 relative à la fiscalité des collectivités territoriales, BO n° 5584 du 6 décembre 2007, arts. 5–10 (TP), 19–32 (TH) and 33–38 (TSC), pp. 1264–1269; amended by loi n° 07-20, BO n° 7014 du 19 août 2021, p. 1191; TH abatement and scale also in the DGI brochure « Taxe d'habitation et taxe de services communaux ». The valeur locative is set by the commune's recensement commission and is a caller input |
+| Local taxes (TH, TSC, TP, TUB) | Loi n° 47-06 relative à la fiscalité des collectivités territoriales, BO n° 5584 du 6 décembre 2007, arts. 5–10 (TP), 19–32 (TH), 33–38 (TSC) and 39–49 (TUB), pp. 1264–1271; amended by loi n° 07-20, BO n° 7014 du 19 août 2021, p. 1191–1193, and loi n° 14-25, BO n° 7418 du 3 juillet 2025, p. 2233; TH abatement and scale also in the DGI brochure « Taxe d'habitation et taxe de services communaux ». The valeur locative is set by the commune's recensement commission and the TUB tariff by a commune deliberation: both are caller inputs |
 | Monthly IR withholding | CGI art. 73-I (annual barème divided by twelve) and art. 74, with the LF 2010 and LF 2025 scales; monthly professional expenses and family deduction are the annual amounts divided by twelve |
 | Code du travail benefits | Loi n° 65-99, arts. 52–53 and 350–356 (BO n° 5167 (8 décembre 2003)); SMIG décrets 2.04.421, 2.08.292, 2.11.247, 2.14.343, 2.19.424, 2.22.606, 2.23.799, 2.24.1122 (2025) and 2.25.983 (2026, BO n° 7469) |
 | IR categories | CGI 2026 arts. 12, 25, 28, 30–44, 61–65, 66–69, 73 and 160 bis, read in the 2026 consolidated edition; category parameters start in 2026, professional net-réel income whenever the barème exists (2010 onward) |
@@ -676,9 +684,12 @@ Stated plainly, because they determine what you may conclude from a simulation:
 - **Local taxes model the national framework, not a commune's roll.** The
   TH/TSC/TP rates, scales and floors are the law's; the valeur locative, the
   urban-perimeter classification and the activity class are caller inputs, and
-  no commune rate or sample valuation is embedded. The permanent exemptions,
-  the roll's issuance, penalties and reliefs, and the 2 %/5-year valuation
-  revision are not modelled. See [`taxes-locales.md`](taxes-locales.md).
+  no commune rate or sample valuation is embedded. The TUB legal bounds are
+  parameterised, but its tariff is a commune deliberation supplied by the
+  caller, and its article 39 exclusions, article 41–42 exemptions and
+  collection are not modelled. The permanent exemptions, the roll's issuance,
+  penalties and reliefs, and the 2 %/5-year valuation revision are not
+  modelled either. See [`taxes-locales.md`](taxes-locales.md).
 - **TVA before 2004 is not modelled.** The rate dataset starts on 1 January
   2004; before that date the rate lookup raises.
 - **No import or export VAT.** Domestic VAT is modelled; import/export

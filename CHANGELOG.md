@@ -1,3 +1,19 @@
+## 0.18.22 - [#93](https://github.com/MasterSwords1/openfisca-morocco/issues/93)
+
+* Minor change.
+* Details:
+  - Model the taxe sur les terrains urbains non bâtis (TUB, loi n° 47-06,
+    articles 39 à 49): the base in whole square metres, the 2008 tariff ranges
+    (4–20 DH/m² in the zone immeuble, 2–12 DH/m² in the villa and other
+    zones), the 2025 ranges by equipment level (15–30, 5–15 and 0.5–2 DH/m²)
+    and the 100 → 200 DH franchise.
+  - The commune tariff is an explicit input (`taux_communal_tub`), checked
+    against the legal bounds (`taux_tub_legal_minimum`,
+    `taux_tub_legal_maximum`, `taux_communal_tub_dans_intervalle_legal`);
+    no commune rate is embedded.
+  - 11 YAML scenarios cover a built and an unbuilt plot, the old and new zones,
+    the franchise and an out-of-range tariff.
+
 ## 0.18.21 - [#71](https://github.com/MasterSwords1/openfisca-morocco/issues/71)
 
 * Minor change.

@@ -1,0 +1,191 @@
+# Taxe sur les terrains urbains non bâtis (loi n° 47-06 relative à la fiscalité
+# des collectivités territoriales, articles 39 à 49).
+#
+# Sources :
+# - loi n° 47-06, BO n° 5584 du 6 décembre 2007 (dahir n° 1-07-195),
+#   articles 39 (biens imposables), 43 (base), 45 (tarif) et 46 (paiement),
+#   p. 1269-1271 ;
+# - loi n° 07-20, BO n° 7014 du 19 août 2021, article 39 (champ d'application
+#   réécrit) et article 45 (franchise portée à 200 DH), p. 1192-1193 ;
+# - loi n° 14-25, BO n° 7418 du 3 juillet 2025, article premier (article 45
+#   abrogé et remplacé par un tarif par niveau d'équipement), p. 2233.
+#
+# Le tarif n'est pas national : l'article 45 renvoie aux « formes et conditions
+# prévues à l'article 168 », c'est-à-dire à une délibération du conseil
+# communal. La loi ne fixe qu'une fourchette par zone. Le taux effectif est donc
+# une entrée du modèle (variable taux_communal_tub) : le package ne contient
+# aucun taux communal et ne choisit pas de valeur dans la fourchette.
+#
+# Depuis 2025, les zones sont délimitées par décision du président du conseil
+# communal, visée par le gouverneur (article 45). Avant 2025, l'article 45
+# distinguait la « zone immeuble » des « zones villa, zone logement individuel
+# et autres zones ».
+
+description: Taxe sur les terrains urbains non bâtis
+documentation: |-
+  Fourchettes légales du tarif communal au mètre carré, par zone, et franchise.
+  Le taux effectif est fixé par délibération communale et fourni par
+  l'utilisateur (taux_communal_tub) : aucune valeur nationale par défaut.
+
+tarif_communal:
+  description: >-
+    Fourchette légale du tarif communal (dirhams par mètre carré) ; le taux
+    effectif est une délibération de la commune
+  zone_immeuble:
+    description: Zone immeuble (classification du texte de 2007, jusqu'au 2 juillet 2025)
+    minimum:
+      description: Tarif communal minimum en zone immeuble
+      unit: currency-MAD/m2
+      metadata:
+        reference:
+          - title: >-
+              Loi n° 47-06 relative à la fiscalité des collectivités
+              territoriales, BO n° 5584 du 6 décembre 2007, article 45, p. 1271
+            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
+      values:
+        2008-01-01:
+          value: 4.0
+    maximum:
+      description: Tarif communal maximum en zone immeuble
+      unit: currency-MAD/m2
+      metadata:
+        reference:
+          - title: >-
+              Loi n° 47-06 relative à la fiscalité des collectivités
+              territoriales, BO n° 5584 du 6 décembre 2007, article 45, p. 1271
+            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
+      values:
+        2008-01-01:
+          value: 20.0
+  zone_villa_et_autres:
+    description: >-
+      Zones villa, logement individuel et autres zones (classification du texte
+      de 2007, jusqu'au 2 juillet 2025)
+    minimum:
+      description: Tarif communal minimum en zone villa, logement individuel et autres zones
+      unit: currency-MAD/m2
+      metadata:
+        reference:
+          - title: >-
+              Loi n° 47-06 relative à la fiscalité des collectivités
+              territoriales, BO n° 5584 du 6 décembre 2007, article 45, p. 1271
+            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
+      values:
+        2008-01-01:
+          value: 2.0
+    maximum:
+      description: Tarif communal maximum en zone villa, logement individuel et autres zones
+      unit: currency-MAD/m2
+      metadata:
+        reference:
+          - title: >-
+              Loi n° 47-06 relative à la fiscalité des collectivités
+              territoriales, BO n° 5584 du 6 décembre 2007, article 45, p. 1271
+            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
+      values:
+        2008-01-01:
+          value: 12.0
+  zone_equipee:
+    description: >-
+      Zones équipées disposant de la totalité ou de la majorité des services et
+      réseaux publics essentiels (depuis le 3 juillet 2025)
+    minimum:
+      description: Tarif communal minimum en zone équipée
+      unit: currency-MAD/m2
+      metadata:
+        reference:
+          - title: >-
+              Loi n° 14-25 modifiant et complétant la loi n° 47-06, BO n° 7418
+              du 3 juillet 2025, article premier (article 45), p. 2233
+            href: https://www.sgg.gov.ma/BO/bo_fr/2025/BO_7418_fr.pdf
+      values:
+        2025-07-03:
+          value: 15.0
+    maximum:
+      description: Tarif communal maximum en zone équipée
+      unit: currency-MAD/m2
+      metadata:
+        reference:
+          - title: >-
+              Loi n° 14-25 modifiant et complétant la loi n° 47-06, BO n° 7418
+              du 3 juillet 2025, article premier (article 45), p. 2233
+            href: https://www.sgg.gov.ma/BO/bo_fr/2025/BO_7418_fr.pdf
+      values:
+        2025-07-03:
+          value: 30.0
+  zone_intermediaire:
+    description: >-
+      Zones à niveau d'équipement intermédiaire disposant au moins de voirie,
+      de réseaux d'électricité et d'eau (depuis le 3 juillet 2025)
+    minimum:
+      description: Tarif communal minimum en zone à équipement intermédiaire
+      unit: currency-MAD/m2
+      metadata:
+        reference:
+          - title: >-
+              Loi n° 14-25 modifiant et complétant la loi n° 47-06, BO n° 7418
+              du 3 juillet 2025, article premier (article 45), p. 2233
+            href: https://www.sgg.gov.ma/BO/bo_fr/2025/BO_7418_fr.pdf
+      values:
+        2025-07-03:
+          value: 5.0
+    maximum:
+      description: Tarif communal maximum en zone à équipement intermédiaire
+      unit: currency-MAD/m2
+      metadata:
+        reference:
+          - title: >-
+              Loi n° 14-25 modifiant et complétant la loi n° 47-06, BO n° 7418
+              du 3 juillet 2025, article premier (article 45), p. 2233
+            href: https://www.sgg.gov.ma/BO/bo_fr/2025/BO_7418_fr.pdf
+      values:
+        2025-07-03:
+          value: 15.0
+  zone_faible:
+    description: >-
+      Zones à niveau d'équipement faible, caractérisées par l'absence totale ou
+      quasi-totale de services et réseaux publics essentiels (depuis le
+      3 juillet 2025)
+    minimum:
+      description: Tarif communal minimum en zone à équipement faible
+      unit: currency-MAD/m2
+      metadata:
+        reference:
+          - title: >-
+              Loi n° 14-25 modifiant et complétant la loi n° 47-06, BO n° 7418
+              du 3 juillet 2025, article premier (article 45), p. 2233
+            href: https://www.sgg.gov.ma/BO/bo_fr/2025/BO_7418_fr.pdf
+      values:
+        2025-07-03:
+          value: 0.5
+    maximum:
+      description: Tarif communal maximum en zone à équipement faible
+      unit: currency-MAD/m2
+      metadata:
+        reference:
+          - title: >-
+              Loi n° 14-25 modifiant et complétant la loi n° 47-06, BO n° 7418
+              du 3 juillet 2025, article premier (article 45), p. 2233
+            href: https://www.sgg.gov.ma/BO/bo_fr/2025/BO_7418_fr.pdf
+      values:
+        2025-07-03:
+          value: 2.0
+
+franchise:
+  description: Montant en dessous duquel la taxe n'est ni émise ni payée
+  unit: currency-MAD
+  metadata:
+    reference:
+      - title: >-
+          Loi n° 47-06 relative à la fiscalité des collectivités territoriales,
+          BO n° 5584 du 6 décembre 2007, article 45 (100 DH), p. 1271
+        href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
+      - title: >-
+          Loi n° 07-20 modifiant et complétant la loi n° 47-06, BO n° 7014 du
+          19 août 2021, article 45 (200 DH), p. 1193
+        href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7014_fr.pdf
+  values:
+    2008-01-01:
+      value: 100.0
+    2021-01-01:
+      value: 200.0

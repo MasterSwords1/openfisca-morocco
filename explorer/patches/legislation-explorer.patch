@@ -278,7 +278,7 @@ index b9f3b67..f26f45c 100644
              }
            </section>
          </div>
-@@ -124,6 +126,285 @@ class SearchResults extends React.Component {
+@@ -124,6 +126,292 @@ class SearchResults extends React.Component {
    }
  }
  
@@ -465,10 +465,16 @@ index b9f3b67..f26f45c 100644
 +  'salaire_net_imposable_mensuel': 'impot_revenu',
 +  'scolarise_etablissement_public': 'prestations_sociales',
 +  'score_rsu': 'prestations_sociales',
++  'superficie_terrain_urbain_non_bati': 'taxes_locales',
++  'taux_communal_tub': 'taxes_locales',
++  'taux_communal_tub_dans_intervalle_legal': 'taxes_locales',
 +  'taux_is_applique': 'impot_societes',
++  'taux_tub_legal_maximum': 'taxes_locales',
++  'taux_tub_legal_minimum': 'taxes_locales',
 +  'taxe_habitation': 'taxes_locales',
 +  'taxe_professionnelle': 'taxes_locales',
 +  'taxe_services_communaux': 'taxes_locales',
++  'taxe_terrains_urbains_non_batis': 'taxes_locales',
 +  'total_cessions_immobilieres_annee': 'impot_revenu',
 +  'tva_collectee_article100': 'tva',
 +  'tva_collectee_taux_10': 'tva',
@@ -490,6 +496,7 @@ index b9f3b67..f26f45c 100644
 +  'valeur_locative_logement': 'taxes_locales',
 +  'valeur_locative_professionnelle': 'taxes_locales',
 +  'volume_vins_boissons_alcoolisees_article100': 'tva',
++  'zone_tub': 'taxes_locales',
 +}
 +
 +function humanize(category) {
