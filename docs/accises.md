@@ -28,8 +28,8 @@ its effective date, and the Bulletin Officiel reference that prints it.
 | Coal | DH per 100 kg | 12.48 from 2025 |
 | Bitumen | DH per 100 kg | 51 from 2025 |
 | Lubricating oils | DH per 100 kg | 234 from 2025 |
-| Gasoil | DH per hectolitre | 222.20 from 1995 |
-| Supercarburant, including unleaded | DH per hectolitre | 376.40 from 1995 |
+| Gasoil | DH per hectolitre | 222.20 from 1995; 242.20 from 31 July 1996 |
+| Supercarburant, including unleaded | DH per hectolitre | 376.40 from 1995 (unchanged since) |
 
 The cigarette schedule is the only entry with a full five-year history: the
 2022 finance law (BO n° 7049 bis, p. 2617) sets the 2022 rate and prints the
@@ -38,30 +38,37 @@ finance law (BO n° 7259 bis, p. 2926) and the energy rates from the 2025
 finance law (BO n° 7362, p. 2976). The gasoil and supercarburant quotités are
 the tableau C values set by the 1995 finance law (BO n° 4287 bis,
 p. 698), read from the page image because that issue's text layer is unusable.
-They are the only verified values for these lines: no later date is encoded,
-so OpenFisca applies them to every later period, and they must not be read as
-the current rates.
+Gasoil was then raised from 222.20 to 242.20 DH/hL by décret n° 2-96-629 of
+31 July 1996 (BO n° 4400, p. 443), whose annex reprints tableau C with dotted
+rows for unchanged lines; supercarburant kept 376.40. The consolidated dahir
+published by MCINET (modifications through the 2005 finance law) prints the
+same two values, and the 2025 finance law reprint dots both rows out, so they
+were still unchanged in 2025. They apply to later periods as the latest known
+values. The MEF working paper n° 73 (February 2002) gives 220.20 for 1995
+(2 DH below the BO figure) and a 254.20 interim gasoil value for July 1996;
+the latter could not be read in the BO and is not encoded.
 
 A simulation before the first encoded date of an entry raises
 `ParameterNotFoundError` instead of applying an unverified rate.
 
 ## What is not modelled
 
-**The consolidated TIC table does not exist in an accessible official
-document.** The customs administration (`douane.gov.ma`) rejects requests and
-the compensation report on `finances.gov.ma` times out. The finance laws
-reprint only the lines they change, dotted lines standing for unchanged text,
-so rebuilding the whole article 9 from 1977 would require reading every
-modifying law. The package therefore encodes only lines read in a law, and
-leaves the rest out:
+**No up-to-date consolidated TIC table is available in an accessible
+official document.** The customs administration (`douane.gov.ma`) rejects
+requests and the compensation report on `finances.gov.ma` times out; the
+MCINET consolidation of the dahir stops at the 2005 finance law. The finance
+laws reprint only the lines they change, dotted lines standing for unchanged
+text, so rebuilding the whole article 9 from 1977 would require reading every
+modifying law. The package therefore encodes only lines read in a law or a
+decree, and leaves the rest out:
 
 - tobacco classes other than cigarettes (cigars, rolling tobacco, pipe
   tobacco, heated tobacco, e-liquids);
 - other drinks rows (cider, denatured alcohol) and the sugar-content table
   (tableau L), whose 2024 columns are hard to read line by line;
-- most energy products: gasoil and supercarburant are anchored at their 1995
-  values only, and the current quotités are not printed in the finance laws
-  read;
+- most energy products: only gasoil, supercarburant and the five rows
+  reprinted by the 2025 finance law are encoded; the rest of tableau C
+  (other fuel grades, gases, special products) is not;
 - electrical appliances, tyres and the other product tables.
 
 ## Price compensation

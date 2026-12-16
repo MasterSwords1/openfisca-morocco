@@ -71,6 +71,24 @@ def test_1995_petroleum_rates_are_dated():
         _ = _tic("1994-12-31").produits_energetiques.supercarburant
 
 
+def test_gasoil_1996_decree_quotity():
+    # Décret n° 2-96-629 du 31 juillet 1996 (BO n° 4400, p. 443).
+    assert _tic("1996-07-31").produits_energetiques.gasoil == pytest.approx(242.20)
+    # Avant le décret, la quotité de 1995 reste applicable.
+    assert _tic("1996-07-01").produits_energetiques.gasoil == pytest.approx(222.20)
+    assert _tic("2026-01-01").produits_energetiques.gasoil == pytest.approx(242.20)
+
+
+def test_supercarburant_keeps_its_1995_quotity():
+    # Les réimpressions postérieures pointillent la ligne : pas de changement.
+    assert _tic("1996-07-31").produits_energetiques.supercarburant == pytest.approx(
+        376.40
+    )
+    assert _tic("2026-01-01").produits_energetiques.supercarburant == pytest.approx(
+        376.40
+    )
+
+
 def test_butane_compensation_keeps_dated_history():
     butane = _compensation("2013-01-01").butane
     assert butane.taux_subvention_prix_vente == pytest.approx(2.01)
