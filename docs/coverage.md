@@ -224,7 +224,7 @@ grams of gold/platinum or silver contained in the relevant articles. The amount 
 | From 2020-01-01 | Article 100 repealed | Article 100 repealed | Article 100 repealed |
 
 The exact rate periods and amendment quotes are available from
-`openfisca_morocco.tva_article100`. `quantites_article100_hors_periode` flags
+`openfisca_morocco.tva.article100`. `quantites_article100_hors_periode` flags
 non-zero quantities before 2007 or from 2020 onward. The catalog does not
 reconstruct the pre-CGI regime or decide how a transaction is taxed after the
 2020 repeal; use the law in force for that transaction.
@@ -308,7 +308,7 @@ item directly:
 from datetime import date
 from decimal import Decimal
 
-from openfisca_morocco.tva_article99 import (
+from openfisca_morocco.tva.article99 import (
     aggregate_article_99_turnover,
     get_article_99_item,
     list_article_99_items,
@@ -346,7 +346,7 @@ print(dict(turnover_by_rate))  # 20%: 1000 MAD; 10%: 500 MAD
 Article 91 and 92 have separate exact-snapshot lookups:
 
 ```python
-from openfisca_morocco.tva_article91_92 import (
+from openfisca_morocco.tva.article91_92 import (
     get_article_92_item,
     get_article_92_subitem,
     list_article_91_items,
@@ -418,7 +418,7 @@ run, this search cannot establish an exhaustive negative. The catalog exposes
 the reviewed sources and their limitations for callers.
 
 ```python
-from openfisca_morocco.tva_article15 import (
+from openfisca_morocco.tva.article15 import (
     get_article_15_item,
     get_article_15_snapshot,
     list_article_15_items,
@@ -473,10 +473,10 @@ One naming hazard is recorded in the artifact: the 2006 text numbers the TVA
 rate articles 99 (base by prior agreement), 100 (20% normal rate), 101
 (reduced rates) and 102 (specific rates), whereas the 2007 and later editions
 number the same four articles 97, 98, 99 and 100. A 2006 "Article 100" is
-therefore *not* the specific-rate article exposed by `tva_article100`.
+therefore *not* the specific-rate article exposed by `tva.article100`.
 
 ```python
-from openfisca_morocco.tva_article101 import (
+from openfisca_morocco.tva.article101 import (
     get_lar_2006_article_101_item,
     get_lar_2006_article_101_snapshot,
     list_lar_2006_article_101_items,
@@ -501,7 +501,7 @@ calculation accepts physical quantities directly:
 ```python
 from datetime import date
 
-from openfisca_morocco.tva_article100 import calculate_article_100_tax
+from openfisca_morocco.tva.article100 import calculate_article_100_tax
 
 tax = calculate_article_100_tax(date(2011, 1, 1), gold_platinum_g=3, silver_g=10)
 print(tax)  # Decimal('16.00')

@@ -6,7 +6,7 @@ from importlib import resources
 
 import pytest
 
-from openfisca_morocco.tva_article101 import (
+from openfisca_morocco.tva.article101 import (
     Article101CorroboratingSource,
     Article101SourceCitation,
     LAR2006Article101ItemNotFoundError,

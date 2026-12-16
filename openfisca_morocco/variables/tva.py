@@ -36,7 +36,7 @@ from openfisca_core.variables import Variable
 
 from openfisca_morocco.debuts_modelisation import DEBUT_TAUX_TRANSITOIRES_TVA
 from openfisca_morocco.entities import Company
-from openfisca_morocco.tva_article100 import list_article_100_rates
+from openfisca_morocco.tva.article100 import list_article_100_rates
 
 
 class OperationTauxTransitoire(Enum):

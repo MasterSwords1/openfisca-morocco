@@ -7,7 +7,7 @@ from importlib import resources
 
 import pytest
 
-from openfisca_morocco.tva_article15 import (
+from openfisca_morocco.tva.article15 import (
     ARTICLE_15_CATALOG,
     ARTICLE_15_SNAPSHOT_DATES,
     ARTICLE_15_SNAPSHOT_YEARS,

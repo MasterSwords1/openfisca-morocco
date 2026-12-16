@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pytest
 
-from openfisca_morocco.tva_article99 import (
+from openfisca_morocco.tva.article99 import (
     ARTICLE_99_SNAPSHOT_YEARS,
     Article99AmendmentCitation,
     Article99ItemNotFoundError,

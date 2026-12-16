@@ -10,7 +10,7 @@ served PDF is byte-identical to the local BO_5382-bis_fr.pdf, so Article 101 is
 checkable against the enacting text and not only against a DGI edition and a
 third-party mirror. Because the 2006 text numbers the rate articles 99/100/
 101/102 where the 2007+ editions number them 97/98/99/100, a 2006 Article 100
-is not the article exposed by ``tva_article100``.
+is not the article exposed by ``tva.article100``.
 """
 
 from __future__ import annotations
