@@ -75,8 +75,8 @@ MAPPINGS = ("direct", "derived", "proxy", "not available")
 # One row per model input. ``survey_file``/``variable_number``/``variable_name``
 # are empty when the inventory has no matching variable; ``question`` quotes the
 # distributed metadata description. ``variable_number`` is the IHSN
-# data-dictionary identifier (V1-V808 with some numbers unused), not the SAV
-# column position: the dictionary order differs from the file order (e.g.
+# data-dictionary identifier (V1-V808 across both files), not the SAV column
+# position: the dictionary order differs from the file order (e.g.
 # Taille_agregée is V23 but the 7th SAV column).
 MAPPING = [
     {
@@ -344,7 +344,8 @@ def summarize(data_dir, inventory):
         menage["Taille_agregée"] * menage["coef_ménage"]
     ).sum() / households
     print(f"mean household size: {weighted_size:.2f}")
-    print(f"share of persons aged 15+: {(individus['Age'] >= 15).mean():.1%}")
+    aged_15 = numpy.average(individus["Age"] >= 15, weights=individus["Coef_individu"])
+    print(f"share of persons aged 15+: {aged_15:.1%}")
     # Household amounts use the household weight and per-person amounts the
     # individual weight. This pairing reproduces the HCP published 2014
     # averages (76 317 DH per household and 15 876 DH per person) exactly;

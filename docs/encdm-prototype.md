@@ -157,7 +157,7 @@ With the three verified files, the script prints (weights applied):
 households: 15970 rows, weighted 7,190,456
 persons: 75691 rows, weighted 33,579,281
 mean household size: 4.34
-share of persons aged 15+: 73.2%
+share of persons aged 15+: 71.8%
 DAM mean (coef_ménage): 76,317 DH
 DAP mean (coef_indiv): 15,876 DH
 annual consumption expenditure: 548.8 billion DH
