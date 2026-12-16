@@ -95,6 +95,32 @@ def test_sugar_compensation_series_and_forfait_history():
     assert _compensation("2012-12-31").sucre.subvention_forfaitaire == 2661
 
 
+def test_sugar_2023_revaluation_is_a_separate_series():
+    # La revalorisation du 14 avril 2023 n'existe qu'à partir de sa date.
+    with pytest.raises(ParameterNotFoundError):
+        _ = _compensation("2023-04-13").sucre.subvention_forfaitaire_consommation
+    assert _compensation("2023-04-14").sucre.subvention_forfaitaire_consommation == 3670
+    assert _compensation("2026-01-01").sucre.subvention_forfaitaire_consommation == 3670
+    # La série 1996-2012 n'est pas prolongée par interpolation : 2013-2023
+    # n'est pas vérifié et la dernière valeur connue reste déclarée.
+    assert _compensation("2023-04-14").sucre.subvention_forfaitaire == 2661
+
+
+def test_butane_bottle_average_is_dated():
+    # Moyennes janvier-août, datées au 1er janvier de l'année couverte.
+    with pytest.raises(ParameterNotFoundError):
+        _ = _compensation("2024-12-31").butane.subvention_moyenne_bonbonne_12kg
+    assert _compensation(
+        "2025-01-01"
+    ).butane.subvention_moyenne_bonbonne_12kg == pytest.approx(53.47)
+    assert _compensation(
+        "2025-12-31"
+    ).butane.subvention_moyenne_bonbonne_12kg == pytest.approx(53.47)
+    assert _compensation(
+        "2026-01-01"
+    ).butane.subvention_moyenne_bonbonne_12kg == pytest.approx(61.79)
+
+
 def test_flour_compensation_values():
     farine = _compensation("2014-01-01").farine
     assert farine.subvention_unitaire_fnbt == pytest.approx(143.375)

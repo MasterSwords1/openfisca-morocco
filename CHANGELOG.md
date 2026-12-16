@@ -1,3 +1,21 @@
+## 0.18.42 - [#139](https://github.com/MasterSwords1/openfisca-morocco/issues/139)
+
+* Tax and benefit system evolution.
+* Impacted periods: from 2023-04-14 and from 2025-01-01.
+* Impacted areas: `openfisca_morocco/parameters/accises/compensation.yaml`
+* Details:
+  - Extends the compensation series with the MEF *Rapport sur la
+    compensation* (2027 budget document), read through its archived copy.
+  - `sucre.subvention_forfaitaire_consommation`: 3 670 DH per tonne from
+    14 April 2023, the 27 % revaluation. Kept separate from the 1996-2012
+    series: the 2013-2023 values are not verified and are not interpolated.
+  - `butane.subvention_moyenne_bonbonne_12kg`: 53.47 DH for the January-August
+    2025 average and 61.79 DH for January-August 2026 (partial year), each
+    dated at the start of the year it covers.
+  - Allows `web.archive.org` as a parameter reference host; the original MEF
+    URL stays in the reference title.
+  - Updates `docs/accises.md` and `parameter_vintage.json`.
+
 ## 0.18.41 - [#145](https://github.com/MasterSwords1/openfisca-morocco/issues/145)
 
 * Technical improvement.

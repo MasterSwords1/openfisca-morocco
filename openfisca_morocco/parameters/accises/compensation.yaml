@@ -4,9 +4,11 @@
 # différence entre le coût réel et le prix de vente administré. Le site de la
 # Caisse n'est pas joignable depuis cet environnement ; les valeurs ci-dessous
 # sont lues dans le rapport thématique de la Cour des comptes « Le système de
-# compensation au Maroc » (2014), qui cite lui-même la Caisse de compensation.
-# Chaque valeur datée reste en vigueur jusqu'à la suivante : une subvention
-# remplacée garde sa dernière valeur pour les périodes passées.
+# compensation au Maroc » (2014), qui cite lui-même la Caisse de compensation,
+# et, pour les lignes postérieures, dans le « Rapport sur la compensation » du
+# ministère de l'Économie et des Finances (document budgétaire 2027), lu via sa
+# copie archivée. Chaque valeur datée reste en vigueur jusqu'à la suivante :
+# une subvention remplacée garde sa dernière valeur pour les périodes passées.
 
 description: Compensation des prix du butane, du sucre et de la farine
 documentation: |-
@@ -44,6 +46,27 @@ butane:
         value: 2.24
       2013-01-01:
         value: 2.01
+  subvention_moyenne_bonbonne_12kg:
+    description: >-
+      Subvention moyenne de l'État par bonbonne de gaz butane de 12 kg, en
+      dirhams par bonbonne. C'est une moyenne sur janvier-août de chaque année,
+      datée au 1er janvier de l'année qu'elle couvre ; 2026 ne couvre que
+      janvier-août.
+    unit: currency-MAD
+    metadata:
+      reference:
+        - title: >-
+            Ministère de l'Économie et des Finances, Rapport sur la compensation,
+            document budgétaire 2027, section II.4.1 et évolution des subventions
+            unitaires du gaz butane (PDF publié sur
+            finances.gov.ma/Publication/db/2027/Rapport-Compensation_Fr.pdf)
+          href: >-
+            https://web.archive.org/web/20261109133319id_/https://www.finances.gov.ma/Publication/db/2027/Rapport-Compensation_Fr.pdf
+    values:
+      2025-01-01:
+        value: 53.47
+      2026-01-01:
+        value: 61.79
   charge_annuelle:
     description: >-
       Charge de compensation du gaz butane, en dirhams par an
@@ -147,6 +170,24 @@ sucre:
         value: 2366
       2012-12-31:
         value: 2661
+  subvention_forfaitaire_consommation:
+    description: >-
+      Subvention forfaitaire à la consommation du sucre raffiné, en dirhams par
+      tonne, à partir de la revalorisation de 27 % entrée en vigueur le 14 avril
+      2023. Série séparée de `subvention_forfaitaire` : les valeurs 2013-2023 ne
+      sont pas vérifiées et ne sont pas interpolées.
+    unit: currency-MAD
+    metadata:
+      reference:
+        - title: >-
+            Ministère de l'Économie et des Finances, Rapport sur la compensation,
+            document budgétaire 2027, section II.2.3 (PDF publié sur
+            finances.gov.ma/Publication/db/2027/Rapport-Compensation_Fr.pdf)
+          href: >-
+            https://web.archive.org/web/20261109133319id_/https://www.finances.gov.ma/Publication/db/2027/Rapport-Compensation_Fr.pdf
+    values:
+      2023-04-14:
+        value: 3670
 
 farine:
   subvention_unitaire_fnbt:
