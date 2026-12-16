@@ -30,6 +30,9 @@ jobs:
 
       - run: uv run --frozen make test
 
+      - name: Check the generated notebooks match their source
+        run: uv run --frozen make check-generated
+
       - name: Audit the runtime dependencies
         run: |
           uv export --frozen --no-dev --no-emit-project -o "$RUNNER_TEMP/runtime-requirements.txt"

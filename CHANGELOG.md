@@ -1,3 +1,16 @@
+## 0.18.41 - [#145](https://github.com/MasterSwords1/openfisca-morocco/issues/145)
+
+* Technical improvement.
+* Details:
+  - `scripts/build_notebooks.py` gains a `--check` mode that regenerates the
+    notebooks in memory and compares them cell by cell: cell ids and code
+    formatting are ignored, markdown text, cell order and the AST of each code
+    cell are not. `make check-generated` runs it, and CI calls that target.
+  - Records the determinism of every script in `docs/development.md`: the two
+    catalog builders are deterministic but need the private corpus, the
+    benchmark measures time and memory so it changes per run, and the API
+    surface snapshot is only regenerated on a breaking change.
+
 ## 0.18.40 - [#144](https://github.com/MasterSwords1/openfisca-morocco/issues/144)
 
 * Minor change.
