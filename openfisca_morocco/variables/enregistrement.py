@@ -44,6 +44,7 @@ from openfisca_core.indexed_enums import Enum
 from openfisca_core.periods import ETERNITY, YEAR
 from openfisca_core.variables import Variable
 
+from openfisca_morocco.debuts_modelisation import DEBUT_ENREGISTREMENT
 from openfisca_morocco.entities import Company, Household
 
 BO_CGI = "https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf"
@@ -161,7 +162,7 @@ class droits_enregistrement(Variable):
     reference = BO_CGI
 
     def formula(household, period, parameters):
-        if period.start.year < 2026:
+        if period.start.year < DEBUT_ENREGISTREMENT:
             provided = (
                 (household("valeur_bien_acquis", period) != 0)
                 | (
@@ -193,7 +194,7 @@ class frais_conservation_fonciere(Variable):
     reference = BO_6484
 
     def formula(household, period, parameters):
-        if period.start.year < 2026:
+        if period.start.year < DEBUT_ENREGISTREMENT:
             provided = (
                 (household("valeur_bien_acquis", period) != 0)
                 | (
@@ -284,7 +285,7 @@ class droits_enregistrement_societe(Variable):
     reference = BO_CGI
 
     def formula(company, period, parameters):
-        if period.start.year < 2026:
+        if period.start.year < DEBUT_ENREGISTREMENT:
             provided = (
                 (company("valeur_bien_acquis_societe", period) != 0)
                 | (
@@ -316,7 +317,7 @@ class frais_conservation_fonciere_societe(Variable):
     reference = BO_6484
 
     def formula(company, period, parameters):
-        if period.start.year < 2026:
+        if period.start.year < DEBUT_ENREGISTREMENT:
             provided = (
                 (company("valeur_bien_acquis_societe", period) != 0)
                 | (
@@ -397,7 +398,7 @@ class droits_enregistrement_constitution_societe(Variable):
     reference = BO_CGI
 
     def formula(company, period, parameters):
-        if period.start.year < 2026:
+        if period.start.year < DEBUT_ENREGISTREMENT:
             provided = (company("apport_capital_non_exonere", period) != 0) | (
                 company("apport_capital_numeraires", period) != 0
             )

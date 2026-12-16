@@ -42,6 +42,7 @@ from openfisca_core.model_api import ADD
 from openfisca_core.periods import MONTH, YEAR
 from openfisca_core.variables import Variable
 
+from openfisca_morocco.debuts_modelisation import DEBUT_CODE_TRAVAIL
 from openfisca_morocco.entities import Person
 
 _CODE_DU_TRAVAIL = "https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf"
@@ -59,7 +60,7 @@ def _check_labor_period(period):
     publication (article 589, BO n° 5167); July 2004 is the first full month
     and the start of the SMIG series.
     """
-    if (period.start.year, period.start.month) < (2004, 7):
+    if (period.start.year, period.start.month) < DEBUT_CODE_TRAVAIL:
         raise ValueError("The Code du travail is only modelled from July 2004.")
 
 
