@@ -1,3 +1,21 @@
+## 0.18.45 - [#146](https://github.com/MasterSwords1/openfisca-morocco/issues/146)
+
+* Technical improvement.
+* Impacted areas: `scripts/`, `docs/`
+* Details:
+  - Add `scripts/encdm_prototype.py`: it checks the SHA-256 of the public
+    ENCDM files, inventories their variables, validates the survey-to-model
+    mapping and prints weighted aggregates. `--self-check` runs without the
+    data and without the optional `pyreadstat` dependency.
+  - Document in `docs/encdm-prototype.md` the survey year (2013/2014,
+    confirmed from the metadata distributed with the files, which carry no
+    year in their SAV headers), the 16-variable individual file, the
+    792-variable household file, the mapping of every model input with
+    provenance, and the gaps: no income, no social contributions, no
+    property income, no physical quantities, no VAT rate per item.
+  - No raw survey data is committed and no data package is created; the
+    files are read from a local directory and identified by URL and SHA-256.
+
 ## 0.18.44 - [#148](https://github.com/MasterSwords1/openfisca-morocco/issues/148)
 
 * Minor change.
