@@ -29,7 +29,7 @@ its effective date, and the Bulletin Officiel reference that prints it.
 | Bitumen | DH per 100 kg | 51 from 2025 |
 | Lubricating oils | DH per 100 kg | 234 from 2025 |
 | Gasoil | DH per hectolitre | 222.20 from 1995; 242.20 from 31 July 1996 |
-| Supercarburant, including unleaded | DH per hectolitre | 376.40 from 1995 (unchanged since) |
+| Supercarburant, including unleaded | DH per hectolitre | 376.40 from 1995 (no later value encoded) |
 
 The cigarette schedule is the only entry with a full five-year history: the
 2022 finance law (BO n° 7049 bis, p. 2617) sets the 2022 rate and prints the
@@ -40,11 +40,12 @@ the tableau C values set by the 1995 finance law (BO n° 4287 bis,
 p. 698), read from the page image because that issue's text layer is unusable.
 Gasoil was then raised from 222.20 to 242.20 DH/hL by décret n° 2-96-629 of
 31 July 1996 (BO n° 4400, p. 443), whose annex reprints tableau C with dotted
-rows for unchanged lines; supercarburant kept 376.40. The consolidated dahir
-published by MCINET (modifications through the 2005 finance law) prints the
-same two values, and the 2025 finance law reprint dots both rows out, so they
-were still unchanged in 2025. They apply to later periods as the latest known
-values. The MEF working paper n° 73 (February 2002) gives 220.20 for 1995
+rows for unchanged lines; the supercarburant row is dotted out there. The
+consolidated dahir published by MCINET (modifications through the 2005 finance
+law) prints the same two values, and the 2025 finance law reprint dots both
+rows out. No source read records a later change, but a dotted row only proves
+that law did not change the line, so they apply to later periods as the latest
+known values. The MEF working paper n° 73 (February 2002) gives 220.20 for 1995
 (2 DH below the BO figure) and a 254.20 interim gasoil value for July 1996;
 the latter could not be read in the BO and is not encoded.
 
