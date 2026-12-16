@@ -21,3 +21,6 @@ benchmark:
 
 check-generated:
 	uv run python scripts/build_notebooks.py --check
+
+check-prototype:
+	uv run python scripts/encdm_prototype.py --self-check

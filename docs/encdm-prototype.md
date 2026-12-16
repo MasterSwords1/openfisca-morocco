@@ -43,9 +43,10 @@ files, not from a page title:
 - the IHSN DDI study description says **2013 - 2014**, and the value labels
   refer to the **2013/2014** school year.
 
-The files are therefore the ENCDM 2013/2014, distributed as *ENCDM 2014*, and
-the age-based derivation below uses 2014 as the reference year with a one-year
-uncertainty.
+The files are therefore the ENCDM 2013/2014, distributed as *ENCDM 2014*.
+Fieldwork ran from 2013-07-01 to 2014-06-30 (IHSN DDI), so the age-based
+derivation below uses 2014 as the reference year and is off by up to two years
+for a person interviewed in 2013 or rounding a birthday.
 
 ## Variable inventory
 
@@ -73,13 +74,19 @@ demographic or activity characteristics, no amount of any kind.
 
 **Household file** (`menage.sav`, 15 970 rows, 792 variables):
 
-- 40 identification, demographic and aggregate variables: household number,
-  household and individual weights, area, region, household size, poverty and
-  quintile flags, the head's characteristics (V17-V42), the annual totals
-  `DAM` and `DAP`, and eight functional aggregates (`DAM_hygiene`,
-  `DAM_Transport`, ...);
+- 42 variables outside the `DAM_G*`/`DAP_G*` blocks: 15 household
+  identification, weight and classification variables (household number,
+  household and individual weights, area, region, size, poverty,
+  vulnerability and quintile flags), the head's 11 characteristics, the
+  annual totals `DAM` and `DAP`, and 14 functional aggregates (seven
+  `DAM_*`, seven `DAP_*`, including `DAM_Autres_dépenses`);
 - 375 `DAM_G*` sub-group expenditures (annual, per household, in DH) and their
   375 `DAP_G*` per-person counterparts, following the NABS 2014 nomenclature.
+
+V numbers in this document are the IHSN data-dictionary identifiers: they run
+across both files (individual file V1-V16, household file V17 onwards) and are
+not SAV column positions (for example `Taille_agregée` is V23 but the 7th SAV
+column, and `DAM` is V43 but the 27th).
 
 There is no earnings, income, contribution, pension or rent-received
 variable in either file.
@@ -92,7 +99,7 @@ and the mapping quality.
 
 | ID | Model input | Survey variable | Mapping | Notes |
 |---|---|---|---|---|
-| M1 | `birth` | `individus.sav` V7 `Age` (Age in completed years) | derived | No birth date: only age at interview. Year of birth = 2014 - age, with one-year uncertainty. |
+| M1 | `birth` | `individus.sav` V7 `Age` (Age in completed years) | derived | No birth date: only age at interview. Fieldwork ran 2013-07-01 to 2014-06-30, so year of birth = 2014 - age is off by up to two years. |
 | M2 | `nombre_personnes_a_charge` | `menage.sav` V23 `Taille_agregée` (household size) | derived | Household size is not the fiscal dependent count (CGI art. 74). A derivation needs `Liendeparenté`, `Age`, `Niveau_scolaire_agreg` and `Type_activité_dominante`; age limits and student status are only partly observable. |
 | M3 | `salaire_brut_global` | none | not available | No earnings variable; activity, profession, sector and status (V13-V16) carry no amount. |
 | M4 | `cotisations_sociales_obligatoires` | none | not available | No CNSS/AMO/retirement contribution. `DAM_G871` (health insurance) and `DAM_G923` (union/party/NGO dues) are expenditures, not contributions. |
@@ -126,6 +133,22 @@ What would need imputation for a richer use: earnings (from activity and
 education, or from another survey), contributions (from a statutory
 assumption on imputed earnings), and a NABS-to-VAT-rate crosswalk.
 
+## Weights
+
+The metadata note says to use `coef_individu` for individual characteristics
+and `coef_ménage` in the household file, "essentiellement pour
+l'extrapolation de la dépense annuelle par personne (DAP)". Applied
+literally, the latter gives 19 413 DH per person for `DAP`, a 139.6 billion DH
+total that is not a plausible national aggregate.
+
+The script uses `coef_ménage` for household amounts and `coef_indiv` for
+per-person amounts. This pairing reproduces both 2014 aggregates published by
+HCP exactly: 76 317 DH per household and 15 876 DH per person (HCP note on the
+ENNVM 2022/2023 results, <https://www.hcp.ma/file/243294/>). `DAM` weighted by
+`coef_ménage` totals 548.8 billion DH; `DAP` weighted by `coef_indiv` totals
+533.1 billion DH, close to it, while `DAP` weighted by `coef_ménage` totals
+only 139.6 billion DH.
+
 ## Prototype output
 
 With the three verified files, the script prints (weights applied):
@@ -134,11 +157,19 @@ With the three verified files, the script prints (weights applied):
 households: 15970 rows, weighted 7,190,456
 persons: 75691 rows, weighted 33,579,281
 mean household size: 4.34
-share of persons aged 15+: 73.2%
+share of persons aged 15+: 71.8%
+DAM mean (coef_ménage): 76,317 DH
+DAP mean (coef_indiv): 15,876 DH
 annual consumption expenditure: 548.8 billion DH
-  DAM_G1: 36.8%   DAM_G2:  3.2%   DAM_G3: 23.2%
-  DAM_G4:  3.1%   DAM_G5:  8.8%   DAM_G6:  9.4%
-  DAM_G7:  5.7%   DAM_G8:  6.3%   DAM_G9:  3.5%
+  DAM_G1: 36.8%
+  DAM_G2:  3.2%
+  DAM_G3: 23.2%
+  DAM_G4:  3.1%
+  DAM_G5:  8.8%
+  DAM_G6:  9.4%
+  DAM_G7:  5.7%
+  DAM_G8:  6.3%
+  DAM_G9:  3.5%
 ```
 
 These are prototype aggregates from the sample weights, not official HCP

@@ -74,7 +74,10 @@ MAPPINGS = ("direct", "derived", "proxy", "not available")
 
 # One row per model input. ``survey_file``/``variable_number``/``variable_name``
 # are empty when the inventory has no matching variable; ``question`` quotes the
-# distributed metadata description.
+# distributed metadata description. ``variable_number`` is the IHSN
+# data-dictionary identifier (V1-V808 across both files), not the SAV column
+# position: the dictionary order differs from the file order (e.g.
+# Taille_agregée is V23 but the 7th SAV column).
 MAPPING = [
     {
         "id": "M1",
@@ -86,7 +89,9 @@ MAPPING = [
         "question": "Âge révolu (ou âge au dernier anniversaire) de la personne.",
         "mapping": "derived",
         "notes": "No birth date is distributed: only age at interview. "
-        "Year of birth = survey year - age, with a one-year uncertainty.",
+        "Fieldwork ran 2013-07-01 to 2014-06-30 (IHSN DDI), so "
+        "year of birth = 2014 - age is off by up to two years "
+        "(interview date plus birthday rounding).",
     },
     {
         "id": "M2",
@@ -314,7 +319,13 @@ def summarize(data_dir, inventory):
     import numpy
     import pyreadstat
 
-    household_columns = ["coef_ménage", "Taille_agregée", "DAM"] + [
+    household_columns = [
+        "coef_ménage",
+        "coef_indiv",
+        "Taille_agregée",
+        "DAM",
+        "DAP",
+    ] + [
         f"DAM_G{group}"
         for group in range(1, 10)
         if f"DAM_G{group}" in inventory["menage.sav"]
@@ -329,8 +340,20 @@ def summarize(data_dir, inventory):
     persons = individus["Coef_individu"].sum()
     print(f"households: {len(menage)} rows, weighted {households:,.0f}")
     print(f"persons: {len(individus)} rows, weighted {persons:,.0f}")
-    print(f"mean household size: {menage['Taille_agregée'].mean():.2f}")
-    print(f"share of persons aged 15+: {(individus['Age'] >= 15).mean():.1%}")
+    weighted_size = (
+        menage["Taille_agregée"] * menage["coef_ménage"]
+    ).sum() / households
+    print(f"mean household size: {weighted_size:.2f}")
+    aged_15 = numpy.average(individus["Age"] >= 15, weights=individus["Coef_individu"])
+    print(f"share of persons aged 15+: {aged_15:.1%}")
+    # Household amounts use the household weight and per-person amounts the
+    # individual weight. This pairing reproduces the HCP published 2014
+    # averages (76 317 DH per household and 15 876 DH per person) exactly;
+    # see docs/encdm-prototype.md for the metadata note's different wording.
+    dam_mean = numpy.average(menage["DAM"], weights=menage["coef_ménage"])
+    dap_mean = numpy.average(menage["DAP"], weights=menage["coef_indiv"])
+    print(f"DAM mean (coef_ménage): {dam_mean:,.0f} DH")
+    print(f"DAP mean (coef_indiv): {dap_mean:,.0f} DH")
     total = numpy.sum(menage["DAM"].to_numpy() * menage["coef_ménage"].to_numpy())
     print(f"annual consumption expenditure: {total / 1e9:,.1f} billion DH")
     groups = [column for column in household_columns if column.startswith("DAM_G")]

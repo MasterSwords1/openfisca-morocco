@@ -130,8 +130,11 @@ TVA and 2025 IR reforms. Only the TVA side lines up with a modelled year.
 The consumption series is in **volume** (chained prices), not current
 dirhams: it calibrates real totals and growth, not the nominal base of an
 incidence table, so a price index is needed before comparing it with nominal
-receipts. Its 2014 total is 612 719 million DH, against 548.8 billion DH of
-household consumption weighted from ENCDM: the concepts differ (national
+receipts. Its 2014 total is 612 719 million DH, against 548 800 million DH
+(548.8 billion) of household consumption weighted from ENCDM: the latter is
+the prototype aggregate of
+[encdm-prototype.md](encdm-prototype.md), not an official HCP total. The
+concepts differ (national
 accounts include imputed rents, financial intermediation and other items the
 survey does not record), so the survey can only be reconciled at product
 level, not equated.
@@ -177,7 +180,8 @@ the existing TVA catalogs.
 **Maintenance:** 1–2 days a year for rate changes; 10–15 days when a new
 survey is published (re-mapping, re-calibration), plus a review of each
 fiscal reform. Cheap while nothing moves, but the study ages: the newest
-public file is from 2014.
+public microdata file is from 2014 (the ENNVM 2022/2023 results are published
+as tabulations only).
 
 ## Verdict
 
@@ -186,7 +190,8 @@ public file is from 2014.
 1. The public microdata carry no income or contribution variables, so IR and
    CNSS/AMO, the direct side of CEQ, can only be imputed, and the imputation
    would dominate the result.
-2. The most recent public survey is ENCDM 2014 (checked 2026-12-14), so the
+2. The most recent public microdata are ENCDM 2014 (checked 2026-12-16; the
+   ENNVM 2022/2023 results are aggregates only), so the
    conclusions would describe 2014, before the encoded contribution layer and
    the 2024–2026 reforms.
 3. Five to seven person-weeks for a consumption-only exercise is not

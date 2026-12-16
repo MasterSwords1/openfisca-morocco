@@ -1,3 +1,23 @@
+## 0.18.47 - [#146](https://github.com/MasterSwords1/openfisca-morocco/issues/146) follow-up
+
+* Technical improvement.
+* Impacted areas: `scripts/encdm_prototype.py`, `docs/encdm-prototype.md`, `Makefile`, `.github/workflows/ci.yaml`
+* Details:
+  - Correct the household-file inventory in `docs/encdm-prototype.md`: 42
+    variables outside the `DAM_G*`/`DAP_G*` blocks (15 identification and
+    classification variables, 11 head characteristics, `DAM`, `DAP` and 14
+    functional aggregates), and state that V numbers are IHSN dictionary
+    identifiers, not SAV column positions.
+  - Document the weights: `coef_ménage` for household amounts and
+    `coef_indiv` for per-person amounts. This pairing reproduces the HCP 2014
+    aggregates exactly (76 317 DH per household, 15 876 DH per person);
+    applying `coef_ménage` to `DAP` gives an implausible 139.6 billion DH.
+  - Print the weighted mean household size and the weighted `DAM`/`DAP`
+    means, and replace the one-year age uncertainty with the two-year bound
+    implied by the fieldwork dates (2013-07-01 to 2014-06-30) and birthday
+    rounding.
+  - Run the mapping self-check in CI (`make check-prototype`).
+
 ## 0.18.46 - [#147](https://github.com/MasterSwords1/openfisca-morocco/issues/147)
 
 * Documentation.

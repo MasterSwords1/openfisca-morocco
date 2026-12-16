@@ -33,6 +33,9 @@ jobs:
       - name: Check the generated notebooks match their source
         run: uv run --frozen make check-generated
 
+      - name: Check the ENCDM prototype mapping
+        run: uv run --frozen make check-prototype
+
       - name: Audit the runtime dependencies
         run: |
           uv export --frozen --no-dev --no-emit-project -o "$RUNNER_TEMP/runtime-requirements.txt"
