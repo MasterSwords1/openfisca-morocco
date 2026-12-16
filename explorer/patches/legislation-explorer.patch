@@ -1,10 +1,21 @@
 diff --git a/src/assets/lang/en.json b/src/assets/lang/en.json
-index 909ec65..c6c3d92 100644
+index 909ec65..64fa450 100644
 --- a/src/assets/lang/en.json
 +++ b/src/assets/lang/en.json
-@@ -6,23 +6,18 @@
+@@ -5,24 +5,29 @@
+   "cta_explore_text": "Search",
    "cta_api": "{cta_api_link} to calculate them in any app.",
    "cta_api_text": "Use the API",
++  "cta_simulate": "{cta_simulate_link} to run a calculation on an example situation.",
++  "cta_simulate_text": "Simulate",
++  "simulate_title": "Simulate",
++  "simulate_intro": "Pick a situation example or edit it, then calculate. A variable set to null is requested: its computed value is returned.",
++  "simulate_example": "Situation example",
++  "simulate_situation": "Situation (JSON)",
++  "simulate_submit": "Calculate",
++  "simulate_running": "Calculating…",
++  "simulate_error": "Calculation failed:",
++  "simulate_result": "Result",
    "cta_openfisca": "This model is created with {cta_openfisca_link}, a free and open-source computation engine that makes law computable in a collaborative and transparent way.",
 -
    "search_placeholder": "income, threshold",
@@ -26,7 +37,7 @@ index 909ec65..c6c3d92 100644
    "entityParagraph": "This {variableLink} applies to the {entityLink}",
    "entitySingleIntroduction": "This is a {entityLink} of the tax and benefit system.",
    "entitySingleType": "person entity",
-@@ -43,7 +38,7 @@
+@@ -43,7 +48,7 @@
    "allowedValues": "The allowed values are:",
    "defaultValueParagraph": "Its {defaultValueLink} is",
    "defaultValueText": "default value",
@@ -35,7 +46,7 @@ index 909ec65..c6c3d92 100644
    "aYear": "of a year",
    "aMonth": "of a month",
    "forEternity": "which is the eternity. Its value is constant over time",
-@@ -71,9 +66,24 @@
+@@ -71,9 +76,24 @@
    "improveThisApp": "Improve this application",
    "find": "Find",
    "keyword": "Keyword",
@@ -63,12 +74,23 @@ index 909ec65..c6c3d92 100644
 +  "category_demographie": "Demographics"
  }
 diff --git a/src/assets/lang/fr.json b/src/assets/lang/fr.json
-index aebb380..e95757c 100644
+index aebb380..bca1cc6 100644
 --- a/src/assets/lang/fr.json
 +++ b/src/assets/lang/fr.json
-@@ -6,24 +6,19 @@
+@@ -5,25 +5,30 @@
+   "cta_explore_text": "Rechercher",
    "cta_api": "{cta_api_link} pour les calculer dans n’importe quelle application.",
    "cta_api_text": "Utiliser l’API",
++  "cta_simulate": "{cta_simulate_link} pour lancer un calcul sur une situation d’exemple.",
++  "cta_simulate_text": "Simuler",
++  "simulate_title": "Simuler",
++  "simulate_intro": "Choisissez une situation d’exemple ou modifiez-la, puis lancez le calcul. Une variable à null est demandée : sa valeur calculée est renvoyée.",
++  "simulate_example": "Situation d’exemple",
++  "simulate_situation": "Situation (JSON)",
++  "simulate_submit": "Calculer",
++  "simulate_running": "Calcul en cours…",
++  "simulate_error": "Échec du calcul :",
++  "simulate_result": "Résultat",
    "cta_openfisca": "Ce modèle a été créé avec {cta_openfisca_link}, un moteur de calcul libre et ouvert qui rend la loi calculable de manière transparente et collaborative.",
 -
    "search_placeholder": "salaire, impot",
@@ -92,7 +114,7 @@ index aebb380..e95757c 100644
    "entitySingleIntroduction": "C'est une {entityLink} du système socio-fiscal.",
    "entitySingleType": "entité individuelle",
    "entityGroupType": "entité de groupe",
-@@ -43,7 +38,7 @@
+@@ -43,7 +48,7 @@
    "allowedValues": "Les valeurs autorisées sont :",
    "defaultValueParagraph": "Sa {defaultValueLink} est",
    "defaultValueText": "valeur par défaut",
@@ -101,7 +123,7 @@ index aebb380..e95757c 100644
    "aYear": "d'un an",
    "aMonth": "d'un mois",
    "forEternity": "qui est l'éternité. Sa valeur est constante dans le temps",
-@@ -71,9 +66,24 @@
+@@ -71,9 +76,24 @@
    "improveThisApp": "Améliorer cette application",
    "find": "Trouver",
    "keyword": "Identifiant",
@@ -129,10 +151,10 @@ index aebb380..e95757c 100644
 +  "category_demographie": "Démographie"
  }
 diff --git a/src/assets/style.css b/src/assets/style.css
-index 3158ff4..e5b3327 100644
+index 3158ff4..a1d9206 100644
 --- a/src/assets/style.css
 +++ b/src/assets/style.css
-@@ -125,3 +125,89 @@ nav.btn-group {
+@@ -125,3 +125,102 @@ nav.btn-group {
    margin-top: 2em;
    display: block;
  }
@@ -222,6 +244,40 @@ index 3158ff4..e5b3327 100644
 +.hljs-comment {
 +  color: #5f6368;
 +}
++
++/* Simulate panel */
++.simulate-situation {
++  font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
++  font-size: 12px;
++}
++.simulate-result pre {
++  max-height: 30em;
++  overflow: auto;
++}
++.simulate-error {
++  margin-top: 1.5em;
++}
+diff --git a/src/components/app.jsx b/src/components/app.jsx
+index 85c956b..43177c8 100644
+--- a/src/components/app.jsx
++++ b/src/components/app.jsx
+@@ -107,6 +107,16 @@ class App extends React.Component {
+                     }}
+                   />
+                 </p>
++                <p>
++                  <FormattedMessage id="cta_simulate"
++                    values={{
++                      cta_simulate_link:
++                        <Link to="/simulate">
++                          <FormattedMessage id="cta_simulate_text"/>
++                        </Link>
++                    }}
++                  />
++                </p>
+               </div>
+             </div>
+           </header>
 diff --git a/src/components/pages/country-model-item.jsx b/src/components/pages/country-model-item.jsx
 index 3be4568..341e5b1 100644
 --- a/src/components/pages/country-model-item.jsx
@@ -266,7 +322,7 @@ index 3be4568..341e5b1 100644
        )
      }
 diff --git a/src/components/pages/home.jsx b/src/components/pages/home.jsx
-index b9f3b67..f26f45c 100644
+index b9f3b67..2eeafc0 100644
 --- a/src/components/pages/home.jsx
 +++ b/src/components/pages/home.jsx
 @@ -83,7 +83,9 @@ class HomePage extends React.Component {
@@ -280,7 +336,7 @@ index b9f3b67..f26f45c 100644
              }
            </section>
          </div>
-@@ -124,6 +126,372 @@
+@@ -124,6 +126,372 @@ class SearchResults extends React.Component {
    }
  }
  
@@ -653,6 +709,116 @@ index b9f3b67..f26f45c 100644
  const NotFoundBlock = ({inputValue}) => (
    <div className="alert alert-info" id="not-found">
      <h4>
+diff --git a/src/components/pages/simulate.jsx b/src/components/pages/simulate.jsx
+new file mode 100644
+index 0000000..a6ee376
+--- /dev/null
++++ b/src/components/pages/simulate.jsx
+@@ -0,0 +1,104 @@
++import React from 'react'
++import DocumentTitle from 'react-document-title'
++import {FormattedMessage, injectIntl, intlShape} from 'react-intl'
++
++import {situationExamples, defaultExample} from '../../situation-examples'
++import {calculate} from '../../webservices'
++
++class SimulatePage extends React.Component {
++  static propTypes = {
++    intl: intlShape.isRequired,
++  }
++
++  state = {
++    example: defaultExample,
++    situation: JSON.stringify(situationExamples[defaultExample], null, 2),
++    result: null,
++    error: null,
++    loading: false,
++  }
++
++  handleExampleChange = (event) => {
++    const example = event.target.value
++    this.setState({
++      example,
++      situation: JSON.stringify(situationExamples[example], null, 2),
++      result: null,
++      error: null,
++    })
++  }
++
++  handleSituationChange = (event) => {
++    this.setState({situation: event.target.value})
++  }
++
++  handleSubmit = (event) => {
++    event.preventDefault()
++    let parsed
++    try {
++      parsed = JSON.parse(this.state.situation)
++    } catch (error) {
++      this.setState({error: error.message, result: null})
++      return
++    }
++    this.setState({loading: true, error: null})
++    calculate(parsed)
++      .then(response => this.setState({result: response.data, loading: false}))
++      .catch(error => this.setState({error: error.message, loading: false, result: null}))
++  }
++
++  render() {
++    const {intl} = this.props
++    const {error, loading, result} = this.state
++    return (
++      <DocumentTitle title={`${intl.formatMessage({id: 'appName'})} - ${intl.formatMessage({id: 'simulate_title'})}`}>
++        <section className="simulate">
++          <h2><FormattedMessage id="simulate_title"/></h2>
++          <p><FormattedMessage id="simulate_intro"/></p>
++          <form onSubmit={this.handleSubmit}>
++            <div className="form-group">
++              <label htmlFor="simulate-example"><FormattedMessage id="simulate_example"/></label>
++              <select
++                id="simulate-example"
++                className="form-control"
++                value={this.state.example}
++                onChange={this.handleExampleChange}
++              >
++                {Object.keys(situationExamples).map(name => (
++                  <option key={name} value={name}>{name}</option>
++                ))}
++              </select>
++            </div>
++            <div className="form-group">
++              <label htmlFor="simulate-situation"><FormattedMessage id="simulate_situation"/></label>
++              <textarea
++                id="simulate-situation"
++                className="form-control simulate-situation"
++                value={this.state.situation}
++                onChange={this.handleSituationChange}
++                spellCheck={false}
++                rows={16}
++              />
++            </div>
++            <button type="submit" className="btn btn-primary" disabled={loading}>
++              <FormattedMessage id={loading ? 'simulate_running' : 'simulate_submit'}/>
++            </button>
++          </form>
++          {error &&
++            <div className="alert alert-danger simulate-error" role="alert">
++              <strong><FormattedMessage id="simulate_error"/></strong> {error}
++            </div>
++          }
++          {result &&
++            <div className="simulate-result">
++              <h3><FormattedMessage id="simulate_result"/></h3>
++              <pre tabIndex={0}>{JSON.stringify(result, null, 2)}</pre>
++            </div>
++          }
++        </section>
++      </DocumentTitle>
++    )
++  }
++}
++
++export default injectIntl(SimulatePage)
 diff --git a/src/components/parameter-timeline.jsx b/src/components/parameter-timeline.jsx
 new file mode 100644
 index 0000000..045d88e
@@ -837,6 +1003,26 @@ index 6aca54e..901b564 100644
  })
  
  export const variableShape = PropTypes.shape({
+diff --git a/src/routes.jsx b/src/routes.jsx
+index acfb754..0895f04 100644
+--- a/src/routes.jsx
++++ b/src/routes.jsx
+@@ -5,6 +5,7 @@ import config from './config'
+ import App from './components/app'
+ import HomePage from './components/pages/home'
+ import SwaggerPage from './components/pages/swagger'
++import SimulatePage from './components/pages/simulate'
+ import CountryModelItemPage from './components/pages/country-model-item'
+ 
+ 
+@@ -13,6 +14,7 @@ export default (
+     <IndexRoute component={HomePage} />
+     <Route path={config.pathname} component={HomePage}/>
+     <Route path="swagger" component={SwaggerPage}/>
++    <Route path="simulate" component={SimulatePage}/>
+     <Route path=":name" component={CountryModelItemPage}/>
+   </Route>
+ )
 diff --git a/src/server/html-document.jsx b/src/server/html-document.jsx
 index 193682a..8e75067 100644
 --- a/src/server/html-document.jsx
@@ -952,3 +1138,131 @@ index 5c6b51b..473da37 100644
      />
    )
    const doctype = '<!DOCTYPE html>'
+diff --git a/src/situation-examples.js b/src/situation-examples.js
+new file mode 100644
+index 0000000..9481bdb
+--- /dev/null
++++ b/src/situation-examples.js
+@@ -0,0 +1,106 @@
++// Situation examples embedded from openfisca_morocco/situation_examples/.
++// A null value requests the variable: the API returns its computed result.
++
++export const situationExamples = {
++  salarie: {
++    "persons": {
++      "Salarie": {
++        "birth": {
++          "ETERNITY": "1985-06-15"
++        },
++        "salaire_brut_global": {
++          "2025": 200000
++        },
++        "elements_exoneres": {
++          "2025": 0
++        },
++        "cotisations_sociales_obligatoires": {
++          "2025": 20000
++        },
++        "nombre_personnes_a_charge": {
++          "2025": 3
++        },
++        "impot_sur_le_revenu": {
++          "2025": null
++        }
++      }
++    },
++    "households": {
++      "_": {
++        "adults": [
++          "Salarie"
++        ]
++      }
++    }
++  },
++  menage_asd: {
++    "persons": {
++      "Parent": {},
++      "Enfant": {
++        "enfant_eligible_asd": {
++          "2026-06": true
++        },
++        "enfant_scolarise": {
++          "2026-06": true
++        },
++        "rang_enfant_asd": {
++          "2026-06": 1
++        },
++        "birth": {
++          "ETERNITY": "2018-05-10"
++        }
++      },
++      "Enfant2": {
++        "enfant_eligible_asd": {
++          "2026-06": true
++        },
++        "enfant_scolarise": {
++          "2026-06": true
++        },
++        "rang_enfant_asd": {
++          "2026-06": 2
++        },
++        "birth": {
++          "ETERNITY": "2020-09-15"
++        }
++      },
++      "Enfant3": {
++        "enfant_eligible_asd": {
++          "2026-06": true
++        },
++        "enfant_scolarise": {
++          "2026-06": true
++        },
++        "rang_enfant_asd": {
++          "2026-06": 3
++        },
++        "birth": {
++          "ETERNITY": "2022-03-20"
++        }
++      }
++    },
++    "households": {
++      "Menage": {
++        "adults": [
++          "Parent"
++        ],
++        "children": [
++          "Enfant",
++          "Enfant2",
++          "Enfant3"
++        ],
++        "score_rsu": {
++          "2026-06": 3.0
++        },
++        "conditions_administratives_asd_remplies": {
++          "2026-06": true
++        },
++        "aide_sociale_directe": {
++          "2026-06": null
++        }
++      }
++    }
++  },
++}
++
++export const defaultExample = 'salarie'
+diff --git a/src/webservices.js b/src/webservices.js
+index aeffeab..399f056 100644
+--- a/src/webservices.js
++++ b/src/webservices.js
+@@ -40,3 +40,11 @@ export function fetchVariable(variableId, apiBaseUrl = config.apiBaseUrl) {
+ export function fetchSwagger(apiBaseUrl = config.apiBaseUrl) {
+   return fetchJson(`${apiBaseUrl}/spec`)
+ }
++
++export function calculate(situation, apiBaseUrl = config.apiBaseUrl) {
++  return fetchJson(`${apiBaseUrl}/calculate`, {
++    method: 'POST',
++    headers: {'Content-Type': 'application/json'},
++    body: JSON.stringify(situation),
++  })
++}

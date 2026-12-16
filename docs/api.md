@@ -6,12 +6,14 @@
 uv run openfisca serve --country-package openfisca_morocco --bind 0.0.0.0:5000
 ```
 
-The OpenAPI specification is served at `/spec`. The endpoints used by the
-Explorer and by client applications:
+The OpenAPI specification is served at `/spec`, and an interactive Swagger UI
+over it at `/docs` (served by `openfisca_morocco.api`, the Explorer
+deployment). The endpoints used by the Explorer and by client applications:
 
 | Endpoint | Purpose |
 |---|---|
 | `GET /spec` | OpenAPI specification. |
+| `GET /docs` | Swagger UI, loaded from a pinned CDN build over `/spec`. |
 | `GET /parameters` | Every parameter, with its description and href. |
 | `GET /parameter/{id}` | One parameter: description, metadata, values or brackets. |
 | `GET /variables` | Every variable, with its description and href. |

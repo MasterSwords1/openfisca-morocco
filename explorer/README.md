@@ -24,7 +24,8 @@ docker compose -f explorer/docker-compose.yml up --build -d
 ```
 
 Open <http://localhost:2020> for the Explorer and
-<http://localhost:5000/spec> for the API specification. To stop the services:
+<http://localhost:5000/spec> for the API specification
+(<http://localhost:5000/docs> for the interactive Swagger UI). To stop the services:
 
 ```sh
 docker compose -f explorer/docker-compose.yml down
@@ -63,6 +64,10 @@ Verification checklist:
   heading and working SGG links.
 - Check both scalar and scale parameters, including
   `impot_revenu.bareme`.
+- The `/simulate` page preloads a situation example, and calculating it returns
+  a result (for `salarie`, `impot_sur_le_revenu` for 2025).
+- The API serves `/docs` (Swagger UI) and it loads the specification from
+  `/spec`.
 
 ### Tailscale Funnel demo
 

@@ -11,8 +11,8 @@ Arabic/RTL.
   `wcag21a` and `wcag21aa` tags.
 - Audited 2026-12-14 against the Explorer built from the pinned upstream
   commit `8a93870` plus `explorer/patches/legislation-explorer.patch`.
-- Pages: the home page, a parameter page (`/impot_revenu.bareme`) and a
-  variable page (`/age`).
+- Pages: the home page, a parameter page (`/impot_revenu.bareme`), a
+  variable page (`/age`) and the simulate page (`/simulate`).
 - The script exits non-zero on a critical or serious violation.
 
 ## Findings and fixes
@@ -29,7 +29,8 @@ highlighting on the variable page):
 | `meta-viewport` | moderate | 1 | `user-scalable=no` disabled zoom | viewport is now `width=device-width, initial-scale=1.0` |
 
 After the fixes, all three pages report **no WCAG 2.1 AA violations**
-(home 22 passes, parameter 24, variable 11).
+(home 22 passes, parameter 24, variable 11). The simulate page added for #148
+was checked on 2026-12-16 with the same axe tags and reports no violations.
 
 The fixes live in `explorer/patches/legislation-explorer.patch`, so they are
 applied to the pinned upstream at build time.
@@ -42,7 +43,8 @@ cd explorer/a11y && npm ci
 node audit.js \
   home=http://127.0.0.1:2020/ \
   parameter=http://127.0.0.1:2020/impot_revenu.bareme \
-  variable=http://127.0.0.1:2020/age
+  variable=http://127.0.0.1:2020/age \
+  simulate=http://127.0.0.1:2020/simulate
 docker compose -f explorer/docker-compose.yml down
 ```
 

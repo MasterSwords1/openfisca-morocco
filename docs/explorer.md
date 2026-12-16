@@ -5,6 +5,15 @@ every parameter grouped by directory, every variable grouped by domain, and
 shows for each parameter its values, its historical timeline and its
 legislative references with links to the official gazette.
 
+It also has a **Simulate** page (`/simulate`): pick an embedded situation
+example (or edit its JSON) and calculate it against the Web API. A variable
+set to `null` is requested, and the API returns its computed value. The
+examples come from `openfisca_morocco/situation_examples/` and are embedded in
+the Explorer bundle, so the page needs no extra server route.
+
+The API itself serves an interactive Swagger UI at `/docs` over its OpenAPI
+specification (`/spec`).
+
 No public demo is hosted at the moment; run it locally with the command
 below. A permanent public deployment needs a domain, a TLS certificate and
 host credentials, as described in the Explorer README.
