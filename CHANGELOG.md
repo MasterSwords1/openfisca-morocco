@@ -1,3 +1,18 @@
+## 0.18.46 - [#147](https://github.com/MasterSwords1/openfisca-morocco/issues/147)
+
+* Documentation.
+* Impacted areas: `docs/microsimulation-assessment.md`
+* Details:
+  - Add ENNVM 2022/2023 to the candidate surveys as tabulations-only: no
+    microdata file is listed on the HCP downloads page, so the most recent
+    public microdata remain ENCDM 2014. Its aggregates (income 89 170 DH,
+    Gini 40.5 %, poverty 3.9 %) are cited to the HCP note.
+  - Add a calibration-sources table with the HCP national accounts
+    consumption series (`data.gov.ma` `data_i4263`, ODbL, annual volume
+    2014-2025) and flag that it is a volume series, not nominal amounts.
+  - Re-evaluate the recommendation explicitly: unchanged, no-go for a full
+    CEQ study, TVA-only incidence still feasible.
+
 ## 0.18.45 - [#146](https://github.com/MasterSwords1/openfisca-morocco/issues/146)
 
 * Technical improvement.
