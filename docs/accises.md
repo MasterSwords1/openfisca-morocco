@@ -105,10 +105,12 @@ so nothing is interpolated between the 2 661 DH/t of 2012 and the 3 670 DH/t of
 14 April 2023.
 
 Gaps remain. The 2014 report gives the butane subsidy only as a share of the
-price, not in DH per kg or per bottle, and the 2027 report gives no per-unit
-butane history before 2025: the bottle averages start in 2025. The Caisse de
-compensation site is not reachable and the customs site rejects requests, so
-the series cannot be extended from the primary publisher here.
+price, not in DH per kg or per bottle. The 2027 report charts per-bottle
+amounts for 2015-2025 and quotes 61 DH (2024) and 51 DH (2025) in prose, but
+those values are not encoded: only the January-August averages of 2025 and
+2026 are. The Caisse de compensation site is not reachable and the customs
+site rejects requests, so the series cannot be extended from the primary
+publisher here.
 
 ## Household incidence
 

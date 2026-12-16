@@ -51,15 +51,15 @@ butane:
       Subvention moyenne de l'État par bonbonne de gaz butane de 12 kg, en
       dirhams par bonbonne. C'est une moyenne sur janvier-août de chaque année,
       datée au 1er janvier de l'année qu'elle couvre ; 2026 ne couvre que
-      janvier-août.
+      janvier-août. Pour 2025, le rapport donne 53,47 DH dans le résumé exécutif
+      et 53,38 DH dans la section II.1.1 : la première valeur est retenue.
     unit: currency-MAD
     metadata:
       reference:
         - title: >-
             Ministère de l'Économie et des Finances, Rapport sur la compensation,
-            document budgétaire 2027, section II.4.1 et évolution des subventions
-            unitaires du gaz butane (PDF publié sur
-            finances.gov.ma/Publication/db/2027/Rapport-Compensation_Fr.pdf)
+            document budgétaire 2027, subventions unitaires du gaz butane (PDF
+            publié sur finances.gov.ma/Publication/db/2027/Rapport-Compensation_Fr.pdf)
           href: >-
             https://web.archive.org/web/20261109133319id_/https://www.finances.gov.ma/Publication/db/2027/Rapport-Compensation_Fr.pdf
     values:
@@ -175,13 +175,16 @@ sucre:
       Subvention forfaitaire à la consommation du sucre raffiné, en dirhams par
       tonne, à partir de la revalorisation de 27 % entrée en vigueur le 14 avril
       2023. Série séparée de `subvention_forfaitaire` : les valeurs 2013-2023 ne
-      sont pas vérifiées et ne sont pas interpolées.
+      sont pas vérifiées et ne sont pas interpolées. Le montant de 3,67 DH/kg
+      est celui publié en 2026 ; il est rapporté à la date de la revalorisation,
+      faute d'une autre modification identifiée.
     unit: currency-MAD
     metadata:
       reference:
         - title: >-
             Ministère de l'Économie et des Finances, Rapport sur la compensation,
-            document budgétaire 2027, section II.2.3 (PDF publié sur
+            document budgétaire 2027, section II.2.3 et charge de compensation
+            du sucre (PDF publié sur
             finances.gov.ma/Publication/db/2027/Rapport-Compensation_Fr.pdf)
           href: >-
             https://web.archive.org/web/20261109133319id_/https://www.finances.gov.ma/Publication/db/2027/Rapport-Compensation_Fr.pdf
