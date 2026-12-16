@@ -7,6 +7,9 @@ RUN git clone https://github.com/openfisca/legislation-explorer.git . \
     && git apply /tmp/legislation-explorer.patch \
     && rm -rf .git
 ENV API_URL=${API_URL}
+# webpack 4 hashes with MD4, which OpenSSL 3 (Node 17+) no longer provides by
+# default. The legacy provider keeps the build working on current Node.
+ENV NODE_OPTIONS=--openssl-legacy-provider
 RUN npm install --production && npm run build
 
 FROM node:26-bullseye-slim AS runtime
