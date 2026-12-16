@@ -1,3 +1,16 @@
+## 0.18.43 - [#140](https://github.com/MasterSwords1/openfisca-morocco/issues/140)
+
+* Tax and benefit system evolution.
+* Impacted periods: from 1996-07-31.
+* Impacted areas: `openfisca_morocco/parameters/accises/tic.yaml`
+* Details:
+  - `produits_energetiques.gasoil`: 242.20 DH per hectolitre from 31 July
+    1996, set by décret n° 2-96-629 (BO n° 4400, p. 443). The 1995 value
+    (222.20) stays in force for earlier periods.
+  - Supercarburant stays at 376.40 DH per hectolitre from 1995; later
+    reprints dot the row out.
+  - Updates `docs/accises.md` and `parameter_vintage.json`.
+
 ## 0.18.42 - [#139](https://github.com/MasterSwords1/openfisca-morocco/issues/139)
 
 * Tax and benefit system evolution.
