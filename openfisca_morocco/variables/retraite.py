@@ -22,6 +22,9 @@ from openfisca_core.variables import Variable
 
 from openfisca_morocco.entities import Person
 
+# Un an compte douze mois; les taux annuels RCAR sont ramenés au mois.
+MOIS_PAR_AN = 12
+
 CNSS = "https://www.cnss.ma/"  # Dahir 1-72-184, articles 47 to 61
 RCAR = "https://www.rcar.ma/fr/regime-general"  # RCAR régime général
 
@@ -318,18 +321,18 @@ class pension_retraite_rcar(Variable):
             parametres.taux_maximum_invalidite,
         )
 
-        mois_anticipation = max_((parametres.age_legal - age) * 12, 0)
+        mois_anticipation = max_((parametres.age_legal - age) * MOIS_PAR_AN, 0)
         abattement_anticipation = min_(
             mois_anticipation * parametres.reduction_anticipation_par_mois,
             parametres.reduction_anticipation_maximum,
         )
 
-        pension_normale = samcr * taux / 12
+        pension_normale = samcr * taux / MOIS_PAR_AN
         pension_proportionnelle = (
-            samcr * taux * (1 - parametres.abattement_proportionnelle) / 12
+            samcr * taux * (1 - parametres.abattement_proportionnelle) / MOIS_PAR_AN
         )
         pension_anticipee = pension_normale * (1 - abattement_anticipation)
-        pension_invalidite = samcr * taux_invalidite / 12
+        pension_invalidite = samcr * taux_invalidite / MOIS_PAR_AN
 
         pension = select(
             [
