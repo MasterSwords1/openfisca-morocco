@@ -55,6 +55,7 @@ jobs:
           home=http://127.0.0.1:2020/
           parameter=http://127.0.0.1:2020/impot_revenu.bareme
           variable=http://127.0.0.1:2020/age
+          simulate=http://127.0.0.1:2020/simulate
 
       - name: Stop the Explorer
         if: always()

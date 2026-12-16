@@ -1,3 +1,19 @@
+## 0.18.44 - [#148](https://github.com/MasterSwords1/openfisca-morocco/issues/148)
+
+* Minor change.
+* Impacted areas: `openfisca_morocco/api.py`, `explorer/`, `docs/`
+* Details:
+  - `GET /docs` serves Swagger UI over the existing `/spec` specification,
+    from a pinned CDN build: no new Python dependency and no new server logic.
+  - The Explorer gains a `/simulate` page: pick an embedded situation example
+    (or edit its JSON), calculate it against the Web API and read the result.
+    A variable set to `null` is requested and returned with its value.
+  - Extends `explorer/patches/legislation-explorer.patch` with the route, the
+    API client call, the page, its English/French strings and its styles.
+  - Adds `/simulate` to the Explorer accessibility audit, and updates
+    `docs/api.md`, `docs/explorer.md`, `docs/explorer-accessibility.md` and
+    `explorer/README.md`.
+
 ## 0.18.43 - [#140](https://github.com/MasterSwords1/openfisca-morocco/issues/140)
 
 * Tax and benefit system evolution.
