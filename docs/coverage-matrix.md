@@ -28,7 +28,7 @@ Statuses:
 | Foreign income | `modeled` | `revenu_etranger_imposable` (gross) | CGI art. 25 | 2026+ |
 | Professional regimes (net réel, net simplifié, CPU, auto-entrepreneur) | `partial` | `regime_professionnel` → `impot_regimes_professionnels`, `cotisations_independant` | CGI arts. 40-I, 73-III ; lois 98-15, 99-15 | the forfait income is a caller input (`revenu_forfaitaire_independant`); the pension opt-in threshold is not modelled; regimes other than net réel are 2026+ |
 | Retirement income | `partial` | Gross pensions `pension_vieillesse_cnss`, `pension_invalidite_cnss`, `pension_survivants_cnss`, `pension_retraite_rcar`; IR on pensions via `pension_nette_imposable_annuelle` (2026+); career reconstruction and revalorisation not modelled | Dahir 1-72-184; décret 2-77-551; CGI arts. 57-27°, 60-I | 2026+ for the IR on pensions |
-| Agricultural income | `excluded` | — | CGI arts. 46–51 (forfait fixed by communal commissions) and 91-I-A (VAT exemption); see [`agriculture.md`](agriculture.md) | #95 |
+| Agricultural income | `excluded` | — | CGI arts. 46–51 (forfait fixed by communal commissions) and 91-I-A (VAT exemption); see [`agriculture.md`](agriculture.md) | assessed in #95 (closed) |
 
 ## Corporate tax
 
@@ -41,8 +41,8 @@ Statuses:
 | Instrument | Status | Modeled as | Source | Issue |
 |---|---|---|---|---|
 | VAT rates, taxable base and deduction prorata | `modeled` | `tva_*` (2004–2026) | CGI arts. 88–106 | — |
-| Excise duties (tobacco, alcohol, fuel) and price compensation | `partial` | `accises.tic` parameters (cigarettes, drinks, selected energy products) and `accises.compensation` (dated butane, sugar and flour subsidies) | Dahir 1-77-340 art. 9; finance laws; Cour des comptes compensation report | #74 for the remaining TIC lines |
-| Stamp duties and insurance premium tax | `modeled` | `droit_timbre`, `taxe_assurance` (2026+) | CGI arts. 249–253 and 283–284 | #94 |
+| Excise duties (tobacco, alcohol, fuel) and price compensation | `partial` | `accises.tic` parameters (cigarettes, drinks, selected energy products) and `accises.compensation` (dated butane, sugar and flour subsidies) | Dahir 1-77-340 art. 9; finance laws; Cour des comptes compensation report | no open issue: TIC lines without a published table are not modelled |
+| Stamp duties and insurance premium tax | `modeled` | `droit_timbre`, `taxe_assurance` (2026+) | CGI arts. 249–253 and 283–284 | — |
 
 ## Social contributions and benefits
 
@@ -51,8 +51,8 @@ Statuses:
 | CNSS and AMO contributions, employer charges, TFP | `modeled` | `cotisation_cnss_*`, `cotisation_amo_*`, `cotisations_sociales_*` | Dahir 1-72-184, Loi 65-00, Décret 2-02-175 | — |
 | Family allowances (CNSS) | `modeled` | `allocations_familiales` | Dahir 1-72-184 arts. 38–41 | 2019-07+ |
 | Direct social assistance (ASD) and school allowance | `modeled` | `aide_sociale_directe`, `aide_rentree_scolaire`, `prime_exceptionnelle_asd` | Loi 58-23, Décrets 2-23-1067/1068 | 2023-12+ |
-| Unemployment benefit (IPE) | `modeled` | `eligible_ipe`, `salaire_reference_ipe`, `indemnite_perte_emploi_mensuelle`, `mois_restants_ipe` | Loi 03-14 arts. 46 bis–sexies, Décret 2-14-540 | #66 |
-| Self-employed social contributions (AMO/CNSS, Loi 98-15) | `planned` | — | Loi 98-15 | #91 |
+| Unemployment benefit (IPE) | `modeled` | `eligible_ipe`, `salaire_reference_ipe`, `indemnite_perte_emploi_mensuelle`, `mois_restants_ipe` | Loi 03-14 arts. 46 bis–sexies, Décret 2-14-540 | — |
+| Self-employed social contributions (AMO/CNSS, Loi 98-15) | `modeled` | `amo_independant`, `retraite_independant`, `cotisations_independant` | Loi 98-15 | — |
 | CNSS short-term benefits (sickness, maternity, death grant) | `undecided` | The contributions are modeled; the benefits are not | Dahir 1-72-184 | Candidate in ROADMAP.md |
 
 ## Labour code
@@ -67,14 +67,14 @@ Statuses:
 | Instrument | Status | Modeled as | Source | Issue |
 |---|---|---|---|---|
 | Registration duties and land-conservation fees on acts, acquisitions and company capital | `modeled` | `droits_enregistrement*` (2026+) | CGI arts. 133, 135; Décret 2-16-375 | — |
-| Inheritance and donation duties | `partial` | No inheritance tax exists; registration duties on donations and succession acts (1.5 %, 1 %, 200 DH fixed) | CGI 2026, arts. 127–135 | #67 |
+| Inheritance and donation duties | `modeled` | `droits_transmission_gratuite`, `droits_mutation_par_deces`; there is no inheritance tax, only registration duties on donations and succession acts | CGI 2026, arts. 127–135 | — |
 
 ## Local taxes
 
 | Instrument | Status | Modeled as | Source | Issue |
 |---|---|---|---|---|
-| Taxe d'habitation, taxe de services communaux, taxe professionnelle | `planned` | — | Local-tax dahirs, communal deliberations | #71 |
-| Taxe sur les terrains urbains non bâtis | `planned` | — | Local-tax dahirs | #93 |
+| Taxe d'habitation, taxe de services communaux, taxe professionnelle | `modeled` | `taxe_habitation`, `taxe_services_communaux`, `taxe_professionnelle` (annual, 2008+); the commune valuation and rates are caller inputs | Loi 47-06 | — |
+| Taxe sur les terrains urbains non bâtis | `modeled` | `taxe_terrains_urbains_non_batis` (annual, 2008+); the commune tariff is a caller input within the legal bounds | Loi 47-06 arts. 39–49 | — |
 
 ## Retirement
 
@@ -90,7 +90,7 @@ Statuses:
 | Public-sector pay and pensions (CMR) | `excluded` | HR-specific scales, not a household tax-benefit rule. |
 | Customs duties | `excluded` | Separate legal domain (tariff nomenclature, origin, procedures); no active OpenFisca package models it. |
 | Informal-sector income | `excluded` | No assessable base; a proxy would be a guess. |
-| Individual survey microdata | `undecided` | Needs a data-partner agreement; assessed by #75. |
+| Individual survey microdata | `undecided` | Nothing shipped: #146 mapped the public ENCDM files (no income variables) and #147 refreshed the assessment. HCP broad-diffusion files: no microdata licence found, redistribution needs written HCP confirmation. A data repository is tracked by #151. |
 
 ## Keeping this page current
 

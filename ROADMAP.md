@@ -1,9 +1,12 @@
 # Roadmap
 
-**Current release:** 0.18.0 — 160 parameters, 175 variables, IR, IS, TVA,
-CNSS/AMO contributions, the Code du travail, registration duties, direct
-social assistance, two reforms, per-domain documentation and a self-hosted
-Legislation Explorer.
+**Current release:** 0.18.19 on [PyPI](https://pypi.org/project/openfisca-morocco/)
+(checked 2026-12-16); `main` is ahead, with its version in
+[`pyproject.toml`](pyproject.toml). The package models IR, IS, TVA, CNSS/AMO
+contributions, family allowances, direct social assistance, unemployment
+benefit, the Code du travail, registration duties, local taxes and pensions,
+and ships two reforms, per-domain documentation and a self-hosted Legislation
+Explorer.
 
 The roadmap is tracked with **GitHub milestones**. Each phase is a milestone;
 each unit of work is an issue with acceptance criteria. A phase closes when its
@@ -21,81 +24,47 @@ issues are closed, not when a date passes.
 
 ## Milestones
 
-### v0.19 — Release & hardening
+Snapshot of 2026-12-16, reconciled with the tracker in
+[#149](https://github.com/MasterSwords1/openfisca-morocco/issues/149). The live
+view is the
+[milestone page](https://github.com/MasterSwords1/openfisca-morocco/milestones);
+only open work is listed here.
 
-Make the package installable and keep it installable.
+### v1.0 — Complete & usable (open)
 
-| Issue | Work |
-|---|---|
-| #62 | Publish 0.18.0 to PyPI via trusted publishing |
-| #63 | Bound `openfisca-core` and test min/max in CI |
-| #72 | Document parameters in the YAML (`documentation`/`notes`) |
-| #64 | Add a parameter schema test |
-| #73 | Add tutorial notebooks for simulation, reforms and the API |
-| #65 | Anchor the model on public real-world cases |
-| #77 | Complete printed-page provenance for the SGG references |
-| #78 | Add a security and supply-chain baseline |
+| Issue | Work | State |
+|---|---|---|
+| #87 | Commission an independent legal validation report | Blocked: needs an external tax lawyer or chartered accountant |
+| #12 | Release v1.0.0: public repo, PyPI, tag | On hold |
+| #13 | List the package in OpenFisca community channels | Blocked on the release |
 
-### v0.20 — Benefits & Explorer
-
-Close the two cheapest citizen-facing gaps, finish the Explorer navigation and
-the contributor documentation.
+### Unassigned
 
 | Issue | Work |
 |---|---|
-| #66 | Model the unemployment benefit (IPE) |
-| #67 | Model inheritance and donation duties |
-| #68 | Group Explorer variables by domain |
-| #69 | Add a French contributor guide and keep the roadmap current |
-| #90 | Complete the payroll perimeter: overtime, allowances, benefits in kind |
-| #79 | Publish the coverage matrix and gap register |
-| #80 | Keep the model current with the finance law |
-| #81 | Publish a documentation site |
-| #82 | Audit the Explorer for WCAG 2.1 AA and decide on Arabic/RTL |
-| #83 | Decide the licence for institutional adoption |
+| #151 | Create `openfisca-morocco-data` when survey fixtures or calibration targets exist |
 
-### v0.21 — Pension & local taxes
+### Completed milestones
 
-The two heaviest remaining domains; both need source-backed parameter datasets
-before implementation.
-
-| Issue | Work |
-|---|---|
-| #70 | Model CNSS and RCAR retirement pensions |
-| #71 | Model local taxes: national framework and commune rate gap |
-| #91 | Model social contributions for the self-employed |
-| #92 | Model the taxation of pensions |
-| #93 | Model the taxe sur les terrains urbains non bâtis |
-| #84 | Add a reproducible-result stamp (package, API, law snapshot) |
-| #85 | Define the API versioning and deprecation policy |
-| #86 | Benchmark performance and define the hosted-demo envelope |
-
-### v1.0 — Complete & usable
-
-| Issue | Work |
-|---|---|
-| #74 | Model excise duties and price-compensation rates |
-| #75 | Assess survey-based microsimulation (CEQ-style) |
-| #94 | Model stamp duties and insurance premium tax |
-| #95 | Assess agricultural income and the agricultural exemption |
-| #87 | Commission an independent legal validation report |
-| #88 | Add the governance pack: code of conduct, templates, cadence, citation |
-| #12 | Release v1.0.0: public repo, PyPI, tag |
-| #13 | List the package in OpenFisca community channels |
+v0.19 (Release & hardening), v0.20 (Benefits & Explorer) and v0.21 (Pension &
+local taxes) have no open issue left: every issue in their tables is closed and
+merged. The earlier tables of this page (#62–#95) are retired; the
+[milestone page](https://github.com/MasterSwords1/openfisca-morocco/milestones)
+keeps the record.
 
 ## Definition of done (v1.0)
 
 Feature coverage is only one axis. `v1.0` is done when all four are satisfied.
 
-| Axis | Criteria | Issues |
+| Axis | Criteria | Remaining |
 |---|---|---|
-| **Coverage and currency** | Instrument-level matrix published; every major tax/benefit modeled or excluded with a reason; annual LF runbook exercised; staleness check in CI; the main citizen personas (salaried, self-employed, retiree, unemployed) produce a net-income answer or an explicit "not modeled" | #79, #80, #66, #67, #70, #71, #74, #90, #91, #92, #93 |
-| **Trust** | Independent legal validation report published and triaged; results reproducible from their stamp; public fixtures | #87, #84, #65 |
-| **Engineering and operations** | Documentation site; versioned API with deprecation policy; security baseline and SBOM; AA accessibility; performance envelope | #81, #85, #78, #82, #86 |
-| **Governance** | Code of conduct, templates, release cadence, citation with DOI, licence decision | #88, #83 |
+| **Coverage and currency** | Instrument-level matrix published; every major tax/benefit modeled or excluded with a reason; annual LF runbook exercised; staleness check in CI; the main citizen personas (salaried, self-employed, retiree, unemployed) produce a net-income answer or an explicit "not modeled" | no open issue |
+| **Trust** | Independent legal validation report published and triaged; results reproducible from their stamp; public fixtures | #87 |
+| **Engineering and operations** | Documentation site; versioned API with deprecation policy; security baseline and SBOM; AA accessibility; performance envelope | no open issue |
+| **Governance** | Code of conduct, templates, release cadence, citation with DOI, licence decision | #12, #13 |
 
-Print-page provenance (#77) and the community listing (#13) remain release
-quality gates, not optional polish.
+The community listing (#13) remains a release quality gate, not optional
+polish.
 
 ## Candidate domains from peer packages
 
@@ -109,7 +78,7 @@ is where a candidate becomes planned or excluded.
 | **AMO reimbursement, bounded** | No peer models full reimbursement: Tunisia's `sante` is a hospital-tariff stub with no reimbursement logic; France models only targeted health aids | user-supplied cost of a few acts, reimbursement rate, annual ceiling, reste à charge | Candidate: a bounded calculator, not a care basket |
 | **CNSS short-term benefits** | Contributions are modeled here, benefits are not; France models daily allowances | sickness and maternity daily allowances, death grant, conditions and ceilings | Candidate: feasible once the data is sourced |
 | **Work accidents (AT/MP)** | Tunisia models the contribution (`cotisations_forfaitaires_accidents_travail`); the Moroccan payroll model has no AT/MP line | employer contribution by risk class, then benefit rules | Candidate: contribution first |
-| **Subsidized products and administered prices** | Tunisia models `energie` and `produits_subventionnes` (bread, flour, sugar, oil, milk) | butane, sugar, flour, fuel; #74 already covers the compensation amounts | Candidate: expand #74 rather than open a new domain |
+| **Subsidized products and administered prices** | Tunisia models `energie` and `produits_subventionnes` (bread, flour, sugar, oil, milk) | butane, sugar, flour, fuel; the excise model already covers the compensation amounts | Candidate: expand the excise scope rather than open a new domain |
 | **Stock exchange tax and small indirect taxes** | France models capital taxation; Morocco has a stock exchange tax, taxe de séjour and taxe sur les débits de boissons, none modeled | rates, base, exemptions | Candidate: small and self-contained |
 | **Public-sector pay** | Tunisia has `fonction_publique` | pay scales, indemnities, CMR | Candidate: assessment only, low priority |
 
@@ -123,8 +92,11 @@ origin, procedures) and belongs in a trade tool, not a household model.
 - **Full care-basket health reimbursement.** Modelling reimbursement needs the
   acts, tariffs and consumption patterns; the bounded AMO calculator above is
   the defensible subset.
-- **Individual survey microdata.** Requires a data-partner agreement and a
-  licence; #75 assesses feasibility before any implementation.
+- **Individual survey microdata in this package.** No survey data is shipped:
+  #146 prototyped the public ENCDM files (mapping only) and #147 refreshed the
+  assessment. Redistribution needs written HCP confirmation and a data-partner
+  agreement; #151 tracks a separate data repository if calibration targets or
+  fixtures ever exist.
 - **Informal-sector income.** No assessable base; a proxy would be a guess.
 
 ## How work is tracked
