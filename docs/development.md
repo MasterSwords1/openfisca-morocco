@@ -298,11 +298,12 @@ reforms against the baseline.
 openfisca_morocco/
 ├── entities.py                 # Household (adults/children), Company, Person
 ├── debuts_modelisation.py      # first modelled year of each rule area
-├── tva_article15.py            # pre-CGI Loi 30-85 Article 15 snapshots
-├── tva_article99.py            # snapshot item listing, exact lookup and dated segments
-├── tva_article91_92.py         # exemption snapshot listing and exact lookup
-├── tva_article100.py           # specific-rate periods and tax calculation
-├── tva_article101.py           # fixed 2006 LAR Article 101 snapshot
+├── tva/                        # read-only TVA catalog accessors
+│   ├── article15.py            # pre-CGI Loi 30-85 Article 15 snapshots
+│   ├── article99.py            # snapshot item listing, exact lookup and dated segments
+│   ├── article91_92.py         # exemption snapshot listing and exact lookup
+│   ├── article100.py           # specific-rate periods and tax calculation
+│   └── article101.py           # fixed 2006 LAR Article 101 snapshot
 ├── data/
 │   ├── tva_article15_catalog.json # historical Article 15 catalog and audit
 │   ├── tva_article91_92_catalog.json # quoted exemption snapshots

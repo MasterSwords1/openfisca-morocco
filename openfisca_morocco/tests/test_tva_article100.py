@@ -5,7 +5,7 @@ from decimal import Decimal
 
 import pytest
 
-from openfisca_morocco.tva_article100 import (
+from openfisca_morocco.tva.article100 import (
     ARTICLE_100_AMENDMENTS,
     ARTICLE_100_LATEST_STATUS,
     Article100RateNotFoundError,

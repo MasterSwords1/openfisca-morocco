@@ -1,3 +1,14 @@
+## 0.18.39 - [#143](https://github.com/MasterSwords1/openfisca-morocco/issues/143)
+
+* Technical improvement.
+* Details:
+  - Groups the TVA catalog accessors into `openfisca_morocco/tva/`
+    (`article15`, `article91_92`, `article99`, `article100`, `article101`);
+    the JSON catalogs stay in `openfisca_morocco/data/`.
+  - Updates the imports of `variables/tva.py`, the tests and the
+    documentation. The API surface (variables, parameters, endpoints) is
+    unchanged.
+
 ## 0.18.38 - [#142](https://github.com/MasterSwords1/openfisca-morocco/issues/142)
 
 * Minor change.

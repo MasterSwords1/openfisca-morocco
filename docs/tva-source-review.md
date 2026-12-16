@@ -164,7 +164,7 @@ Two results matter:
    In 2007 and later the same four articles are 97, 98, 99, 100.
 
 The second point is a live naming hazard: a 2006 "Article 100" is the normal
-rate, not the specific-rate article exposed by `tva_article100`, and a 2006
+rate, not the specific-rate article exposed by `tva.article100`, and a 2006
 "Article 101" is not a CGI Article 99 edition. Both facts are carried in the
 packaged snapshot as `corroborating_source.article_numbering_note`.
 

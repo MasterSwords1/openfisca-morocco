@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-from openfisca_morocco.tva_article91_92 import (
+from openfisca_morocco.tva.article91_92 import (
     ARTICLE_91_92_SNAPSHOT_YEARS,
     TVAExemptionItemNotFoundError,
     UnsupportedTVAExemptionEditionError,
@@ -157,7 +157,7 @@ def test_solar_water_heaters_cross_article_handoff_links_both_articles():
     ``successor_article=91``); this test pins the other end of the link, so the
     two catalogs cannot drift apart silently.
     """
-    from openfisca_morocco.tva_article99 import get_article_99_item
+    from openfisca_morocco.tva.article99 import get_article_99_item
 
     removed = get_article_99_item(2018, "2018-art99-10pct-008")
     handoff = removed.effective_attribution.end
