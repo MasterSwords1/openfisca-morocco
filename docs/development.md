@@ -24,13 +24,12 @@ Check that it works:
 ```sh
 make test
 # openfisca test --country-package openfisca_morocco openfisca_morocco/tests
-# 625 passed (399 pytest); 620 passed + 5 skipped without the corpus
+# 828 passed (505 pytest)
 ```
 
-The five TVA corpus tests run when `../morocco-holy-graph` exists or
-`MOROCCO_HOLY_GRAPH` points to it; a bare clone skips them and reports
-620 OpenFisca / 394 pytest tests. The Explorer category test is also skipped
-when the Explorer patch is not installed (an installed wheel).
+The TVA corpus tests are skipped when `../morocco-holy-graph` is absent or
+`MOROCCO_HOLY_GRAPH` does not point to it. The Explorer category test is also
+skipped when the Explorer patch is not installed (an installed wheel).
 
 `tests/fixtures/public_anchors.yaml` holds cases whose inputs and expected
 results come from public sources (published worked examples and payslips),

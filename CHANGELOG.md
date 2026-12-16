@@ -1,3 +1,19 @@
+## 0.18.48 - [#149](https://github.com/MasterSwords1/openfisca-morocco/issues/149)
+
+* Documentation.
+* Impacted areas: `ROADMAP.md`, `docs/coverage-matrix.md`, `docs/development.md`
+* Details:
+  - ROADMAP: current release line and a dated milestone snapshot. Only open
+    issues are listed (#87, #12 and #13 under v1.0, #151 unassigned); v0.19,
+    v0.20 and v0.21 are recorded as completed milestones. The
+    definition-of-done table keeps only the remaining gates.
+  - Coverage matrix: rows whose issue has closed now state the modelled
+    variables (self-employed contributions, local taxes, TUB, inheritance and
+    donation duties, stamp duties, IPE), and the microdata row links
+    #146/#147 with the licence status and #151.
+  - Development docs: test counts refreshed from a real run (828 OpenFisca,
+    505 pytest).
+
 ## 0.18.47 - [#146](https://github.com/MasterSwords1/openfisca-morocco/issues/146) follow-up
 
 * Technical improvement.
