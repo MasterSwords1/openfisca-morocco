@@ -2,7 +2,9 @@
 
 Decision note for
 [#75](https://github.com/MasterSwords1/openfisca-morocco/issues/75),
-checked on 2026-12-14.
+checked on 2026-12-14 and updated for
+[#147](https://github.com/MasterSwords1/openfisca-morocco/issues/147) on
+2026-12-16.
 
 **Recommendation: no-go for a full CEQ-style microsimulation at this time.**
 A narrower TVA-only incidence exercise is feasible; its cost and the
@@ -30,18 +32,30 @@ first.
 
 The HCP open-data catalogue
 ([hcp.ma](https://www.hcp.ma/Micro-donnees-Open-data_r632.html)) lists four
-surveys. What each file actually contains was checked by reading the
-distributed file metadata, not the catalogue description alone.
+microdata surveys; the HCP downloads pages add the ENNVM 2022/2023 reports.
+What each file actually contains was checked by reading the distributed file
+metadata, not the catalogue description alone.
 
 | Survey | Reference year | Size | Contents | Weights | Fit |
 |---|---|---|---|---|---|
 | [ENCDM 2014](https://www.hcp.ma/Enquete-Nationale-sur-la-Consommation-et-les-Depenses-des-Menages-ENCDM-2014_a2946.html) | 2013/2014 | 15 970 households, 75 691 persons | Household file (792 variables): detailed consumption by group and sub-group. Individual file (16 variables): demographics, education, activity, profession, sector. | `coef_ménage`, `coef_indiv` | Best available: consumption side yes, income side no |
 | [ENNVM 2007](https://www.hcp.ma/Enquete-Nationale-sur-les-niveaux-de-vie-des-Menages-ENNVM-2007_a2948.html) | 2006/2007 | 7 062 households, 36 333 persons | Household file (174 variables) and individual file (14 variables), same structure as ENCDM, SAV and TXT | `coef_ménage`, `coef_individu` | Superseded by ENCDM 2014 |
+| [ENNVM 2022/2023](https://www.hcp.ma/downloads/Niveau-de-vie-et-pauvrete-Enquete-nationale-sur-les-niveaux-de-vie-des-menages_t22411.html) | 2022/2023 (fieldwork March 2022–March 2023) | 18 000 households | Tabulation report (XLSX), results report (PDF), notes and evolution study (DOCX/PDF): **no microdata file is listed** (checked 2026-12-16) | not distributed | Aggregates only: calibration and validation, no microsimulation |
 | [ENET 2012](https://www.hcp.ma/Enquete-Nationale-sur-l-Emploi-du-Temps-ENET-2012_a2947.html) | 2012 | 8 990 households, 16 395 adults (15+), 2 817 children (7–14) | Time use: household file, adult diary, child diary | included | Not a candidate: no income or expenditure |
 | [RGPH 2014](https://www.hcp.ma/Recensement-General-de-la-Population-et-de-l-Habitat-RGPH-2014_a2945.html) | 2014 | census | Demographics, education, activity, housing, STATA/TXT/SPSS | included | Population calibration only |
 
-No post-2014 survey is listed in the open-data catalogue as of
-2026-12-14. The most recent public microdata are therefore twelve years old.
+The latest HCP living-standards survey (ENNVM 2022/2023) is published as
+tabulations and reports only, so the most recent **public microdata** remain
+ENCDM 2014, twelve years old. Its published aggregates are useful as a
+comparison point: average annual household income 89 170 DH, average
+consumption expenditure 83 713 DH, Gini index 40.5 % (39.5 % in 2014),
+monetary poverty 3.9 % and vulnerability 12.9 % (HCP note on the main
+results, <https://www.hcp.ma/file/243294/>). The
+[consumption guide](https://public-policy-guides.github.io/morocco/fr/consommation/)
+restates these HCP tabulations (budget coefficients by quintile); it is a
+secondary pointer, and every figure here is cited to the HCP document it
+comes from. The ENCDM variable inventory and the per-input mapping are in
+[encdm-prototype.md](encdm-prototype.md).
 
 ## Access constraints and licence
 
@@ -105,6 +119,23 @@ TVA and 2025 IR reforms. Only the TVA side lines up with a modelled year.
 | Family allowances | individual roster | Ages and relationship exist; the 60 % SMIG salary condition and affiliation cannot be checked |
 | ASD | individual roster | No RSU index; only the administrative conditions could be taken as inputs |
 
+## Calibration sources
+
+| Target | Producer | Source | Coverage |
+|---|---|---|---|
+| Household final consumption by product, volume | HCP, Direction de la comptabilité nationale | [data.gov.ma `data_i4263`](https://data.gov.ma/data/dataset/data_i4263) (XLSX, ODbL) | annual 2014–2025, millions DH, volume at previous-year chained prices, base 2014 |
+| Population totals | HCP | [RGPH 2014](https://www.hcp.ma/Recensement-General-de-la-Population-et-de-l-Habitat-RGPH-2014_a2945.html) | census |
+| TVA receipts | tax administration | [tax.gov.ma](https://www.tax.gov.ma) | not retrieved here |
+
+The consumption series is in **volume** (chained prices), not current
+dirhams: it calibrates real totals and growth, not the nominal base of an
+incidence table, so a price index is needed before comparing it with nominal
+receipts. Its 2014 total is 612 719 million DH, against 548.8 billion DH of
+household consumption weighted from ENCDM: the concepts differ (national
+accounts include imputed rents, financial intermediation and other items the
+survey does not record), so the survey can only be reconciled at product
+level, not equated.
+
 ## Minimal data package
 
 If a scoped study were done, the package would contain:
@@ -115,8 +146,9 @@ If a scoped study were done, the package would contain:
 3. a versioned **consumption-to-instrument mapping table**, each row citing
    its legal item;
 4. **calibration targets**: household final consumption by product from the
-   HCP national accounts, TVA receipts from the tax administration, and
-   population totals;
+   HCP national accounts
+   ([`data_i4263`](https://data.gov.ma/data/dataset/data_i4263)), TVA receipts
+   from the tax administration, and population totals;
 5. an incidence engine and standard tables (pre/post fiscal income, shares by
    quintile, poverty headcount under alternative assumptions);
 6. validation fixtures reproducing two or three published aggregates within a
@@ -160,12 +192,18 @@ public file is from 2014.
 3. Five to seven person-weeks for a consumption-only exercise is not
    justified while there is no evidence that such studies would be used.
 
+Re-evaluated on 2026-12-16 with the ENNVM 2022/2023 aggregates and the HCP
+consumption series: **the recommendation is unchanged**. The new survey is
+published without microdata and the series is a volume series, so both
+improve calibration and validation, not the direct-tax side that disqualifies
+a CEQ study. The TVA-only exercise stays the only feasible scope.
+
 A **TVA-only incidence exercise** on ENCDM 2014 (roughly 15–20 person-days,
 the mapping still the dominant cost) is feasible if a maintainer or partner
 wants a demonstration. It should be labelled "2014 consumption-tax
 incidence", not CEQ.
 
-What would change the decision: a post-2020 HCP survey with income variables,
-or funding for the scoped exercise. Until then, no implementation issue should
-be opened, and the package keeps stating that it ships no microdata (see
-[coverage](coverage.md)).
+What would change the decision: public microdata from a post-2020 HCP survey
+with income variables, or funding for the scoped exercise. Until then, no
+implementation issue should be opened, and the package keeps stating that it
+ships no microdata (see [coverage](coverage.md)).
