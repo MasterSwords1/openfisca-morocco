@@ -1,6 +1,15 @@
-"""Generate the three tutorial notebooks (kept as a script so they are reproducible)."""
+"""Generate the three tutorial notebooks (kept as a script so they are reproducible).
 
+Run with ``--check`` to fail when a checked-in notebook no longer matches its
+generator. The comparison ignores cell ids and code formatting (the notebooks
+are ruff-formatted after generation), but not cell order, cell type, markdown
+text or the AST of a code cell.
+"""
+
+import argparse
+import ast
 import json
+import sys
 from pathlib import Path
 
 OUT = Path("docs/notebooks")
@@ -234,11 +243,76 @@ API = notebook(
     ),
 )
 
-OUT.mkdir(parents=True, exist_ok=True)
-for name, content in (
+NOTEBOOKS = (
     ("01-simulate.ipynb", SIMULATE),
     ("02-reform.ipynb", REFORM),
     ("03-api.ipynb", API),
-):
-    (OUT / name).write_text(json.dumps(content, ensure_ascii=False, indent=1) + "\n")
-    print("wrote", OUT / name)
+)
+
+
+def _cell_signature(cell):
+    """What the check compares: cell type and source, ignoring ids and formatting."""
+    source = "".join(cell["source"])
+    if cell["cell_type"] == "code":
+        source = ast.dump(ast.parse(source))
+    return (cell["cell_type"], source)
+
+
+def check():
+    """Fail when a checked-in notebook differs from what the script generates."""
+    errors = []
+    for name, content in NOTEBOOKS:
+        path = OUT / name
+        if not path.is_file():
+            errors.append(f"{path}: missing")
+            continue
+        expected = [_cell_signature(cell) for cell in content["cells"]]
+        actual = [
+            _cell_signature(cell)
+            for cell in json.loads(path.read_text(encoding="utf-8"))["cells"]
+        ]
+        for index, (attendu, trouve) in enumerate(zip(expected, actual, strict=False)):
+            if attendu != trouve:
+                errors.append(
+                    f"{path}: cell {index} differs "
+                    f"(expected {attendu[0]}, found {trouve[0]})"
+                )
+                break
+        else:
+            if len(expected) != len(actual):
+                errors.append(
+                    f"{path}: {len(expected)} cells expected, {len(actual)} found"
+                )
+    if errors:
+        for error in errors:
+            print(error, file=sys.stderr)
+        print(
+            "run `uv run python scripts/build_notebooks.py` and re-format the "
+            "notebooks",
+            file=sys.stderr,
+        )
+        raise SystemExit(1)
+    print(f"{len(NOTEBOOKS)} notebooks are up to date")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="fail when a checked-in notebook differs from its generator",
+    )
+    args = parser.parse_args()
+    if args.check:
+        check()
+        return
+    OUT.mkdir(parents=True, exist_ok=True)
+    for name, content in NOTEBOOKS:
+        (OUT / name).write_text(
+            json.dumps(content, ensure_ascii=False, indent=1) + "\n"
+        )
+        print("wrote", OUT / name)
+
+
+if __name__ == "__main__":
+    main()

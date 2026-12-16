@@ -18,3 +18,6 @@ explorer-logs:
 
 benchmark:
 	uv run python scripts/benchmark.py --households 10000 --repeat 3
+
+check-generated:
+	uv run python scripts/build_notebooks.py --check

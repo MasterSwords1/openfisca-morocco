@@ -346,9 +346,30 @@ openfisca_morocco/
     ├── situations/             # the example families
     └── reforms/                # reform deltas vs baseline
 scripts/
-├── build_article99_attribution.py     # Article 99 effective dates + sub-items
-└── build_tva_article91_92_catalog.py  # verbatim Article 91/92 projection
+├── benchmark.py                     # no artifact: prints timings and memory for docs/performance.md
+├── build_article99_attribution.py    # data/tva_article99_catalog.json (--check; needs the corpus)
+├── build_notebooks.py               # docs/notebooks/*.ipynb (--check runs in CI)
+├── build_tva_article91_92_catalog.py # data/tva_article91_92_catalog.json (--check; needs the corpus)
+└── update_api_surface.py            # tests/api_surface.json (manual, on a breaking change)
 ```
+
+### Generated artifacts
+
+`make check-generated` (run by CI) regenerates the tutorial notebooks and compares
+them cell by cell with `docs/notebooks/`: cell ids and code formatting are ignored
+(the notebooks are ruff-formatted after generation), but markdown text, cell order
+and the AST of every code cell are not.
+
+The two catalog builders are `--check`-able as well and are deterministic (a
+recomputation matches the checked-in JSON), but they need the private
+`morocco-holy-graph` corpus, so CI cannot run them; a maintainer with the corpus
+runs them locally before regenerating `openfisca_morocco/data/`.
+
+`benchmark.py` is not checked: it measures wall-clock time and peak memory, so its
+output changes on every run. `update_api_surface.py` is not checked either: the
+snapshot records the version of the last accepted breaking change, and additions
+are allowed without regenerating it, so a drift check would fail on every
+legitimate addition.
 
 ## Roadmap
 
