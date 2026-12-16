@@ -59,6 +59,13 @@ from openfisca_core.variables import Variable
 
 from openfisca_morocco.entities import Household, Person
 
+# Bornes d'âge du Décret 2-72-541, art. 6 (modifié par le décret 2-96-319).
+AGE_LIMITE_SANS_SCOLARITE = 12
+AGE_LIMITE_SCOLARITE = 21
+AGE_LIMITE_APPRENTISSAGE = 18
+# Rangs couverts par chaque barème : 1 à 3, puis 4 à 6 (Décret 2-08-358).
+DERNIER_RANG_PREMIER_BAREME = 3
+
 
 class enfant_scolarise_cnss(Variable):
     value_type = bool
@@ -135,9 +142,17 @@ class nombre_enfants(Variable):
         # `age` (computed at the period start) is still negative.
         alive = birth <= datetime64(str(period.stop))
         eligible = alive & (
-            (age < 12)
-            | ((age >= 12) & (age < 21) & (scolarise | superieur))
-            | ((age >= 12) & (age < 18) & apprenti)
+            (age < AGE_LIMITE_SANS_SCOLARITE)
+            | (
+                (age >= AGE_LIMITE_SANS_SCOLARITE)
+                & (age < AGE_LIMITE_SCOLARITE)
+                & (scolarise | superieur)
+            )
+            | (
+                (age >= AGE_LIMITE_SANS_SCOLARITE)
+                & (age < AGE_LIMITE_APPRENTISSAGE)
+                & apprenti
+            )
             | (handicape & sans_revenu)
         )
         return household.sum(eligible & is_child)
@@ -169,7 +184,11 @@ class allocations_familiales(Variable):
         montant_t2 = params.montant_enfants_4_a_6
 
         enfants_eligibles = clip(nb_enfants, 0, plafond)
-        enfants_t1 = clip(enfants_eligibles, 0, 3)
-        enfants_t2 = clip(enfants_eligibles - 3, 0, 3)
+        enfants_t1 = clip(enfants_eligibles, 0, DERNIER_RANG_PREMIER_BAREME)
+        enfants_t2 = clip(
+            enfants_eligibles - DERNIER_RANG_PREMIER_BAREME,
+            0,
+            DERNIER_RANG_PREMIER_BAREME,
+        )
 
         return (enfants_t1 * montant_t1) + (enfants_t2 * montant_t2)

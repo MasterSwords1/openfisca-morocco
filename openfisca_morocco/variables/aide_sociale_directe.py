@@ -12,6 +12,12 @@ from openfisca_core.variables import Variable
 
 from openfisca_morocco.entities import Household, Person
 
+# Structure du barème ASD (Décret 2-25-1064, art. 9) : six rangs de base, les
+# rangs 1 à 3 relevant du premier barème (montants de base et complément
+# orphelin).
+RANGS_BAREME_BASE = range(1, 7)
+DERNIER_RANG_PREMIER_BAREME = 3
+
 
 class score_rsu(Variable):
     """Indice socio-économique RSU fourni par l'utilisateur; il n'est pas recalculé.
@@ -212,11 +218,11 @@ class aide_sociale_directe(Variable):
             * params.montant_complement_handicap
         )
 
-        for rank in range(1, 7):
+        for rank in RANGS_BAREME_BASE:
             in_rank = counted & (ranks == rank) & (rank <= params.plafond_enfants)
             count_high = household.sum(in_rank & high_rate)
             count_low = household.sum(in_rank & ~high_rate)
-            if rank <= 3:
+            if rank <= DERNIER_RANG_PREMIER_BAREME:
                 supplemental_total += (
                     household.sum(in_rank & orphan & school_or_young)
                     * params.montant_complement_orphelin

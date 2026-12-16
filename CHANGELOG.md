@@ -1,3 +1,14 @@
+## 0.18.40 - [#144](https://github.com/MasterSwords1/openfisca-morocco/issues/144)
+
+* Minor change.
+* Details:
+  - Names the structural constants left in formula bodies:
+    `RANGS_BAREME_BASE` and `DERNIER_RANG_PREMIER_BAREME` in the ASD scale,
+    `MOIS_PAR_AN` in the RCAR pension and the age calculation, the CNSS age
+    limits and rank boundary in family allowances, and the default birth
+    year plus the `datetime64` epoch in demographics.
+  - Readability only: no parameter is added and no calculation changes.
+
 ## 0.18.39 - [#143](https://github.com/MasterSwords1/openfisca-morocco/issues/143)
 
 * Technical improvement.
