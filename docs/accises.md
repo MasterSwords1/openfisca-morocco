@@ -83,6 +83,8 @@ compensation for the underlying figures):
 | Flour | Unit subsidy, FNBT in the southern provinces | DH per quintal | 238.375 (2014 report) |
 | Flour | Unit subsidy, FSBT in the southern provinces | DH per quintal | 255.432 (2014 report) |
 | Flour | FNBT compensation charge | DH per year | 1.519 bn (2001) to 1.377 bn (2012) |
+| Butane | Average subsidy per 12 kg bottle | DH per bottle | 53.47 (Jan-Aug 2025 average), 61.79 (Jan-Aug 2026 average) |
+| Sugar | Flat-rate consumption subsidy since the 2023 revaluation | DH per tonne | 3 670 from 14 Apr 2023 |
 
 Annual series are dated on 1 January of the year they cover. The flour unit
 amounts carry no legal effective date in the report, so they are dated
@@ -93,11 +95,22 @@ schemes had ended at the report date, so no line carries an end marker yet; if
 a later official source ends one, set an `en_vigueur` indicator to 0 (as the
 VAT parameters do) rather than deleting the line.
 
-Gaps remain. The report gives the butane subsidy only as a share of the price,
-not in DH per kg or per bottle, and no post-2013 unit values are encoded. The
-Caisse de compensation site and `finances.gov.ma` are not reachable from this
-environment, and the customs site rejects requests, so the series cannot be
-extended from the primary publisher here.
+The butane and sugar lines after 2013 come from the MEF *Rapport sur la
+compensation* (2027 budget document), read through its archived copy because
+`finances.gov.ma` is not reachable. The butane figures are averages over
+January-August, dated at the start of the year they cover; the 2026 value
+covers January-August only. The sugar series is kept separate
+(`subvention_forfaitaire_consommation`): the 2013-2023 values are not verified,
+so nothing is interpolated between the 2 661 DH/t of 2012 and the 3 670 DH/t of
+14 April 2023.
+
+Gaps remain. The 2014 report gives the butane subsidy only as a share of the
+price, not in DH per kg or per bottle. The 2027 report charts per-bottle
+amounts for 2015-2025 and quotes 61 DH (2024) and 51 DH (2025) in prose, but
+those values are not encoded: only the January-August averages of 2025 and
+2026 are. The Caisse de compensation site is not reachable and the customs
+site rejects requests, so the series cannot be extended from the primary
+publisher here.
 
 ## Household incidence
 

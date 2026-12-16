@@ -14,6 +14,7 @@ ALLOWED_PARAMETER_HOSTS = {
     "www.cnss.ma",
     "www.rcar.ma",
     "www.emploi.gov.ma",
+    "web.archive.org",
 }
 # Variables may cite the competent public authority when no gazette URL is
 # encoded, but never a private corpus or a code host.
