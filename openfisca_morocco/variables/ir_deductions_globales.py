@@ -17,6 +17,10 @@ from numpy import maximum as max_, minimum as min_, where
 from openfisca_core.periods import YEAR
 from openfisca_core.variables import Variable
 
+from openfisca_morocco.debuts_modelisation import (
+    DEBUT_DEDUCTIONS_GLOBALES,
+    DEBUT_REVENUS_FONCIERS,
+)
 from openfisca_morocco.entities import Person
 
 
@@ -76,7 +80,7 @@ class deductions_revenu_global(Variable):
     reference = "https://maloi.ma/fr/law/code-impots/article/28"
 
     def formula(person, period, parameters):
-        if period.start.year < 2026:
+        if period.start.year < DEBUT_DEDUCTIONS_GLOBALES:
             provided = (
                 (person("dons_organismes", period) != 0)
                 | (person("interets_pret_logement", period) != 0)
@@ -147,7 +151,7 @@ class impot_foncier_liberatoire(Variable):
     reference = "https://maloi.ma/fr/law/code-impots/article/73"
 
     def formula(person, period, parameters):
-        if period.start.year < 2026:
+        if period.start.year < DEBUT_REVENUS_FONCIERS:
             provided = (person("revenus_fonciers_bruts", period) != 0) | person(
                 "option_foncier_liberatoire", period
             )

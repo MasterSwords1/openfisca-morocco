@@ -26,6 +26,11 @@ from openfisca_core.indexed_enums import Enum
 from openfisca_core.periods import YEAR
 from openfisca_core.variables import Variable
 
+from openfisca_morocco.debuts_modelisation import (
+    DEBUT_COTISATIONS_INDEPENDANTS,
+    DEBUT_REGIMES_PROFESSIONNELS,
+    DEBUT_RETRAITE_DROITS_INDEPENDANTS,
+)
 from openfisca_morocco.entities import Person
 
 
@@ -161,7 +166,7 @@ class revenu_professionnel_imposable(Variable):
         net = person("revenu_professionnel_net", period)
         deficit = person("deficit_professionnel_reportable", period)
         base = max_(net - max_(deficit, 0), 0)
-        if period.start.year < 2026:
+        if period.start.year < DEBUT_REGIMES_PROFESSIONNELS:
             if (regime != RegimeProfessionnel.net_reel).any():
                 raise ValueError(
                     "The simplified, CPU and auto-entrepreneur regimes are only "
@@ -207,14 +212,14 @@ def _regime_liberal(regime):
     )
 
 
-def _guard_regimes_2026(person, period):
+def _guard_regimes_professionnels(person, period):
     """Refuse une simulation antérieure à 2026 sous un régime non net réel.
 
     Returns True from 2026 on. Before 2026, the simplified, CPU and
     auto-entrepreneur regimes are not modelled: supplying one raises, as in
     the tax variables, instead of returning a misleading zero.
     """
-    if period.start.year >= 2026:
+    if period.start.year >= DEBUT_REGIMES_PROFESSIONNELS:
         return True
     provided = (person("chiffre_affaires_professionnel", period) != 0) | (
         person("regime_professionnel", period) != RegimeProfessionnel.net_reel
@@ -294,7 +299,7 @@ class impot_contribution_professionnelle_unique(Variable):
     reference = "https://maloi.ma/fr/law/code-impots/article/40"
 
     def formula(person, period, parameters):
-        if not _guard_regimes_2026(person, period):
+        if not _guard_regimes_professionnels(person, period):
             return person.filled_array(0.0)
         params = parameters(period).impot_revenu.regimes_professionnels
         eligible, droits = _droits_cpu(person, period, parameters)
@@ -311,7 +316,7 @@ class impot_auto_entrepreneur(Variable):
     reference = "https://maloi.ma/fr/law/code-impots/article/73"
 
     def formula(person, period, parameters):
-        if not _guard_regimes_2026(person, period):
+        if not _guard_regimes_professionnels(person, period):
             return person.filled_array(0.0)
         params = parameters(period).impot_revenu.regimes_professionnels
         eligible, droits = _droits_auto_entrepreneur(person, period, parameters)
@@ -328,7 +333,7 @@ class impot_liberatoire_auto_entrepreneur(Variable):
     reference = "https://www.tax.gov.ma"  # CGI, article 73
 
     def formula(person, period, parameters):
-        if not _guard_regimes_2026(person, period):
+        if not _guard_regimes_professionnels(person, period):
             return person.filled_array(0.0)
         eligible, droits = _droits_auto_entrepreneur(person, period, parameters)
         return where(eligible, droits, 0.0)
@@ -363,11 +368,11 @@ class amo_independant(Variable):
         regime = person("regime_professionnel", period)
         liberal = _regime_liberal(regime)
         base = max_(person("revenu_forfaitaire_independant", period), 0)
-        if period.start.year < 2019:
+        if period.start.year < DEBUT_COTISATIONS_INDEPENDANTS:
             amo_forfait = person.filled_array(0.0)
         else:
             amo_forfait = base * params.amo.taux_forfaitaire
-        if _guard_regimes_2026(person, period):
+        if _guard_regimes_professionnels(person, period):
             amo_droits = _amo_droits_regimes(person, period, parameters)
         else:
             amo_droits = person.filled_array(0.0)
@@ -387,11 +392,14 @@ class retraite_independant(Variable):
         regime = person("regime_professionnel", period)
         liberal = _regime_liberal(regime)
         base = max_(person("revenu_forfaitaire_independant", period), 0)
-        if period.start.year < 2019:
+        if period.start.year < DEBUT_COTISATIONS_INDEPENDANTS:
             retraite_forfait = person.filled_array(0.0)
         else:
             retraite_forfait = base * params.retraite.taux_forfaitaire
-        if _guard_regimes_2026(person, period) and period.start.year >= 2022:
+        if (
+            _guard_regimes_professionnels(person, period)
+            and period.start.year >= DEBUT_RETRAITE_DROITS_INDEPENDANTS
+        ):
             retraite_droits = (
                 person("amo_independant", period) * params.retraite.coefficient_droits
             )
@@ -426,7 +434,7 @@ class revenu_net_auto_entrepreneur(Variable):
     reference = "https://www.tax.gov.ma"  # CGI, article 73
 
     def formula(person, period, parameters):
-        if not _guard_regimes_2026(person, period):
+        if not _guard_regimes_professionnels(person, period):
             return person.filled_array(0.0)
         eligible, _droits = _droits_auto_entrepreneur(person, period, parameters)
         chiffre_affaires = max_(person("chiffre_affaires_professionnel", period), 0)

@@ -951,9 +951,11 @@ web-api = [
 
 [[package]]
 name = "openfisca-morocco"
-version = "0.18.37"
+version = "0.18.38"
 source = { editable = "." }
 dependencies = [
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "openfisca-core", extra = ["web-api"] },
 ]
 
@@ -975,6 +977,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "numpy", specifier = ">=1.25,<3" },
     { name = "openfisca-core", extras = ["web-api"], specifier = ">=46.1.0,<47" },
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.6.9,<1" },
     { name = "ruff-lsp", marker = "extra == 'dev'", specifier = ">=0.0.57,<1" },

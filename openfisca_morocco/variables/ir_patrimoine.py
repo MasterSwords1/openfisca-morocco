@@ -24,6 +24,7 @@ from numpy import maximum as max_, where
 from openfisca_core.periods import YEAR
 from openfisca_core.variables import Variable
 
+from openfisca_morocco.debuts_modelisation import DEBUT_PATRIMOINE
 from openfisca_morocco.entities import Person
 
 
@@ -99,7 +100,7 @@ class plus_value_immobiliere_imposable(Variable):
     reference = "https://maloi.ma/fr/law/code-impots/article/65"
 
     def formula(person, period, parameters):
-        if period.start.year < 2026:
+        if period.start.year < DEBUT_PATRIMOINE:
             provided = (
                 (person("prix_cession_immobilier", period) != 0)
                 | (person("prix_acquisition_immobilier", period) != 0)
@@ -141,7 +142,7 @@ class impot_plus_value_immobiliere(Variable):
     reference = "https://maloi.ma/fr/law/code-impots/article/73"
 
     def formula(person, period, parameters):
-        if period.start.year < 2026:
+        if period.start.year < DEBUT_PATRIMOINE:
             # The base raises when a property-gain input is supplied; return 0
             # only when the base itself is zero.
             person("plus_value_immobiliere_imposable", period)
@@ -186,7 +187,7 @@ class impot_capitaux_etrangers(Variable):
     reference = "https://maloi.ma/fr/law/code-impots/article/73"
 
     def formula(person, period, parameters):
-        if period.start.year < 2026:
+        if period.start.year < DEBUT_PATRIMOINE:
             provided = (person("revenus_capitaux_etrangers_bruts", period) != 0) | (
                 person("profits_capitaux_etrangers", period) != 0
             )

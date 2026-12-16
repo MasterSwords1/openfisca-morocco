@@ -34,6 +34,7 @@ from openfisca_core.model_api import ADD
 from openfisca_core.periods import MONTH, YEAR
 from openfisca_core.variables import Variable
 
+from openfisca_morocco.debuts_modelisation import DEBUT_TAUX_TRANSITOIRES_TVA
 from openfisca_morocco.entities import Company
 from openfisca_morocco.tva_article100 import list_article_100_rates
 
@@ -374,7 +375,7 @@ class tva_taux_transitoire(Variable):
         # opérations concernées relevaient alors des taux généraux de
         # l'article 99 (14 % ou 7 %). On ne fabrique donc pas de valeur
         # antérieure dans les paramètres, et on renvoie zéro ici.
-        if period.start.year < 2024:
+        if period.start.year < DEBUT_TAUX_TRANSITOIRES_TVA:
             return 0
 
         operation = entreprise("tva_operation_transitoire", period)

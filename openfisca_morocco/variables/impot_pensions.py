@@ -28,12 +28,13 @@ from numpy import float64, maximum as max_, minimum as min_, sum as sum_
 from openfisca_core.periods import MONTH, YEAR
 from openfisca_core.variables import Variable
 
+from openfisca_morocco.debuts_modelisation import DEBUT_IMPOSITION_PENSIONS
 from openfisca_morocco.entities import Person
 
 
 def _check_pension_period(period, montants):
     """Pension taxation is encoded from the 2026 CGI only."""
-    if period.start.year < 2026 and (montants != 0).any():
+    if period.start.year < DEBUT_IMPOSITION_PENSIONS and (montants != 0).any():
         raise ValueError(
             "Pension taxation is only modelled from 2026; the 2025 "
             "half-reduction and the earlier rules are not encoded."
@@ -181,7 +182,7 @@ class abattement_pension_annuel(Variable):
         )
         # Le seuil de 168 000 DH date de 2016 : hors du champ modélisé
         # (2026 et après), aucune pension imposable ne subsiste.
-        if period.start.year < 2026:
+        if period.start.year < DEBUT_IMPOSITION_PENSIONS:
             return person.filled_array(0.0)
         params = parameters(period).impot_revenu.pensions
         # 70 % sur la fraction qui ne dépasse pas le seuil annuel, 40 % pour

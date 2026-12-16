@@ -34,6 +34,15 @@ from openfisca_core.model_api import ADD
 from openfisca_core.periods import MONTH, YEAR
 from openfisca_core.variables import Variable
 
+from openfisca_morocco.debuts_modelisation import (
+    DEBUT_BAREME_IR,
+    DEBUT_CAPITAUX_MOBILIERS,
+    DEBUT_FRAIS_PROFESSIONNELS,
+    DEBUT_FRAIS_PROFESSIONNELS_TAUX_MULTIPLES,
+    DEBUT_RETENUE_MENSUELLE,
+    DEBUT_REVENUS_ETRANGERS,
+    DEBUT_REVENUS_FONCIERS,
+)
 from openfisca_morocco.entities import Household, Person
 
 
@@ -172,7 +181,7 @@ class frais_professionnels(Variable):
     reference = "https://www.tax.gov.ma"  # CGI, article 59
 
     def formula(person, period, parameters):
-        if period.start.year < 2010:
+        if period.start.year < DEBUT_FRAIS_PROFESSIONNELS:
             raise ValueError("The IR pipeline is only modelled from 2010.")
         params = parameters(period).impot_revenu.frais_professionnels
         # Art. 59-I: the forfait applies to the gross art. 56 income less the
@@ -186,7 +195,7 @@ class frais_professionnels(Variable):
             dtype=float64,
         )
         base = person("salaire_brut_imposable", period) - avantages
-        if period.start.year < 2023:
+        if period.start.year < DEBUT_FRAIS_PROFESSIONNELS_TAUX_MULTIPLES:
             taux = params.taux_2010_2022
         else:
             taux = where(
@@ -245,7 +254,7 @@ class revenu_foncier_net(Variable):
 
     def formula(person, period, parameters):
         brut = person("revenus_fonciers_bruts", period)
-        if period.start.year < 2026:
+        if period.start.year < DEBUT_REVENUS_FONCIERS:
             if (brut != 0).any():
                 raise ValueError(
                     "Rental income is only modelled from 2026; no pre-2026 "
@@ -266,7 +275,7 @@ class retenue_fonciere(Variable):
 
     def formula(person, period, parameters):
         brut = person("revenus_fonciers_bruts", period)
-        if period.start.year < 2026:
+        if period.start.year < DEBUT_REVENUS_FONCIERS:
             if (brut != 0).any():
                 raise ValueError(
                     "Rental income is only modelled from 2026; no pre-2026 "
@@ -296,7 +305,7 @@ class revenu_etranger_imposable(Variable):
 
     def formula(person, period, parameters):
         brut = person("revenus_etrangers_bruts", period)
-        if period.start.year < 2026 and (brut != 0).any():
+        if period.start.year < DEBUT_REVENUS_ETRANGERS and (brut != 0).any():
             raise ValueError(
                 "Foreign income is only modelled from 2026; no pre-2026 rules "
                 "are encoded."
@@ -378,7 +387,7 @@ class impot_dividendes(Variable):
     reference = "https://www.tax.gov.ma"  # CGI, article 73-II-B-7°
 
     def formula(person, period, parameters):
-        if period.start.year < 2026:
+        if period.start.year < DEBUT_CAPITAUX_MOBILIERS:
             if (person("dividendes_bruts", period) != 0).any():
                 raise ValueError(
                     "Capital income is only modelled from 2026; no pre-2026 "
@@ -400,7 +409,7 @@ class impot_interets(Variable):
     reference = "https://www.tax.gov.ma"  # CGI, article 73-II-G-3°
 
     def formula(person, period, parameters):
-        if period.start.year < 2026:
+        if period.start.year < DEBUT_CAPITAUX_MOBILIERS:
             if (person("interets_bruts", period) != 0).any():
                 raise ValueError(
                     "Capital income is only modelled from 2026; no pre-2026 "
@@ -424,7 +433,7 @@ class impot_plus_values(Variable):
     def formula(person, period, parameters):
         actions = person("plus_values_actions_cotees", period)
         titres = person("plus_values_titres_non_cotes", period)
-        if period.start.year < 2026:
+        if period.start.year < DEBUT_CAPITAUX_MOBILIERS:
             if ((actions != 0) | (titres != 0)).any():
                 raise ValueError(
                     "Capital income is only modelled from 2026; no pre-2026 "
@@ -466,7 +475,7 @@ class ir_brut(Variable):
     reference = "https://www.tax.gov.ma"  # CGI, article 73-I
 
     def formula(person, period, parameters):
-        if period.start.year < 2010:
+        if period.start.year < DEBUT_BAREME_IR:
             raise ValueError("The IR scale is only modelled from 2010.")
         bareme = parameters(period).impot_revenu.bareme
         return bareme.calc(person("revenu_imposable_apres_deductions", period))
@@ -542,14 +551,14 @@ class frais_professionnels_mensuel(Variable):
     reference = "https://www.tax.gov.ma"  # CGI, article 59
 
     def formula(person, period, parameters):
-        if period.start.year < 2010:
+        if period.start.year < DEBUT_FRAIS_PROFESSIONNELS:
             raise ValueError("The IR pipeline is only modelled from 2010.")
         params = parameters(period).impot_revenu.frais_professionnels
         # Art. 59-I: benefits in cash or in kind are outside the forfait base.
         base = person("salaire_brut_imposable_mensuel", period) - person(
             "avantages_en_nature", period
         )
-        if period.start.year < 2023:
+        if period.start.year < DEBUT_FRAIS_PROFESSIONNELS_TAUX_MULTIPLES:
             taux = params.taux_2010_2022
         else:
             # Art. 59: the annual 78 000 DH switch is prorated to the month.
@@ -571,7 +580,7 @@ class salaire_net_imposable_mensuel(Variable):
     reference = "https://www.tax.gov.ma"  # CGI, articles 58 et 59
 
     def formula(person, period, parameters):
-        if period.start.year < 2016:
+        if period.start.year < DEBUT_RETENUE_MENSUELLE:
             raise ValueError(
                 "Monthly IR withholding is only modelled from 2016; the AMO "
                 "parameters are not encoded before that date."

@@ -26,6 +26,7 @@ from openfisca_core.indexed_enums import Enum
 from openfisca_core.periods import YEAR
 from openfisca_core.variables import Variable
 
+from openfisca_morocco.debuts_modelisation import DEBUT_TRANSMISSIONS_GRATUITES
 from openfisca_morocco.entities import Household
 
 BO_CGI = "https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf"
@@ -189,7 +190,7 @@ class base_imposable_transmission(Variable):
     reference = BO_CGI
 
     def formula(household, period):
-        if period.start.year < 2026:
+        if period.start.year < DEBUT_TRANSMISSIONS_GRATUITES:
             if _transmission_renseignee(household, period).any():
                 raise ValueError("Transmission duties are only modelled from 2026.")
             return household.filled_array(0.0)
@@ -229,7 +230,7 @@ class droits_transmission_gratuite(Variable):
     reference = BO_CGI
 
     def formula(household, period, parameters):
-        if period.start.year < 2026:
+        if period.start.year < DEBUT_TRANSMISSIONS_GRATUITES:
             if _transmission_renseignee(household, period).any():
                 raise ValueError("Transmission duties are only modelled from 2026.")
             return household.filled_array(0.0)

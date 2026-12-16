@@ -297,6 +297,7 @@ reforms against the baseline.
 ```
 openfisca_morocco/
 ├── entities.py                 # Household (adults/children), Company, Person
+├── debuts_modelisation.py      # first modelled year of each rule area
 ├── tva_article15.py            # pre-CGI Loi 30-85 Article 15 snapshots
 ├── tva_article99.py            # snapshot item listing, exact lookup and dated segments
 ├── tva_article91_92.py         # exemption snapshot listing and exact lookup

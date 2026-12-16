@@ -1,3 +1,21 @@
+## 0.18.38 - [#142](https://github.com/MasterSwords1/openfisca-morocco/issues/142)
+
+* Minor change.
+* Details:
+  - Moves the year literals of the formula guards into
+    `debuts_modelisation.py` as named constants: IR, registration,
+    transmission, pension, professional regimes, labour code and TVA.
+    `autres_droits.py` and `indemnite_perte_emploi.py` already kept their
+    start in a local named constant and are unchanged.
+  - Binds each constant to its parameter in
+    `tests/test_debuts_modelisation.py`. For a leaf-bound constant, moving
+    the parameter date fails CI; for a group-bound constant, the check is
+    against the earliest instant, so a child date move fails when it changes
+    that earliest instant. A scan test also refuses a new year literal in a
+    period-start comparison.
+  - Declares the `numpy` dependency the variables import directly
+    (`numpy>=1.25,<3`, within the range openfisca-core allows).
+
 ## 0.18.37 - [#140](https://github.com/MasterSwords1/openfisca-morocco/issues/140)
 
 * Minor change.
