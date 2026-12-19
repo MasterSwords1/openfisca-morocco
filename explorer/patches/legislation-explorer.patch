@@ -336,7 +336,7 @@ index b9f3b67..2eeafc0 100644
              }
            </section>
          </div>
-@@ -124,6 +126,374 @@ class SearchResults extends React.Component {
+@@ -124,6 +126,378 @@ class SearchResults extends React.Component {
    }
  }
  
@@ -367,6 +367,7 @@ index b9f3b67..2eeafc0 100644
 +  'adherent_centre_gestion': 'impot_revenu',
 +  'age': 'demographie',
 +  'age_liquidation_rcar': 'prestations_sociales',
++  'agent_public': 'prestations_sociales',
 +  'aide_rentree_scolaire': 'prestations_sociales',
 +  'aide_sociale_directe': 'prestations_sociales',
 +  'aide_speciale_accordee': 'prestations_sociales',
@@ -391,6 +392,7 @@ index b9f3b67..2eeafc0 100644
 +  'benefice_atteint_100m': 'impot_societes',
 +  'benefice_fiscal': 'impot_societes',
 +  'benefice_sous_seuil_trois_ans': 'impot_societes',
++  'beneficiaire_prestation_non_contributive': 'prestations_sociales',
 +  'bien_situe_zone_peripherique': 'taxes_locales',
 +  'birth': 'demographie',
 +  'branche_assurance': 'autres_droits',
@@ -464,6 +466,7 @@ index b9f3b67..2eeafc0 100644
 +  'enfant_scolarise_cnss': 'prestations_sociales',
 +  'est_etablissement_financier': 'impot_societes',
 +  'exclusion_taux_35': 'impot_societes',
++  'exclu_asd_article_7': 'prestations_sociales',
 +  'exonere_cotisation_minimale': 'impot_societes',
 +  'frais_acquisition_immobiliere_totaux': 'enregistrement',
 +  'frais_acquisition_immobiliere_totaux_societe': 'enregistrement',
@@ -608,6 +611,7 @@ index b9f3b67..2eeafc0 100644
 +  'taxe_habitation': 'taxes_locales',
 +  'taxe_professionnelle': 'taxes_locales',
 +  'taxe_services_communaux': 'taxes_locales',
++  'titulaire_pension': 'prestations_sociales',
 +  'taxe_terrains_urbains_non_batis': 'taxes_locales',
 +  'titulaire_pension_invalidite_vieillesse': 'prestations_sociales',
 +  'total_cessions_immobilieres_annee': 'impot_revenu',

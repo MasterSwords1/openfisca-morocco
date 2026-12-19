@@ -88,13 +88,19 @@ class aide_rentree_scolaire(Variable):
 
         score = household("score_rsu", period)
         admin_ok = household("conditions_administratives_asd_remplies", period)
-        eligible_now = admin_ok & (score <= asd.seuil_score_rsu)
+        eligible_now = (
+            admin_ok
+            & (score <= asd.seuil_score_rsu)
+            & ~household("exclu_asd_article_7", period)
+        )
 
         august = period.last_month
         august_asd = parameters(august).prestations_sociales.aide_sociale_directe
-        eligible_august = household(
-            "conditions_administratives_asd_remplies", august
-        ) & (household("score_rsu", august) <= august_asd.seuil_score_rsu)
+        eligible_august = (
+            household("conditions_administratives_asd_remplies", august)
+            & (household("score_rsu", august) <= august_asd.seuil_score_rsu)
+            & ~household("exclu_asd_article_7", august)
+        )
 
         level = household.members("niveau_scolaire_asd", period)
         counted = (

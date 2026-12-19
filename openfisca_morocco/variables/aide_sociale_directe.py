@@ -42,7 +42,9 @@ class conditions_administratives_asd_remplies(Variable):
     """Indique que les conditions d'inscription et de dossier sont vérifiées.
 
     Cette entrée regroupe les conditions dépendant des registres ou de la
-    vérification ANSS; le modèle ne peut pas les établir à partir de ses données.
+    vérification ANSS (inscription au RSU, résidence, dépôt de la demande); le
+    modèle ne peut pas les établir à partir de ses données. Les exclusions de
+    l'article 7 de la Loi 58-23 sont calculées à part (`exclu_asd_article_7`).
     """
 
     value_type = bool
@@ -68,6 +70,73 @@ class eligible_aide_forfaitaire_asd(Variable):
     default_value = False
     label = "Ménage satisfaisant la condition publiée pour l'aide forfaitaire"
     reference = "https://www.anss.gov.ma/fr/typologies-d-aides"  # Loi 58-23, art. 4
+
+
+class agent_public(Variable):
+    value_type = bool
+    entity = Person
+    definition_period = MONTH
+    default_value = False
+    label = (
+        "Fonctionnaire, agent ou employé de l'État, des collectivités territoriales "
+        "ou des établissements publics"
+    )
+    reference = "https://www.anss.gov.ma/sites/default/files/decrets/Loi_n58.23_AR.pdf"  # Loi 58-23, art. 7-1
+
+
+class titulaire_pension(Variable):
+    value_type = bool
+    entity = Person
+    definition_period = MONTH
+    default_value = False
+    label = "Titulaire d'une pension du secteur public ou privé"
+    reference = "https://www.anss.gov.ma/sites/default/files/decrets/Loi_n58.23_AR.pdf"  # Loi 58-23, art. 7-3
+
+
+class beneficiaire_prestation_non_contributive(Variable):
+    value_type = bool
+    entity = Person
+    definition_period = MONTH
+    default_value = False
+    label = (
+        "Bénéficiaire d'indemnités servies par un régime non fondé sur la cotisation"
+    )
+    reference = "https://www.anss.gov.ma/sites/default/files/decrets/Loi_n58.23_AR.pdf"  # Loi 58-23, art. 7-4
+
+
+class exclu_asd_article_7(Variable):
+    """Exclusion du ménage de tout le régime ASD (Loi 58-23, article 7).
+
+    Le ménage est exclu lorsque le chef de ménage ou l'un des conjoints est :
+    1. fonctionnaire, agent ou employé de l'État, des collectivités territoriales
+       ou des établissements publics (`agent_public`) ;
+    2. déclaré au régime de sécurité sociale du secteur privé au moins une fois
+       pendant une période fixée par voie réglementaire : approché par un
+       `salaire_brut` positif le mois considéré ;
+    3. titulaire d'une pension du secteur public ou privé (`titulaire_pension`) ;
+    4. bénéficiaire d'indemnités d'un régime non contributif
+       (`beneficiaire_prestation_non_contributive`).
+
+    Le chef de ménage et les conjoints sont les membres du rôle `adults`.
+    La période de référence réglementaire de la déclaration n'est pas
+    reproduite : un salaire déclaré les mois précédents seulement n'exclut pas.
+    """
+
+    value_type = bool
+    entity = Household
+    definition_period = MONTH
+    label = "Ménage exclu de l'ASD par l'article 7 de la Loi 58-23"
+    reference = "https://www.anss.gov.ma/sites/default/files/decrets/Loi_n58.23_AR.pdf"  # Loi 58-23, art. 7
+
+    def formula(household, period, parameters):
+        adult = household.members.has_role(Household.ADULT)
+        excluded = (
+            (household.members("salaire_brut", period) > 0)
+            | household.members("agent_public", period)
+            | household.members("titulaire_pension", period)
+            | household.members("beneficiaire_prestation_non_contributive", period)
+        )
+        return household.any(adult & excluded)
 
 
 class enfant_eligible_asd(Variable):
@@ -188,7 +257,8 @@ class aide_sociale_directe(Variable):
         params = parameters(period).prestations_sociales.aide_sociale_directe
         score = household("score_rsu", period)
         admin_ok = household("conditions_administratives_asd_remplies", period)
-        eligible = admin_ok & (score <= params.seuil_score_rsu)
+        excluded = household("exclu_asd_article_7", period)
+        eligible = admin_ok & (score <= params.seuil_score_rsu) & ~excluded
 
         child_role = household.members.has_role(Household.CHILD)
         child_is_eligible = household.members("enfant_eligible_asd", period)

@@ -13,9 +13,16 @@ required registers or will be awarded support by the ANSS.
   make the household eligible.
 - `conditions_administratives_asd_remplies` must be explicitly set to `true`.
   It stands for the applicable residence, RNP/RSU enrollment, dossier and other
-  administrative conditions, including the exclusion cases in article 7 of
-  Loi 58-23. It defaults to `false`, so missing evidence does not silently
-  become eligibility.
+  administrative conditions. It defaults to `false`, so missing evidence does
+  not silently become eligibility.
+- `exclu_asd_article_7` applies the exclusions of article 7 of Loi 58-23 to the
+  whole scheme (monthly ASD and the school-return allowance): the household is
+  excluded when an adult member (head of household or spouse) has a positive
+  `salaire_brut` that month (declared in the private social-security scheme),
+  or is flagged `agent_public`, `titulaire_pension` or
+  `beneficiaire_prestation_non_contributive`. The regulatory look-back period
+  for the CNSS declaration is not reproduced: only the current month's wage
+  counts.
 - `enfant_eligible_asd` represents the under-21 condition or an applicable legal
   exception. It is an input because age, school-attendance and exception
   evidence are not all represented by this module.
@@ -255,7 +262,8 @@ inferred.
 ## Tests
 
 `openfisca_morocco/tests/aide_sociale_directe.yaml` covers the threshold
-boundary, missing administrative confirmation, the flat allowance, child tiers,
+boundary, missing administrative confirmation, the article 7 exclusions, the
+flat allowance, child tiers,
 explicit ranks, the orphan and disability complements (including ranks 4–6 and
 7+), birth grants, and the dated December 2023, 2025, 2026 and 2027
 schedules.

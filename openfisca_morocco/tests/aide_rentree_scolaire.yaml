@@ -424,3 +424,25 @@
     households:
       famille:
         aide_rentree_scolaire: 0.0
+
+- name: Septembre 2026 — chef de ménage salarié déclaré, exclu par l'article 7 de la Loi 58-23 (#163)
+  period: 2026-09
+  input:
+    persons:
+      parent:
+        salaire_brut: 3422.72
+      enfant1:
+        enfant_eligible_asd: true
+        niveau_scolaire_asd: qualifiant
+        scolarise_etablissement_public: true
+        rang_enfant_asd: 1
+    households:
+      famille:
+        adults: [parent]
+        children: [enfant1]
+        score_rsu: 4.0
+        conditions_administratives_asd_remplies: true
+  output:
+    households:
+      famille:
+        aide_rentree_scolaire: 0.0
