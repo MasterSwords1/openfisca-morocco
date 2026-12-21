@@ -1,3 +1,24 @@
+## 0.19.3 - Units and directory titles for the LexImpact parameter explorer
+
+* Minor change.
+* Impacted periods: all.
+* Impacted areas: `openfisca_morocco/units.yaml`, `openfisca_morocco/parameters/**/index.yaml`, `openfisca_morocco/tests/test_parameter_vintage.py`, `openfisca_morocco/tests/test_parameter_schema.py`, `pyproject.toml`
+* Details:
+  - Add `openfisca_morocco/units.yaml`, the units file read by the
+    [legislation-parameters-explorer](https://git.leximpact.dev/leximpact/legislation-parameters-explorer)
+    viewer (`UNITS_FILE_PATH`), as used for openfisca-tunisia: the seven units
+    of the parameters (`/1`, `currency-MAD`, `currency-MAD/m2`, `year`, `month`,
+    `day`, `hour`), with singular and plural labels and short labels (DH, %, h).
+  - Add an `index.yaml` with a French `description` to each parameter
+    directory, so that the explorer's breadcrumb and table of contents show
+    titles (« Impôt sur le revenu ») instead of directory names.
+  - `test_parameter_vintage.py` skips these `index.yaml` files, which hold no
+    value to date. New schema checks tie `units.yaml` to the units used by the
+    parameters and require an `index.yaml` description in every parameter
+    directory.
+  - Include `units.yaml` in the installed package data.
+  - No change to parameter values or computations.
+
 ## 0.19.2 - [#166](https://github.com/MasterSwords1/openfisca-morocco/issues/166)
 
 * Tax and benefit system evolution.

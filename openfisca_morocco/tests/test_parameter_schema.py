@@ -14,7 +14,22 @@ from urllib.parse import urlparse
 import yaml
 
 PARAMETERS = Path(__file__).parents[1] / "parameters"
+UNITS = Path(__file__).parents[1] / "units.yaml"
 ISO_DATE = re.compile(r"\A\d{4}-\d{2}-\d{2}\Z")
+
+
+def _parameter_units(node):
+    """Yield every unit declared on a parameter, scale or metadata node."""
+    if isinstance(node, dict):
+        for key, value in node.items():
+            if key in ("unit", "threshold_unit", "rate_unit") and isinstance(
+                value, str
+            ):
+                yield value
+            yield from _parameter_units(value)
+    elif isinstance(node, list):
+        for item in node:
+            yield from _parameter_units(item)
 
 
 def _parameters(node, path=()):
@@ -89,3 +104,34 @@ def test_every_parameter_is_well_formed():
             checked += 1
 
     assert checked > 0
+
+
+def test_units_file_matches_parameter_units():
+    entries = yaml.safe_load(UNITS.read_text(encoding="utf-8"))
+    names = [entry["name"] for entry in entries]
+    assert len(names) == len(set(names))
+    for entry in entries:
+        assert entry.get("label"), entry.get("name")
+
+    used = set()
+    for path in PARAMETERS.rglob("*.yaml"):
+        if path.name == "index.yaml":
+            continue
+        document = yaml.safe_load(path.read_text(encoding="utf-8"))
+        used.update(_parameter_units(document))
+
+    assert used == set(names), (
+        f"missing from units.yaml: {sorted(used - set(names))}; "
+        f"declared but unused: {sorted(set(names) - used)}"
+    )
+
+
+def test_every_parameter_directory_has_an_index_description():
+    directories = sorted(path for path in PARAMETERS.rglob("*") if path.is_dir())
+    assert directories
+    for directory in directories:
+        index = directory / "index.yaml"
+        assert index.exists(), f"missing {index.relative_to(PARAMETERS)}"
+        content = yaml.safe_load(index.read_text(encoding="utf-8"))
+        assert isinstance(content, dict), index
+        assert str(content.get("description", "")).strip(), index
