@@ -24,7 +24,7 @@ Check that it works:
 ```sh
 make test
 # openfisca test --country-package openfisca_morocco openfisca_morocco/tests
-# 828 passed (505 pytest)
+# 835 passed (506 pytest)
 ```
 
 The TVA corpus tests are skipped when `../morocco-holy-graph` is absent or
