@@ -25,15 +25,16 @@ taux_remplacement:
   unit: /1
   metadata:
     reference:
-      - title: >-
-          Loi n° 03-14, article 46 ter (70 % du salaire mensuel moyen déclaré
-          sur 36 mois, sans excéder le salaire minimum légal), BO n° 6292 du
-          18 septembre 2014, p. 4086
-        href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6292_fr.pdf
-      - title: >-
-          Décret n° 2-14-540 relatif aux modalités d'application de
-          l'indemnité pour perte d'emploi, sans folio vérifié
-        href: https://www.sgg.gov.ma/BulletinOfficiel.aspx
+      2014-12-01:
+        - title: >-
+            Loi n° 03-14, article 46 ter (70 % du salaire mensuel moyen déclaré
+            sur 36 mois, sans excéder le salaire minimum légal), BO n° 6292 du
+            18 septembre 2014, p. 4086
+          href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6292_fr.pdf
+        - title: >-
+            Décret n° 2-14-540 relatif aux modalités d'application de
+            l'indemnité pour perte d'emploi, sans folio vérifié
+          href: https://www.sgg.gov.ma/BulletinOfficiel.aspx
   values:
     2014-12-01:
       value: 0.7
@@ -43,14 +44,15 @@ duree_indemnisation_mois:
   unit: month
   metadata:
     reference:
-      - title: >-
-          Loi n° 03-14, article 46 ter (indemnité octroyée pendant 6 mois à
-          compter du jour suivant la perte d'emploi), BO n° 6292, p. 4086
-        href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6292_fr.pdf
-      - title: >-
-          Décret n° 2-14-540 relatif aux modalités d'application de
-          l'indemnité pour perte d'emploi, sans folio vérifié
-        href: https://www.sgg.gov.ma/BulletinOfficiel.aspx
+      2014-12-01:
+        - title: >-
+            Loi n° 03-14, article 46 ter (indemnité octroyée pendant 6 mois à
+            compter du jour suivant la perte d'emploi), BO n° 6292, p. 4086
+          href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6292_fr.pdf
+        - title: >-
+            Décret n° 2-14-540 relatif aux modalités d'application de
+            l'indemnité pour perte d'emploi, sans folio vérifié
+          href: https://www.sgg.gov.ma/BulletinOfficiel.aspx
   values:
     2014-12-01:
       value: 6
@@ -62,10 +64,11 @@ jours_assurance_requis_36_mois:
   unit: day
   metadata:
     reference:
-      - title: >-
-          Loi n° 03-14, article 46 bis (au moins 780 jours sur les trois
-          années précédentes), BO n° 6292, p. 4086
-        href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6292_fr.pdf
+      2014-12-01:
+        - title: >-
+            Loi n° 03-14, article 46 bis (au moins 780 jours sur les trois
+            années précédentes), BO n° 6292, p. 4086
+          href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6292_fr.pdf
   values:
     2014-12-01:
       value: 780
@@ -76,10 +79,11 @@ jours_assurance_requis_12_mois:
   unit: day
   metadata:
     reference:
-      - title: >-
-          Loi n° 03-14, article 46 bis (dont 260 jours durant les douze
-          derniers mois), BO n° 6292, p. 4086
-        href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6292_fr.pdf
+      2014-12-01:
+        - title: >-
+            Loi n° 03-14, article 46 bis (dont 260 jours durant les douze
+            derniers mois), BO n° 6292, p. 4086
+          href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6292_fr.pdf
   values:
     2014-12-01:
       value: 260
@@ -91,10 +95,11 @@ delai_demande_jours:
   unit: day
   metadata:
     reference:
-      - title: >-
-          Loi n° 03-14, article 46 quater (soixante jours), BO n° 6292,
-          p. 4086
-        href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6292_fr.pdf
+      2014-12-01:
+        - title: >-
+            Loi n° 03-14, article 46 quater (soixante jours), BO n° 6292,
+            p. 4086
+          href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6292_fr.pdf
   values:
     2014-12-01:
       value: 60

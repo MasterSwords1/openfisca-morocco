@@ -39,8 +39,9 @@ amo:
     unit: /1
     metadata:
       reference:
-        - title: Décret n° 2.18.623 du 17 janvier 2019, article 1er (6,37 % du revenu forfaitaire), BO n° 6745, p. 151
-          href: https://www.sgg.gov.ma/BO/bo_ar/2019/BO_6745_Ar.pdf
+        2019-01-01:
+          - title: Décret n° 2.18.623 du 17 janvier 2019, article 1er (6,37 % du revenu forfaitaire), BO n° 6745, p. 151
+            href: https://www.sgg.gov.ma/BO/bo_ar/2019/BO_6745_Ar.pdf
     values:
       2019-01-01:
         value: 0.0637
@@ -56,8 +57,9 @@ retraite:
     unit: /1
     metadata:
       reference:
-        - title: Décret n° 2.18.625 du 17 janvier 2019, article 2 (10 % du revenu forfaitaire), BO n° 6745, p. 153
-          href: https://www.sgg.gov.ma/BO/bo_ar/2019/BO_6745_Ar.pdf
+        2019-01-01:
+          - title: Décret n° 2.18.625 du 17 janvier 2019, article 2 (10 % du revenu forfaitaire), BO n° 6745, p. 153
+            href: https://www.sgg.gov.ma/BO/bo_ar/2019/BO_6745_Ar.pdf
     values:
       2019-01-01:
         value: 0.10
@@ -70,8 +72,9 @@ retraite:
     unit: /1
     metadata:
       reference:
-        - title: Décret n° 2.21.928 du 29 novembre 2021, article 4 (retraite = 1,57 × AMO), modifié par le décret n° 2.22.208 ; décret n° 2.21.749, article 3 (CPU)
-          href: https://www.cnss.ma/
+        2022-01-01:
+          - title: Décret n° 2.21.928 du 29 novembre 2021, article 4 (retraite = 1,57 × AMO), modifié par le décret n° 2.22.208 ; décret n° 2.21.749, article 3 (CPU)
+            href: https://www.cnss.ma/
     values:
       2022-01-01:
         value: 1.57

@@ -41,15 +41,16 @@ part_smig_minimale:
   unit: /1
   metadata:
     reference:
-      - title: >-
-          Décret n° 2-08-358 du 9 juillet 2008 (BO n° 5649 du 21 juillet 2008,
-          édition générale en arabe, art. 2, p. 2235) — salaire mensuel au
-          moins égal à 60 % du SMIG/SMAG
-        href: https://www.sgg.gov.ma/BO/bo_ar/2008/BO_5649_ar.pdf
-      - title: >-
-          CNSS — conditions pour bénéficier des allocations familiales
-          (60 % du SMIG/SMAG et 108 jours de cotisation)
-        href: https://www.cnss.ma/fr/assure/salarie/prestations-sociales/allocations-familiales
+      2008-07-01:
+        - title: >-
+            Décret n° 2-08-358 du 9 juillet 2008 (BO n° 5649 du 21 juillet 2008,
+            édition générale en arabe, art. 2, p. 2235) — salaire mensuel au
+            moins égal à 60 % du SMIG/SMAG
+          href: https://www.sgg.gov.ma/BO/bo_ar/2008/BO_5649_ar.pdf
+        - title: >-
+            CNSS — conditions pour bénéficier des allocations familiales
+            (60 % du SMIG/SMAG et 108 jours de cotisation)
+          href: https://www.cnss.ma/fr/assure/salarie/prestations-sociales/allocations-familiales
   values:
     2008-07-01:
       value: 0.60
@@ -59,14 +60,15 @@ plafond_enfants:
   unit: /1
   metadata:
     reference:
-      - title: Dahir portant loi n° 1-72-184, article 40 — plafond de 6 enfants par assuré social
-        href: https://www.cnss.ma/
-      - title: >-
-          Loi n° 17-02 (dahir n° 1-04-127 du 4 novembre 2004) — rédaction de
-          l'article 40 du dahir 1-72-184 qui limite le droit à six enfants ;
-          date d'effet non vérifiée au Bulletin officiel (point à vérifier),
-          plafond appliqué au 2008-07-01, début de la série modélisée
-        href: https://www.cnss.ma/
+      2008-07-01:
+        - title: Dahir portant loi n° 1-72-184, article 40 — plafond de 6 enfants par assuré social
+          href: https://www.cnss.ma/
+        - title: >-
+            Loi n° 17-02 (dahir n° 1-04-127 du 4 novembre 2004) — rédaction de
+            l'article 40 du dahir 1-72-184 qui limite le droit à six enfants ;
+            date d'effet non vérifiée au Bulletin officiel (point à vérifier),
+            plafond appliqué au 2008-07-01, début de la série modélisée
+          href: https://www.cnss.ma/
   values:
     2008-07-01:
       value: 6
@@ -76,16 +78,19 @@ montant_enfants_1_a_3:
   unit: currency-MAD
   metadata:
     reference:
-      - title: >-
-          Décret n° 2-08-358 du 9 juillet 2008 (BO n° 5649 du 21 juillet 2008,
-          édition générale en arabe, art. 1 à 3, p. 2235) — 200 DH par mois et
-          par enfant pour les 3 premiers enfants, à compter du 1er juillet 2008
-        href: https://www.sgg.gov.ma/BO/bo_ar/2008/BO_5649_ar.pdf
-      - title: >-
-          Décret n° 2-08-358 du 9 juillet 2008, modifié par le décret
-          n° 2-19-750 — 300 DH par mois et par enfant pour les 3 premiers
-          enfants
-        href: https://www.cnss.ma/
+      2008-07-01:
+        - title: >-
+            Décret n° 2-08-358 du 9 juillet 2008 (BO n° 5649 du 21 juillet 2008,
+            édition générale en arabe, art. 1 à 3, p. 2235) — 200 DH par mois et
+            par enfant pour les 3 premiers enfants, à compter du 1er juillet 2008
+          href: https://www.sgg.gov.ma/BO/bo_ar/2008/BO_5649_ar.pdf
+      2019-07-01:
+        - title: >-
+            Décret n° 2-19-750 du 29 août 2019 modifiant le décret n° 2-08-358
+            (BO n° 6808, édition générale en arabe, art. 1 et 2, p. 5929) — 300 DH
+            par mois et par enfant pour les 3 premiers enfants, à compter du
+            1er juillet 2019
+          href: https://www.sgg.gov.ma/BO/bo_ar/2019/BO_6808_Ar.pdf
   values:
     2008-07-01:
       value: 200.0
@@ -97,15 +102,18 @@ montant_enfants_4_a_6:
   unit: currency-MAD
   metadata:
     reference:
-      - title: >-
-          Décret n° 2-08-358 du 9 juillet 2008 (BO n° 5649 du 21 juillet 2008,
-          édition générale en arabe, art. 1 à 3, p. 2235) — 36 DH par mois et
-          par enfant pour les enfants suivants, à compter du 1er juillet 2008
-        href: https://www.sgg.gov.ma/BO/bo_ar/2008/BO_5649_ar.pdf
-      - title: >-
-          Décret n° 2-23-715 du 29 octobre 2025 (BO n° 7453) — 100 DH par mois
-          et par enfant du 4e au 6e rang, avec effet au 1er janvier 2023
-        href: https://www.cnss.ma/
+      2008-07-01:
+        - title: >-
+            Décret n° 2-08-358 du 9 juillet 2008 (BO n° 5649 du 21 juillet 2008,
+            édition générale en arabe, art. 1 à 3, p. 2235) — 36 DH par mois et
+            par enfant pour les enfants suivants, à compter du 1er juillet 2008
+          href: https://www.sgg.gov.ma/BO/bo_ar/2008/BO_5649_ar.pdf
+      2023-01-01:
+        - title: >-
+            Décret n° 2-23-715 du 29 octobre 2025 (BO n° 7453, édition générale
+            en arabe, art. 1, p. 8357) — 100 DH par mois et par enfant du 4e au
+            6e rang, avec effet au 1er janvier 2023
+          href: https://www.sgg.gov.ma/BO/AR/3111/2025/BO_7453_Ar.pdf
   values:
     2008-07-01:
       value: 36.0

@@ -25,9 +25,10 @@ taux_normal:
   unit: /1
   metadata:
     reference:
-      - title: >-
-          Loi de finances n° 50-22 pour 2023, BO n° 7154 bis — taux de 20 %, p. 2153
-        href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
+      2026-01-01:
+        - title: >-
+            Loi de finances n° 50-22 pour 2023, BO n° 7154 bis — taux de 20 %, p. 2153
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
   values:
     2026-01-01:
       value: 0.20
@@ -37,9 +38,10 @@ taux_eleve:
   unit: /1
   metadata:
     reference:
-      - title: >-
-          Loi de finances n° 50-22 pour 2023, BO n° 7154 bis — taux de 35 %, p. 2153
-        href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
+      2026-01-01:
+        - title: >-
+            Loi de finances n° 50-22 pour 2023, BO n° 7154 bis — taux de 35 %, p. 2153
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
   values:
     2026-01-01:
       value: 0.35
@@ -51,9 +53,10 @@ taux_financier:
   unit: /1
   metadata:
     reference:
-      - title: >-
-          Loi de finances n° 50-22 pour 2023, BO n° 7154 bis — taux de 40 %, p. 2153
-        href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
+      2026-01-01:
+        - title: >-
+            Loi de finances n° 50-22 pour 2023, BO n° 7154 bis — taux de 40 %, p. 2153
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
   values:
     2026-01-01:
       value: 0.40
@@ -63,10 +66,11 @@ seuil_taux_eleve:
   unit: currency-MAD
   metadata:
     reference:
-      - title: >-
-          Loi de finances n° 50-22 pour 2023, BO n° 7154 bis — seuil de
-          100 000 000 DH du taux de 35 %, p. 2153
-        href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
+      2026-01-01:
+        - title: >-
+            Loi de finances n° 50-22 pour 2023, BO n° 7154 bis — seuil de
+            100 000 000 DH du taux de 35 %, p. 2153
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
   values:
     2026-01-01:
       value: 100000000.0

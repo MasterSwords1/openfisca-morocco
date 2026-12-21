@@ -12,8 +12,9 @@ documentation: |-
   écran (5 %). Édition 2026 du CGI uniquement.
 metadata:
   reference:
-    - title: Code Général des Impôts, édition 2026, articles 249 à 253 (BO n° 7465 bis)
-      href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
+    2026-01-01:
+      - title: Code Général des Impôts, édition 2026, articles 249 à 253 (BO n° 7465 bis)
+        href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
 
 documents:
   passeport:
@@ -21,8 +22,9 @@ documents:
     unit: currency-MAD
     metadata:
       reference:
-        - title: CGI 2026, article 252-II-B-3°
-          href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
+        2026-01-01:
+          - title: CGI 2026, article 252-II-B-3°
+            href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
     values:
       2026-01-01:
         value: 500
@@ -31,8 +33,9 @@ documents:
     unit: currency-MAD
     metadata:
       reference:
-        - title: CGI 2026, article 252-II-C-3°
-          href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
+        2026-01-01:
+          - title: CGI 2026, article 252-II-C-3°
+            href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
     values:
       2026-01-01:
         value: 300
@@ -41,8 +44,9 @@ documents:
     unit: currency-MAD
     metadata:
       reference:
-        - title: CGI 2026, article 252-II-C-2°
-          href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
+        2026-01-01:
+          - title: CGI 2026, article 252-II-C-2°
+            href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
     values:
       2026-01-01:
         value: 300
@@ -51,8 +55,9 @@ documents:
     unit: currency-MAD
     metadata:
       reference:
-        - title: CGI 2026, article 252-II-F-1°
-          href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
+        2026-01-01:
+          - title: CGI 2026, article 252-II-F-1°
+            href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
     values:
       2026-01-01:
         value: 75
@@ -61,8 +66,9 @@ documents:
     unit: currency-MAD
     metadata:
       reference:
-        - title: CGI 2026, article 252-II-G-5°
-          href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
+        2026-01-01:
+          - title: CGI 2026, article 252-II-G-5°
+            href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
     values:
       2026-01-01:
         value: 50
@@ -71,8 +77,9 @@ documents:
     unit: currency-MAD
     metadata:
       reference:
-        - title: CGI 2026, article 252-II-G-1°
-          href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
+        2026-01-01:
+          - title: CGI 2026, article 252-II-G-1°
+            href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
     values:
       2026-01-01:
         value: 50
@@ -81,8 +88,9 @@ documents:
     unit: currency-MAD
     metadata:
       reference:
-        - title: CGI 2026, article 252-II-G-3°-1
-          href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
+        2026-01-01:
+          - title: CGI 2026, article 252-II-G-3°-1
+            href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
     values:
       2026-01-01:
         value: 50
@@ -91,8 +99,9 @@ documents:
     unit: currency-MAD
     metadata:
       reference:
-        - title: CGI 2026, article 252-II-J-1°
-          href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
+        2026-01-01:
+          - title: CGI 2026, article 252-II-J-1°
+            href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
     values:
       2026-01-01:
         value: 5
@@ -101,8 +110,9 @@ documents:
     unit: currency-MAD
     metadata:
       reference:
-        - title: CGI 2026, article 252-II-K-2°
-          href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
+        2026-01-01:
+          - title: CGI 2026, article 252-II-K-2°
+            href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
     values:
       2026-01-01:
         value: 1
@@ -111,8 +121,9 @@ documents:
     unit: /1
     metadata:
       reference:
-        - title: CGI 2026, article 252-I-B
-          href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
+        2026-01-01:
+          - title: CGI 2026, article 252-I-B
+            href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
     values:
       2026-01-01:
         value: 0.0025
@@ -121,8 +132,9 @@ documents:
     unit: /1
     metadata:
       reference:
-        - title: CGI 2026, article 252-I-A-1°
-          href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
+        2026-01-01:
+          - title: CGI 2026, article 252-I-A-1°
+            href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
     values:
       2026-01-01:
         value: 0.05

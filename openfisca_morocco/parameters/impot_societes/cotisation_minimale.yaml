@@ -22,9 +22,10 @@ taux_normal:
   unit: /1
   metadata:
     reference:
-      - title: >-
-          Loi de finances n° 50-22 pour 2023, BO n° 7154 bis — taux de 0,25 %, p. 2158
-        href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
+      2026-01-01:
+        - title: >-
+            Loi de finances n° 50-22 pour 2023, BO n° 7154 bis — taux de 0,25 %, p. 2158
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
   values:
     2026-01-01:
       value: 0.0025
@@ -36,9 +37,10 @@ taux_produits_reduits:
   unit: /1
   metadata:
     reference:
-      - title: >-
-          Loi de finances n° 50-22 pour 2023, BO n° 7154 bis — taux de 0,15 %, p. 2158
-        href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
+      2026-01-01:
+        - title: >-
+            Loi de finances n° 50-22 pour 2023, BO n° 7154 bis — taux de 0,15 %, p. 2158
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
   values:
     2026-01-01:
       value: 0.0015
@@ -50,10 +52,11 @@ minimum_societe:
   unit: currency-MAD
   metadata:
     reference:
-      - title: >-
-          Loi de finances n° 110-13 pour 2014, BO n° 6217 bis — minimum de
-          3 000 DH pour les sociétés (CGI, article 144-I-D), p. 2903
-        href: https://www.sgg.gov.ma/BO/bo_fr/2013/BO_6217-bis_fr.pdf
+      2026-01-01:
+        - title: >-
+            Loi de finances n° 110-13 pour 2014, BO n° 6217 bis — minimum de
+            3 000 DH pour les sociétés (CGI, article 144-I-D), p. 2903
+          href: https://www.sgg.gov.ma/BO/bo_fr/2013/BO_6217-bis_fr.pdf
   values:
     2026-01-01:
       value: 3000.0

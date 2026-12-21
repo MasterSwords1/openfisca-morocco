@@ -24,10 +24,11 @@ taux_urbain:
   unit: /1
   metadata:
     reference:
-      - title: >-
-          Loi n° 47-06 relative à la fiscalité des collectivités territoriales,
-          BO n° 5584 du 6 décembre 2007, article 36, p. 1269
-        href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
+      2008-01-01:
+        - title: >-
+            Loi n° 47-06 relative à la fiscalité des collectivités territoriales,
+            BO n° 5584 du 6 décembre 2007, article 36, p. 1269
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
   values:
     2008-01-01:
       value: 0.105
@@ -37,10 +38,11 @@ taux_peripherie:
   unit: /1
   metadata:
     reference:
-      - title: >-
-          Loi n° 47-06 relative à la fiscalité des collectivités territoriales,
-          BO n° 5584 du 6 décembre 2007, article 36, p. 1269
-        href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
+      2008-01-01:
+        - title: >-
+            Loi n° 47-06 relative à la fiscalité des collectivités territoriales,
+            BO n° 5584 du 6 décembre 2007, article 36, p. 1269
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
   values:
     2008-01-01:
       value: 0.065

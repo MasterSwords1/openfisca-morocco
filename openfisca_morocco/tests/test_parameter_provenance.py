@@ -98,15 +98,19 @@ def _reference_entries(reference):
     """Flatten the accepted reference shapes into a list of entries.
 
     Accepted shapes: ``"<url>"``, ``{"title": ..., "href": ...}``, a list of
-    those, or ``{<date>: {"title": ..., "href": ...}}`` (the date-keyed form
-    used when a figure's source changes over time).
+    those, or the date-keyed form ``{<date>: [{"title": ..., "href": ...}]}``
+    (one entry or a list of entries per date) that aligns each source with the
+    value it sets.
     """
     if isinstance(reference, str):
         return [reference]
     if isinstance(reference, dict):
         if "title" in reference or "href" in reference:
             return [reference]
-        return list(reference.values())
+        entries = []
+        for dated in reference.values():
+            entries.extend(dated if isinstance(dated, list) else [dated])
+        return entries
     if isinstance(reference, list):
         return reference
     return None

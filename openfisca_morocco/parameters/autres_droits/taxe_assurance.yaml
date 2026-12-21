@@ -18,8 +18,9 @@ documentation: |-
   booléen. Édition 2026 du CGI uniquement.
 metadata:
   reference:
-    - title: Code Général des Impôts, édition 2026, articles 283 et 284 (BO n° 7465 bis)
-      href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
+    2026-01-01:
+      - title: Code Général des Impôts, édition 2026, articles 283 et 284 (BO n° 7465 bis)
+        href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
 
 taux:
   corps_navires:
@@ -27,8 +28,9 @@ taux:
     unit: /1
     metadata:
       reference:
-        - title: CGI 2026, article 284-1°
-          href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
+        2026-01-01:
+          - title: CGI 2026, article 284-1°
+            href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
     values:
       2026-01-01:
         value: 0.07
@@ -37,8 +39,9 @@ taux:
     unit: /1
     metadata:
       reference:
-        - title: CGI 2026, article 284-2°
-          href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
+        2026-01-01:
+          - title: CGI 2026, article 284-2°
+            href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
     values:
       2026-01-01:
         value: 0.10
@@ -47,8 +50,9 @@ taux:
     unit: /1
     metadata:
       reference:
-        - title: CGI 2026, article 284-3°
-          href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
+        2026-01-01:
+          - title: CGI 2026, article 284-3°
+            href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
     values:
       2026-01-01:
         value: 0.14

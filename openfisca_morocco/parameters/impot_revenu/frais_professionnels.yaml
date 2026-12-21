@@ -29,12 +29,13 @@ taux_2010_2022:
   unit: /1
   metadata:
     reference:
-      - title: >-
-          Loi de finances n° 40-08 pour l'année budgétaire 2009, BO n° 5695 bis
-          (taux de 20 %), p. 1695
-        href: https://www.sgg.gov.ma/BO/bo_fr/2008/bo_5695-bis_fr.pdf
-      - title: Code Général des Impôts, article 59 (Direction Générale des Impôts), p. 31
-        href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+      2010-01-01:
+        - title: >-
+            Loi de finances n° 40-08 pour l'année budgétaire 2009, BO n° 5695 bis
+            (taux de 20 %), p. 1695
+          href: https://www.sgg.gov.ma/BO/bo_fr/2008/bo_5695-bis_fr.pdf
+        - title: Code Général des Impôts, article 59 (Direction Générale des Impôts), p. 31
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
   values:
     2010-01-01:
       value: 0.20
@@ -45,12 +46,13 @@ taux_basse_remuneration:
   unit: /1
   metadata:
     reference:
-      - title: >-
-          Loi de finances n° 50-22 pour l'année budgétaire 2023, BO n° 7154 bis
-          (taux de 35 % et seuil de 78 000 DH), p. 2155
-        href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
-      - title: Code Général des Impôts, article 59 (Direction Générale des Impôts), p. 31
-        href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+      2023-01-01:
+        - title: >-
+            Loi de finances n° 50-22 pour l'année budgétaire 2023, BO n° 7154 bis
+            (taux de 35 % et seuil de 78 000 DH), p. 2155
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
+        - title: Code Général des Impôts, article 59 (Direction Générale des Impôts), p. 31
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
   values:
     2023-01-01:
       value: 0.35
@@ -60,12 +62,13 @@ taux_haute_remuneration:
   unit: /1
   metadata:
     reference:
-      - title: >-
-          Loi de finances n° 50-22 pour l'année budgétaire 2023, BO n° 7154 bis
-          (taux de 25 % au-delà de 78 000 DH), p. 2155
-        href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
-      - title: Code Général des Impôts, article 59 (Direction Générale des Impôts), p. 31
-        href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+      2023-01-01:
+        - title: >-
+            Loi de finances n° 50-22 pour l'année budgétaire 2023, BO n° 7154 bis
+            (taux de 25 % au-delà de 78 000 DH), p. 2155
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
+        - title: Code Général des Impôts, article 59 (Direction Générale des Impôts), p. 31
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
   values:
     2023-01-01:
       value: 0.25
@@ -75,12 +78,13 @@ seuil_taux_basse_remuneration:
   unit: currency-MAD
   metadata:
     reference:
-      - title: >-
-          Loi de finances n° 50-22 pour l'année budgétaire 2023, BO n° 7154 bis
-          (seuil de 78 000 DH), p. 2155
-        href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
-      - title: Code Général des Impôts, article 59 (Direction Générale des Impôts), p. 31
-        href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+      2023-01-01:
+        - title: >-
+            Loi de finances n° 50-22 pour l'année budgétaire 2023, BO n° 7154 bis
+            (seuil de 78 000 DH), p. 2155
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
+        - title: Code Général des Impôts, article 59 (Direction Générale des Impôts), p. 31
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
   values:
     2023-01-01:
       value: 78000.0
@@ -89,16 +93,20 @@ plafond:
   unit: currency-MAD
   metadata:
     reference:
-      - title: >-
-          Loi de finances n° 50-22 pour l'année budgétaire 2023, BO n° 7154 bis
-          (plafond de 35 000 DH), p. 2155
-        href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
-      - title: >-
-          Loi de finances n° 48-09 pour l'année budgétaire 2010, BO n° 5800 bis
-          (plafond de 30 000 DH), p. 1741
-        href: https://www.sgg.gov.ma/BO/bo_fr/2009/bo_5800-bis_fr.pdf
-      - title: Code Général des Impôts, article 59 (Direction Générale des Impôts), p. 31
-        href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+      2010-01-01:
+        - title: >-
+            Loi de finances n° 48-09 pour l'année budgétaire 2010, BO n° 5800 bis
+            (plafond de 30 000 DH), p. 1741
+          href: https://www.sgg.gov.ma/BO/bo_fr/2009/bo_5800-bis_fr.pdf
+        - title: Code Général des Impôts, article 59 (Direction Générale des Impôts), p. 31
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+      2023-01-01:
+        - title: >-
+            Loi de finances n° 50-22 pour l'année budgétaire 2023, BO n° 7154 bis
+            (plafond de 35 000 DH), p. 2155
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
+        - title: Code Général des Impôts, article 59 (Direction Générale des Impôts), p. 31
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
   values:
     2010-01-01:
       value: 30000.0

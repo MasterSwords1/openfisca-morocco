@@ -946,9 +946,9 @@ index 97e5307..186eb8b 100644
      const isScale = (! parameter.values)
      //Add word break opportunities before dots for long parameter id
      const multilineId = parameter.id.replace(/\./g, '<wbr>.')
-+    const references = parameter.metadata && parameter.metadata.reference
-+      ? [].concat(parameter.metadata.reference).filter(reference => reference && reference.title && reference.href)
-+      : []
++    const rawReference = (parameter.metadata && parameter.metadata.reference) || []
++    const references = (Array.isArray(rawReference) || rawReference.title ? [].concat(rawReference) : [].concat(...Object.keys(rawReference).sort().reverse().map(date => rawReference[date])))
++      .filter((reference, index, all) => reference && reference.title && reference.href && all.findIndex(other => other.href === reference.href && other.title === reference.title) === index)
  
      return (
        <DocumentTitle title={parameter.id + ' — ' + this.props.intl.formatMessage({ id: 'appName' })}>
@@ -996,7 +996,7 @@ diff --git a/src/openfisca-proptypes.js b/src/openfisca-proptypes.js
 index 6aca54e..901b564 100644
 --- a/src/openfisca-proptypes.js
 +++ b/src/openfisca-proptypes.js
-@@ -30,6 +30,12 @@ export const parameterShape = PropTypes.shape({
+@@ -30,6 +30,13 @@ export const parameterShape = PropTypes.shape({
    normalizedDescription: PropTypes.string,
    values: valuesShape,
    brackets: PropTypes.objectOf(valuesShape),
@@ -1004,6 +1004,7 @@ index 6aca54e..901b564 100644
 +    reference: PropTypes.oneOfType([
 +      PropTypes.shape({ title: PropTypes.string, href: PropTypes.string }),
 +      PropTypes.arrayOf(PropTypes.shape({ title: PropTypes.string, href: PropTypes.string })),
++      PropTypes.objectOf(PropTypes.arrayOf(PropTypes.shape({ title: PropTypes.string, href: PropTypes.string }))),
 +    ]),
 +  }),
  })

@@ -1,3 +1,33 @@
+## 0.20.0 - [#171](https://github.com/MasterSwords1/openfisca-morocco/pull/171)
+
+* Technical change (parameter metadata).
+* Breaking change: `metadata.reference` of the 306 parameters that carry one is
+  now a date-keyed mapping `{YYYY-MM-DD: [{title, href}, ...]}` instead of a
+  list, as in other OpenFisca country packages. Web API consumers reading
+  `metadata.reference` from `/parameter/{id}` must flatten the dates (the
+  entries themselves are unchanged).
+* Impacted areas: `openfisca_morocco/parameters/**` (36 files),
+  `openfisca_morocco/tests/test_parameter_{provenance,references,schema}.py`,
+  `explorer/patches/legislation-explorer.patch`
+* Details:
+  - Each reference is attached to the value date(s) it sources, so that
+    parameter explorers (LexImpact legislation-parameters-explorer) show it on
+    the row of the value instead of in a separate undated row.
+  - Rules: a parameter with a single value date keeps all its references at
+    that date; a node takes the earliest date of its values; with several
+    dates, an amending text goes to the date it sets, while a source covering
+    the whole series (Cour des comptes tables, a multi-year schedule set by one
+    finance law, the list of SMIG decrees) and a permanent base article (CGI,
+    Code du travail) are repeated at every date. A value of 0 marking a benefit
+    not yet in force carries no reference.
+  - Only the shape changes: every title and href is kept verbatim; a check
+    compared the YAML before and after (values, units, descriptions and
+    reference entries).
+  - The tests accept the date-keyed form with a list per date and check that
+    its keys are ISO dates.
+  - The legacy Legislation Explorer patch flattens the dated references
+    (newest first, without duplicates).
+
 ## 0.19.3 - Units and directory titles for the LexImpact parameter explorer
 
 * Minor change.

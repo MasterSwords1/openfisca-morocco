@@ -19,10 +19,11 @@ seuil_premiere_tranche:
   unit: currency-MAD
   metadata:
     reference:
-      - title: >-
-          Loi de finances n° 70-15 pour l'année budgétaire 2016, BO n° 6423 bis
-          (seuil de 168 000 DH)
-        href: https://www.sgg.gov.ma/BO/bo_fr/2015/BO_6423-bis_Fr.pdf
+      2016-01-01:
+        - title: >-
+            Loi de finances n° 70-15 pour l'année budgétaire 2016, BO n° 6423 bis
+            (seuil de 168 000 DH)
+          href: https://www.sgg.gov.ma/BO/bo_fr/2015/BO_6423-bis_Fr.pdf
   values:
     2016-01-01:
       value: 168000
@@ -31,10 +32,11 @@ taux_premiere_tranche:
   unit: /1
   metadata:
     reference:
-      - title: >-
-          Loi de finances n° 48-09 pour l'année budgétaire 2010, BO n° 5800 bis
-          (taux de 70 %)
-        href: https://www.sgg.gov.ma/BO/bo_fr/2009/bo_5800-bis_fr.pdf
+      2010-01-01:
+        - title: >-
+            Loi de finances n° 48-09 pour l'année budgétaire 2010, BO n° 5800 bis
+            (taux de 70 %)
+          href: https://www.sgg.gov.ma/BO/bo_fr/2009/bo_5800-bis_fr.pdf
   values:
     2010-01-01:
       value: 0.70
@@ -43,10 +45,11 @@ taux_surplus:
   unit: /1
   metadata:
     reference:
-      - title: >-
-          Loi de finances n° 48-09 pour l'année budgétaire 2010, BO n° 5800 bis
-          (taux de 40 %)
-        href: https://www.sgg.gov.ma/BO/bo_fr/2009/bo_5800-bis_fr.pdf
+      2010-01-01:
+        - title: >-
+            Loi de finances n° 48-09 pour l'année budgétaire 2010, BO n° 5800 bis
+            (taux de 40 %)
+          href: https://www.sgg.gov.ma/BO/bo_fr/2009/bo_5800-bis_fr.pdf
   values:
     2010-01-01:
       value: 0.40

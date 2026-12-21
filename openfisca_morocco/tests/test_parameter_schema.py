@@ -56,7 +56,18 @@ def _references(node):
     reference = metadata.get("reference")
     if reference is None:
         return []
-    items = reference if isinstance(reference, list) else [reference]
+    if isinstance(reference, dict) and not (
+        "title" in reference or "href" in reference
+    ):
+        # Date-keyed form: {<date>: [entries]}.
+        items = []
+        for instant, dated in reference.items():
+            assert ISO_DATE.match(str(instant)), instant
+            dated = dated if isinstance(dated, list) else [dated]
+            assert dated, f"an empty reference list at {instant} is not a citation"
+            items.extend(dated)
+    else:
+        items = reference if isinstance(reference, list) else [reference]
     assert items, "an empty reference list is not a citation"
     for item in items:
         assert isinstance(item, dict), item

@@ -23,8 +23,9 @@ seuil_2_ans:
   unit: year
   metadata:
     reference:
-      - title: Code du travail, article 350 (Loi n° 65-99), p. 4069
-        href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+      2004-07-01:
+        - title: Code du travail, article 350 (Loi n° 65-99), p. 4069
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
   values:
     2004-07-01:
       value: 2.0
@@ -33,8 +34,9 @@ taux_2_ans:
   unit: /1
   metadata:
     reference:
-      - title: Code du travail, article 350 (Loi n° 65-99), p. 4069
-        href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+      2004-07-01:
+        - title: Code du travail, article 350 (Loi n° 65-99), p. 4069
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
   values:
     2004-07-01:
       value: 0.05
@@ -43,8 +45,9 @@ seuil_5_ans:
   unit: year
   metadata:
     reference:
-      - title: Code du travail, article 350 (Loi n° 65-99), p. 4069
-        href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+      2004-07-01:
+        - title: Code du travail, article 350 (Loi n° 65-99), p. 4069
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
   values:
     2004-07-01:
       value: 5.0
@@ -53,8 +56,9 @@ taux_5_ans:
   unit: /1
   metadata:
     reference:
-      - title: Code du travail, article 350 (Loi n° 65-99), p. 4069
-        href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+      2004-07-01:
+        - title: Code du travail, article 350 (Loi n° 65-99), p. 4069
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
   values:
     2004-07-01:
       value: 0.10
@@ -63,8 +67,9 @@ seuil_12_ans:
   unit: year
   metadata:
     reference:
-      - title: Code du travail, article 350 (Loi n° 65-99), p. 4069
-        href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+      2004-07-01:
+        - title: Code du travail, article 350 (Loi n° 65-99), p. 4069
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
   values:
     2004-07-01:
       value: 12.0
@@ -73,8 +78,9 @@ taux_12_ans:
   unit: /1
   metadata:
     reference:
-      - title: Code du travail, article 350 (Loi n° 65-99), p. 4069
-        href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+      2004-07-01:
+        - title: Code du travail, article 350 (Loi n° 65-99), p. 4069
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
   values:
     2004-07-01:
       value: 0.15
@@ -83,8 +89,9 @@ seuil_20_ans:
   unit: year
   metadata:
     reference:
-      - title: Code du travail, article 350 (Loi n° 65-99), p. 4069
-        href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+      2004-07-01:
+        - title: Code du travail, article 350 (Loi n° 65-99), p. 4069
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
   values:
     2004-07-01:
       value: 20.0
@@ -93,8 +100,9 @@ taux_20_ans:
   unit: /1
   metadata:
     reference:
-      - title: Code du travail, article 350 (Loi n° 65-99), p. 4069
-        href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+      2004-07-01:
+        - title: Code du travail, article 350 (Loi n° 65-99), p. 4069
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
   values:
     2004-07-01:
       value: 0.20
@@ -103,8 +111,9 @@ seuil_25_ans:
   unit: year
   metadata:
     reference:
-      - title: Code du travail, article 350 (Loi n° 65-99), p. 4069
-        href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+      2004-07-01:
+        - title: Code du travail, article 350 (Loi n° 65-99), p. 4069
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
   values:
     2004-07-01:
       value: 25.0
@@ -113,8 +122,9 @@ taux_25_ans:
   unit: /1
   metadata:
     reference:
-      - title: Code du travail, article 350 (Loi n° 65-99), p. 4069
-        href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+      2004-07-01:
+        - title: Code du travail, article 350 (Loi n° 65-99), p. 4069
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
   values:
     2004-07-01:
       value: 0.25
