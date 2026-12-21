@@ -4,9 +4,12 @@
 # - Dahir portant loi n° 1-72-184 du 27 juillet 1972 relatif au régime de sécurité sociale (articles 40 et 41)
 # - Décret n° 2-72-541, article 6 : âges limites (12/18/21 ans, handicap)
 # - Décret n° 2-08-358, modifié par les décrets n° 2-19-750 et n° 2-23-715 :
+#   * Article 2 : salaire mensuel au moins égal à 60 % du SMIG/SMAG
 #   * Rangs 1 à 3 : 300 MAD par mois et par enfant
 #   * Rangs 4 à 6 : 100 MAD par mois et par enfant depuis 2023
 #   * Plafond légal de 6 enfants par assuré
+# - Condition d'affiliation de 108 jours : input `remplit_condition_108_jours_af`,
+#   vrai par défaut.
 
 - name: Ménage sans enfant — allocation nulle
   period: 2025-01
@@ -26,7 +29,8 @@
   period: 2025-01
   input:
     persons:
-      parent1: {}
+      parent1:
+        salaire_brut: 2000
       enfant1:
         birth: 2015-01-01
     households:
@@ -43,7 +47,8 @@
   period: 2025-01
   input:
     persons:
-      parent1: {}
+      parent1:
+        salaire_brut: 2000
       enfant1:
         birth: 2015-01-01
       enfant2:
@@ -62,7 +67,8 @@
   period: 2025-01
   input:
     persons:
-      parent1: {}
+      parent1:
+        salaire_brut: 2000
       enfant1:
         birth: 2015-01-01
       enfant2:
@@ -83,7 +89,8 @@
   period: 2025-01
   input:
     persons:
-      parent1: {}
+      parent1:
+        salaire_brut: 2000
       enfant1:
         birth: 2015-01-01
       enfant2:
@@ -106,7 +113,8 @@
   period: 2025-01
   input:
     persons:
-      parent1: {}
+      parent1:
+        salaire_brut: 2000
       enfant1:
         birth: 2015-01-01
       enfant2:
@@ -133,7 +141,8 @@
   period: 2025-01
   input:
     persons:
-      parent1: {}
+      parent1:
+        salaire_brut: 2000
       enfant1:
         birth: 2015-01-01
       enfant2:
@@ -159,3 +168,112 @@
       famille:
         nombre_enfants: 8
         allocations_familiales: 1200.0
+
+- name: Ménage sans salaire déclaré — allocation nulle
+  period: 2025-01
+  input:
+    persons:
+      parent1: {}
+      enfant1:
+        birth: 2015-01-01
+    households:
+      famille:
+        adults: [parent1]
+        children: [enfant1]
+  output:
+    households:
+      famille:
+        nombre_enfants: 1
+        allocations_familiales: 0.0
+
+- name: Salaire à 59 % du SMIG — allocation nulle
+  period: 2025-01
+  input:
+    persons:
+      parent1:
+        salaire_brut: 1926.99
+      enfant1:
+        birth: 2015-01-01
+    households:
+      famille:
+        adults: [parent1]
+        children: [enfant1]
+  output:
+    households:
+      famille:
+        nombre_enfants: 1
+        allocations_familiales: 0.0
+
+- name: Salaire égal au SMIG (60 % du SMIG dépassé) — allocation versée
+  period: 2025-01
+  input:
+    persons:
+      parent1:
+        salaire_brut: 3266.10
+      enfant1:
+        birth: 2015-01-01
+    households:
+      famille:
+        adults: [parent1]
+        children: [enfant1]
+  output:
+    households:
+      famille:
+        nombre_enfants: 1
+        allocations_familiales: 300.0
+
+- name: Condition de 108 jours non remplie — allocation nulle
+  period: 2025-01
+  input:
+    persons:
+      parent1:
+        salaire_brut: 3266.10
+        remplit_condition_108_jours_af: false
+      enfant1:
+        birth: 2015-01-01
+    households:
+      famille:
+        adults: [parent1]
+        children: [enfant1]
+  output:
+    households:
+      famille:
+        allocations_familiales: 0.0
+
+- name: Deux adultes, l'un remplit les deux conditions — allocation versée
+  period: 2025-01
+  input:
+    persons:
+      parent1:
+        salaire_brut: 2000
+      parent2: {}
+      enfant1:
+        birth: 2015-01-01
+    households:
+      famille:
+        adults: [parent1, parent2]
+        children: [enfant1]
+  output:
+    households:
+      famille:
+        allocations_familiales: 300.0
+
+- name: Deux adultes, salaire et affiliation portés par des personnes différentes — allocation nulle
+  period: 2025-01
+  input:
+    persons:
+      parent1:
+        salaire_brut: 2000
+        remplit_condition_108_jours_af: false
+      parent2:
+        remplit_condition_108_jours_af: true
+      enfant1:
+        birth: 2015-01-01
+    households:
+      famille:
+        adults: [parent1, parent2]
+        children: [enfant1]
+  output:
+    households:
+      famille:
+        allocations_familiales: 0.0

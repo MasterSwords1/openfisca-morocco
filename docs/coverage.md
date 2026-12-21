@@ -638,19 +638,24 @@ Stated plainly, because they determine what you may conclude from a simulation:
   benefit amounts start in 2019-07; the 6.40 % employer contribution rate is
   encoded from 2009-01-01.
 - **CNSS family-allowance eligibility is input-driven.** The model pays only
-  for `children`-role members with a known birth date who are under 12; 12–20
-  and declared `enfant_scolarise_cnss` (or its subset
-  `enfant_etudes_superieures_cnss`, a study variant); 12–17 and declared `enfant_apprenti_cnss`;
-  or disabled (`enfant_handicape_cnss`, asserted by the caller to date from
-  before the applicable age limit) and without income
-  (`enfant_handicape_sans_revenu_cnss`). The 108-day affiliation condition,
-  Moroccan residence, the under-12 “charge exclusive et effective” condition,
-  the **60 % SMIG/SMAG salary condition**, the father-income condition of
-  loi n° 07-92 art. 21 for a disabled child and the art. 6(e) girl/sister case
-  are not modelled. A child without a birth date defaults to 1970 and is
-  excluded from the age-based bands; the disability branch can still apply.
-  Dependent adults and disabled children must be placed in the `children`
-  role.
+  when at least one `adults`-role member meets both the wage and affiliation
+  conditions, and only for `children`-role members with a known birth date who
+  are under 12; 12–20 and declared `enfant_scolarise_cnss` (or its subset
+  `enfant_etudes_superieures_cnss`, a study variant); 12–17 and declared
+  `enfant_apprenti_cnss`; or disabled (`enfant_handicape_cnss`, asserted by the
+  caller to date from before the applicable age limit) and without income
+  (`enfant_handicape_sans_revenu_cnss`). The wage condition of Décret n° 2-08-358
+  art. 2 (monthly salary at least 60 % of the SMIG) is modelled by
+  `remplit_condition_salaire_af` from `salaire_brut` and the non-agricultural
+  monthly SMIG; the SMAG and special agricultural schemes are not modelled. The
+  108-day affiliation condition is exposed as the input
+  `remplit_condition_108_jours_af` (true by default) because the model cannot
+  infer it from its data. Moroccan residence, the under-12 “charge exclusive et
+  effective” condition, the father-income condition of loi n° 07-92 art. 21 for
+  a disabled child and the art. 6(e) girl/sister case are not modelled. A child
+  without a birth date defaults to 1970 and is excluded from the age-based
+  bands; the disability branch can still apply. Dependent adults and disabled
+  children must be placed in the `children` role.
 - **CNSS family-allowance amounts before 2019-07 are not modelled.** The package starts
   with the 2019-07 parameters (300 DH for ranks 1–3, 36 DH for ranks 4–6); the
   1972–2019-06 schedule, including the former 200 DH first-tier amount, is not

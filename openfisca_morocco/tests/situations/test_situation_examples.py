@@ -84,7 +84,6 @@ def test_employer_cost_example():
 def test_asd_example():
     simulation = _simulate("menage_asd.json")
     assert _value(simulation, "aide_sociale_directe", "2026-06") == 900
-    assert _value(simulation, "allocations_familiales", "2026-06") == 900
-    assert (
-        float(simulation.calculate_add("allocations_familiales", "2026")[0]) == 10_800
-    )
+    # No salary is declared, so the CNSS wage condition is not met.
+    assert _value(simulation, "allocations_familiales", "2026-06") == 0
+    assert float(simulation.calculate_add("allocations_familiales", "2026")[0]) == 0

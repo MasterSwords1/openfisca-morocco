@@ -336,7 +336,7 @@ index b9f3b67..2eeafc0 100644
              }
            </section>
          </div>
-@@ -124,6 +126,372 @@ class SearchResults extends React.Component {
+@@ -124,6 +126,374 @@ class SearchResults extends React.Component {
    }
  }
  
@@ -564,6 +564,8 @@ index b9f3b67..2eeafc0 100644
 +  'quantites_article100_hors_periode': 'tva',
 +  'rang_enfant_asd': 'prestations_sociales',
 +  'regime_professionnel': 'impot_revenu',
++  'remplit_condition_108_jours_af': 'prestations_sociales',
++  'remplit_condition_salaire_af': 'prestations_sociales',
 +  'remuneration_heures_supplementaires': 'code_travail',
 +  'reprise_emploi': 'prestations_sociales',
 +  'retenue_fonciere': 'impot_revenu',

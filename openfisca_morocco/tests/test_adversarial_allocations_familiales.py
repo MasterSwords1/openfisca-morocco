@@ -12,7 +12,8 @@ Exhaustively verifies:
 Legal references:
 - Dahir portant loi n° 1-72-184 du 27 juillet 1972 relatif au régime de sécurité sociale (articles 40 et 41)
 - Décret n° 2-72-541, article 6 (âges limites)
-- Décret n° 2-08-358, modifié par les décrets n° 2-19-750 et n° 2-23-715 (300 DH/1-3, 100 DH/4-6 depuis 2023)
+- Décret n° 2-08-358, article 2 (salaire mensuel au moins égal à 60 % du SMIG),
+  modifié par les décrets n° 2-19-750 et n° 2-23-715 (300 DH/1-3, 100 DH/4-6 depuis 2023)
 """
 
 import time
@@ -27,6 +28,7 @@ from openfisca_morocco import CountryTaxBenefitSystem
 
 TBS = CountryTaxBenefitSystem()
 CHILD = {"birth": {"ETERNITY": "2015-01-01"}}
+WAGE = {"salaire_brut": {"2025-01": 3000}}
 
 
 # --- 1. Negative child count handling ---
@@ -38,7 +40,7 @@ def test_negative_child_count_direct_input_scalar(negative_count):
     sim = SimulationBuilder().build_from_dict(
         TBS,
         {
-            "persons": {"adult_1": {}},
+            "persons": {"adult_1": dict(WAGE)},
             "households": {
                 "h1": {
                     "adults": ["adult_1"],
@@ -56,7 +58,7 @@ def test_negative_child_count_vectorized():
     """Verify an array of negative and mixed child counts evaluates safely in vectorized mode."""
     counts = [-50, -10, -1, 0, 1, 2, -5, 3, 6]
     situation = {
-        "persons": {f"p_{i}": {} for i in range(len(counts))},
+        "persons": {f"p_{i}": dict(WAGE) for i in range(len(counts))},
         "households": {
             f"h_{i}": {
                 "adults": [f"p_{i}"],
@@ -85,7 +87,7 @@ def test_huge_child_count_direct_input(huge_count):
     sim = SimulationBuilder().build_from_dict(
         TBS,
         {
-            "persons": {"adult_1": {}},
+            "persons": {"adult_1": dict(WAGE)},
             "households": {
                 "h1": {
                     "adults": ["adult_1"],
@@ -102,7 +104,7 @@ def test_huge_child_count_direct_input(huge_count):
 def test_huge_declared_entities_in_single_household():
     """Stress-test declaring 50 distinct child entities inside a single household."""
     num_children = 50
-    persons_def = {"parent": {}}
+    persons_def = {"parent": dict(WAGE)}
     child_ids = [f"child_{i}" for i in range(num_children)]
     for cid in child_ids:
         persons_def[cid] = dict(CHILD)
@@ -128,7 +130,7 @@ def test_monotonicity_across_spectrum():
     """Verify that allocations_familiales is monotonically non-decreasing over [-10, 50]."""
     domain = list(range(-10, 51))
     situation = {
-        "persons": {f"p_{i}": {} for i in range(len(domain))},
+        "persons": {f"p_{i}": dict(WAGE) for i in range(len(domain))},
         "households": {
             f"h_{i}": {
                 "adults": [f"p_{i}"],
@@ -171,7 +173,7 @@ def test_float_input_coercion(float_input, expected_amount):
     sim = SimulationBuilder().build_from_dict(
         TBS,
         {
-            "persons": {"p1": {}},
+            "persons": {"p1": dict(WAGE)},
             "households": {
                 "h1": {
                     "adults": ["p1"],
@@ -189,7 +191,7 @@ def test_boolean_and_none_input_coercion():
     sim = SimulationBuilder().build_from_dict(
         TBS,
         {
-            "persons": {"p1": {}, "p2": {}, "p3": {}},
+            "persons": {"p1": dict(WAGE), "p2": dict(WAGE), "p3": dict(WAGE)},
             "households": {
                 "h_true": {"adults": ["p1"], "nombre_enfants": {"2025-01": True}},
                 "h_false": {"adults": ["p2"], "nombre_enfants": {"2025-01": False}},
@@ -209,7 +211,7 @@ def test_string_numeric_and_invalid_inputs():
     sim = SimulationBuilder().build_from_dict(
         TBS,
         {
-            "persons": {"p1": {}},
+            "persons": {"p1": dict(WAGE)},
             "households": {
                 "h1": {
                     "adults": ["p1"],
@@ -225,7 +227,7 @@ def test_string_numeric_and_invalid_inputs():
         SimulationBuilder().build_from_dict(
             TBS,
             {
-                "persons": {"p1": {}},
+                "persons": {"p1": dict(WAGE)},
                 "households": {
                     "h1": {
                         "adults": ["p1"],
@@ -240,7 +242,7 @@ def test_string_numeric_and_invalid_inputs():
 
 
 def test_household_children_only_no_adults():
-    """Verify child-only households (e.g. orphans or wards) calculate benefits accurately."""
+    """Child-only households have no insured adult, so no allowance is paid."""
     sim = SimulationBuilder().build_from_dict(
         TBS,
         {
@@ -258,7 +260,7 @@ def test_household_children_only_no_adults():
     )
     hh = sim.household
     assert hh("nombre_enfants", "2025-01")[0] == 3
-    assert float(hh("allocations_familiales", "2025-01")[0]) == 900.0
+    assert float(hh("allocations_familiales", "2025-01")[0]) == 0.0
 
 
 def test_multi_adult_and_blended_households():
@@ -267,9 +269,9 @@ def test_multi_adult_and_blended_households():
         TBS,
         {
             "persons": {
-                "adult_1": {},
-                "adult_2": {},
-                "adult_3": {},
+                "adult_1": dict(WAGE),
+                "adult_2": dict(WAGE),
+                "adult_3": dict(WAGE),
                 "child_1": dict(CHILD),
                 "child_2": dict(CHILD),
             },
@@ -291,11 +293,11 @@ def test_heterogeneous_household_cohort():
     """Verify concurrent calculation of diverse household topologies in a single simulation."""
     situation = {
         "persons": {
-            "s_adult": {},
-            "sp_adult": {},
+            "s_adult": dict(WAGE),
+            "sp_adult": dict(WAGE),
             "sp_child": dict(CHILD),
-            "c_adult1": {},
-            "c_adult2": {},
+            "c_adult1": dict(WAGE),
+            "c_adult2": dict(WAGE),
             "c_child1": dict(CHILD),
             "c_child2": dict(CHILD),
             "c_child3": dict(CHILD),
@@ -325,7 +327,8 @@ def test_heterogeneous_household_cohort():
     amounts = hh("allocations_familiales", "2025-01")
 
     assert np.array_equal(counts, [0, 1, 4, 2])
-    assert np.allclose(amounts, [0.0, 300.0, 1000.0, 600.0])
+    # The child-only household has no adult meeting the wage condition.
+    assert np.allclose(amounts, [0.0, 300.0, 1000.0, 0.0])
 
 
 # --- 5. Large vector populations and performance benchmarking ---
@@ -344,7 +347,7 @@ def test_large_vector_population_performance():
     for i in range(n_households):
         num_children = i % 15  # 0 to 14 children
         adult_id = f"adult_pop_{i}"
-        persons_def[adult_id] = {}
+        persons_def[adult_id] = dict(WAGE)
         child_ids = [f"child_pop_{i}_{k}" for k in range(num_children)]
         for cid in child_ids:
             persons_def[cid] = dict(CHILD)
@@ -379,7 +382,7 @@ def test_large_vector_override_population():
     """Test vectorized override array of nombre_enfants across 500 households."""
     n_households = 500
     counts = np.arange(-10, n_households - 10, dtype=int)
-    persons_def = {f"p_{i}": {} for i in range(n_households)}
+    persons_def = {f"p_{i}": dict(WAGE) for i in range(n_households)}
     households_def = {
         f"h_{i}": {
             "adults": [f"p_{i}"],
@@ -416,7 +419,7 @@ def test_temporal_boundary_prior_to_decree():
     sim = SimulationBuilder().build_from_dict(
         TBS,
         {
-            "persons": {"p1": {}},
+            "persons": {"p1": {"salaire_brut": {"2019-06": 3000}}},
             "households": {
                 "h1": {
                     "adults": ["p1"],
@@ -435,7 +438,7 @@ def test_temporal_boundary_exact_inception_and_future():
     sim_inception = SimulationBuilder().build_from_dict(
         TBS,
         {
-            "persons": {"p1": {}},
+            "persons": {"p1": {"salaire_brut": {"2019-07": 3000}}},
             "households": {
                 "h1": {
                     "adults": ["p1"],
@@ -452,7 +455,7 @@ def test_temporal_boundary_exact_inception_and_future():
     sim_future = SimulationBuilder().build_from_dict(
         TBS,
         {
-            "persons": {"p1": {}},
+            "persons": {"p1": {"salaire_brut": {"2030-01": 3000}}},
             "households": {
                 "h1": {
                     "adults": ["p1"],
@@ -469,7 +472,11 @@ def test_annual_periodicity_and_aggregation():
     sim = SimulationBuilder().build_from_dict(
         TBS,
         {
-            "persons": {"p1": {}, "c1": dict(CHILD), "c2": dict(CHILD)},
+            "persons": {
+                "p1": {"salaire_brut": {"2025": 36000}},
+                "c1": dict(CHILD),
+                "c2": dict(CHILD),
+            },
             "households": {
                 "h1": {
                     "adults": ["p1"],

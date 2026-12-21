@@ -31,16 +31,28 @@ l'assuré. L'âge limite dépend de la situation :
   `enfant_handicape_cnss` doit être déclaré par l'appelant comme couvrant ce
   cas.
 
-La condition d'affiliation (108 jours de cotisations, art. 40), la résidence
-effective au Maroc, la charge exclusive et effective de l'enfant de moins de
-12 ans, la preuve de la scolarité ou du handicap, la condition de rémunération
-d'au moins 60 % du SMIG/SMAG (Décret 2-08-358, art. 2), la condition de
-ressources du père (loi n° 07-92, art. 21) et le cas de la fille ou sœur de
-l'article 6(e) ne sont pas modélisés. Les inputs `enfant_*_cnss` permettent de déclarer la situation de
-chaque enfant ; un enfant de moins de 12 ans est éligible par défaut **si son
-âge est connu** (une date de naissance absente donne un âge bien au-delà des limites et
-n'ouvre pas le droit au titre de l'âge ; seule la branche handicap peut alors
-s'appliquer).
+Conditions d'ouverture du droit modélisées :
+- rémunération : l'assuré doit percevoir un salaire mensuel au moins égal à
+  60 % du SMIG (Décret 2-08-358, art. 2), modélisé par
+  `remplit_condition_salaire_af` à partir de `salaire_brut` et du SMIG non
+  agricole (`code_travail.smig.smig_mensuel`). Le SMAG agricole et les
+  secteurs à régime particulier ne sont pas modélisés : la condition utilise
+  le SMIG non agricole ;
+- affiliation : 108 jours de cotisations pendant six mois civils
+  d'immatriculation (dahir 1-72-184, art. 40) ; le modèle ne peut pas la
+  déduire de ses données, elle est exposée par l'input
+  `remplit_condition_108_jours_af` (vrai par défaut) ;
+- au moins un adulte du ménage (rôle `adults`) doit remplir les deux
+  conditions pour que les allocations soient servies.
+
+Restent non modélisés : la résidence effective au Maroc, la charge exclusive
+et effective de l'enfant de moins de 12 ans, la preuve de la scolarité ou du
+handicap, la condition de ressources du père (loi n° 07-92, art. 21) et le
+cas de la fille ou sœur de l'article 6(e). Les inputs `enfant_*_cnss`
+permettent de déclarer la situation de chaque enfant ; un enfant de moins de
+12 ans est éligible par défaut **si son âge est connu** (une date de naissance
+absente donne un âge bien au-delà des limites et n'ouvre pas le droit au titre
+de l'âge ; seule la branche handicap peut alors s'appliquer).
 L'âge est apprécié au premier jour du mois : l'enfant né le 1er atteint la
 limite ce mois-là, celui né après le 1er le mois suivant. Un enfant dépendant doit être placé dans le rôle `children`, y compris
 lorsqu'il est majeur ou handicapé : le rôle décrit la dépendance, pas l'âge.
@@ -49,11 +61,13 @@ Le rang est la position parmi les enfants éligibles, et non l'ordre de
 naissance : des enfants devenus inéligibles ne consomment pas de rang.
 
 Entités :
+- `remplit_condition_salaire_af` : Salaire mensuel au moins égal à 60 % du SMIG (Person, bool, MONTH)
+- `remplit_condition_108_jours_af` : Affiliation de 108 jours déclarée par l'appelant (Person, bool, MONTH, défaut vrai)
 - `nombre_enfants` : Nombre d'enfants à charge ouvrant droit (Household, entier, MONTH)
 - `allocations_familiales` : Montant mensuel servi au ménage (Household, float, MONTH)
 """
 
-from numpy import clip, datetime64
+from numpy import clip, datetime64, where
 from openfisca_core.periods import MONTH
 from openfisca_core.variables import Variable
 
@@ -118,6 +132,36 @@ class enfant_handicape_sans_revenu_cnss(Variable):
     reference = "https://www.cnss.ma/fr/assure/salarie/prestations-sociales/allocations-familiales"
 
 
+class remplit_condition_salaire_af(Variable):
+    value_type = bool
+    entity = Person
+    definition_period = MONTH
+    label = (
+        "Assuré percevant un salaire mensuel au moins égal à 60 % du SMIG "
+        "(condition d'ouverture des allocations familiales CNSS)"
+    )
+    reference = (
+        "https://www.sgg.gov.ma/BO/bo_ar/2008/BO_5649_ar.pdf"  # Décret 2-08-358, art. 2
+    )
+
+    def formula(person, period, parameters):
+        cnss = parameters(period).prestations_sociales.allocations_familiales.cnss
+        smig_mensuel = parameters(period).code_travail.smig.smig_mensuel
+        return person("salaire_brut", period) >= cnss.part_smig_minimale * smig_mensuel
+
+
+class remplit_condition_108_jours_af(Variable):
+    value_type = bool
+    entity = Person
+    definition_period = MONTH
+    default_value = True
+    label = (
+        "Assuré justifiant de 108 jours de cotisations pendant six mois civils "
+        "d'immatriculation à la CNSS (condition d'affiliation, vrai par défaut)"
+    )
+    reference = "https://www.cnss.ma/fr/assure/salarie/prestations-sociales/allocations-familiales"  # Dahir 1-72-184, art. 40
+
+
 class nombre_enfants(Variable):
     value_type = int
     entity = Household
@@ -179,6 +223,13 @@ class allocations_familiales(Variable):
         params = parameters(period).prestations_sociales.allocations_familiales.cnss
         nb_enfants = household("nombre_enfants", period)
 
+        condition_remplie = (
+            household.members.has_role(Household.ADULT)
+            & household.members("remplit_condition_salaire_af", period)
+            & household.members("remplit_condition_108_jours_af", period)
+        )
+        droit_ouvert = household.any(condition_remplie)
+
         plafond = params.plafond_enfants
         montant_t1 = params.montant_enfants_1_a_3
         montant_t2 = params.montant_enfants_4_a_6
@@ -191,4 +242,5 @@ class allocations_familiales(Variable):
             DERNIER_RANG_PREMIER_BAREME,
         )
 
-        return (enfants_t1 * montant_t1) + (enfants_t2 * montant_t2)
+        montant = (enfants_t1 * montant_t1) + (enfants_t2 * montant_t2)
+        return where(droit_ouvert, montant, 0.0)
