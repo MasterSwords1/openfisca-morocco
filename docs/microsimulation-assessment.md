@@ -116,7 +116,7 @@ TVA and 2025 IR reforms. Only the TVA side lines up with a modelled year.
 | Article 100 specific taxes | Alcohol/tobacco expenditure | No physical quantities (hectolitres, grams) |
 | IR, annual `Person` | none | No gross salary or contributions; `salaire_brut_global` and `cotisations_sociales_obligatoires` are required inputs |
 | CNSS/AMO employee and employer | none | No earnings; parameters start in 2016 |
-| Family allowances | individual roster | Ages and relationship exist; the 60 % SMIG salary condition and affiliation cannot be checked |
+| Family allowances | individual roster | Ages and relationship exist; no earnings to check the modelled 60 % SMIG condition, and no affiliation data for `remplit_condition_108_jours_af` |
 | ASD | individual roster | No RSU index; only the administrative conditions could be taken as inputs |
 
 ## Calibration sources

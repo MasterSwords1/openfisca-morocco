@@ -24,7 +24,7 @@ person, a household or a company — for the periods the package covers.
 | **IR — professional (net réel)** | Supplied net-réel professional income | 2010 |
 | **IR — other regimes and income** | Simplified/CPU/auto-entrepreneur, rental, capital, property and foreign income | 2026 |
 | **CNSS / AMO** | Employee and employer contributions, ceilings, employer cost | 2016 |
-| **Family allowances** | CNSS benefit, 300 DH tiers (100 DH for ranks 4–6 from 2023), six-child cap | 2019-07 |
+| **Family allowances** | CNSS benefit, 300 DH tiers (100 DH for ranks 4–6 from 2023), six-child cap, 60 % SMIG wage condition | 2019-07 |
 | **Aide sociale directe** | Monthly, school-return, placement and exceptional allowances | 2023-12 |
 | **TVA** | Monthly company declaration, dated rates and transitional schedules; annual Article 104 deduction prorata | 2004 |
 | **Registration duties** | Property acquisitions, company capital, conservation fees | 2026 |

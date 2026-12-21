@@ -1,3 +1,27 @@
+## 0.19.0 - [#162](https://github.com/MasterSwords1/openfisca-morocco/issues/162)
+
+* Calculation change and new variables.
+* Breaking change: callers computing `allocations_familiales` without a
+  `salaire_brut` input now receive 0, because the CNSS wage condition is
+  enforced by default.
+* Impacted areas: `openfisca_morocco/variables/allocations_familiales.py`, `openfisca_morocco/parameters/prestations_sociales/allocations_familiales/cnss.yaml`, tests, `docs/coverage.md`, `docs/coverage-matrix.md`, `docs/development.md`, `README.md`, `docs/microsimulation-assessment.md`, `explorer/patches/legislation-explorer.patch`
+* Details:
+  - Model the wage condition of Décret n° 2-08-358 art. 2: the insured person
+    must earn a monthly salary at least equal to 60 % of the SMIG.
+  - Add the parameter
+    `prestations_sociales.allocations_familiales.cnss.part_smig_minimale`
+    (0.60 from 2008-07-01) with its official references.
+  - Add the Person variables `remplit_condition_salaire_af` (computed from
+    `salaire_brut` and the non-agricultural monthly SMIG) and
+    `remplit_condition_108_jours_af` (caller-declared 108-day affiliation
+    input, true by default).
+  - `allocations_familiales` is paid only when at least one `adults`-role
+    member meets both conditions. The agricultural SMAG and special schemes
+    remain out of scope.
+  - Update the YAML, unit, adversarial and situation tests; households with no
+    wage now expect 0. Document the modelled condition and remaining
+    eligibility gaps.
+
 ## 0.18.48 - [#149](https://github.com/MasterSwords1/openfisca-morocco/issues/149)
 
 * Documentation.

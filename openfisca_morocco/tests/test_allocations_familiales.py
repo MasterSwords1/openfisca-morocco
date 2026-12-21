@@ -4,7 +4,7 @@ Tests the statutory rules encoded from:
 - Dahir portant loi n° 1-72-184 du 27 juillet 1972 (articles 40 et 41)
 - Décret n° 2-72-541, article 6 (âges limites)
 - Décret n° 2-08-358, modifié par les décrets n° 2-19-750 et n° 2-23-715
-  (montants)
+  (condition de salaire de l'article 2 et montants)
 - Corpus `morocco-holy-graph` dataset only as a historical cross-check; the
   amounts and ages follow Décrets 2-08-358 / 2-19-750 / 2-23-715 and 2-72-541
   art. 6.
@@ -28,6 +28,7 @@ def test_family_allowance_grid_parameters(tbs):
     assert params.plafond_enfants == 6
     assert params.montant_enfants_1_a_3 == 300.0
     assert params.montant_enfants_4_a_6 == 100.0
+    assert params.part_smig_minimale == 0.6
 
 
 def test_family_allowances_progression(tbs):
@@ -50,7 +51,7 @@ def test_family_allowances_progression(tbs):
     for count in expected_scale:
         h_id = f"famille_{count}"
         adult_id = f"adult_{count}"
-        persons_def[adult_id] = {}
+        persons_def[adult_id] = {"salaire_brut": {"2025-01": 3000}}
         child_ids = [f"child_{count}_{i}" for i in range(count)]
         for cid in child_ids:
             persons_def[cid] = dict(CHILD)
@@ -81,7 +82,7 @@ def test_family_allowances_direct_input_override(tbs):
     sim = sb.build_from_dict(
         tbs,
         {
-            "persons": {"p1": {}},
+            "persons": {"p1": {"salaire_brut": {"2025-01": 3000}}},
             "households": {
                 "f1": {"adults": ["p1"], "nombre_enfants": {"2025-01": 5}},
             },
@@ -92,12 +93,13 @@ def test_family_allowances_direct_input_override(tbs):
     assert hh("allocations_familiales", "2025-01")[0] == pytest.approx(1100.0, abs=1e-5)
 
 
-def test_family_allowances_salary_independence(tbs):
-    """Statutory check: Under Dahir 1-72-184 Art. 40-41, family allowances are flat rate per child.
+def test_family_allowances_flat_rate_above_smig_threshold(tbs):
+    """Statutory check: above 60 % of the SMIG, the allowance is flat rate per child.
 
     The employer pays 6.40% contribution on gross salary, while the employee receives
-    the statutory allowance regardless of whether their gross salary is 0, below ceiling (4,000 DH),
-    at ceiling (6,000 DH), or high above ceiling (50,000 DH).
+    the statutory allowance regardless of whether their gross salary is just above
+    the 60 % SMIG threshold (3,000 DH), at the CNSS ceiling (6,000 DH), or high
+    above the ceiling (50,000 DH).
     """
     sb = SimulationBuilder()
     sim = sb.build_from_dict(
@@ -130,7 +132,10 @@ def _benefit(tbs, child, period="2025-01"):
         tbs,
         {
             "persons": {
-                "adult": {"birth": {"ETERNITY": "1980-01-01"}},
+                "adult": {
+                    "birth": {"ETERNITY": "1980-01-01"},
+                    "salaire_brut": {period: 3000},
+                },
                 "child": child,
             },
             "households": {
@@ -355,7 +360,7 @@ def test_retroactive_100_dh_from_january_2023(tbs):
         simulation = SimulationBuilder().build_from_dict(
             tbs,
             {
-                "persons": {"adult": {}},
+                "persons": {"adult": {"salaire_brut": {period: 3000}}},
                 "households": {
                     "family": {
                         "adults": ["adult"],
@@ -398,3 +403,33 @@ def test_twelve_year_old_apprentice_eligible(tbs):
 
 def test_child_born_on_last_day_of_month_eligible(tbs):
     assert _benefit(tbs, {"birth": {"ETERNITY": "2025-01-31"}}) == 300
+
+
+def test_wage_condition_threshold_and_108_day_input(tbs):
+    part = tbs.parameters(
+        "2025-01"
+    ).prestations_sociales.allocations_familiales.cnss.part_smig_minimale
+    smig = tbs.parameters("2025-01").code_travail.smig.smig_mensuel
+    threshold = float(part * smig)
+
+    def allowance(salaire, jours=True):
+        simulation = SimulationBuilder().build_from_dict(
+            tbs,
+            {
+                "persons": {
+                    "adult": {
+                        "salaire_brut": {"2025-01": salaire},
+                        "remplit_condition_108_jours_af": {"2025-01": jours},
+                    },
+                    "child": dict(CHILD),
+                },
+                "households": {
+                    "family": {"adults": ["adult"], "children": ["child"]},
+                },
+            },
+        )
+        return float(simulation.calculate("allocations_familiales", "2025-01")[0])
+
+    assert allowance(threshold) == 300.0
+    assert allowance(threshold - 0.01) == 0.0
+    assert allowance(threshold, jours=False) == 0.0

@@ -587,7 +587,7 @@ names the article it comes from.
 | TVA declaration arithmetic | CGI arts. 98, 99, 101, 104 and 247-XXXXI as encoded in the validated Catala model `laws/ma_tax_law/catala/cgi_tva.catala_fr` and its test `test_tva_multi_rate_and_deductions` (257 000 / 150 000 / 107 000). Article 100 is separately checked against its historical consolidated text and amendment citations. |
 | Annual TVA prorata | CGI art. 104-I (2021 consolidated edition): taxable, Article 92 and Article 94 turnover enter the numerator; Article 91 and out-of-scope turnover are added to the denominator; the calendar-year result applies in the following year. Inputs are declared by the caller and are not classified from the catalogs. |
 | Social contributions (CNSS & AMO) | `morocco-holy-graph`, module `ma_social_protection` (CSOC), dataset `laws/ma_social_protection/data/social_security_rates.json` citing Dahir 1-72-184, Décret 2-02-175, Loi 03-14, Loi 30-97, Loi 65-00 et Décrets 2-05-734 / 2-14-707 |
-| Allocations familiales (CNSS) | Dahir portant loi n° 1-72-184 (articles 40 et 41), Décret n° 2-72-541 art. 6 (âges), Décret n° 2-08-358 modifié par les décrets n° 2-19-750 et n° 2-23-715 (montants) |
+| Allocations familiales (CNSS) | Dahir portant loi n° 1-72-184 (articles 40 et 41), Décret n° 2-72-541 art. 6 (âges), Décret n° 2-08-358 art. 2 (salaire d'au moins 60 % du SMIG/SMAG) modifié par les décrets n° 2-19-750 et n° 2-23-715 (montants) |
 | Registration duties and conservation fees | CGI 2026 arts. 127–155 (BO n° 5487 bis codification) with rates from Lois 38-07 (BO n° 5591 bis), 22-12 (BO n° 6048), 73-16 (BO n° 6577 bis), 115-12 (BO n° 6113 bis), 65-20 (BO n° 6944 bis) and 50-25 (BO n° 7465 bis); Décret n° 2-16-375 (BO n° 6484) for conservation; 4 % built, 5 % vacant land, 6 % fonds de commerce, 0.5 %/1,000 DH capital, 1.5 % + 100 DH conservation (500 DH minimum) |
 | Local taxes (TH, TSC, TP, TUB) | Loi n° 47-06 relative à la fiscalité des collectivités territoriales, BO n° 5584 du 6 décembre 2007, arts. 5–10 (TP), 19–32 (TH), 33–38 (TSC) and 39–49 (TUB), pp. 1264–1271; amended by loi n° 07-20, BO n° 7014 du 19 août 2021, p. 1191–1193, and loi n° 14-25, BO n° 7418 du 3 juillet 2025, p. 2233; TH abatement and scale also in the DGI brochure « Taxe d'habitation et taxe de services communaux ». The valeur locative is set by the commune's recensement commission and the TUB tariff by a commune deliberation: both are caller inputs |
 | Monthly IR withholding | CGI art. 73-I (annual barème divided by twelve) and art. 74, with the LF 2010 and LF 2025 scales; monthly professional expenses and family deduction are the annual amounts divided by twelve |
@@ -638,19 +638,24 @@ Stated plainly, because they determine what you may conclude from a simulation:
   benefit amounts start in 2019-07; the 6.40 % employer contribution rate is
   encoded from 2009-01-01.
 - **CNSS family-allowance eligibility is input-driven.** The model pays only
-  for `children`-role members with a known birth date who are under 12; 12–20
-  and declared `enfant_scolarise_cnss` (or its subset
-  `enfant_etudes_superieures_cnss`, a study variant); 12–17 and declared `enfant_apprenti_cnss`;
-  or disabled (`enfant_handicape_cnss`, asserted by the caller to date from
-  before the applicable age limit) and without income
-  (`enfant_handicape_sans_revenu_cnss`). The 108-day affiliation condition,
-  Moroccan residence, the under-12 “charge exclusive et effective” condition,
-  the **60 % SMIG/SMAG salary condition**, the father-income condition of
-  loi n° 07-92 art. 21 for a disabled child and the art. 6(e) girl/sister case
-  are not modelled. A child without a birth date defaults to 1970 and is
-  excluded from the age-based bands; the disability branch can still apply.
-  Dependent adults and disabled children must be placed in the `children`
-  role.
+  when at least one `adults`-role member meets both the wage and affiliation
+  conditions, and only for `children`-role members with a known birth date who
+  are under 12; 12–20 and declared `enfant_scolarise_cnss` (or its subset
+  `enfant_etudes_superieures_cnss`, a study variant); 12–17 and declared
+  `enfant_apprenti_cnss`; or disabled (`enfant_handicape_cnss`, asserted by the
+  caller to date from before the applicable age limit) and without income
+  (`enfant_handicape_sans_revenu_cnss`). The wage condition of Décret n° 2-08-358
+  art. 2 (monthly salary at least 60 % of the SMIG) is modelled by
+  `remplit_condition_salaire_af` from `salaire_brut` and the non-agricultural
+  monthly SMIG; the SMAG and special agricultural schemes are not modelled. The
+  108-day affiliation condition is exposed as the input
+  `remplit_condition_108_jours_af` (true by default) because the model cannot
+  infer it from its data. Moroccan residence, the under-12 “charge exclusive et
+  effective” condition, the father-income condition of loi n° 07-92 art. 21 for
+  a disabled child and the art. 6(e) girl/sister case are not modelled. A child
+  without a birth date defaults to 1970 and is excluded from the age-based
+  bands; the disability branch can still apply. Dependent adults and disabled
+  children must be placed in the `children` role.
 - **CNSS family-allowance amounts before 2019-07 are not modelled.** The package starts
   with the 2019-07 parameters (300 DH for ranks 1–3, 36 DH for ranks 4–6); the
   1972–2019-06 schedule, including the former 200 DH first-tier amount, is not

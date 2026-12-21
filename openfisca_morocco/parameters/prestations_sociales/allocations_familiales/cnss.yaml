@@ -9,10 +9,12 @@
 # - Décret n° 2-72-541, article 6 (modifié par le décret n° 2-96-319) : âges
 #   limites (12 ans, 18 ans pour l'apprentissage, 21 ans pour les études,
 #   sans limite pour l'enfant handicapé).
-# - Décret n° 2-08-358 du 9 juillet 2008, modifié par le décret n° 2-19-750,
-#   puis par le décret n° 2-23-715 du 29 octobre 2025 (BO n° 7453) : montants
-#   de 300 DH pour les trois premiers enfants et de 100 DH pour les 4e à 6e
-#   enfants, ce dernier montant avec effet au 1er janvier 2023.
+# - Décret n° 2-08-358 du 9 juillet 2008 (BO n° 5649) : art. 2, salaire
+#   mensuel au moins égal à 60 % du SMIG/SMAG ; modifié par le décret
+#   n° 2-19-750, puis par le décret n° 2-23-715 du 29 octobre 2025
+#   (BO n° 7453) : montants de 300 DH pour les trois premiers enfants et de
+#   100 DH pour les 4e à 6e enfants, ce dernier montant avec effet au 1er
+#   janvier 2023.
 #
 # Le corpus `morocco-holy-graph` (module `ma_social_protection`, dataset
 # `family_allowances_grid.json`) résume les conditions d'âge ; le décret
@@ -23,9 +25,31 @@ description: Barème des allocations familiales servies par la CNSS aux assurés
 documentation: |-
   Allocations familiales du régime général (dahir 1-72-184, article 40 ;
   décret 2-08-358 modifié) : montant mensuel par enfant pour les rangs 1 à 3 et
-  4 à 6, dans la limite de six enfants à charge. Les conditions d'ouverture de
-  droit (salarié affilié, enfants à charge) sont supposées réunies par
-  l'appelant.
+  4 à 6, dans la limite de six enfants à charge. La condition de salaire
+  mensuel au moins égal à 60 % du SMIG (SMAG en agriculture) est modélisée par
+  `remplit_condition_salaire_af` (décret 2-08-358, article 2). La condition
+  d'affiliation de 108 jours reste déclarée par l'appelant
+  (`remplit_condition_108_jours_af`, vrai par défaut).
+
+part_smig_minimale:
+  description: >-
+    Part minimale du SMIG (SMAG dans l'agriculture) que l'assuré doit percevoir
+    au cours du mois pour ouvrir droit aux allocations familiales
+  unit: /1
+  metadata:
+    reference:
+      - title: >-
+          Décret n° 2-08-358 du 9 juillet 2008 (BO n° 5649 du 21 juillet 2008,
+          édition générale en arabe, art. 2, p. 2235) — salaire mensuel au
+          moins égal à 60 % du SMIG/SMAG
+        href: https://www.sgg.gov.ma/BO/bo_ar/2008/BO_5649_ar.pdf
+      - title: >-
+          CNSS — conditions pour bénéficier des allocations familiales
+          (60 % du SMIG/SMAG et 108 jours de cotisation)
+        href: https://www.cnss.ma/fr/assure/salarie/prestations-sociales/allocations-familiales
+  values:
+    2008-07-01:
+      value: 0.60
 
 plafond_enfants:
   description: Nombre maximum d'enfants à charge ouvrant droit aux allocations familiales
