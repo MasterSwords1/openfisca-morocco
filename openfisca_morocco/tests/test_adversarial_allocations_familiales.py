@@ -6,7 +6,7 @@ Exhaustively verifies:
 3. Float/non-integer values and type coercions.
 4. Household topology edge cases (child-only households, multi-adult/blended families, single adults).
 5. Large vector populations (hundreds of households) benchmarking performance and vectorization.
-6. Temporal boundaries (periods prior to 2019-07-01 raising ParameterNotFoundError, exact boundary, future dates, and annual periodicity).
+6. Temporal boundaries (periods prior to 2008-07-01 raising ParameterNotFoundError, exact boundary, future dates, and annual periodicity).
 7. Interoperability with Person variables (cotisations_sociales CNSS/AMO and impot_sur_le_revenu).
 
 Legal references:
@@ -410,10 +410,10 @@ def test_large_vector_override_population():
 
 
 def test_temporal_boundary_prior_to_decree():
-    """Querying parameters before Décret 2-19-750 (2019-07-01) raises ParameterNotFoundError."""
+    """Querying parameters before Décret 2-08-358 (2008-07-01) raises ParameterNotFoundError."""
     with pytest.raises(ParameterNotFoundError):
         _ = TBS.parameters(
-            "2019-06"
+            "2008-06"
         ).prestations_sociales.allocations_familiales.cnss.montant_enfants_1_a_3
 
     sim = SimulationBuilder().build_from_dict(
@@ -423,18 +423,35 @@ def test_temporal_boundary_prior_to_decree():
             "households": {
                 "h1": {
                     "adults": ["p1"],
-                    "nombre_enfants": {"2019-06": 2},
+                    "nombre_enfants": {"2008-06": 2},
                 }
             },
         },
     )
     with pytest.raises(ParameterNotFoundError):
-        sim.calculate("allocations_familiales", "2019-06")
+        sim.calculate("allocations_familiales", "2008-06")
 
 
 def test_temporal_boundary_exact_inception_and_future():
-    """Verify exact inception month (2019-07) and distant future periods (2030-01)."""
-    # Exact inception month
+    """Verify exact inception months (2008-07, 2019-07) and distant future periods (2030-01)."""
+    # Exact inception month of Décret 2-08-358: 3 x 200 + 36
+    sim_2008 = SimulationBuilder().build_from_dict(
+        TBS,
+        {
+            "persons": {"p1": {"salaire_brut": {"2008-07": 3000, "2019-06": 3000}}},
+            "households": {
+                "h1": {
+                    "adults": ["p1"],
+                    "nombre_enfants": {"2008-07": 4, "2019-06": 4},
+                }
+            },
+        },
+    )
+    assert float(sim_2008.calculate("allocations_familiales", "2008-07")[0]) == 636.0
+    # Last month before Décret 2-19-750
+    assert float(sim_2008.calculate("allocations_familiales", "2019-06")[0]) == 636.0
+
+    # Exact inception month of Décret 2-19-750
     sim_inception = SimulationBuilder().build_from_dict(
         TBS,
         {

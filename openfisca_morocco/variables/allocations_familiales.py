@@ -11,9 +11,10 @@ Cadre législatif et réglementaire :
   limites et situations ouvrant droit.
 - Décret n° 2-08-358 du 9 juillet 2008, modifié par le décret n° 2-19-750 puis
   par le décret n° 2-23-715 du 29 octobre 2025 (BO n° 7453) :
-  * 300 DH par mois pour chacun des 3 premiers enfants (rangs 1 à 3) ;
-  * 36 DH par mois pour les rangs 4 à 6 de 2019-07 à 2022-12 (le régime
-    antérieur à 2019-07 n'est pas encodé) ;
+  * 200 DH par mois pour chacun des 3 premiers enfants (rangs 1 à 3) de
+    2008-07 à 2019-06, 300 DH depuis 2019-07-01 (décret 2-19-750) ;
+  * 36 DH par mois pour les rangs 4 à 6 de 2008-07 à 2022-12 (le régime
+    antérieur à 2008-07, décret 2-79-691, n'est pas encodé) ;
   * 100 DH par mois pour les rangs 4 à 6 depuis 2023-01-01 (effet rétroactif
     du décret 2-23-715) ;
   * plafond légal de 6 enfants par assuré social.
@@ -215,8 +216,9 @@ class allocations_familiales(Variable):
 
         Barème fixé par le Décret n° 2-08-358, modifié par les décrets
         n° 2-19-750 et n° 2-23-715 :
-        - Rangs 1 à 3 : 300 MAD / mois par enfant
-        - Rangs 4 à 6 : 36 MAD / mois de 2019-07 à 2022-12, 100 MAD / mois
+        - Rangs 1 à 3 : 200 MAD / mois par enfant de 2008-07 à 2019-06,
+          300 MAD / mois depuis 2019-07
+        - Rangs 4 à 6 : 36 MAD / mois de 2008-07 à 2022-12, 100 MAD / mois
           depuis 2023-01-01 (effet rétroactif du décret 2-23-715)
         - Au-delà du 6ème enfant : 0 MAD (plafond légal de 6 enfants)
         """
