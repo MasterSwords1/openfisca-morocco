@@ -1,3 +1,19 @@
+## 0.19.2 - [#166](https://github.com/MasterSwords1/openfisca-morocco/issues/166)
+
+* Tax and benefit system evolution.
+* Periods concerned: from 2008-07-01.
+* Impacted areas: `parameters/prestations_sociales/allocations_familiales/cnss.yaml`, `variables/allocations_familiales.py`
+* Details:
+  - CNSS family allowances now start on 2008-07-01 (Décret 2-08-358 of 9 July
+    2008, BO n° 5649 of 21 July 2008, arts. 1 to 3, p. 2235): 200 DH per month
+    for each of the first three children and 36 DH for each following child.
+    The 300 DH rate of Décret 2-19-750 still applies from 2019-07-01.
+  - The six-child limit is applied from 2008-07-01, where the modelled series
+    starts. Dahir 1-72-184, art. 40, as worded by Loi 17-02 (dahir 1-04-127 of
+    4 November 2004), is earlier; its exact effective date was not verified in
+    the Bulletin officiel (point à vérifier). The regime before July 2008
+    (Décret 2-79-691) is not encoded.
+
 ## 0.19.1 - [#163](https://github.com/MasterSwords1/openfisca-morocco/issues/163)
 
 * Tax and benefit system evolution.
