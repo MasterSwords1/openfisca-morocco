@@ -49,7 +49,7 @@ Statuses:
 | Instrument | Status | Modeled as | Source | Issue |
 |---|---|---|---|---|
 | CNSS and AMO contributions, employer charges, TFP | `modeled` | `cotisation_cnss_*`, `cotisation_amo_*`, `cotisations_sociales_*` | Dahir 1-72-184, Loi 65-00, Décret 2-02-175 | — |
-| Family allowances (CNSS) | `modeled` | `allocations_familiales`, `remplit_condition_salaire_af`, `remplit_condition_108_jours_af` | Dahir 1-72-184 arts. 38–41, Décret 2-08-358 art. 2 | 2019-07+ |
+| Family allowances (CNSS) | `modeled` | `allocations_familiales`, `remplit_condition_salaire_af`, `remplit_condition_108_jours_af` | Dahir 1-72-184 arts. 38–41 (art. 40 as amended by Loi 17-02), Décrets 2-08-358 arts. 1–3, 2-19-750, 2-23-715 | 2008-07+ |
 | Direct social assistance (ASD) and school allowance | `modeled` | `aide_sociale_directe`, `aide_rentree_scolaire`, `prime_exceptionnelle_asd` | Loi 58-23, Décrets 2-23-1067/1068 | 2023-12+ |
 | Unemployment benefit (IPE) | `modeled` | `eligible_ipe`, `salaire_reference_ipe`, `indemnite_perte_emploi_mensuelle`, `mois_restants_ipe` | Loi 03-14 arts. 46 bis–sexies, Décret 2-14-540 | — |
 | Self-employed social contributions (AMO/CNSS, Loi 98-15) | `modeled` | `amo_independant`, `retraite_independant`, `cotisations_independant` | Loi 98-15 | — |
