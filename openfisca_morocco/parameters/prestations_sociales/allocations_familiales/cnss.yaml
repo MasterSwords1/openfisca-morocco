@@ -80,16 +80,13 @@ montant_enfants_1_a_3:
     reference:
       2008-07-01:
         - title: >-
-            Décret n° 2-08-358 du 9 juillet 2008 (BO n° 5649 du 21 juillet 2008,
-            édition générale en arabe, art. 1 à 3, p. 2235) — 200 DH par mois et
-            par enfant pour les 3 premiers enfants, à compter du 1er juillet 2008
+            Décret n° 2-08-358 du 9 juillet 2008, art. 1 à 3 (BO n° 5649,
+            p. 2235)
           href: https://www.sgg.gov.ma/BO/bo_ar/2008/BO_5649_ar.pdf
       2019-07-01:
         - title: >-
-            Décret n° 2-19-750 du 29 août 2019 modifiant le décret n° 2-08-358
-            (BO n° 6808, édition générale en arabe, art. 1 et 2, p. 5929) — 300 DH
-            par mois et par enfant pour les 3 premiers enfants, à compter du
-            1er juillet 2019
+            Décret n° 2-19-750 du 29 août 2019, art. 1 et 2 (BO n° 6808,
+            p. 5929)
           href: https://www.sgg.gov.ma/BO/bo_ar/2019/BO_6808_Ar.pdf
   values:
     2008-07-01:
@@ -104,15 +101,12 @@ montant_enfants_4_a_6:
     reference:
       2008-07-01:
         - title: >-
-            Décret n° 2-08-358 du 9 juillet 2008 (BO n° 5649 du 21 juillet 2008,
-            édition générale en arabe, art. 1 à 3, p. 2235) — 36 DH par mois et
-            par enfant pour les enfants suivants, à compter du 1er juillet 2008
+            Décret n° 2-08-358 du 9 juillet 2008, art. 1 à 3 (BO n° 5649,
+            p. 2235)
           href: https://www.sgg.gov.ma/BO/bo_ar/2008/BO_5649_ar.pdf
       2023-01-01:
         - title: >-
-            Décret n° 2-23-715 du 29 octobre 2025 (BO n° 7453, édition générale
-            en arabe, art. 1, p. 8357) — 100 DH par mois et par enfant du 4e au
-            6e rang, avec effet au 1er janvier 2023
+            Décret n° 2-23-715 du 29 octobre 2025, art. 1 (BO n° 7453, p. 8357)
           href: https://www.sgg.gov.ma/BO/AR/3111/2025/BO_7453_Ar.pdf
   values:
     2008-07-01:
