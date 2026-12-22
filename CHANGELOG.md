@@ -27,6 +27,12 @@
     its keys are ISO dates.
   - The legacy Legislation Explorer patch flattens the dated references
     (newest first, without duplicates).
+  - Rebased on 0.19.2 (#166): the CNSS family allowance references are keyed
+    to the 2008-07-01, 2019-07-01 and 2023-01-01 value dates; Décrets 2-19-750
+    and 2-23-715 now cite their Bulletin officiel issue, article and page
+    (BO n° 6808, p. 5929; BO n° 7453, p. 8357) and link to the PDFs on
+    sgg.gov.ma instead of the cnss.ma home page. These are the only title and
+    href changes.
 
 ## 0.19.3 - Units and directory titles for the LexImpact parameter explorer
 
