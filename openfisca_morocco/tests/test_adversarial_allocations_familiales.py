@@ -419,7 +419,7 @@ def test_temporal_boundary_prior_to_decree():
     sim = SimulationBuilder().build_from_dict(
         TBS,
         {
-            "persons": {"p1": {"salaire_brut": {"2019-06": 3000}}},
+            "persons": {"p1": {"salaire_brut": {"2008-06": 3000}}},
             "households": {
                 "h1": {
                     "adults": ["p1"],

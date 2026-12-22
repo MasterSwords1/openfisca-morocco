@@ -658,7 +658,7 @@ Stated plainly, because they determine what you may conclude from a simulation:
   children must be placed in the `children` role.
 - **CNSS family-allowance amounts before 2008-07 are not modelled.** The package
   starts with the 2008-07 schedule fixed by Décret n° 2-08-358 (200 DH for ranks
-  1–3, 36 DH for ranks 4–6; the former 200 DH first-tier amount is therefore
+  1–3, 36 DH for ranks 4–6, so the 200 DH first-tier amount of that schedule is
   encoded); the earlier 1972 schedule under Décret n° 2-79-691 is not encoded.
   The 300 DH amount for ranks 1–3 applies from 2019-07 under Décret n° 2-19-750.
   The six-child cap is applied from 2008-07, where the modelled series starts:
