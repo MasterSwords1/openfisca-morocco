@@ -696,3 +696,129 @@
     households:
       famille:
         aide_sociale_directe: 600.0
+
+# Exclusions de l'article 7 de la Loi 58-23 (#163).
+
+- name: Article 7 — conjoint salarié déclaré, aucune aide malgré le seuil RSU
+  period: 2026-01
+  input:
+    persons:
+      parent: {}
+      conjoint:
+        salaire_brut: 3422.72
+      enfant:
+        enfant_eligible_asd: true
+        enfant_scolarise: true
+        rang_enfant_asd: 1
+    households:
+      famille:
+        adults: [parent, conjoint]
+        children: [enfant]
+        score_rsu: 5.0
+        conditions_administratives_asd_remplies: true
+  output:
+    households:
+      famille:
+        exclu_asd_article_7: true
+        aide_sociale_directe: 0.0
+
+- name: Article 7 — même ménage sans salaire déclaré, barème servi
+  period: 2026-01
+  input:
+    persons:
+      parent: {}
+      conjoint: {}
+      enfant:
+        enfant_eligible_asd: true
+        enfant_scolarise: true
+        rang_enfant_asd: 1
+    households:
+      famille:
+        adults: [parent, conjoint]
+        children: [enfant]
+        score_rsu: 5.0
+        conditions_administratives_asd_remplies: true
+  output:
+    households:
+      famille:
+        exclu_asd_article_7: false
+        aide_sociale_directe: 500.0
+
+- name: Article 7 — chef de ménage retraité, aucune aide
+  period: 2026-01
+  input:
+    persons:
+      parent:
+        titulaire_pension: true
+      enfant:
+        enfant_eligible_asd: true
+        enfant_scolarise: true
+        rang_enfant_asd: 1
+    households:
+      famille:
+        adults: [parent]
+        children: [enfant]
+        score_rsu: 5.0
+        conditions_administratives_asd_remplies: true
+  output:
+    households:
+      famille:
+        aide_sociale_directe: 0.0
+
+- name: Article 7 — agent public, aucune aide forfaitaire
+  period: 2026-01
+  input:
+    persons:
+      parent:
+        agent_public: true
+    households:
+      famille:
+        adults: [parent]
+        score_rsu: 5.0
+        conditions_administratives_asd_remplies: true
+        eligible_aide_forfaitaire_asd: true
+  output:
+    households:
+      famille:
+        exclu_asd_article_7: true
+        aide_sociale_directe: 0.0
+
+- name: Article 7 — bénéficiaire d'une prestation non contributive, aucune aide forfaitaire
+  period: 2026-01
+  input:
+    persons:
+      parent: {}
+      conjoint:
+        beneficiaire_prestation_non_contributive: true
+    households:
+      famille:
+        adults: [parent, conjoint]
+        score_rsu: 5.0
+        conditions_administratives_asd_remplies: true
+        eligible_aide_forfaitaire_asd: true
+  output:
+    households:
+      famille:
+        exclu_asd_article_7: true
+        aide_sociale_directe: 0.0
+
+- name: Article 7 — salaire d'un enfant à charge sans effet sur l'exclusion
+  period: 2026-01
+  input:
+    persons:
+      parent: {}
+      enfant:
+        salaire_brut: 1000
+        enfant_eligible_asd: true
+        enfant_scolarise: true
+        rang_enfant_asd: 1
+    households:
+      famille:
+        adults: [parent]
+        children: [enfant]
+        score_rsu: 5.0
+        conditions_administratives_asd_remplies: true
+  output:
+    households:
+      famille:
+        exclu_asd_article_7: false

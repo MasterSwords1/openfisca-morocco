@@ -1,3 +1,24 @@
+## 0.19.1 - [#163](https://github.com/MasterSwords1/openfisca-morocco/issues/163)
+
+* Tax and benefit system evolution.
+* Impacted periods: from 2023-12 (start of the ASD scheme).
+* Impacted areas: `variables/aide_sociale_directe.py`, `variables/aide_rentree_scolaire.py`
+* Details:
+  - New household variable `exclu_asd_article_7`: Loi 58-23, art. 7 excludes
+    from the whole ASD scheme a household in which a member with the `adults`
+    role (head of household or spouse) is a declared private-sector employee,
+    a public employee, a pensioner or the beneficiary of a non-contributory
+    scheme. The declared wage is read from `salaire_brut` (current month);
+    three Person inputs default to `false`: `agent_public`,
+    `titulaire_pension`, `beneficiaire_prestation_non_contributive`.
+  - `aide_sociale_directe` and `aide_rentree_scolaire` are now 0 for an
+    excluded household, whatever its RSU index. Callers who set a wage for an
+    adult and the ASD inputs together now get 0 instead of the full amount.
+  - `conditions_administratives_asd_remplies` no longer stands for the
+    article 7 exclusions.
+  - The regulatory look-back period for the CNSS declaration and the article 7
+    second paragraph (child scholarship) are not modelled.
+
 ## 0.19.0 - [#162](https://github.com/MasterSwords1/openfisca-morocco/issues/162)
 
 * Calculation change and new variables.
