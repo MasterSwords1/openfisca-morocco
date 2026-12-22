@@ -703,9 +703,9 @@
   period: 2026-01
   input:
     persons:
-      parent:
+      parent: {}
+      conjoint:
         salaire_brut: 3422.72
-      conjoint: {}
       enfant:
         enfant_eligible_asd: true
         enfant_scolarise: true
@@ -765,12 +765,29 @@
       famille:
         aide_sociale_directe: 0.0
 
-- name: Article 7 — agent public ou prestation non contributive, aucune aide forfaitaire
+- name: Article 7 — agent public, aucune aide forfaitaire
   period: 2026-01
   input:
     persons:
       parent:
         agent_public: true
+    households:
+      famille:
+        adults: [parent]
+        score_rsu: 5.0
+        conditions_administratives_asd_remplies: true
+        eligible_aide_forfaitaire_asd: true
+  output:
+    households:
+      famille:
+        exclu_asd_article_7: true
+        aide_sociale_directe: 0.0
+
+- name: Article 7 — bénéficiaire d'une prestation non contributive, aucune aide forfaitaire
+  period: 2026-01
+  input:
+    persons:
+      parent: {}
       conjoint:
         beneficiaire_prestation_non_contributive: true
     households:

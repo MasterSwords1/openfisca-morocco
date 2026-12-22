@@ -53,7 +53,7 @@ class conditions_administratives_asd_remplies(Variable):
     default_value = False
     label = "Conditions administratives d'accès à l'ASD vérifiées"
     reference = (
-        "https://www.anss.gov.ma/fr/conditions-d-eligibilite"  # Loi 58-23, art. 3 et 7
+        "https://www.anss.gov.ma/fr/conditions-d-eligibilite"  # Loi 58-23, art. 3
     )
 
 
@@ -107,7 +107,8 @@ class beneficiaire_prestation_non_contributive(Variable):
 class exclu_asd_article_7(Variable):
     """Exclusion du ménage de tout le régime ASD (Loi 58-23, article 7).
 
-    Le ménage est exclu lorsque le chef de ménage ou l'un des conjoints est :
+    Le ménage est exclu lorsque l'un des membres du rôle `adults` (chef de
+    ménage ou l'un des conjoints) est :
     1. fonctionnaire, agent ou employé de l'État, des collectivités territoriales
        ou des établissements publics (`agent_public`) ;
     2. déclaré au régime de sécurité sociale du secteur privé au moins une fois
@@ -120,6 +121,8 @@ class exclu_asd_article_7(Variable):
     Le chef de ménage et les conjoints sont les membres du rôle `adults`.
     La période de référence réglementaire de la déclaration n'est pas
     reproduite : un salaire déclaré les mois précédents seulement n'exclut pas.
+    Le deuxième alinéa de l'article 7 (enfant bénéficiaire d'une bourse
+    d'études) n'est pas modélisé.
     """
 
     value_type = bool

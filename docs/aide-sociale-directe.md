@@ -17,12 +17,15 @@ required registers or will be awarded support by the ANSS.
   not silently become eligibility.
 - `exclu_asd_article_7` applies the exclusions of article 7 of Loi 58-23 to the
   whole scheme (monthly ASD and the school-return allowance): the household is
-  excluded when an adult member (head of household or spouse) has a positive
-  `salaire_brut` that month (declared in the private social-security scheme),
-  or is flagged `agent_public`, `titulaire_pension` or
+  excluded when a member with the `adults` role (head of household or spouse)
+  has a positive `salaire_brut` that month (declared in the private
+  social-security scheme), or is flagged `agent_public`, `titulaire_pension` or
   `beneficiaire_prestation_non_contributive`. The regulatory look-back period
   for the CNSS declaration is not reproduced: only the current month's wage
-  counts.
+  counts. The second paragraph of article 7 (family of a pupil or student
+  receiving a scholarship; the difference is paid where the annual scholarship
+  is below the annual child benefits) is not modelled: the model has no
+  scholarship input.
 - `enfant_eligible_asd` represents the under-21 condition or an applicable legal
   exception. It is an input because age, school-attendance and exception
   evidence are not all represented by this module.
