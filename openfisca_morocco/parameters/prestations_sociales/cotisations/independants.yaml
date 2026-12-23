@@ -73,8 +73,8 @@ retraite:
     metadata:
       reference:
         2022-01-01:
-          - title: Décret n° 2.21.928 du 29 novembre 2021, article 4 (retraite = 1,57 × AMO), modifié par le décret n° 2.22.208 ; décret n° 2.21.749, article 3 (CPU)
-            href: https://www.cnss.ma/
+          - title: Décret n° 2-21-749 du 29 nov. 2021, BO n° 7358 du 5 déc. 2024, p. 2916 ; et Décret n° 2-21-928, article 4 (retraite = 1,57 × AMO), BO n° 7376 du 6 fév. 2025
+            href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7358_fr.pdf#page=4
     values:
       2022-01-01:
         value: 1.57

@@ -13,6 +13,10 @@
 # consécutifs (19-I-B, alinéas finaux). Cette condition est portée par
 # `benefice_sous_seuil_trois_ans` ; les exclusions du taux de 35 % par
 # `exclusion_taux_35`.
+#
+# Note de modélisation (RFC §3.1) : la date d'ancrage 2026-01-01 est un choix de
+# modélisation correspondant à l'instantané 2026 du modèle (taux en vigueur
+# depuis la LF n° 50-22 pour 2023).
 description: Taux de l'impôt sur les sociétés - article 19 du CGI
 documentation: |-
   Taux de l'IS (article 19) : 20 % normal, 35 % au-delà de 100 millions de DH de

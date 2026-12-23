@@ -25,8 +25,8 @@ base:
     metadata:
       reference:
         2016-01-01:
-          - title: Loi n° 65-00, article 114 et Décret n° 2-05-734 tel que modifié par Décret n° 2-14-707 — part salariale AMO (2,26 %)
-            href: https://www.cnss.ma/
+          - title: Loi n° 65-00, article 114 et Décret n° 2-05-734 tel que modifié par Décret n° 2-14-707 (BO n° 6314 du 4 décembre 2014) — part salariale AMO (2,26 %) ; 2016-01-01 est un choix de modélisation (début de série retenu)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6314_Fr.pdf
     values:
       2016-01-01:
         value: 0.0226
@@ -36,8 +36,8 @@ base:
     metadata:
       reference:
         2016-01-01:
-          - title: Loi n° 65-00, article 114 et Décret n° 2-05-734 tel que modifié par Décret n° 2-14-707 — part patronale AMO (2,26 %)
-            href: https://www.cnss.ma/
+          - title: Loi n° 65-00, article 114 et Décret n° 2-05-734 tel que modifié par Décret n° 2-14-707 (BO n° 6314 du 4 décembre 2014) — part patronale AMO (2,26 %) ; 2016-01-01 est un choix de modélisation (début de série retenu)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6314_Fr.pdf
     values:
       2016-01-01:
         value: 0.0226
@@ -50,8 +50,8 @@ solidarite:
     metadata:
       reference:
         2016-01-01:
-          - title: Décret n° 2-05-734 tel que modifié par Décret n° 2-14-707 — participation patronale de solidarité AMO (1,85 %)
-            href: https://www.cnss.ma/
+          - title: Décret n° 2-05-734 tel que modifié par Décret n° 2-14-707 (BO n° 6314 du 4 décembre 2014) — participation patronale de solidarité AMO (1,85 %) ; 2016-01-01 est un choix de modélisation (début de série retenu)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6314_Fr.pdf
     values:
       2016-01-01:
         value: 0.0185

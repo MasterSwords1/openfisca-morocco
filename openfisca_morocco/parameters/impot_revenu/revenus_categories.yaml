@@ -9,6 +9,10 @@
 #
 # Les revenus du capital modélisés sont ceux soumis à un taux libératoire
 # (article 73-II-B-7°, G-3°, C-1° et F-2°) : ils ne s'ajoutent pas au barème.
+#
+# Note de modélisation (RFC §3.1) : la date d'ancrage 2026-01-01 est un choix de
+# modélisation correspondant à l'instantané 2026 du modèle pour les règles
+# foncières et de capitaux mobiliers.
 
 description: Taux et seuils des catégories de revenus de l'impôt sur le revenu
 documentation: |-
@@ -43,8 +47,11 @@ revenus_fonciers:
     metadata:
       reference:
         2026-01-01:
-          - title: Code Général des Impôts, article 73-II-B-5° et C-4°, p. 36
-            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+          - title: >-
+              Loi de finances n° 80-18 pour 2019, CGI art. 73-II-B-5° et C-4°,
+              BO n° 6736 bis du 21 décembre 2018, p. 1971 (ancrage 2026-01-01 :
+              choix de modélisation)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2018/BO_6736%20bis_fr.pdf#page=13
     values:
       2026-01-01:
         value: 120000.0
@@ -55,8 +62,11 @@ revenus_fonciers:
     metadata:
       reference:
         2026-01-01:
-          - title: Code Général des Impôts, article 73-II-B-5°, p. 36
-            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+          - title: >-
+              Loi de finances n° 80-18 pour 2019, CGI art. 73-II-B-5°,
+              BO n° 6736 bis du 21 décembre 2018, p. 1971 (ancrage 2026-01-01 :
+              choix de modélisation)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2018/BO_6736%20bis_fr.pdf#page=13
     values:
       2026-01-01:
         value: 0.10
@@ -67,8 +77,11 @@ revenus_fonciers:
     metadata:
       reference:
         2026-01-01:
-          - title: Code Général des Impôts, article 73-II-C-4°, p. 36
-            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+          - title: >-
+              Loi de finances n° 80-18 pour 2019, CGI art. 73-II-C-4°,
+              BO n° 6736 bis du 21 décembre 2018, p. 1971 (ancrage 2026-01-01 :
+              choix de modélisation)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2018/BO_6736%20bis_fr.pdf#page=13
     values:
       2026-01-01:
         value: 0.15
@@ -103,21 +116,21 @@ capitaux_mobiliers:
               (Loi de finances n° 60-24 pour 2025) — 12,5 % pour les montants
               distribués à compter du 1er janvier 2025, puis barème dégressif de
               11,25 % en 2026 et 10 % en 2027, BO n° 7362 du 19 décembre 2024, p. 2989
-            href: https://www.sgg.gov.ma/BO/AR/3111/2024/BO_7362_Ar.pdf
+            href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7362_fr.pdf
         2026-01-01:
           - title: >-
               Code Général des Impôts, article 73-II-B-7° et article 247-XXXVII-C
               (Loi de finances n° 60-24 pour 2025) — 12,5 % pour les montants
               distribués à compter du 1er janvier 2025, puis barème dégressif de
               11,25 % en 2026 et 10 % en 2027, BO n° 7362 du 19 décembre 2024, p. 2989
-            href: https://www.sgg.gov.ma/BO/AR/3111/2024/BO_7362_Ar.pdf
+            href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7362_fr.pdf
         2027-01-01:
           - title: >-
               Code Général des Impôts, article 73-II-B-7° et article 247-XXXVII-C
               (Loi de finances n° 60-24 pour 2025) — 12,5 % pour les montants
               distribués à compter du 1er janvier 2025, puis barème dégressif de
               11,25 % en 2026 et 10 % en 2027, BO n° 7362 du 19 décembre 2024, p. 2989
-            href: https://www.sgg.gov.ma/BO/AR/3111/2024/BO_7362_Ar.pdf
+            href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7362_fr.pdf
     values:
       2025-01-01:
         value: 0.125

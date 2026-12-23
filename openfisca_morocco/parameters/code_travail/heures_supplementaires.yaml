@@ -73,20 +73,28 @@ plafond_annuel:
   unit: hour
   metadata:
     reference:
-      2004-07-01:
-        - title: Décret n° 2-04-570 du 29 décembre 2004, article 2, BO n° 5280, p. 29
-          href: https://www.sgg.gov.ma/BO/bo_fr/2005/BO_5280_fr.pdf
+      2005-01-01:
+        - title: >-
+            Décret n° 2-04-570 du 29 décembre 2004, article 2, BO n° 5280 du 6
+            janvier 2005, p. 28 (BO arabe n° 5279 du 3 janvier 2005 ; date
+            d'effet 2005-01-01 retenue par choix de modélisation, décret
+            silencieux sur sa date d'entrée en vigueur)
+          href: https://www.sgg.gov.ma/BO/bo_fr/2005/BO_5280_fr.pdf#page=28
   values:
-    2004-07-01:
+    2005-01-01:
       value: 80
 plafond_annuel_avec_accord:
   description: Plafond annuel après consultation des délégués des salariés
   unit: hour
   metadata:
     reference:
-      2004-07-01:
-        - title: Décret n° 2-04-570 du 29 décembre 2004, article 2, BO n° 5280, p. 29
-          href: https://www.sgg.gov.ma/BO/bo_fr/2005/BO_5280_fr.pdf
+      2005-01-01:
+        - title: >-
+            Décret n° 2-04-570 du 29 décembre 2004, article 2, BO n° 5280 du 6
+            janvier 2005, p. 28 (BO arabe n° 5279 du 3 janvier 2005 ; date
+            d'effet 2005-01-01 retenue par choix de modélisation, décret
+            silencieux sur sa date d'entrée en vigueur)
+          href: https://www.sgg.gov.ma/BO/bo_fr/2005/BO_5280_fr.pdf#page=28
   values:
-    2004-07-01:
+    2005-01-01:
       value: 100

@@ -7,7 +7,7 @@ Exhaustively verifies:
 4. Backwards compatibility (pure salaire_brut_global, explicit cotisations_sociales_obligatoires override).
 5. Partial-year and non-contiguous monthly salary provisions.
 6. Type, entity, period, and unit integrity.
-7. Statutory rate decomposition against Dahir 1-72-184, Loi 65-00, Loi 03-14, and Décret 2-02-175.
+7. Statutory rate decomposition against Dahir 1-72-184, Loi 65-00, Loi 03-14, and Décret 2-01-2723.
 """
 
 import numpy as np

@@ -4,7 +4,7 @@ Pipeline encodé à partir du corpus `morocco-holy-graph` (module `ma_social_pro
 et des textes législatifs et réglementaires suivants :
 - Dahir portant loi n° 1-72-184 du 27 juillet 1972 relatif au régime de sécurité sociale
   (prestations familiales, court terme, long terme)
-- Décret n° 2-02-175 du 11 juillet 2002 fixant le plafond des rémunérations soumises
+- Décret n° 2-01-2723 du 12 mars 2002 (BO n° 4988) fixant le plafond des rémunérations soumises
   à cotisation CNSS à 6 000 DH par mois
 - Loi n° 03-14 et Décret n° 2-14-540 relatifs à l'indemnité pour perte d'emploi (IPE)
 - Loi n° 30-97 relative à la taxe de formation professionnelle (TFP, 1,60 % patronale)
@@ -51,9 +51,7 @@ class cotisation_cnss_salarie(Variable):
     label = (
         "Cotisation CNSS salariale mensuelle plafonnée (court terme, long terme, IPE)"
     )
-    reference = (
-        "https://www.cnss.ma/"  # Dahir 1-72-184, art. 19 ; Décret 2-02-175 ; Loi 03-14
-    )
+    reference = "https://www.sgg.gov.ma/BO/bo_fr/2002/bo_4988_fr.pdf"  # Dahir 1-72-184, art. 19 ; Décret 2-01-2723 ; Loi 03-14
 
     def formula(person, period, parameters):
         base = person("salaire_brut", period)
@@ -109,7 +107,7 @@ class cotisation_cnss_employeur(Variable):
     definition_period = MONTH
     unit = "currency-MAD"
     label = "Cotisation CNSS patronale mensuelle (prestations familiales, court et long terme, TFP, IPE)"
-    reference = "https://www.cnss.ma/"  # Dahir 1-72-184 ; Décret 2-02-175 ; Décret 2-01-2723 (6,40 %) ; Loi 30-97 ; Loi 03-14
+    reference = "https://www.sgg.gov.ma/BO/bo_fr/2002/bo_4988_fr.pdf"  # Dahir 1-72-184 ; Décret 2-01-2723 ; Décret 2-08-359 (6,40 %) ; Décret 2-73-633 / 2-86-820 ; Loi 03-14
 
     def formula(person, period, parameters):
         base = person("salaire_brut", period)

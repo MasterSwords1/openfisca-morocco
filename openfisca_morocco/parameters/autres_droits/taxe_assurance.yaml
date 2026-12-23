@@ -1,10 +1,11 @@
 # Taxe sur les contrats d'assurances - Code Général des Impôts, articles 283 à 284.
 #
-# Seule l'édition 2026 du CGI est encodée (BO n° 7465 bis). L'article 284 fixe
-# trois taux : 7 % (corps de navires et responsabilité civile des véhicules
-# fluviaux et maritimes), 10 % (assurances temporaires décès au bénéfice des
-# organismes prêteurs ou banques participatives) et 14 % (toutes les autres
-# opérations, y compris la réassurance).
+# L'article 284 du CGI (tel que modifié notamment par la LF 2019 n° 80-18,
+# BO n° 6736 bis, et la LF 2020 n° 70-19, BO n° 6838 bis) fixe trois taux :
+# 7 % (corps de navires et responsabilité civile des véhicules fluviaux et
+# maritimes), 10 % (assurances temporaires décès au bénéfice des organismes
+# prêteurs ou banques participatives) et 14 % (toutes les autres opérations,
+# y compris la réassurance). La date 2026-01-01 est un choix de modélisation.
 
 description: Taxe sur les contrats d'assurances (CGI, articles 283 et 284)
 documentation: |-
@@ -19,8 +20,8 @@ documentation: |-
 metadata:
   reference:
     2026-01-01:
-      - title: Code Général des Impôts, édition 2026, articles 283 et 284 (BO n° 7465 bis)
-        href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
+      - title: CGI, articles 283 et 284 — LF 2020 n° 70-19, BO n° 6838 bis du 14 décembre 2019, p. 2418 (date 2026-01-01, choix de modélisation)
+        href: https://www.sgg.gov.ma/BO/bo_fr/2019/BO_6838-bis_Fr.pdf#page=24
 
 taux:
   corps_navires:
@@ -29,8 +30,8 @@ taux:
     metadata:
       reference:
         2026-01-01:
-          - title: CGI 2026, article 284-1°
-            href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
+          - title: CGI, article 284-1° — LF 2019 n° 80-18, BO n° 6736 bis du 21 décembre 2018 (date 2026-01-01, choix de modélisation)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2018/BO_6736%20bis_fr.pdf
     values:
       2026-01-01:
         value: 0.07
@@ -40,8 +41,8 @@ taux:
     metadata:
       reference:
         2026-01-01:
-          - title: CGI 2026, article 284-2°
-            href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
+          - title: CGI, article 284-2° — LF 2019 n° 80-18, BO n° 6736 bis du 21 décembre 2018 (date 2026-01-01, choix de modélisation)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2018/BO_6736%20bis_fr.pdf
     values:
       2026-01-01:
         value: 0.10
@@ -51,8 +52,8 @@ taux:
     metadata:
       reference:
         2026-01-01:
-          - title: CGI 2026, article 284-3°
-            href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
+          - title: CGI, article 284-3° — LF 2020 n° 70-19, BO n° 6838 bis du 14 décembre 2019, p. 2418 (date 2026-01-01, choix de modélisation)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2019/BO_6838-bis_Fr.pdf#page=24
     values:
       2026-01-01:
         value: 0.14
