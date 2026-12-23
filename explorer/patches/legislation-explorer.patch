@@ -336,7 +336,7 @@ index b9f3b67..2eeafc0 100644
              }
            </section>
          </div>
-@@ -124,6 +126,403 @@ class SearchResults extends React.Component {
+@@ -124,6 +126,411 @@ class SearchResults extends React.Component {
    }
  }
  
@@ -625,7 +625,13 @@ index b9f3b67..2eeafc0 100644
 +  'salaire_reference_ipe': 'prestations_sociales',
 +  'scolarise_etablissement_public': 'prestations_sociales',
 +  'score_rsu': 'prestations_sociales',
++  'categorie_etablissement_sejour': 'taxes_locales',
++  'nuitees_enfants_moins_12_ans': 'taxes_locales',
++  'nuitees_totales': 'taxes_locales',
++  'recettes_boissons_hors_tva': 'taxes_locales',
 +  'superficie_terrain_urbain_non_bati': 'taxes_locales',
++  'taux_communal_debits_boissons': 'taxes_locales',
++  'taux_communal_sejour': 'taxes_locales',
 +  'taux_communal_tub': 'taxes_locales',
 +  'taux_communal_tub_dans_intervalle_legal': 'taxes_locales',
 +  'taux_horaire_heures_supplementaires': 'code_travail',
@@ -633,8 +639,10 @@ index b9f3b67..2eeafc0 100644
 +  'taux_tub_legal_maximum': 'taxes_locales',
 +  'taux_tub_legal_minimum': 'taxes_locales',
 +  'taxe_assurance': 'autres_droits',
++  'taxe_debits_boissons': 'taxes_locales',
 +  'taxe_habitation': 'taxes_locales',
 +  'taxe_professionnelle': 'taxes_locales',
++  'taxe_sejour': 'taxes_locales',
 +  'taxe_services_communaux': 'taxes_locales',
 +  'taxe_terrains_urbains_non_batis': 'taxes_locales',
 +  'titulaire_pension': 'prestations_sociales',

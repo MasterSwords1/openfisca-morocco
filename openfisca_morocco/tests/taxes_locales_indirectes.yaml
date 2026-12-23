@@ -1,0 +1,112 @@
+# Tests des taxes locales indirectes (loi n° 47-06) :
+# - Taxe sur les débits de boissons (articles 64 à 69)
+# - Taxe de séjour (articles 70 à 76)
+
+- name: Taxe sur les débits de boissons — taux communal dans la fourchette (5 %)
+  period: 2026
+  input:
+    persons:
+      gerant: {}
+    companies:
+      cafe:
+        membres: [gerant]
+        recettes_boissons_hors_tva: 200000
+        taux_communal_debits_boissons: 0.05
+  output:
+    companies:
+      cafe:
+        taxe_debits_boissons: 10000
+
+- name: Taxe sur les débits de boissons — bornage aux taux minimum (2 %) et maximum (10 %)
+  period: 2026
+  input:
+    persons:
+      gerant: {}
+    companies:
+      bar_min:
+        membres: [gerant]
+        recettes_boissons_hors_tva: 100000
+        taux_communal_debits_boissons: 0.01
+      bar_max:
+        recettes_boissons_hors_tva: 100000
+        taux_communal_debits_boissons: 0.15
+      bar_zero:
+        recettes_boissons_hors_tva: 100000
+        taux_communal_debits_boissons: 0.0
+  output:
+    companies:
+      bar_min:
+        taxe_debits_boissons: 2000
+      bar_max:
+        taxe_debits_boissons: 10000
+      bar_zero:
+        taxe_debits_boissons: 0
+
+- name: Taxe de séjour — toutes catégories d'établissements et exonération des enfants < 12 ans
+  period: 2026
+  input:
+    persons:
+      gerant: {}
+    companies:
+      riad_luxe:
+        membres: [gerant]
+        categorie_etablissement_sejour: luxe
+        nuitees_totales: 1200
+        nuitees_enfants_moins_12_ans: 200
+        taux_communal_sejour: 25
+      hotel_5:
+        categorie_etablissement_sejour: hotel_5_etoiles
+        nuitees_totales: 500
+        taux_communal_sejour: 20
+      hotel_4:
+        categorie_etablissement_sejour: hotel_4_etoiles
+        nuitees_totales: 400
+        taux_communal_sejour: 8
+      hotel_3:
+        categorie_etablissement_sejour: hotel_3_etoiles
+        nuitees_totales: 300
+        taux_communal_sejour: 5
+      hotel_2:
+        categorie_etablissement_sejour: hotel_1_2_etoiles
+        nuitees_totales: 200
+        taux_communal_sejour: 3
+      auberge_exoneree:
+        categorie_etablissement_sejour: exonere
+        nuitees_totales: 1000
+        taux_communal_sejour: 10
+  output:
+    companies:
+      riad_luxe:
+        taxe_sejour: 25000
+      hotel_5:
+        taxe_sejour: 10000
+      hotel_4:
+        taxe_sejour: 3200
+      hotel_3:
+        taxe_sejour: 1500
+      hotel_2:
+        taxe_sejour: 600
+      auberge_exoneree:
+        taxe_sejour: 0
+
+- name: Taxe de séjour — bornage du tarif communal aux fourchettes légales
+  period: 2026
+  input:
+    persons:
+      gerant: {}
+    companies:
+      luxe_bas:
+        membres: [gerant]
+        categorie_etablissement_sejour: luxe
+        nuitees_totales: 100
+        taux_communal_sejour: 5
+      luxe_haut:
+        categorie_etablissement_sejour: luxe
+        nuitees_totales: 100
+        taux_communal_sejour: 50
+  output:
+    companies:
+      luxe_bas:
+        taxe_sejour: 1500
+      luxe_haut:
+        taxe_sejour: 3000

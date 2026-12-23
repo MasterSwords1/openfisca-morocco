@@ -1,0 +1,44 @@
+# Taxe sur les débits de boissons (loi n° 47-06 relative à la fiscalité des
+# collectivités territoriales, articles 64 à 69).
+#
+# Sources :
+# - loi n° 47-06, BO n° 5584 du 6 décembre 2007 (dahir n° 1-07-195),
+#   articles 64 à 69, p. 1273.
+#
+# Le taux effectif est fixé par délibération du conseil communal dans la
+# fourchette légale (2 % à 10 %) et fourni par l'utilisateur
+# (taux_communal_debits_boissons).
+
+description: Taxe sur les débits de boissons
+documentation: |-
+  Fourchette légale du taux communal applicable aux recettes brutes hors TVA
+  des exploitants de cafés, bars, salons de thé et tout débitant de boissons
+  à consommer sur place (article 66).
+
+taux_minimum:
+  description: Taux communal minimum de la taxe sur les débits de boissons
+  unit: /1
+  metadata:
+    reference:
+      2008-01-01:
+        - title: >-
+            Loi n° 47-06 relative à la fiscalité des collectivités territoriales,
+            BO n° 5584 du 6 décembre 2007, article 66, p. 1273
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf#page=19
+  values:
+    2008-01-01:
+      value: 0.02
+
+taux_maximum:
+  description: Taux communal maximum de la taxe sur les débits de boissons
+  unit: /1
+  metadata:
+    reference:
+      2008-01-01:
+        - title: >-
+            Loi n° 47-06 relative à la fiscalité des collectivités territoriales,
+            BO n° 5584 du 6 décembre 2007, article 66, p. 1273
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf#page=19
+  values:
+    2008-01-01:
+      value: 0.10
