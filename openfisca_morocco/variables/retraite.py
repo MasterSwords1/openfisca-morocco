@@ -25,8 +25,8 @@ from openfisca_morocco.entities import Person
 # Un an compte douze mois; les taux annuels RCAR sont ramenés au mois.
 MOIS_PAR_AN = 12
 
-CNSS = "https://www.cnss.ma/"  # Dahir 1-72-184, articles 47 to 61
-RCAR = "https://www.rcar.ma/fr/regime-general"  # RCAR régime général
+CNSS = "https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf"  # Dahir 1-72-184, articles 47 to 61
+RCAR = "https://www.sgg.gov.ma/BO/bo_fr/1977/bo_3389-bis_fr.pdf"  # RCAR régime général
 
 
 # ---------------------------------------------------------------------------

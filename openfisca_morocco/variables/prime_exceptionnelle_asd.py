@@ -38,9 +38,7 @@ class montant_asd_avant_perte(Variable):
     definition_period = MONTH
     unit = "currency-MAD"
     label = "Montant d'ASD de référence que le ménage aurait pu percevoir"
-    reference = (
-        "https://www.anss.gov.ma/fr/typologies-d-aides"  # Loi 58-23, art. 16 bis
-    )
+    reference = "https://www.sgg.gov.ma/BO/AR/3111/2023/BO_7253_Ar.pdf#page=3"  # Loi 58-23, art. 16 bis
 
 
 class mois_restants_prime_exceptionnelle(Variable):
@@ -57,9 +55,7 @@ class mois_restants_prime_exceptionnelle(Variable):
     definition_period = MONTH
     default_value = 0
     label = "Mois restants de prime exceptionnelle (0 à 12)"
-    reference = (
-        "https://www.anss.gov.ma/fr/typologies-d-aides"  # Décret 2-26-434, art. 10 bis
-    )
+    reference = "https://www.sgg.gov.ma/BO/AR/3111/2026/BO_7530_Ar.pdf"  # Décret 2-26-434, art. 10 bis
 
 
 class prime_exceptionnelle_asd(Variable):
@@ -70,9 +66,7 @@ class prime_exceptionnelle_asd(Variable):
     definition_period = MONTH
     unit = "currency-MAD"
     label = "Prime exceptionnelle ASD du mois"
-    reference = (
-        "https://www.anss.gov.ma/fr/typologies-d-aides"  # Loi 58-23, art. 16 bis
-    )
+    reference = "https://www.sgg.gov.ma/BO/AR/3111/2023/BO_7253_Ar.pdf#page=3"  # Loi 58-23, art. 16 bis
 
     def formula(household, period, parameters):
         params = parameters(

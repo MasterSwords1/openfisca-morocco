@@ -35,7 +35,7 @@ class score_rsu(Variable):
     definition_period = MONTH
     default_value = 1_000_000.0
     label = "Indice socio-économique RSU déclaré du ménage"
-    reference = "https://www.anss.gov.ma/fr/conditions-d-eligibilite"
+    reference = "https://www.sgg.gov.ma/BO/AR/3111/2023/BO_7253_Ar.pdf#page=3"
 
 
 class conditions_administratives_asd_remplies(Variable):
@@ -69,7 +69,7 @@ class eligible_aide_forfaitaire_asd(Variable):
     definition_period = MONTH
     default_value = False
     label = "Ménage satisfaisant la condition publiée pour l'aide forfaitaire"
-    reference = "https://www.anss.gov.ma/fr/typologies-d-aides"  # Loi 58-23, art. 4
+    reference = "https://www.sgg.gov.ma/BO/AR/3111/2023/BO_7253_Ar.pdf#page=3"  # Loi 58-23, art. 4
 
 
 class agent_public(Variable):
@@ -81,7 +81,7 @@ class agent_public(Variable):
         "Fonctionnaire, agent ou employé de l'État, des collectivités territoriales "
         "ou des établissements publics"
     )
-    reference = "https://www.anss.gov.ma/sites/default/files/decrets/Loi_n58.23_AR.pdf"  # Loi 58-23, art. 7-1
+    reference = "https://www.sgg.gov.ma/BO/AR/3111/2023/BO_7253_Ar.pdf#page=3"  # Loi 58-23, art. 7-1
 
 
 class titulaire_pension(Variable):
@@ -90,7 +90,7 @@ class titulaire_pension(Variable):
     definition_period = MONTH
     default_value = False
     label = "Titulaire d'une pension du secteur public ou privé"
-    reference = "https://www.anss.gov.ma/sites/default/files/decrets/Loi_n58.23_AR.pdf"  # Loi 58-23, art. 7-3
+    reference = "https://www.sgg.gov.ma/BO/AR/3111/2023/BO_7253_Ar.pdf#page=3"  # Loi 58-23, art. 7-3
 
 
 class beneficiaire_prestation_non_contributive(Variable):
@@ -101,7 +101,7 @@ class beneficiaire_prestation_non_contributive(Variable):
     label = (
         "Bénéficiaire d'indemnités servies par un régime non fondé sur la cotisation"
     )
-    reference = "https://www.anss.gov.ma/sites/default/files/decrets/Loi_n58.23_AR.pdf"  # Loi 58-23, art. 7-4
+    reference = "https://www.sgg.gov.ma/BO/AR/3111/2023/BO_7253_Ar.pdf#page=3"  # Loi 58-23, art. 7-4
 
 
 class exclu_asd_article_7(Variable):
@@ -129,7 +129,7 @@ class exclu_asd_article_7(Variable):
     entity = Household
     definition_period = MONTH
     label = "Ménage exclu de l'ASD par l'article 7 de la Loi 58-23"
-    reference = "https://www.anss.gov.ma/sites/default/files/decrets/Loi_n58.23_AR.pdf"  # Loi 58-23, art. 7
+    reference = "https://www.sgg.gov.ma/BO/AR/3111/2023/BO_7253_Ar.pdf#page=3"  # Loi 58-23, art. 7
 
     def formula(household, period, parameters):
         adult = household.members.has_role(Household.ADULT)
@@ -150,7 +150,7 @@ class enfant_eligible_asd(Variable):
     definition_period = MONTH
     default_value = False
     label = "Enfant remplissant la condition d'âge ASD (ou dérogation)"
-    reference = "https://www.anss.gov.ma/sites/default/files/decrets/Loi_n58.23_AR.pdf"  # Loi 58-23, art. 2 et 3
+    reference = "https://www.sgg.gov.ma/BO/AR/3111/2023/BO_7253_Ar.pdf#page=3"  # Loi 58-23, art. 2 et 3
 
 
 class enfant_orphelin_pere(Variable):
@@ -161,7 +161,7 @@ class enfant_orphelin_pere(Variable):
     definition_period = MONTH
     default_value = False
     label = "Enfant orphelin de père"
-    reference = "https://www.anss.gov.ma/fr/typologies-d-aides"  # Loi 58-23, art. 2; annexe du Décret 2-23-1067
+    reference = "https://www.sgg.gov.ma/BO/AR/3111/2023/BO_7253_Ar.pdf#page=3"  # Loi 58-23, art. 2; annexe du Décret 2-23-1067
 
 
 class enfant_handicape(Variable):
@@ -190,7 +190,7 @@ class enfant_scolarise(Variable):
     definition_period = MONTH
     default_value = False
     label = "Enfant scolarisé au sens du barème d'aide sociale directe"
-    reference = "https://www.anss.gov.ma/sites/default/files/decrets/decret_n2.23.1067_AR.pdf"  # Annexe du Décret 2-23-1067
+    reference = "https://www.sgg.gov.ma/BO/AR/3111/2023/BO_7253_Ar.pdf#page=17"  # Annexe du Décret 2-23-1067
 
 
 class enfant_moins_de_six_ans(Variable):
@@ -201,7 +201,7 @@ class enfant_moins_de_six_ans(Variable):
     definition_period = MONTH
     default_value = False
     label = "Enfant âgé de moins de six ans"
-    reference = "https://www.anss.gov.ma/sites/default/files/decrets/decret_n2.23.1067_AR.pdf"  # Annexe du Décret 2-23-1067
+    reference = "https://www.sgg.gov.ma/BO/AR/3111/2023/BO_7253_Ar.pdf#page=17"  # Annexe du Décret 2-23-1067
 
 
 class rang_enfant_asd(Variable):
@@ -217,7 +217,7 @@ class rang_enfant_asd(Variable):
     definition_period = MONTH
     default_value = 0
     label = "Rang de l'enfant dans le barème ASD (fourni)"
-    reference = "https://www.anss.gov.ma/sites/default/files/decrets/Loi_n58.23_AR.pdf"  # Loi 58-23, art. 2
+    reference = "https://www.sgg.gov.ma/BO/AR/3111/2023/BO_7253_Ar.pdf#page=3"  # Loi 58-23, art. 2
 
 
 class prime_naissance_rang(Variable):
@@ -228,7 +228,7 @@ class prime_naissance_rang(Variable):
     definition_period = MONTH
     default_value = 0
     label = "Rang de la naissance ouvrant potentiellement droit à prime (1 ou 2)"
-    reference = "https://www.anss.gov.ma/sites/default/files/decrets/decret_n2.23.1067_AR.pdf"  # Annexe du Décret 2-23-1067
+    reference = "https://www.sgg.gov.ma/BO/AR/3111/2023/BO_7253_Ar.pdf#page=17"  # Annexe du Décret 2-23-1067
 
 
 class aide_sociale_directe(Variable):
@@ -254,7 +254,7 @@ class aide_sociale_directe(Variable):
     definition_period = MONTH
     unit = "currency-MAD"
     label = "Estimation de l'aide sociale directe mensuelle du ménage"
-    reference = "https://www.anss.gov.ma/fr/lois-decrets"  # Loi 58-23; Décrets 2-23-1067 et 2-23-1068
+    reference = "https://www.sgg.gov.ma/BO/AR/3111/2023/BO_7253_Ar.pdf#page=3"  # Loi 58-23; Décrets 2-23-1067 et 2-23-1068
 
     def formula(household, period, parameters):
         params = parameters(period).prestations_sociales.aide_sociale_directe

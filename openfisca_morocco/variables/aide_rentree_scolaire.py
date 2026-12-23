@@ -50,7 +50,7 @@ class niveau_scolaire_asd(Variable):
     possible_values = NiveauScolaireAsd
     default_value = NiveauScolaireAsd.non_renseigne
     label = "Niveau d'enseignement de l'enfant (aide de rentrée scolaire)"
-    reference = "https://www.anss.gov.ma/fr/typologies-d-aides"  # Décret 2-24-706
+    reference = "https://www.sgg.gov.ma/BO/AR/3111/2024/BO_7321_Ar.pdf#page=4"  # Décret 2-24-706
 
 
 class scolarise_etablissement_public(Variable):
@@ -61,7 +61,7 @@ class scolarise_etablissement_public(Variable):
     definition_period = MONTH
     default_value = False
     label = "Enfant scolarisé dans un établissement public"
-    reference = "https://www.anss.gov.ma/fr/typologies-d-aides"  # Décret 2-24-706
+    reference = "https://www.sgg.gov.ma/BO/AR/3111/2024/BO_7321_Ar.pdf#page=4"  # Décret 2-24-706
 
 
 class aide_rentree_scolaire(Variable):
@@ -77,7 +77,7 @@ class aide_rentree_scolaire(Variable):
     definition_period = MONTH
     unit = "currency-MAD"
     label = "Aide de rentrée scolaire du ménage (septembre)"
-    reference = "https://www.anss.gov.ma/fr/typologies-d-aides"  # Décret 2-24-706
+    reference = "https://www.sgg.gov.ma/BO/AR/3111/2024/BO_7321_Ar.pdf#page=4"  # Décret 2-24-706
 
     def formula(household, period, parameters):
         if period.start.month != 9:

@@ -23,7 +23,8 @@ person, a household or a company — for the periods the package covers.
 | **IR — salaries** | Progressive scale, professional expenses, family deduction, monthly withholding from 2016 | 2010 |
 | **IR — professional (net réel)** | Supplied net-réel professional income | 2010 |
 | **IR — other regimes and income** | Simplified/CPU/auto-entrepreneur, rental, capital, property and foreign income | 2026 |
-| **CNSS / AMO** | Employee and employer contributions, ceilings, employer cost | 2016 |
+| **CNSS / AMO** | Employee and employer contributions, ceilings, employer cost; short-term benefits (IJM, IJMat, death grant) | 2016 |
+| **Local indirect taxes** | *Taxe de séjour*, *taxe sur les débits de boissons* | 2026 |
 | **Family allowances** | CNSS benefit, 200 DH tiers from 2008 (300 DH from 2019), 36 DH then 100 DH for ranks 4–6 from 2023, six-child cap, 60 % SMIG wage condition | 2008-07 |
 | **Aide sociale directe** | Monthly, school-return, placement and exceptional allowances | 2023-12 |
 | **TVA** | Monthly company declaration, dated rates and transitional schedules; annual Article 104 deduction prorata | 2004 |

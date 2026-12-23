@@ -25,7 +25,8 @@ couvertes.
 | **IR — salaires** | Barème progressif, frais professionnels, charges de famille, retenue mensuelle à la source depuis 2016 | 2010 |
 | **IR — professionnel (net réel)** | Revenu professionnel net réel fourni | 2010 |
 | **IR — autres régimes et revenus** | Régimes simplifié/CPU/auto-entrepreneur, revenus fonciers, de capitaux, du patrimoine et étrangers | 2026 |
-| **CNSS / AMO** | Cotisations salariales et patronales, plafonds, coût employeur | 2016 |
+| **CNSS / AMO** | Cotisations salariales et patronales, plafonds, coût employeur ; prestations à court terme (IJM, IJMat, allocation de décès) | 2016 |
+| **Taxes indirectes locales** | Taxe de séjour, taxe sur les débits de boissons | 2026 |
 | **Allocations familiales** | Prestation CNSS, paliers de 200 DH à partir de 2008 (300 DH à partir de 2019), 36 DH puis 100 DH pour les rangs 4 à 6 depuis 2023, plafond de six enfants | 2008-07 |
 | **Aide sociale directe** | Allocations mensuelles, de rentrée, de placement et exceptionnelle | 2023-12 |
 | **TVA** | Déclaration mensuelle d'entreprise, taux datés et taux transitoires ; prorata annuel de déduction selon l'article 104 | 2004 |

@@ -1,3 +1,24 @@
+## 0.22.2 - [#190](https://github.com/MasterSwords1/openfisca-morocco/issues/190)
+
+* Patch release (replace remaining secondary parameter/variable references with verified SGG BO PDFs, add `code_travail` folios, and sync `ROADMAP.md` / `README.md` / `README.fr.md`).
+* Impacted areas: `openfisca_morocco/parameters/prestations_sociales/aide_sociale_directe.yaml`,
+  `openfisca_morocco/parameters/prestations_sociales/allocations_familiales/cnss.yaml`,
+  `openfisca_morocco/parameters/code_travail/conge_paye.yaml`,
+  `openfisca_morocco/parameters/code_travail/heures_supplementaires.yaml`,
+  `openfisca_morocco/variables/aide_sociale_directe.py`,
+  `openfisca_morocco/variables/aide_rentree_scolaire.py`,
+  `openfisca_morocco/variables/aide_speciale_enfants_places.py`,
+  `openfisca_morocco/variables/prime_exceptionnelle_asd.py`,
+  `openfisca_morocco/variables/allocations_familiales.py`,
+  `openfisca_morocco/variables/cotisations_sociales.py`,
+  `openfisca_morocco/variables/retraite.py`,
+  `ROADMAP.md`, `README.md`, `README.fr.md`, `pyproject.toml`, `uv.lock`, `CHANGELOG.md`
+* Details:
+  - Replace the last 3 secondary URLs in `parameters/` (`aide_speciale_enfant_place.montant_mensuel`, `prime_exceptionnelle.mois_max`, `part_smig_minimale`) with verified official SGG BO PDFs (`BO_7468_Ar.pdf#page=4`, `BO_7530_Ar.pdf`, `BO_5649_ar.pdf#page=7`).
+  - Replace 10 `sans folio` entries in `code_travail/conge_paye.yaml` (`p. 4040`, `BO_5167_ar.pdf#page=74`) and `code_travail/heures_supplementaires.yaml` (`p. 4032`, `BO_5167_ar.pdf#page=66`).
+  - Replace secondary `anss.gov.ma`, `cnss.ma`, and `rcar.ma` `reference` URLs across 7 variable modules with verified official SGG BO PDF URLs.
+  - Sync `ROADMAP.md`, `README.md`, and `README.fr.md` to reflect modeled CNSS short-term benefits (IJM, IJMat, death grant) and local indirect taxes (*taxe de séjour*, *taxe sur les débits de boissons*).
+
 ## 0.22.1 - [#188](https://github.com/MasterSwords1/openfisca-morocco/issues/188)
 
 * Patch release (verified BO folios for CNSS short-term benefits and coverage matrix refresh).

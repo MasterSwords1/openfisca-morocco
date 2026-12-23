@@ -30,8 +30,8 @@ majoration_jour:
   metadata:
     reference:
       2004-07-01:
-        - title: Code du travail, article 201 (Loi n° 65-99), sans folio
-          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+        - title: Code du travail, article 201 (Loi n° 65-99), p. 4032
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=66
   values:
     2004-07-01:
       value: 0.25
@@ -41,8 +41,8 @@ majoration_nuit:
   metadata:
     reference:
       2004-07-01:
-        - title: Code du travail, article 201 (Loi n° 65-99), sans folio
-          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+        - title: Code du travail, article 201 (Loi n° 65-99), p. 4032
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=66
   values:
     2004-07-01:
       value: 0.50
@@ -52,8 +52,8 @@ majoration_repos_jour:
   metadata:
     reference:
       2004-07-01:
-        - title: Code du travail, article 201 (Loi n° 65-99), sans folio
-          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+        - title: Code du travail, article 201 (Loi n° 65-99), p. 4032
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=66
   values:
     2004-07-01:
       value: 0.50
@@ -63,8 +63,8 @@ majoration_repos_nuit:
   metadata:
     reference:
       2004-07-01:
-        - title: Code du travail, article 201 (Loi n° 65-99), sans folio
-          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+        - title: Code du travail, article 201 (Loi n° 65-99), p. 4032
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=66
   values:
     2004-07-01:
       value: 1.00
