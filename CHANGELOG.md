@@ -1,3 +1,20 @@
+## 0.20.1 - [#175](https://github.com/MasterSwords1/openfisca-morocco/pull/175)
+
+* Minor change (source policy and reference allowlist).
+* Impacted areas: `docs/annual-update.md`, `docs/explorer-links.md`,
+  `docs/tva-source-review.md`, `ROADMAP.md`,
+  `openfisca_morocco/tests/test_parameter_references.py`, `pyproject.toml`,
+  `uv.lock`, `CHANGELOG.md`
+* Details:
+  - Accept Legimaroc (`https://sgg.gov.ma/legimaroc/`), the SGG's official
+    full-text *Bulletin officiel* search, as an official source for locating
+    instruments, BO issues and pages; the published BO PDF remains the
+    controlling text and its OCR page text is only a finding aid.
+  - Allow `sgg.gov.ma` in parameter and variable references only under the
+    `/legimaroc/` path; other SGG pages must keep using `www.sgg.gov.ma`.
+  - Update the annual-update runbook, explorer link policy, TVA source review
+    and roadmap accordingly.
+
 ## 0.20.0 - [#171](https://github.com/MasterSwords1/openfisca-morocco/pull/171)
 
 * Technical change (parameter metadata).

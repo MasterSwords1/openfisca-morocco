@@ -15,7 +15,8 @@ issues are closed, not when a date passes.
 ## Principles
 
 - **Official sources only.** Every parameter cites an official publisher
-  (SGG gazette, ANSS, CNSS, emploi, DGI); no private corpus link reaches the
+  (SGG gazette, including the Legimaroc full-text BO search for finding issues
+  and pages, ANSS, CNSS, emploi, DGI); no private corpus link reaches the
   public package or the API.
 - **Date every value.** A rate without an effective date is not a model.
 - **Tests are the contract.** A behaviour without a test is a claim, not a

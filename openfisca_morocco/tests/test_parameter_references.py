@@ -9,6 +9,7 @@ from openfisca_morocco import CountryTaxBenefitSystem
 PARAMETERS = Path(__file__).parents[1] / "parameters"
 ALLOWED_PARAMETER_HOSTS = {
     "www.sgg.gov.ma",
+    "sgg.gov.ma",
     "www.courdescomptes.ma",
     "www.anss.gov.ma",
     "www.cnss.ma",
@@ -24,6 +25,8 @@ ALLOWED_VARIABLE_HOSTS = ALLOWED_PARAMETER_HOSTS | {
     "www.acaps.ma",
 }
 PRIVATE_MARKERS = ("morocco-holy-graph", "github.com", "/corpus/")
+LEGIMAROC_HOST = "sgg.gov.ma"
+LEGIMAROC_PATH_PREFIX = "/legimaroc/"
 PAGE_FRAGMENT = re.compile(r"#page=", re.IGNORECASE)
 ANNUAL_LAW = re.compile(r"\b(?:Loi de finances|Décrets?)\b")
 
@@ -64,6 +67,15 @@ def _is_private(href):
     return any(marker in href.lower() for marker in PRIVATE_MARKERS)
 
 
+def _is_allowed_href(href, allowed_hosts):
+    parsed = urlparse(href)
+    if parsed.hostname not in allowed_hosts:
+        return False
+    if parsed.hostname == LEGIMAROC_HOST:
+        return parsed.path.startswith(LEGIMAROC_PATH_PREFIX)
+    return True
+
+
 def test_parameter_reference_policy():
     checked = 0
     for path in PARAMETERS.rglob("*.yaml"):
@@ -73,10 +85,9 @@ def test_parameter_reference_policy():
             hrefs = _hrefs(references)
             assert all(hrefs), path
             hosts = [urlparse(href).hostname for href in hrefs]
-            assert all(host in ALLOWED_PARAMETER_HOSTS for host in hosts), (
-                path,
-                hosts,
-            )
+            assert all(
+                _is_allowed_href(href, ALLOWED_PARAMETER_HOSTS) for href in hrefs
+            ), (path, hosts)
             assert not any(_is_private(href) for href in hrefs), path
             if "www.sgg.gov.ma" in hosts:
                 assert hosts[0] == "www.sgg.gov.ma", path
@@ -107,8 +118,23 @@ def test_variable_references_are_public():
             continue
         hrefs = [reference] if isinstance(reference, str) else list(reference)
         for href in hrefs:
-            host = urlparse(str(href)).hostname
-            assert host in ALLOWED_VARIABLE_HOSTS, (name, href)
+            assert _is_allowed_href(str(href), ALLOWED_VARIABLE_HOSTS), (name, href)
             assert not _is_private(str(href)), (name, href)
             checked += 1
     assert checked > 0
+
+
+def test_legimaroc_host_is_limited_to_legimaroc_paths():
+    assert _is_allowed_href("https://sgg.gov.ma/legimaroc/", ALLOWED_PARAMETER_HOSTS)
+    assert _is_allowed_href(
+        "https://sgg.gov.ma/legimaroc/#/plein-texte?q=loi%20de%20finances",
+        ALLOWED_PARAMETER_HOSTS,
+    )
+    assert not _is_allowed_href(
+        "https://sgg.gov.ma/BO/FR/2873/2024/BO_7362_fr.pdf",
+        ALLOWED_PARAMETER_HOSTS,
+    )
+    assert not _is_allowed_href(
+        "https://sgg.gov.ma/BulletinOfficiel.aspx",
+        ALLOWED_PARAMETER_HOSTS,
+    )
