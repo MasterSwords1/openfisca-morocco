@@ -52,10 +52,12 @@ def test_adversarial_negative_inputs_and_excess_children():
                 "nuitees_enfants_moins_12_ans": {"2026": -5},
                 "taux_communal_sejour": {"2026": -10.0},
             },
-        }
+        },
     }
     sim = sb.build_from_entities(tbs, data)
-    np.testing.assert_allclose(sim.calculate("taxe_debits_boissons", "2026"), [0.0, 0.0])
+    np.testing.assert_allclose(
+        sim.calculate("taxe_debits_boissons", "2026"), [0.0, 0.0]
+    )
     np.testing.assert_allclose(sim.calculate("taxe_sejour", "2026"), [0.0, 0.0])
 
 
@@ -75,7 +77,9 @@ def test_vectorized_large_population_companies():
         for i in range(n)
     }
     entreprises["ent_0"]["membres"] = ["gerant"]
-    sim = sb.build_from_entities(tbs, {"persons": {"gerant": {}}, "companies": entreprises})
+    sim = sb.build_from_entities(
+        tbs, {"persons": {"gerant": {}}, "companies": entreprises}
+    )
     debits = sim.calculate("taxe_debits_boissons", "2026")
     sejour = sim.calculate("taxe_sejour", "2026")
     assert debits.shape == (n,)
@@ -101,7 +105,7 @@ def test_interoperability_tva_and_taxe_professionnelle():
                 "valeur_locative_professionnelle": {"2026": 120000.0},
                 "tva_collectee_taux_normal": {"2026-01": 100000.0},
             }
-        }
+        },
     }
     sim = sb.build_from_entities(tbs, data)
     assert sim.calculate("taxe_debits_boissons", "2026")[0] == 40000.0

@@ -71,9 +71,7 @@ class CategorieEtablissementSejour(Enum):
     hotel_5_etoiles = "Hôtels 5 étoiles et clubs privés"
     hotel_4_etoiles = "Hôtels 4 étoiles et villages de vacances"
     hotel_3_etoiles = "Hôtels 3 étoiles et résidences touristiques"
-    hotel_1_2_etoiles = (
-        "Hôtels 2 étoiles et 1 étoile, motels, gîtes, relais et autres"
-    )
+    hotel_1_2_etoiles = "Hôtels 2 étoiles et 1 étoile, motels, gîtes, relais et autres"
     exonere = (
         "Établissement exonéré (hôtel non classé, pension, "
         "camping-caravaning, auberge de jeunesse)"
@@ -108,8 +106,7 @@ class nuitees_enfants_moins_12_ans(Variable):
     definition_period = YEAR
     default_value = 0
     label = (
-        "Nombre annuel de nuitées exonérées d'enfants de moins de 12 ans "
-        "(article 71)"
+        "Nombre annuel de nuitées exonérées d'enfants de moins de 12 ans (article 71)"
     )
     reference = BO_5584_SEJOUR
 
