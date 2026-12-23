@@ -34,7 +34,7 @@ Statuses:
 
 | Instrument | Status | Modeled as | Source | Issue |
 |---|---|---|---|---|
-| Impôt sur les sociétés and cotisation minimale | `modeled` | `is_net_a_payer`, `cotisation_minimale` (Company, 2026+) | CGI | — |
+| Impôt sur les sociétés and cotisation minimale | `modeled` | `is_net_a_payer`, `cotisation_minimale` (Company, 2023+ convergence trajectory & 2014+ CM minimum) | CGI arts. 19, 144, 247-XXXVII-A | — |
 
 ## Indirect taxation
 
@@ -53,7 +53,7 @@ Statuses:
 | Direct social assistance (ASD) and school allowance | `modeled` | `aide_sociale_directe`, `aide_rentree_scolaire`, `prime_exceptionnelle_asd` | Loi 58-23, Décrets 2-23-1067/1068 | 2023-12+ |
 | Unemployment benefit (IPE) | `modeled` | `eligible_ipe`, `salaire_reference_ipe`, `indemnite_perte_emploi_mensuelle`, `mois_restants_ipe` | Loi 03-14 arts. 46 bis–sexies, Décret 2-14-540 | — |
 | Self-employed social contributions (AMO/CNSS, Loi 98-15) | `modeled` | `amo_independant`, `retraite_independant`, `cotisations_independant` | Loi 98-15 | — |
-| CNSS short-term benefits (sickness, maternity, death grant) | `undecided` | The contributions are modeled; the benefits are not | Dahir 1-72-184 | Candidate in ROADMAP.md |
+| CNSS short-term benefits (sickness, maternity, death grant) | `modeled` | `indemnite_journaliere_maladie`, `indemnite_journaliere_maternite`, `allocation_deces` | Dahir 1-72-184 arts. 32–38 & 43–46; Loi 2-91; Loi 17-02; Décret 2-91-52 | — |
 
 ## Labour code
 
@@ -75,6 +75,7 @@ Statuses:
 |---|---|---|---|---|
 | Taxe d'habitation, taxe de services communaux, taxe professionnelle | `modeled` | `taxe_habitation`, `taxe_services_communaux`, `taxe_professionnelle` (annual, 2008+); the commune valuation and rates are caller inputs | Loi 47-06 | — |
 | Taxe sur les terrains urbains non bâtis | `modeled` | `taxe_terrains_urbains_non_batis` (annual, 2008+); the commune tariff is a caller input within the legal bounds | Loi 47-06 arts. 39–49 | — |
+| Taxe sur les débits de boissons et taxe de séjour | `modeled` | `taxe_debits_boissons`, `taxe_sejour` (Company, annual, 2008+); municipal rate/tariff clamped to legal bounds | Loi 47-06 arts. 64–76, mod. Loi 07-20 | — |
 
 ## Retirement
 

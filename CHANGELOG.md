@@ -1,3 +1,14 @@
+## 0.22.1 - [#188](https://github.com/MasterSwords1/openfisca-morocco/issues/188)
+
+* Patch release (verified BO folios for CNSS short-term benefits and coverage matrix refresh).
+* Impacted areas: `openfisca_morocco/parameters/prestations_sociales/prestations_court_terme.yaml`,
+  `docs/coverage-matrix.md`, `pyproject.toml`, `uv.lock`, `CHANGELOG.md`
+* Details:
+  - Replace the last two `point à vérifier` notes in `prestations_court_terme.yaml` with visually verified official SGG BO folios:
+    - **Loi n° 2-91** (Dahir n° 1-91-130 du 9 novembre 1992, BO n° 4183 bis du 30 décembre 1992, p. 678, `#page=88`): raises IJMat (art. 38) from 50 % to 100 % and unifies IJM (art. 35) at 2/3 with a 2/3 SMIG floor.
+    - **Décret n° 2-91-52** du 20 février 1991 (BO n° 4088 du 6 mars 1991, p. 106, `#page=8`): fixes the `allocation au décès` minimum (Décret 2-72-541 art. 12) at 10 000 DH effective `1991-01-01`.
+  - Refresh `docs/coverage-matrix.md` to reflect IS `2023+`, CNSS short-term benefits (`modeled`), and local indirect taxes (`taxe_debits_boissons`, `taxe_sejour`).
+
 ## 0.22.0 - [#184](https://github.com/MasterSwords1/openfisca-morocco/issues/184)
 
 * Minor change (new local indirect taxes: *taxe de séjour* and *taxe sur les débits de boissons*).
