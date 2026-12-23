@@ -34,11 +34,12 @@ taux:
     unit: /1
     metadata:
       reference:
-        - title: >-
-            Code Général des Impôts (édition 2026), article 133-I-C-4° ;
-            taux de 1,5 % applicable depuis la loi de finances n° 38-07 pour
-            2008, p. 63
-          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+        2026-01-01:
+          - title: >-
+              Code Général des Impôts (édition 2026), article 133-I-C-4° ;
+              taux de 1,5 % applicable depuis la loi de finances n° 38-07 pour
+              2008, p. 63
+            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
     values:
       2026-01-01:
         value: 0.015
@@ -51,11 +52,12 @@ taux:
     unit: /1
     metadata:
       reference:
-        - title: >-
-            Code Général des Impôts (édition 2026), article 133-I-C-6° ;
-            taux de 1,5 % applicable depuis la loi de finances n° 38-07 pour
-            2008, p. 63
-          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+        2026-01-01:
+          - title: >-
+              Code Général des Impôts (édition 2026), article 133-I-C-6° ;
+              taux de 1,5 % applicable depuis la loi de finances n° 38-07 pour
+              2008, p. 63
+            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
     values:
       2026-01-01:
         value: 0.015
@@ -67,10 +69,11 @@ taux:
     unit: /1
     metadata:
       reference:
-        - title: >-
-            Code Général des Impôts (édition 2026), article 133-I-D-9° ;
-            taux de 1 %, p. 63
-          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+        2026-01-01:
+          - title: >-
+              Code Général des Impôts (édition 2026), article 133-I-D-9° ;
+              taux de 1 %, p. 63
+            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
     values:
       2026-01-01:
         value: 0.01
@@ -81,10 +84,11 @@ taux:
     unit: /1
     metadata:
       reference:
-        - title: >-
-            Code Général des Impôts (édition 2026), article 133-I-D-4° ;
-            taux de 1 %, p. 63
-          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+        2026-01-01:
+          - title: >-
+              Code Général des Impôts (édition 2026), article 133-I-D-4° ;
+              taux de 1 %, p. 63
+            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
     values:
       2026-01-01:
         value: 0.01
@@ -99,10 +103,11 @@ taux:
       unit: /1
       metadata:
         reference:
-          - title: >-
-              Code Général des Impôts (édition 2026), article 133-I-F-1° ;
-              taux de 4 % depuis la loi de finances n° 22-12 pour 2012
-            href: https://www.sgg.gov.ma/BO/bo_fr/2012/bo_6048_fr.pdf
+          2026-01-01:
+            - title: >-
+                Code Général des Impôts (édition 2026), article 133-I-F-1° ;
+                taux de 4 % depuis la loi de finances n° 22-12 pour 2012
+              href: https://www.sgg.gov.ma/BO/bo_fr/2012/bo_6048_fr.pdf
       values:
         2026-01-01:
           value: 0.04
@@ -114,10 +119,11 @@ taux:
       unit: /1
       metadata:
         reference:
-          - title: >-
-              Code Général des Impôts (édition 2026), article 133-I-G-1° ;
-              taux de 5 %
-            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+          2026-01-01:
+            - title: >-
+                Code Général des Impôts (édition 2026), article 133-I-G-1° ;
+                taux de 5 %
+              href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
       values:
         2026-01-01:
           value: 0.05
@@ -127,10 +133,11 @@ taux:
       unit: /1
       metadata:
         reference:
-          - title: >-
-              Code Général des Impôts (édition 2026), article 133-I-A-1° ;
-              taux de 6 %
-            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+          2026-01-01:
+            - title: >-
+                Code Général des Impôts (édition 2026), article 133-I-A-1° ;
+                taux de 6 %
+              href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
       values:
         2026-01-01:
           value: 0.06
@@ -140,10 +147,11 @@ taux:
       unit: /1
       metadata:
         reference:
-          - title: >-
-              Code Général des Impôts (édition 2026), article 133-I-B-5° ;
-              taux de 3 %
-            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+          2026-01-01:
+            - title: >-
+                Code Général des Impôts (édition 2026), article 133-I-B-5° ;
+                taux de 3 %
+              href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
       values:
         2026-01-01:
           value: 0.03
@@ -159,10 +167,11 @@ droit_fixe:
     unit: currency-MAD
     metadata:
       reference:
-        - title: >-
-            Loi de finances n° 38-07 pour 2008, BO n° 5591 bis ; droit fixe de
-            200 DH (CGI, article 135-II-2°)
-          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5591-bis_fr.pdf
+        2026-01-01:
+          - title: >-
+              Loi de finances n° 38-07 pour 2008, BO n° 5591 bis ; droit fixe de
+              200 DH (CGI, article 135-II-2°)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5591-bis_fr.pdf
     values:
       2026-01-01:
         value: 200.0
@@ -174,8 +183,9 @@ minimum_perception:
   unit: currency-MAD
   metadata:
     reference:
-      - title: Code Général des Impôts (édition 2026), article 133-II, p. 63
-        href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+      2026-01-01:
+        - title: Code Général des Impôts (édition 2026), article 133-II, p. 63
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
   values:
     2026-01-01:
       value: 100.0

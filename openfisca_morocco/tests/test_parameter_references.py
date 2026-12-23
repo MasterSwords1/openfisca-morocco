@@ -29,13 +29,21 @@ ANNUAL_LAW = re.compile(r"\b(?:Loi de finances|Décrets?)\b")
 
 
 def _reference_lists(node):
-    """Yield reference lists, including a single object or URL reference."""
+    """Yield reference lists, including a single object or URL reference.
+
+    A date-keyed reference (``{<date>: [...]}``) yields one list per date.
+    """
     if isinstance(node, dict):
         metadata = node.get("metadata")
         if isinstance(metadata, dict) and "reference" in metadata:
             reference = metadata["reference"]
             if isinstance(reference, list):
                 yield reference
+            elif isinstance(reference, dict) and not (
+                "title" in reference or "href" in reference
+            ):
+                for dated in reference.values():
+                    yield dated if isinstance(dated, list) else [dated]
             elif isinstance(reference, (dict, str)):
                 yield [reference]
         for value in node.values():

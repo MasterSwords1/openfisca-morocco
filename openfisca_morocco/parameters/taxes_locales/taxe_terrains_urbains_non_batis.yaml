@@ -38,10 +38,11 @@ tarif_communal:
       unit: currency-MAD/m2
       metadata:
         reference:
-          - title: >-
-              Loi n° 47-06 relative à la fiscalité des collectivités
-              territoriales, BO n° 5584 du 6 décembre 2007, article 45, p. 1271
-            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
+          2008-01-01:
+            - title: >-
+                Loi n° 47-06 relative à la fiscalité des collectivités
+                territoriales, BO n° 5584 du 6 décembre 2007, article 45, p. 1271
+              href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
       values:
         2008-01-01:
           value: 4.0
@@ -50,10 +51,11 @@ tarif_communal:
       unit: currency-MAD/m2
       metadata:
         reference:
-          - title: >-
-              Loi n° 47-06 relative à la fiscalité des collectivités
-              territoriales, BO n° 5584 du 6 décembre 2007, article 45, p. 1271
-            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
+          2008-01-01:
+            - title: >-
+                Loi n° 47-06 relative à la fiscalité des collectivités
+                territoriales, BO n° 5584 du 6 décembre 2007, article 45, p. 1271
+              href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
       values:
         2008-01-01:
           value: 20.0
@@ -66,10 +68,11 @@ tarif_communal:
       unit: currency-MAD/m2
       metadata:
         reference:
-          - title: >-
-              Loi n° 47-06 relative à la fiscalité des collectivités
-              territoriales, BO n° 5584 du 6 décembre 2007, article 45, p. 1271
-            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
+          2008-01-01:
+            - title: >-
+                Loi n° 47-06 relative à la fiscalité des collectivités
+                territoriales, BO n° 5584 du 6 décembre 2007, article 45, p. 1271
+              href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
       values:
         2008-01-01:
           value: 2.0
@@ -78,10 +81,11 @@ tarif_communal:
       unit: currency-MAD/m2
       metadata:
         reference:
-          - title: >-
-              Loi n° 47-06 relative à la fiscalité des collectivités
-              territoriales, BO n° 5584 du 6 décembre 2007, article 45, p. 1271
-            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
+          2008-01-01:
+            - title: >-
+                Loi n° 47-06 relative à la fiscalité des collectivités
+                territoriales, BO n° 5584 du 6 décembre 2007, article 45, p. 1271
+              href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
       values:
         2008-01-01:
           value: 12.0
@@ -94,10 +98,11 @@ tarif_communal:
       unit: currency-MAD/m2
       metadata:
         reference:
-          - title: >-
-              Loi n° 14-25 modifiant et complétant la loi n° 47-06, BO n° 7418
-              du 3 juillet 2025, article premier (article 45), p. 2233
-            href: https://www.sgg.gov.ma/BO/bo_fr/2025/BO_7418_fr.pdf
+          2025-07-03:
+            - title: >-
+                Loi n° 14-25 modifiant et complétant la loi n° 47-06, BO n° 7418
+                du 3 juillet 2025, article premier (article 45), p. 2233
+              href: https://www.sgg.gov.ma/BO/bo_fr/2025/BO_7418_fr.pdf
       values:
         2025-07-03:
           value: 15.0
@@ -106,10 +111,11 @@ tarif_communal:
       unit: currency-MAD/m2
       metadata:
         reference:
-          - title: >-
-              Loi n° 14-25 modifiant et complétant la loi n° 47-06, BO n° 7418
-              du 3 juillet 2025, article premier (article 45), p. 2233
-            href: https://www.sgg.gov.ma/BO/bo_fr/2025/BO_7418_fr.pdf
+          2025-07-03:
+            - title: >-
+                Loi n° 14-25 modifiant et complétant la loi n° 47-06, BO n° 7418
+                du 3 juillet 2025, article premier (article 45), p. 2233
+              href: https://www.sgg.gov.ma/BO/bo_fr/2025/BO_7418_fr.pdf
       values:
         2025-07-03:
           value: 30.0
@@ -122,10 +128,11 @@ tarif_communal:
       unit: currency-MAD/m2
       metadata:
         reference:
-          - title: >-
-              Loi n° 14-25 modifiant et complétant la loi n° 47-06, BO n° 7418
-              du 3 juillet 2025, article premier (article 45), p. 2233
-            href: https://www.sgg.gov.ma/BO/bo_fr/2025/BO_7418_fr.pdf
+          2025-07-03:
+            - title: >-
+                Loi n° 14-25 modifiant et complétant la loi n° 47-06, BO n° 7418
+                du 3 juillet 2025, article premier (article 45), p. 2233
+              href: https://www.sgg.gov.ma/BO/bo_fr/2025/BO_7418_fr.pdf
       values:
         2025-07-03:
           value: 5.0
@@ -134,10 +141,11 @@ tarif_communal:
       unit: currency-MAD/m2
       metadata:
         reference:
-          - title: >-
-              Loi n° 14-25 modifiant et complétant la loi n° 47-06, BO n° 7418
-              du 3 juillet 2025, article premier (article 45), p. 2233
-            href: https://www.sgg.gov.ma/BO/bo_fr/2025/BO_7418_fr.pdf
+          2025-07-03:
+            - title: >-
+                Loi n° 14-25 modifiant et complétant la loi n° 47-06, BO n° 7418
+                du 3 juillet 2025, article premier (article 45), p. 2233
+              href: https://www.sgg.gov.ma/BO/bo_fr/2025/BO_7418_fr.pdf
       values:
         2025-07-03:
           value: 15.0
@@ -151,10 +159,11 @@ tarif_communal:
       unit: currency-MAD/m2
       metadata:
         reference:
-          - title: >-
-              Loi n° 14-25 modifiant et complétant la loi n° 47-06, BO n° 7418
-              du 3 juillet 2025, article premier (article 45), p. 2233
-            href: https://www.sgg.gov.ma/BO/bo_fr/2025/BO_7418_fr.pdf
+          2025-07-03:
+            - title: >-
+                Loi n° 14-25 modifiant et complétant la loi n° 47-06, BO n° 7418
+                du 3 juillet 2025, article premier (article 45), p. 2233
+              href: https://www.sgg.gov.ma/BO/bo_fr/2025/BO_7418_fr.pdf
       values:
         2025-07-03:
           value: 0.5
@@ -163,10 +172,11 @@ tarif_communal:
       unit: currency-MAD/m2
       metadata:
         reference:
-          - title: >-
-              Loi n° 14-25 modifiant et complétant la loi n° 47-06, BO n° 7418
-              du 3 juillet 2025, article premier (article 45), p. 2233
-            href: https://www.sgg.gov.ma/BO/bo_fr/2025/BO_7418_fr.pdf
+          2025-07-03:
+            - title: >-
+                Loi n° 14-25 modifiant et complétant la loi n° 47-06, BO n° 7418
+                du 3 juillet 2025, article premier (article 45), p. 2233
+              href: https://www.sgg.gov.ma/BO/bo_fr/2025/BO_7418_fr.pdf
       values:
         2025-07-03:
           value: 2.0
@@ -176,14 +186,16 @@ franchise:
   unit: currency-MAD
   metadata:
     reference:
-      - title: >-
-          Loi n° 47-06 relative à la fiscalité des collectivités territoriales,
-          BO n° 5584 du 6 décembre 2007, article 45 (100 DH), p. 1271
-        href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
-      - title: >-
-          Loi n° 07-20 modifiant et complétant la loi n° 47-06, BO n° 7014 du
-          19 août 2021, article 45 (200 DH), p. 1193
-        href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7014_fr.pdf
+      2008-01-01:
+        - title: >-
+            Loi n° 47-06 relative à la fiscalité des collectivités territoriales,
+            BO n° 5584 du 6 décembre 2007, article 45 (100 DH), p. 1271
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
+      2021-01-01:
+        - title: >-
+            Loi n° 07-20 modifiant et complétant la loi n° 47-06, BO n° 7014 du
+            19 août 2021, article 45 (200 DH), p. 1193
+          href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7014_fr.pdf
   values:
     2008-01-01:
       value: 100.0

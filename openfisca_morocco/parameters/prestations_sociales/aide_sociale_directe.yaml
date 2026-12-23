@@ -30,14 +30,15 @@ seuil_score_rsu:
   unit: /1
   metadata:
     reference:
-      - title: >-
-          Décret n° 2-23-1068, article 1 — BO n° 7253 du 4 décembre 2023,
-          p. 10239 (seuil fixé à 9,743001, sans modification publiée)
-        href: https://www.sgg.gov.ma/BO/AR/3111/2023/BO_7253_Ar.pdf
-      - title: >-
-          ANSS, conditions d'éligibilité — indice socio-économique inférieur ou
-          égal au seuil de 9,743001
-        href: https://www.anss.gov.ma/fr/conditions-d-eligibilite
+      2023-12-01:
+        - title: >-
+            Décret n° 2-23-1068, article 1 — BO n° 7253 du 4 décembre 2023,
+            p. 10239 (seuil fixé à 9,743001, sans modification publiée)
+          href: https://www.sgg.gov.ma/BO/AR/3111/2023/BO_7253_Ar.pdf
+        - title: >-
+            ANSS, conditions d'éligibilité — indice socio-économique inférieur ou
+            égal au seuil de 9,743001
+          href: https://www.anss.gov.ma/fr/conditions-d-eligibilite
   values:
     2023-12-01:
       value: 9.743001
@@ -47,17 +48,19 @@ plancher_mensuel:
   unit: currency-MAD
   metadata:
     reference:
-      - title: >-
-          Décret n° 2-23-1067, article 2, deuxième paragraphe (BO n° 7253 du
-          4 décembre 2023, p. 10237) — « le montant accordé au chef de ménage ne
-          peut être inférieur à 500 DH par mois »
-        href: https://www.sgg.gov.ma/BO/AR/3111/2023/BO_7253_Ar.pdf
-      - title: >-
-          Décret n° 2-26-838, article 1 (BO n° 7567 du 7 décembre 2026,
-          p. 8986) — minimum porté à 600 DH par mois ; le décret ne fixe pas
-          de date d'effet, le modèle applique le 1er janvier 2027 annoncé par
-          le gouvernement
-        href: https://www.sgg.gov.ma/BO/AR/3111/2026/BO_7567_Ar.pdf
+      2023-12-01:
+        - title: >-
+            Décret n° 2-23-1067, article 2, deuxième paragraphe (BO n° 7253 du
+            4 décembre 2023, p. 10237) — « le montant accordé au chef de ménage ne
+            peut être inférieur à 500 DH par mois »
+          href: https://www.sgg.gov.ma/BO/AR/3111/2023/BO_7253_Ar.pdf
+      2027-01-01:
+        - title: >-
+            Décret n° 2-26-838, article 1 (BO n° 7567 du 7 décembre 2026,
+            p. 8986) — minimum porté à 600 DH par mois ; le décret ne fixe pas
+            de date d'effet, le modèle applique le 1er janvier 2027 annoncé par
+            le gouvernement
+          href: https://www.sgg.gov.ma/BO/AR/3111/2026/BO_7567_Ar.pdf
   values:
     2023-12-01:
       value: 500.0
@@ -71,10 +74,21 @@ montant_enfant_scolarise_ou_moins_de_6_ans:
   unit: currency-MAD
   metadata:
     reference:
-      - title: >-
-          Décret n° 2-23-1067, annexe (complétée par Décret n° 2-24-706) —
-          montants des enfants scolarisés ou de moins de 6 ans
-        href: https://www.anss.gov.ma/fr/typologies-d-aides
+      2023-12-01:
+        - title: >-
+            Décret n° 2-23-1067, annexe (complétée par Décret n° 2-24-706) —
+            montants des enfants scolarisés ou de moins de 6 ans
+          href: https://www.anss.gov.ma/fr/typologies-d-aides
+      2025-01-01:
+        - title: >-
+            Décret n° 2-23-1067, annexe (complétée par Décret n° 2-24-706) —
+            montants des enfants scolarisés ou de moins de 6 ans
+          href: https://www.anss.gov.ma/fr/typologies-d-aides
+      2026-01-01:
+        - title: >-
+            Décret n° 2-23-1067, annexe (complétée par Décret n° 2-24-706) —
+            montants des enfants scolarisés ou de moins de 6 ans
+          href: https://www.anss.gov.ma/fr/typologies-d-aides
   values:
     2023-12-01:
       value: 200.0
@@ -90,10 +104,21 @@ montant_enfant_non_scolarise_6_ans_et_plus:
   unit: currency-MAD
   metadata:
     reference:
-      - title: >-
-          Décret n° 2-23-1067, annexe (complétée par Décret n° 2-24-706) —
-          montants des enfants non scolarisés
-        href: https://www.anss.gov.ma/fr/typologies-d-aides
+      2023-12-01:
+        - title: >-
+            Décret n° 2-23-1067, annexe (complétée par Décret n° 2-24-706) —
+            montants des enfants non scolarisés
+          href: https://www.anss.gov.ma/fr/typologies-d-aides
+      2025-01-01:
+        - title: >-
+            Décret n° 2-23-1067, annexe (complétée par Décret n° 2-24-706) —
+            montants des enfants non scolarisés
+          href: https://www.anss.gov.ma/fr/typologies-d-aides
+      2026-01-01:
+        - title: >-
+            Décret n° 2-23-1067, annexe (complétée par Décret n° 2-24-706) —
+            montants des enfants non scolarisés
+          href: https://www.anss.gov.ma/fr/typologies-d-aides
   values:
     2023-12-01:
       value: 150.0
@@ -107,8 +132,9 @@ montant_enfant_scolarise_rang_4_a_6:
   unit: currency-MAD
   metadata:
     reference:
-      - title: Décret n° 2-23-1067, annexe — 36 DH par enfant scolarisé de rang 4 à 6 (montant non revalorisé)
-        href: https://www.anss.gov.ma/fr/typologies-d-aides
+      2023-12-01:
+        - title: Décret n° 2-23-1067, annexe — 36 DH par enfant scolarisé de rang 4 à 6 (montant non revalorisé)
+          href: https://www.anss.gov.ma/fr/typologies-d-aides
   values:
     2023-12-01:
       value: 36.0
@@ -118,8 +144,9 @@ montant_enfant_non_scolarise_rang_4_a_6:
   unit: currency-MAD
   metadata:
     reference:
-      - title: Décret n° 2-23-1067, annexe — 24 DH par enfant non scolarisé de rang 4 à 6 (montant non revalorisé)
-        href: https://www.anss.gov.ma/fr/typologies-d-aides
+      2023-12-01:
+        - title: Décret n° 2-23-1067, annexe — 24 DH par enfant non scolarisé de rang 4 à 6 (montant non revalorisé)
+          href: https://www.anss.gov.ma/fr/typologies-d-aides
   values:
     2023-12-01:
       value: 24.0
@@ -134,11 +161,24 @@ montant_complement_orphelin:
   unit: currency-MAD
   metadata:
     reference:
-      - title: >-
-          Décret n° 2-23-1067, annexe, section 2 — soutien complémentaire aux
-          orphelins de père (« دون 6 سنوات أو يتابع دراسته ») ; totaux publiés
-          par l'ANSS pour les mères-veuves
-        href: https://www.anss.gov.ma/fr/typologies-d-aides
+      2023-12-01:
+        - title: >-
+            Décret n° 2-23-1067, annexe, section 2 — soutien complémentaire aux
+            orphelins de père (« دون 6 سنوات أو يتابع دراسته ») ; totaux publiés
+            par l'ANSS pour les mères-veuves
+          href: https://www.anss.gov.ma/fr/typologies-d-aides
+      2025-01-01:
+        - title: >-
+            Décret n° 2-23-1067, annexe, section 2 — soutien complémentaire aux
+            orphelins de père (« دون 6 سنوات أو يتابع دراسته ») ; totaux publiés
+            par l'ANSS pour les mères-veuves
+          href: https://www.anss.gov.ma/fr/typologies-d-aides
+      2026-01-01:
+        - title: >-
+            Décret n° 2-23-1067, annexe, section 2 — soutien complémentaire aux
+            orphelins de père (« دون 6 سنوات أو يتابع دراسته ») ; totaux publiés
+            par l'ANSS pour les mères-veuves
+          href: https://www.anss.gov.ma/fr/typologies-d-aides
   values:
     2023-12-01:
       value: 150.0
@@ -154,10 +194,11 @@ montant_complement_handicap:
   unit: currency-MAD
   metadata:
     reference:
-      - title: >-
-          Décret n° 2-23-1067, annexe, section 2 — 100 DH par enfant en situation
-          de handicap ; colonnes 300/350/400 et 136/100 de l'ANSS
-        href: https://www.anss.gov.ma/fr/typologies-d-aides
+      2023-12-01:
+        - title: >-
+            Décret n° 2-23-1067, annexe, section 2 — 100 DH par enfant en situation
+            de handicap ; colonnes 300/350/400 et 136/100 de l'ANSS
+          href: https://www.anss.gov.ma/fr/typologies-d-aides
   values:
     2023-12-01:
       value: 100.0
@@ -169,17 +210,19 @@ aide_forfaitaire_mensuelle:
   unit: currency-MAD
   metadata:
     reference:
-      - title: >-
-          Loi n° 58-23, article 4 et Décret n° 2-23-1067, annexe, point b) (BO
-          n° 7253 du 4 décembre 2023, p. 10238) — allocation forfaitaire de
-          500 DH par mois et par ménage
-        href: https://www.sgg.gov.ma/BO/AR/3111/2023/BO_7253_Ar.pdf
-      - title: >-
-          Décret n° 2-26-838, article 2 (BO n° 7567 du 7 décembre 2026,
-          p. 8986) — allocation forfaitaire portée à 600 DH ; date d'effet
-          appliquée au 1er janvier 2027 (choix de modélisation, le décret n'en
-          fixe aucune)
-        href: https://www.sgg.gov.ma/BO/AR/3111/2026/BO_7567_Ar.pdf
+      2023-12-01:
+        - title: >-
+            Loi n° 58-23, article 4 et Décret n° 2-23-1067, annexe, point b) (BO
+            n° 7253 du 4 décembre 2023, p. 10238) — allocation forfaitaire de
+            500 DH par mois et par ménage
+          href: https://www.sgg.gov.ma/BO/AR/3111/2023/BO_7253_Ar.pdf
+      2027-01-01:
+        - title: >-
+            Décret n° 2-26-838, article 2 (BO n° 7567 du 7 décembre 2026,
+            p. 8986) — allocation forfaitaire portée à 600 DH ; date d'effet
+            appliquée au 1er janvier 2027 (choix de modélisation, le décret n'en
+            fixe aucune)
+          href: https://www.sgg.gov.ma/BO/AR/3111/2026/BO_7567_Ar.pdf
   values:
     2023-12-01:
       value: 500.0
@@ -193,8 +236,9 @@ plafond_enfants:
   unit: /1
   metadata:
     reference:
-      - title: Loi n° 58-23, article 2 — plafond de six enfants à charge
-        href: https://www.anss.gov.ma/sites/default/files/decrets/Loi_n58.23_AR.pdf
+      2023-12-01:
+        - title: Loi n° 58-23, article 2 — plafond de six enfants à charge
+          href: https://www.anss.gov.ma/sites/default/files/decrets/Loi_n58.23_AR.pdf
   values:
     2023-12-01:
       value: 6
@@ -204,8 +248,9 @@ prime_naissance_premier_enfant:
   unit: currency-MAD
   metadata:
     reference:
-      - title: Loi n° 58-23, article 2, paragraphe 3 et Décret n° 2-23-1067, annexe — première naissance
-        href: https://www.anss.gov.ma/sites/default/files/decrets/decret_n2.23.1067_AR.pdf
+      2023-12-01:
+        - title: Loi n° 58-23, article 2, paragraphe 3 et Décret n° 2-23-1067, annexe — première naissance
+          href: https://www.anss.gov.ma/sites/default/files/decrets/decret_n2.23.1067_AR.pdf
   values:
     2023-12-01:
       value: 2000.0
@@ -215,8 +260,9 @@ prime_naissance_deuxieme_enfant:
   unit: currency-MAD
   metadata:
     reference:
-      - title: Loi n° 58-23, article 2, paragraphe 3 et Décret n° 2-23-1067, annexe — deuxième naissance
-        href: https://www.anss.gov.ma/sites/default/files/decrets/decret_n2.23.1067_AR.pdf
+      2023-12-01:
+        - title: Loi n° 58-23, article 2, paragraphe 3 et Décret n° 2-23-1067, annexe — deuxième naissance
+          href: https://www.anss.gov.ma/sites/default/files/decrets/decret_n2.23.1067_AR.pdf
   values:
     2023-12-01:
       value: 1000.0
@@ -244,11 +290,12 @@ aide_rentree_scolaire:
     unit: currency-MAD
     metadata:
       reference:
-        - title: >-
-            Décret n° 2-24-706 (BO n° 7321 du 29 juillet 2024), complétant
-            l'annexe du Décret n° 2-23-1067 — 200 DH par enfant au primaire ou
-            au collégial
-          href: https://www.anss.gov.ma/fr/typologies-d-aides
+        2024-09-01:
+          - title: >-
+              Décret n° 2-24-706 (BO n° 7321 du 29 juillet 2024), complétant
+              l'annexe du Décret n° 2-23-1067 — 200 DH par enfant au primaire ou
+              au collégial
+            href: https://www.anss.gov.ma/fr/typologies-d-aides
     values:
       2023-12-01:
         value: 0.0
@@ -260,10 +307,11 @@ aide_rentree_scolaire:
     unit: currency-MAD
     metadata:
       reference:
-        - title: >-
-            Décret n° 2-24-706 (BO n° 7321 du 29 juillet 2024) — 300 DH par
-            enfant au secondaire qualifiant
-          href: https://www.anss.gov.ma/fr/typologies-d-aides
+        2024-09-01:
+          - title: >-
+              Décret n° 2-24-706 (BO n° 7321 du 29 juillet 2024) — 300 DH par
+              enfant au secondaire qualifiant
+            href: https://www.anss.gov.ma/fr/typologies-d-aides
     values:
       2023-12-01:
         value: 0.0
@@ -277,12 +325,13 @@ aide_rentree_scolaire:
     unit: /1
     metadata:
       reference:
-        - title: >-
-            ANSS, typologies des aides — aide attribuée dans la limite de six
-            enfants scolarisés par ménage ; le Décret n° 2-24-706 (BO n° 7321
-            du 29 juillet 2024) fixe les montants mais n'énonce pas ce plafond,
-            qui reprend le plafond de six enfants de la Loi n° 58-23, article 2
-          href: https://www.anss.gov.ma/fr/typologies-d-aides
+        2024-09-01:
+          - title: >-
+              ANSS, typologies des aides — aide attribuée dans la limite de six
+              enfants scolarisés par ménage ; le Décret n° 2-24-706 (BO n° 7321
+              du 29 juillet 2024) fixe les montants mais n'énonce pas ce plafond,
+              qui reprend le plafond de six enfants de la Loi n° 58-23, article 2
+            href: https://www.anss.gov.ma/fr/typologies-d-aides
     values:
       2023-12-01:
         value: 0
@@ -301,10 +350,11 @@ aide_speciale_enfant_place:
     unit: currency-MAD
     metadata:
       reference:
-        - title: >-
-            Décret n° 2-25-1064 (BO n° 7468 du 25 décembre 2025), articles 11
-            et 15 — 500 DH par mois, en vigueur trois mois après publication
-          href: https://www.anss.gov.ma/fr/typologies-d-aides
+        2026-03-25:
+          - title: >-
+              Décret n° 2-25-1064 (BO n° 7468 du 25 décembre 2025), articles 11
+              et 15 — 500 DH par mois, en vigueur trois mois après publication
+            href: https://www.anss.gov.ma/fr/typologies-d-aides
     values:
       2023-12-01:
         value: 0.0
@@ -323,11 +373,12 @@ prime_exceptionnelle:
     unit: month
     metadata:
       reference:
-        - title: >-
-            Décret n° 2-26-434 (BO n° 7530 du 30 juillet 2026), article 10 bis
-            — douze mois, continus ou non ; entrée en vigueur à la publication
-            du texte d'application (Loi n° 41-26, BO n° 7523, article 3)
-          href: https://www.anss.gov.ma/fr/typologies-d-aides
+        2026-07-30:
+          - title: >-
+              Décret n° 2-26-434 (BO n° 7530 du 30 juillet 2026), article 10 bis
+              — douze mois, continus ou non ; entrée en vigueur à la publication
+              du texte d'application (Loi n° 41-26, BO n° 7523, article 3)
+            href: https://www.anss.gov.ma/fr/typologies-d-aides
     values:
       2023-12-01:
         value: 0

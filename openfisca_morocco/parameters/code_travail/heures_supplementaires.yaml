@@ -29,8 +29,9 @@ majoration_jour:
   unit: /1
   metadata:
     reference:
-      - title: Code du travail, article 201 (Loi n° 65-99), sans folio
-        href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+      2004-07-01:
+        - title: Code du travail, article 201 (Loi n° 65-99), sans folio
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
   values:
     2004-07-01:
       value: 0.25
@@ -39,8 +40,9 @@ majoration_nuit:
   unit: /1
   metadata:
     reference:
-      - title: Code du travail, article 201 (Loi n° 65-99), sans folio
-        href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+      2004-07-01:
+        - title: Code du travail, article 201 (Loi n° 65-99), sans folio
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
   values:
     2004-07-01:
       value: 0.50
@@ -49,8 +51,9 @@ majoration_repos_jour:
   unit: /1
   metadata:
     reference:
-      - title: Code du travail, article 201 (Loi n° 65-99), sans folio
-        href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+      2004-07-01:
+        - title: Code du travail, article 201 (Loi n° 65-99), sans folio
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
   values:
     2004-07-01:
       value: 0.50
@@ -59,8 +62,9 @@ majoration_repos_nuit:
   unit: /1
   metadata:
     reference:
-      - title: Code du travail, article 201 (Loi n° 65-99), sans folio
-        href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+      2004-07-01:
+        - title: Code du travail, article 201 (Loi n° 65-99), sans folio
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
   values:
     2004-07-01:
       value: 1.00
@@ -69,8 +73,9 @@ plafond_annuel:
   unit: hour
   metadata:
     reference:
-      - title: Décret n° 2-04-570 du 29 décembre 2004, article 2, BO n° 5280, p. 29
-        href: https://www.sgg.gov.ma/BO/bo_fr/2005/BO_5280_fr.pdf
+      2004-07-01:
+        - title: Décret n° 2-04-570 du 29 décembre 2004, article 2, BO n° 5280, p. 29
+          href: https://www.sgg.gov.ma/BO/bo_fr/2005/BO_5280_fr.pdf
   values:
     2004-07-01:
       value: 80
@@ -79,8 +84,9 @@ plafond_annuel_avec_accord:
   unit: hour
   metadata:
     reference:
-      - title: Décret n° 2-04-570 du 29 décembre 2004, article 2, BO n° 5280, p. 29
-        href: https://www.sgg.gov.ma/BO/bo_fr/2005/BO_5280_fr.pdf
+      2004-07-01:
+        - title: Décret n° 2-04-570 du 29 décembre 2004, article 2, BO n° 5280, p. 29
+          href: https://www.sgg.gov.ma/BO/bo_fr/2005/BO_5280_fr.pdf
   values:
     2004-07-01:
       value: 100

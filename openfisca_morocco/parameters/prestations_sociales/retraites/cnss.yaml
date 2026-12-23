@@ -39,13 +39,15 @@ minimum_mensuel:
   unit: currency-MAD
   metadata:
     reference:
-      - title: >-
-          Loi n° 18-96 et décret n° 2-96-318 du 14 octobre 1996, BO n° 4432
-        href: https://www.sgg.gov.ma/BO/bo_fr/1996/bo_4432_fr.pdf
-      - title: >-
-          Décret n° 2-01-2847 du 12 mars 2002 portant augmentation du montant
-          minimum, BO n° 4988
-        href: https://www.sgg.gov.ma/BO/bo_fr/2002/bo_4988_fr.pdf
+      1996-10-14:
+        - title: >-
+            Loi n° 18-96 et décret n° 2-96-318 du 14 octobre 1996, BO n° 4432
+          href: https://www.sgg.gov.ma/BO/bo_fr/1996/bo_4432_fr.pdf
+      2002-03-12:
+        - title: >-
+            Décret n° 2-01-2847 du 12 mars 2002 portant augmentation du montant
+            minimum, BO n° 4988
+          href: https://www.sgg.gov.ma/BO/bo_fr/2002/bo_4988_fr.pdf
   values:
     1996-10-14:
       value: 500
@@ -59,10 +61,11 @@ revalorisation_2020:
     unit: /1
     metadata:
       reference:
-        - title: >-
-            Décret n° 2-22-910 du 25 novembre 2022, article premier, BO n° 7344,
-            p. 2501
-          href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7344_fr.pdf
+        2020-01-01:
+          - title: >-
+              Décret n° 2-22-910 du 25 novembre 2022, article premier, BO n° 7344,
+              p. 2501
+            href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7344_fr.pdf
     values:
       2020-01-01:
         value: 0.05
@@ -71,10 +74,11 @@ revalorisation_2020:
     unit: currency-MAD
     metadata:
       reference:
-        - title: >-
-            Décret n° 2-22-910 du 25 novembre 2022, article premier, BO n° 7344,
-            p. 2501
-          href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7344_fr.pdf
+        2020-01-01:
+          - title: >-
+              Décret n° 2-22-910 du 25 novembre 2022, article premier, BO n° 7344,
+              p. 2501
+            href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7344_fr.pdf
     values:
       2020-01-01:
         value: 100
@@ -85,10 +89,11 @@ vieillesse:
     unit: year
     metadata:
       reference:
-        - title: >-
-            Dahir n° 1-72-184, article 53 - 60 ans (55 ans pour les mineurs ayant
-            travaillé au fond pendant cinq ans)
-          href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+        1972-07-27:
+          - title: >-
+              Dahir n° 1-72-184, article 53 - 60 ans (55 ans pour les mineurs ayant
+              travaillé au fond pendant cinq ans)
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
     values:
       1972-07-27:
         value: 60
@@ -97,8 +102,9 @@ vieillesse:
     unit: /1
     metadata:
       reference:
-        - title: Dahir n° 1-72-184, article 53 - au moins 3 240 jours d'assurance
-          href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+        1972-07-27:
+          - title: Dahir n° 1-72-184, article 53 - au moins 3 240 jours d'assurance
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
     values:
       1972-07-27:
         value: 3240
@@ -107,8 +113,9 @@ vieillesse:
     unit: /1
     metadata:
       reference:
-        - title: Dahir n° 1-72-184, article 56 - majoration au-delà de 3 240 jours
-          href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+        1972-07-27:
+          - title: Dahir n° 1-72-184, article 56 - majoration au-delà de 3 240 jours
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
     values:
       1972-07-27:
         value: 3240
@@ -117,8 +124,9 @@ vieillesse:
     unit: /1
     metadata:
       reference:
-        - title: Dahir n° 1-72-184, article 55 - 50 % du salaire moyen
-          href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+        1972-07-27:
+          - title: Dahir n° 1-72-184, article 55 - 50 % du salaire moyen
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
     values:
       1972-07-27:
         value: 0.5
@@ -127,8 +135,9 @@ vieillesse:
     unit: /1
     metadata:
       reference:
-        - title: Dahir n° 1-72-184, article 56 - 1 % par période de 216 jours
-          href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+        1972-07-27:
+          - title: Dahir n° 1-72-184, article 56 - 1 % par période de 216 jours
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
     values:
       1972-07-27:
         value: 216
@@ -137,8 +146,9 @@ vieillesse:
     unit: /1
     metadata:
       reference:
-        - title: Dahir n° 1-72-184, article 56 - 1 % par période de 216 jours
-          href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+        1972-07-27:
+          - title: Dahir n° 1-72-184, article 56 - 1 % par période de 216 jours
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
     values:
       1972-07-27:
         value: 0.01
@@ -147,8 +157,9 @@ vieillesse:
     unit: /1
     metadata:
       reference:
-        - title: Dahir n° 1-72-184, article 56 - sans dépasser 70 %
-          href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+        1972-07-27:
+          - title: Dahir n° 1-72-184, article 56 - sans dépasser 70 %
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
     values:
       1972-07-27:
         value: 0.7
@@ -159,10 +170,11 @@ invalidite:
     unit: year
     metadata:
       reference:
-        - title: >-
-            Dahir n° 1-72-184, articles 47 et 49 - invalidité ouverte avant l'âge
-            de la retraite, remplacée à cet âge
-          href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+        1972-07-27:
+          - title: >-
+              Dahir n° 1-72-184, articles 47 et 49 - invalidité ouverte avant l'âge
+              de la retraite, remplacée à cet âge
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
     values:
       1972-07-27:
         value: 60
@@ -171,8 +183,9 @@ invalidite:
     unit: /1
     metadata:
       reference:
-        - title: Dahir n° 1-72-184, article 47 - au moins 1 080 jours d'assurance
-          href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+        1972-07-27:
+          - title: Dahir n° 1-72-184, article 47 - au moins 1 080 jours d'assurance
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
     values:
       1972-07-27:
         value: 1080
@@ -181,10 +194,11 @@ invalidite:
     unit: /1
     metadata:
       reference:
-        - title: >-
-            Dahir n° 1-72-184, article 47 - dont 108 pendant les douze mois
-            civils qui précèdent
-          href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+        1972-07-27:
+          - title: >-
+              Dahir n° 1-72-184, article 47 - dont 108 pendant les douze mois
+              civils qui précèdent
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
     values:
       1972-07-27:
         value: 108
@@ -193,8 +207,9 @@ invalidite:
     unit: /1
     metadata:
       reference:
-        - title: Dahir n° 1-72-184, article 51 - majoration au-delà de 3 240 jours
-          href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+        1972-07-27:
+          - title: Dahir n° 1-72-184, article 51 - majoration au-delà de 3 240 jours
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
     values:
       1972-07-27:
         value: 3240
@@ -203,8 +218,9 @@ invalidite:
     unit: /1
     metadata:
       reference:
-        - title: Dahir n° 1-72-184, article 50 - 50 % du salaire mensuel moyen
-          href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+        1972-07-27:
+          - title: Dahir n° 1-72-184, article 50 - 50 % du salaire mensuel moyen
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
     values:
       1972-07-27:
         value: 0.5
@@ -213,8 +229,9 @@ invalidite:
     unit: /1
     metadata:
       reference:
-        - title: Dahir n° 1-72-184, article 51 - 1 % par période de 216 jours
-          href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+        1972-07-27:
+          - title: Dahir n° 1-72-184, article 51 - 1 % par période de 216 jours
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
     values:
       1972-07-27:
         value: 216
@@ -223,8 +240,9 @@ invalidite:
     unit: /1
     metadata:
       reference:
-        - title: Dahir n° 1-72-184, article 51 - 1 % par période de 216 jours
-          href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+        1972-07-27:
+          - title: Dahir n° 1-72-184, article 51 - 1 % par période de 216 jours
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
     values:
       1972-07-27:
         value: 0.01
@@ -233,8 +251,9 @@ invalidite:
     unit: /1
     metadata:
       reference:
-        - title: Dahir n° 1-72-184, article 51 - sans dépasser 70 %
-          href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+        1972-07-27:
+          - title: Dahir n° 1-72-184, article 51 - sans dépasser 70 %
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
     values:
       1972-07-27:
         value: 0.7
@@ -243,10 +262,11 @@ invalidite:
     unit: /1
     metadata:
       reference:
-        - title: >-
-            Dahir n° 1-72-184, article 52 - majoration de 10 % du salaire mensuel
-            moyen
-          href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+        1972-07-27:
+          - title: >-
+              Dahir n° 1-72-184, article 52 - majoration de 10 % du salaire mensuel
+              moyen
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
     values:
       1972-07-27:
         value: 0.1
@@ -257,8 +277,9 @@ survivants:
     unit: /1
     metadata:
       reference:
-        - title: Dahir n° 1-72-184, article 60 - 50 % pour le conjoint ou l'ensemble des épouses
-          href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+        1972-07-27:
+          - title: Dahir n° 1-72-184, article 60 - 50 % pour le conjoint ou l'ensemble des épouses
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
     values:
       1972-07-27:
         value: 0.5
@@ -267,8 +288,9 @@ survivants:
     unit: /1
     metadata:
       reference:
-        - title: Dahir n° 1-72-184, article 60 - 50 % pour l'orphelin de père et de mère
-          href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+        1972-07-27:
+          - title: Dahir n° 1-72-184, article 60 - 50 % pour l'orphelin de père et de mère
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
     values:
       1972-07-27:
         value: 0.5
@@ -277,8 +299,9 @@ survivants:
     unit: /1
     metadata:
       reference:
-        - title: Dahir n° 1-72-184, article 60 - 25 % pour l'orphelin de père ou de mère
-          href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+        1972-07-27:
+          - title: Dahir n° 1-72-184, article 60 - 25 % pour l'orphelin de père ou de mère
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
     values:
       1972-07-27:
         value: 0.25

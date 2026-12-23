@@ -16,8 +16,9 @@ taux_plus_value_immobiliere:
   unit: /1
   metadata:
     reference:
-      - title: Code Général des Impôts, article 73-II-F-6° — 20 %, p. 36
-        href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+      2026-01-01:
+        - title: Code Général des Impôts, article 73-II-F-6° — 20 %, p. 36
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
   values:
     2026-01-01:
       value: 0.20
@@ -29,8 +30,9 @@ seuil_exoneration_cessions:
   unit: currency-MAD
   metadata:
     reference:
-      - title: Code Général des Impôts, article 63-II-A — 140 000 DH, p. 33
-        href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+      2026-01-01:
+        - title: Code Général des Impôts, article 63-II-A — 140 000 DH, p. 33
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
   values:
     2026-01-01:
       value: 140000.0
@@ -40,8 +42,9 @@ duree_habitation_principale:
   unit: year
   metadata:
     reference:
-      - title: Code Général des Impôts, article 63-II-B — cinq ans, p. 33
-        href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+      2026-01-01:
+        - title: Code Général des Impôts, article 63-II-B — cinq ans, p. 33
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
   values:
     2026-01-01:
       value: 5
@@ -53,8 +56,9 @@ frais_acquisition_forfait:
   unit: /1
   metadata:
     reference:
-      - title: Code Général des Impôts, article 65-II — 15 % du prix d'acquisition, p. 33
-        href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+      2026-01-01:
+        - title: Code Général des Impôts, article 65-II — 15 % du prix d'acquisition, p. 33
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
   values:
     2026-01-01:
       value: 0.15
@@ -64,8 +68,9 @@ taux_revenus_capitaux_etrangers:
   unit: /1
   metadata:
     reference:
-      - title: Code Général des Impôts, article 73-II-C-2° — 15 %, p. 36
-        href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+      2026-01-01:
+        - title: Code Général des Impôts, article 73-II-C-2° — 15 %, p. 36
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
   values:
     2026-01-01:
       value: 0.15
@@ -75,8 +80,9 @@ taux_profits_capitaux_etrangers:
   unit: /1
   metadata:
     reference:
-      - title: Code Général des Impôts, article 73-II-F-5° — 20 %, p. 36
-        href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+      2026-01-01:
+        - title: Code Général des Impôts, article 73-II-F-5° — 20 %, p. 36
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
   values:
     2026-01-01:
       value: 0.20

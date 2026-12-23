@@ -28,10 +28,11 @@ abattement_residence_principale:
   unit: /1
   metadata:
     reference:
-      - title: >-
-          Loi n° 47-06 relative à la fiscalité des collectivités territoriales,
-          BO n° 5584 du 6 décembre 2007, article 24, p. 1267
-        href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
+      2008-01-01:
+        - title: >-
+            Loi n° 47-06 relative à la fiscalité des collectivités territoriales,
+            BO n° 5584 du 6 décembre 2007, article 24, p. 1267
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
   values:
     2008-01-01:
       value: 0.75
@@ -41,10 +42,11 @@ reduction_ex_province_tanger:
   unit: /1
   metadata:
     reference:
-      - title: >-
-          Loi n° 47-06 relative à la fiscalité des collectivités territoriales,
-          BO n° 5584 du 6 décembre 2007, article 22-I-B, p. 1266
-        href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
+      2008-01-01:
+        - title: >-
+            Loi n° 47-06 relative à la fiscalité des collectivités territoriales,
+            BO n° 5584 du 6 décembre 2007, article 22-I-B, p. 1266
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
   values:
     2008-01-01:
       value: 0.5
@@ -56,10 +58,11 @@ duree_exoneration_construction_neuve:
   unit: year
   metadata:
     reference:
-      - title: >-
-          Loi n° 47-06 relative à la fiscalité des collectivités territoriales,
-          BO n° 5584 du 6 décembre 2007, article 22-II, p. 1266
-        href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
+      2008-01-01:
+        - title: >-
+            Loi n° 47-06 relative à la fiscalité des collectivités territoriales,
+            BO n° 5584 du 6 décembre 2007, article 22-II, p. 1266
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
   values:
     2008-01-01:
       value: 5
@@ -69,14 +72,16 @@ franchise:
   unit: currency-MAD
   metadata:
     reference:
-      - title: >-
-          Loi n° 07-20 modifiant et complétant la loi n° 47-06, BO n° 7014 du
-          19 août 2021, article 28 (franchise portée à 200 DH), p. 1191
-        href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7014_fr.pdf
-      - title: >-
-          Loi n° 47-06 relative à la fiscalité des collectivités territoriales,
-          BO n° 5584 du 6 décembre 2007, article 28 (franchise de 100 DH), p. 1268
-        href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
+      2008-01-01:
+        - title: >-
+            Loi n° 47-06 relative à la fiscalité des collectivités territoriales,
+            BO n° 5584 du 6 décembre 2007, article 28 (franchise de 100 DH), p. 1268
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
+      2021-01-01:
+        - title: >-
+            Loi n° 07-20 modifiant et complétant la loi n° 47-06, BO n° 7014 du
+            19 août 2021, article 28 (franchise portée à 200 DH), p. 1191
+          href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7014_fr.pdf
   values:
     2008-01-01:
       value: 100.0
@@ -89,10 +94,11 @@ bareme:
     threshold_unit: currency-MAD
     rate_unit: /1
     reference:
-      - title: >-
-          Loi n° 47-06 relative à la fiscalité des collectivités territoriales,
-          BO n° 5584 du 6 décembre 2007, article 27, p. 1267
-        href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
+      2008-01-01:
+        - title: >-
+            Loi n° 47-06 relative à la fiscalité des collectivités territoriales,
+            BO n° 5584 du 6 décembre 2007, article 27, p. 1267
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
   brackets:
   - rate:
       2008-01-01:

@@ -28,10 +28,11 @@ age_legal:
   unit: year
   metadata:
     reference:
-      - title: >-
-          Dahir portant loi n° 1-77-216, article 19 et décret n° 2-77-551,
-          article 19, BO n° 3389 bis
-        href: https://www.sgg.gov.ma/BO/bo_fr/1977/bo_3389-bis_fr.pdf
+      1977-10-04:
+        - title: >-
+            Dahir portant loi n° 1-77-216, article 19 et décret n° 2-77-551,
+            article 19, BO n° 3389 bis
+          href: https://www.sgg.gov.ma/BO/bo_fr/1977/bo_3389-bis_fr.pdf
   values:
     1977-10-04:
       value: 60
@@ -41,10 +42,11 @@ age_anticipe:
   unit: year
   metadata:
     reference:
-      - title: >-
-          RCAR, Régime général (page mise à jour le 1er avril 2023) - retraite
-          anticipée à compter de 55 ans
-        href: https://www.rcar.ma/fr/regime-general
+      1977-10-04:
+        - title: >-
+            RCAR, Régime général (page mise à jour le 1er avril 2023) - retraite
+            anticipée à compter de 55 ans
+          href: https://www.rcar.ma/fr/regime-general
   values:
     1977-10-04:
       value: 55
@@ -54,10 +56,11 @@ duree_minimum_annees:
   unit: year
   metadata:
     reference:
-      - title: >-
-          Décret n° 2-77-551, article 21 (3 années au moins de services
-          valables), BO n° 3389 bis
-        href: https://www.sgg.gov.ma/BO/bo_fr/1977/bo_3389-bis_fr.pdf
+      1977-10-04:
+        - title: >-
+            Décret n° 2-77-551, article 21 (3 années au moins de services
+            valables), BO n° 3389 bis
+          href: https://www.sgg.gov.ma/BO/bo_fr/1977/bo_3389-bis_fr.pdf
   values:
     1977-10-04:
       value: 3
@@ -67,10 +70,11 @@ taux_par_annee:
   unit: /1
   metadata:
     reference:
-      - title: >-
-          RCAR, Régime général (page mise à jour le 1er avril 2023) -
-          2 % par année de service valable
-        href: https://www.rcar.ma/fr/regime-general
+      1977-10-04:
+        - title: >-
+            RCAR, Régime général (page mise à jour le 1er avril 2023) -
+            2 % par année de service valable
+          href: https://www.rcar.ma/fr/regime-general
   values:
     1977-10-04:
       value: 0.02
@@ -80,10 +84,11 @@ seuil_taux_validation:
   unit: /1
   metadata:
     reference:
-      - title: >-
-          RCAR, Régime général (page mise à jour le 1er avril 2023) - 1 % par
-          année de validation lorsque le taux dépasse 60 %
-        href: https://www.rcar.ma/fr/regime-general
+      1977-10-04:
+        - title: >-
+            RCAR, Régime général (page mise à jour le 1er avril 2023) - 1 % par
+            année de validation lorsque le taux dépasse 60 %
+          href: https://www.rcar.ma/fr/regime-general
   values:
     1977-10-04:
       value: 0.6
@@ -93,10 +98,11 @@ taux_par_annee_validation:
   unit: /1
   metadata:
     reference:
-      - title: >-
-          RCAR, Régime général (page mise à jour le 1er avril 2023) - 1 % par
-          année de validation lorsque le taux dépasse 60 %
-        href: https://www.rcar.ma/fr/regime-general
+      1977-10-04:
+        - title: >-
+            RCAR, Régime général (page mise à jour le 1er avril 2023) - 1 % par
+            année de validation lorsque le taux dépasse 60 %
+          href: https://www.rcar.ma/fr/regime-general
   values:
     1977-10-04:
       value: 0.01
@@ -106,9 +112,10 @@ taux_maximum_invalidite:
   unit: /1
   metadata:
     reference:
-      - title: >-
-          Décret n° 2-77-551, article 31, BO n° 3389 bis - plafond de 60 %
-        href: https://www.sgg.gov.ma/BO/bo_fr/1977/bo_3389-bis_fr.pdf
+      1977-10-04:
+        - title: >-
+            Décret n° 2-77-551, article 31, BO n° 3389 bis - plafond de 60 %
+          href: https://www.sgg.gov.ma/BO/bo_fr/1977/bo_3389-bis_fr.pdf
   values:
     1977-10-04:
       value: 0.6
@@ -118,10 +125,11 @@ abattement_proportionnelle:
   unit: /1
   metadata:
     reference:
-      - title: >-
-          RCAR, Régime général (page mise à jour le 1er avril 2023) - retraite
-          proportionnelle calculée à 70 % de la pension normale
-        href: https://www.rcar.ma/fr/regime-general
+      1977-10-04:
+        - title: >-
+            RCAR, Régime général (page mise à jour le 1er avril 2023) - retraite
+            proportionnelle calculée à 70 % de la pension normale
+          href: https://www.rcar.ma/fr/regime-general
   values:
     1977-10-04:
       value: 0.3
@@ -131,10 +139,11 @@ reduction_anticipation_par_mois:
   unit: /1
   metadata:
     reference:
-      - title: >-
-          RCAR, Régime général (page mise à jour le 1er avril 2023) - 0,5 %
-          par mois anticipé avant 60 ans
-        href: https://www.rcar.ma/fr/regime-general
+      1977-10-04:
+        - title: >-
+            RCAR, Régime général (page mise à jour le 1er avril 2023) - 0,5 %
+            par mois anticipé avant 60 ans
+          href: https://www.rcar.ma/fr/regime-general
   values:
     1977-10-04:
       value: 0.005
@@ -144,10 +153,11 @@ reduction_anticipation_maximum:
   unit: /1
   metadata:
     reference:
-      - title: >-
-          RCAR, Régime général (page mise à jour le 1er avril 2023) - réduction
-          maximale de 30 %
-        href: https://www.rcar.ma/fr/regime-general
+      1977-10-04:
+        - title: >-
+            RCAR, Régime général (page mise à jour le 1er avril 2023) - réduction
+            maximale de 30 %
+          href: https://www.rcar.ma/fr/regime-general
   values:
     1977-10-04:
       value: 0.3
@@ -157,10 +167,11 @@ part_conjoint:
   unit: /1
   metadata:
     reference:
-      - title: >-
-          RCAR, Régime général (page mise à jour le 1er avril 2023) - 50 %
-          aux conjoints, 50 % aux orphelins
-        href: https://www.rcar.ma/fr/regime-general
+      1977-10-04:
+        - title: >-
+            RCAR, Régime général (page mise à jour le 1er avril 2023) - 50 %
+            aux conjoints, 50 % aux orphelins
+          href: https://www.rcar.ma/fr/regime-general
   values:
     1977-10-04:
       value: 0.5
@@ -170,10 +181,11 @@ part_orphelins:
   unit: /1
   metadata:
     reference:
-      - title: >-
-          RCAR, Régime général (page mise à jour le 1er avril 2023) - 50 %
-          aux conjoints, 50 % aux orphelins
-        href: https://www.rcar.ma/fr/regime-general
+      1977-10-04:
+        - title: >-
+            RCAR, Régime général (page mise à jour le 1er avril 2023) - 50 %
+            aux conjoints, 50 % aux orphelins
+          href: https://www.rcar.ma/fr/regime-general
   values:
     1977-10-04:
       value: 0.5
@@ -183,10 +195,11 @@ taux_capitalisation_pecule:
   unit: /1
   metadata:
     reference:
-      - title: >-
-          RCAR, Régime général (page mise à jour le 1er avril 2023) - pécule
-          capitalisé à 4,75 % par an
-        href: https://www.rcar.ma/fr/regime-general
+      1977-10-04:
+        - title: >-
+            RCAR, Régime général (page mise à jour le 1er avril 2023) - pécule
+            capitalisé à 4,75 % par an
+          href: https://www.rcar.ma/fr/regime-general
   values:
     1977-10-04:
       value: 0.0475
@@ -196,10 +209,11 @@ salaire_annuel_moyen_regime_initial:
   unit: currency-MAD
   metadata:
     reference:
-      - title: >-
-          Décret n° 2-20-935, article 2, BO n° 7036 - salaire annuel moyen fixé
-          à 9 000 DH la première année
-        href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7036_fr.pdf
+      1977-10-04:
+        - title: >-
+            Décret n° 2-20-935, article 2, BO n° 7036 - salaire annuel moyen fixé
+            à 9 000 DH la première année
+          href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7036_fr.pdf
   values:
     1977-10-04:
       value: 9000
@@ -218,8 +232,9 @@ revalorisation:
     unit: /1
     metadata:
       reference:
-        - title: Décret n° 2-20-935, article 35, BO n° 7036
-          href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7036_fr.pdf
+        2021-07-27:
+          - title: Décret n° 2-20-935, article 35, BO n° 7036
+            href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7036_fr.pdf
     values:
       2021-07-27:
         value: 0.6666666667
@@ -228,8 +243,9 @@ revalorisation:
     unit: /1
     metadata:
       reference:
-        - title: Décret n° 2-20-935, article 35, BO n° 7036
-          href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7036_fr.pdf
+        2021-07-27:
+          - title: Décret n° 2-20-935, article 35, BO n° 7036
+            href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7036_fr.pdf
     values:
       2021-07-27:
         value: 0

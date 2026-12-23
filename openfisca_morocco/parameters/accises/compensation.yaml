@@ -28,11 +28,42 @@ butane:
     unit: /1
     metadata:
       reference:
-        - title: >-
-            Cour des comptes, Rapport thématique « Le système de compensation
-            au Maroc », 2014, tableau 3 p. 14 et figure 6 p. 39
-          href: >-
-            https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+        2008-01-01:
+          - title: >-
+              Cour des comptes, Rapport thématique « Le système de compensation
+              au Maroc », 2014, tableau 3 p. 14 et figure 6 p. 39
+            href: >-
+              https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+        2009-01-01:
+          - title: >-
+              Cour des comptes, Rapport thématique « Le système de compensation
+              au Maroc », 2014, tableau 3 p. 14 et figure 6 p. 39
+            href: >-
+              https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+        2010-01-01:
+          - title: >-
+              Cour des comptes, Rapport thématique « Le système de compensation
+              au Maroc », 2014, tableau 3 p. 14 et figure 6 p. 39
+            href: >-
+              https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+        2011-01-01:
+          - title: >-
+              Cour des comptes, Rapport thématique « Le système de compensation
+              au Maroc », 2014, tableau 3 p. 14 et figure 6 p. 39
+            href: >-
+              https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+        2012-01-01:
+          - title: >-
+              Cour des comptes, Rapport thématique « Le système de compensation
+              au Maroc », 2014, tableau 3 p. 14 et figure 6 p. 39
+            href: >-
+              https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+        2013-01-01:
+          - title: >-
+              Cour des comptes, Rapport thématique « Le système de compensation
+              au Maroc », 2014, tableau 3 p. 14 et figure 6 p. 39
+            href: >-
+              https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
     values:
       2008-01-01:
         value: 1.57
@@ -56,12 +87,20 @@ butane:
     unit: currency-MAD
     metadata:
       reference:
-        - title: >-
-            Ministère de l'Économie et des Finances, Rapport sur la compensation,
-            document budgétaire 2027, subventions unitaires du gaz butane (PDF
-            publié sur finances.gov.ma/Publication/db/2027/Rapport-Compensation_Fr.pdf)
-          href: >-
-            https://web.archive.org/web/20261109133319id_/https://www.finances.gov.ma/Publication/db/2027/Rapport-Compensation_Fr.pdf
+        2025-01-01:
+          - title: >-
+              Ministère de l'Économie et des Finances, Rapport sur la compensation,
+              document budgétaire 2027, subventions unitaires du gaz butane (PDF
+              publié sur finances.gov.ma/Publication/db/2027/Rapport-Compensation_Fr.pdf)
+            href: >-
+              https://web.archive.org/web/20261109133319id_/https://www.finances.gov.ma/Publication/db/2027/Rapport-Compensation_Fr.pdf
+        2026-01-01:
+          - title: >-
+              Ministère de l'Économie et des Finances, Rapport sur la compensation,
+              document budgétaire 2027, subventions unitaires du gaz butane (PDF
+              publié sur finances.gov.ma/Publication/db/2027/Rapport-Compensation_Fr.pdf)
+            href: >-
+              https://web.archive.org/web/20261109133319id_/https://www.finances.gov.ma/Publication/db/2027/Rapport-Compensation_Fr.pdf
     values:
       2025-01-01:
         value: 53.47
@@ -73,11 +112,42 @@ butane:
     unit: currency-MAD
     metadata:
       reference:
-        - title: >-
-            Cour des comptes, Rapport thématique « Le système de compensation
-            au Maroc », 2014, tableau 21 p. 38
-          href: >-
-            https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+        2008-01-01:
+          - title: >-
+              Cour des comptes, Rapport thématique « Le système de compensation
+              au Maroc », 2014, tableau 21 p. 38
+            href: >-
+              https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+        2009-01-01:
+          - title: >-
+              Cour des comptes, Rapport thématique « Le système de compensation
+              au Maroc », 2014, tableau 21 p. 38
+            href: >-
+              https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+        2010-01-01:
+          - title: >-
+              Cour des comptes, Rapport thématique « Le système de compensation
+              au Maroc », 2014, tableau 21 p. 38
+            href: >-
+              https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+        2011-01-01:
+          - title: >-
+              Cour des comptes, Rapport thématique « Le système de compensation
+              au Maroc », 2014, tableau 21 p. 38
+            href: >-
+              https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+        2012-01-01:
+          - title: >-
+              Cour des comptes, Rapport thématique « Le système de compensation
+              au Maroc », 2014, tableau 21 p. 38
+            href: >-
+              https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+        2013-01-01:
+          - title: >-
+              Cour des comptes, Rapport thématique « Le système de compensation
+              au Maroc », 2014, tableau 21 p. 38
+            href: >-
+              https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
     values:
       2008-01-01:
         value: 9360000000
@@ -99,11 +169,54 @@ sucre:
     unit: currency-MAD
     metadata:
       reference:
-        - title: >-
-            Cour des comptes, Rapport thématique « Le système de compensation
-            au Maroc », 2014, tableau 53 p. 72
-          href: >-
-            https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+        2000-01-01:
+          - title: >-
+              Cour des comptes, Rapport thématique « Le système de compensation
+              au Maroc », 2014, tableau 53 p. 72
+            href: >-
+              https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+        2006-01-01:
+          - title: >-
+              Cour des comptes, Rapport thématique « Le système de compensation
+              au Maroc », 2014, tableau 53 p. 72
+            href: >-
+              https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+        2008-01-01:
+          - title: >-
+              Cour des comptes, Rapport thématique « Le système de compensation
+              au Maroc », 2014, tableau 53 p. 72
+            href: >-
+              https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+        2009-01-01:
+          - title: >-
+              Cour des comptes, Rapport thématique « Le système de compensation
+              au Maroc », 2014, tableau 53 p. 72
+            href: >-
+              https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+        2010-01-01:
+          - title: >-
+              Cour des comptes, Rapport thématique « Le système de compensation
+              au Maroc », 2014, tableau 53 p. 72
+            href: >-
+              https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+        2011-01-01:
+          - title: >-
+              Cour des comptes, Rapport thématique « Le système de compensation
+              au Maroc », 2014, tableau 53 p. 72
+            href: >-
+              https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+        2012-01-01:
+          - title: >-
+              Cour des comptes, Rapport thématique « Le système de compensation
+              au Maroc », 2014, tableau 53 p. 72
+            href: >-
+              https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+        2013-01-01:
+          - title: >-
+              Cour des comptes, Rapport thématique « Le système de compensation
+              au Maroc », 2014, tableau 53 p. 72
+            href: >-
+              https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
     values:
       2000-01-01:
         value: 2
@@ -127,11 +240,54 @@ sucre:
     unit: currency-MAD
     metadata:
       reference:
-        - title: >-
-            Cour des comptes, Rapport thématique « Le système de compensation
-            au Maroc », 2014, tableau 53 p. 72
-          href: >-
-            https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+        2000-01-01:
+          - title: >-
+              Cour des comptes, Rapport thématique « Le système de compensation
+              au Maroc », 2014, tableau 53 p. 72
+            href: >-
+              https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+        2006-01-01:
+          - title: >-
+              Cour des comptes, Rapport thématique « Le système de compensation
+              au Maroc », 2014, tableau 53 p. 72
+            href: >-
+              https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+        2008-01-01:
+          - title: >-
+              Cour des comptes, Rapport thématique « Le système de compensation
+              au Maroc », 2014, tableau 53 p. 72
+            href: >-
+              https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+        2009-01-01:
+          - title: >-
+              Cour des comptes, Rapport thématique « Le système de compensation
+              au Maroc », 2014, tableau 53 p. 72
+            href: >-
+              https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+        2010-01-01:
+          - title: >-
+              Cour des comptes, Rapport thématique « Le système de compensation
+              au Maroc », 2014, tableau 53 p. 72
+            href: >-
+              https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+        2011-01-01:
+          - title: >-
+              Cour des comptes, Rapport thématique « Le système de compensation
+              au Maroc », 2014, tableau 53 p. 72
+            href: >-
+              https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+        2012-01-01:
+          - title: >-
+              Cour des comptes, Rapport thématique « Le système de compensation
+              au Maroc », 2014, tableau 53 p. 72
+            href: >-
+              https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+        2013-01-01:
+          - title: >-
+              Cour des comptes, Rapport thématique « Le système de compensation
+              au Maroc », 2014, tableau 53 p. 72
+            href: >-
+              https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
     values:
       2000-01-01:
         value: 1902000000
@@ -156,11 +312,30 @@ sucre:
     unit: currency-MAD
     metadata:
       reference:
-        - title: >-
-            Cour des comptes, Rapport thématique « Le système de compensation
-            au Maroc », 2014, tableau 56 p. 75
-          href: >-
-            https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+        1996-08-30:
+          - title: >-
+              Cour des comptes, Rapport thématique « Le système de compensation
+              au Maroc », 2014, tableau 56 p. 75
+            href: >-
+              https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+        2011-10-27:
+          - title: >-
+              Cour des comptes, Rapport thématique « Le système de compensation
+              au Maroc », 2014, tableau 56 p. 75
+            href: >-
+              https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+        2011-11-27:
+          - title: >-
+              Cour des comptes, Rapport thématique « Le système de compensation
+              au Maroc », 2014, tableau 56 p. 75
+            href: >-
+              https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+        2012-12-31:
+          - title: >-
+              Cour des comptes, Rapport thématique « Le système de compensation
+              au Maroc », 2014, tableau 56 p. 75
+            href: >-
+              https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
     values:
       1996-08-30:
         value: 2000
@@ -181,13 +356,14 @@ sucre:
     unit: currency-MAD
     metadata:
       reference:
-        - title: >-
-            Ministère de l'Économie et des Finances, Rapport sur la compensation,
-            document budgétaire 2027, section II.2.3 et charge de compensation
-            du sucre (PDF publié sur
-            finances.gov.ma/Publication/db/2027/Rapport-Compensation_Fr.pdf)
-          href: >-
-            https://web.archive.org/web/20261109133319id_/https://www.finances.gov.ma/Publication/db/2027/Rapport-Compensation_Fr.pdf
+        2023-04-14:
+          - title: >-
+              Ministère de l'Économie et des Finances, Rapport sur la compensation,
+              document budgétaire 2027, section II.2.3 et charge de compensation
+              du sucre (PDF publié sur
+              finances.gov.ma/Publication/db/2027/Rapport-Compensation_Fr.pdf)
+            href: >-
+              https://web.archive.org/web/20261109133319id_/https://www.finances.gov.ma/Publication/db/2027/Rapport-Compensation_Fr.pdf
     values:
       2023-04-14:
         value: 3670
@@ -201,11 +377,12 @@ farine:
     unit: currency-MAD
     metadata:
       reference:
-        - title: >-
-            Cour des comptes, Rapport thématique « Le système de compensation
-            au Maroc », 2014, p. 93
-          href: >-
-            https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+        2014-01-01:
+          - title: >-
+              Cour des comptes, Rapport thématique « Le système de compensation
+              au Maroc », 2014, p. 93
+            href: >-
+              https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
     values:
       2014-01-01:
         value: 143.375
@@ -216,11 +393,12 @@ farine:
     unit: currency-MAD
     metadata:
       reference:
-        - title: >-
-            Cour des comptes, Rapport thématique « Le système de compensation
-            au Maroc », 2014, p. 93
-          href: >-
-            https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+        2014-01-01:
+          - title: >-
+              Cour des comptes, Rapport thématique « Le système de compensation
+              au Maroc », 2014, p. 93
+            href: >-
+              https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
     values:
       2014-01-01:
         value: 238.375
@@ -232,11 +410,12 @@ farine:
     unit: currency-MAD
     metadata:
       reference:
-        - title: >-
-            Cour des comptes, Rapport thématique « Le système de compensation
-            au Maroc », 2014, p. 93
-          href: >-
-            https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+        2014-01-01:
+          - title: >-
+              Cour des comptes, Rapport thématique « Le système de compensation
+              au Maroc », 2014, p. 93
+            href: >-
+              https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
     values:
       2014-01-01:
         value: 255.432
@@ -247,11 +426,60 @@ farine:
     unit: currency-MAD
     metadata:
       reference:
-        - title: >-
-            Cour des comptes, Rapport thématique « Le système de compensation
-            au Maroc », 2014, tableau 67 p. 87
-          href: >-
-            https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+        2001-01-01:
+          - title: >-
+              Cour des comptes, Rapport thématique « Le système de compensation
+              au Maroc », 2014, tableau 67 p. 87
+            href: >-
+              https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+        2004-01-01:
+          - title: >-
+              Cour des comptes, Rapport thématique « Le système de compensation
+              au Maroc », 2014, tableau 67 p. 87
+            href: >-
+              https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+        2006-01-01:
+          - title: >-
+              Cour des comptes, Rapport thématique « Le système de compensation
+              au Maroc », 2014, tableau 67 p. 87
+            href: >-
+              https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+        2007-01-01:
+          - title: >-
+              Cour des comptes, Rapport thématique « Le système de compensation
+              au Maroc », 2014, tableau 67 p. 87
+            href: >-
+              https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+        2008-01-01:
+          - title: >-
+              Cour des comptes, Rapport thématique « Le système de compensation
+              au Maroc », 2014, tableau 67 p. 87
+            href: >-
+              https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+        2009-01-01:
+          - title: >-
+              Cour des comptes, Rapport thématique « Le système de compensation
+              au Maroc », 2014, tableau 67 p. 87
+            href: >-
+              https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+        2010-01-01:
+          - title: >-
+              Cour des comptes, Rapport thématique « Le système de compensation
+              au Maroc », 2014, tableau 67 p. 87
+            href: >-
+              https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+        2011-01-01:
+          - title: >-
+              Cour des comptes, Rapport thématique « Le système de compensation
+              au Maroc », 2014, tableau 67 p. 87
+            href: >-
+              https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
+        2012-01-01:
+          - title: >-
+              Cour des comptes, Rapport thématique « Le système de compensation
+              au Maroc », 2014, tableau 67 p. 87
+            href: >-
+              https://www.courdescomptes.ma/wp-content/uploads/2023/01/RapportSystemeCompensationMaroc_2014_Fr.pdf
     values:
       2001-01-01:
         value: 1519000000

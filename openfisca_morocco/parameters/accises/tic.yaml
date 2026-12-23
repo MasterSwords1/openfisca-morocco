@@ -26,10 +26,31 @@ tabacs:
       unit: currency-MAD
       metadata:
         reference:
-          - title: >-
-              Loi de finances n° 76-21 pour 2022, BO n° 7049 bis, article 5,
-              tableau G-I et paragraphe III, p. 2617
-            href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf
+          2022-01-01:
+            - title: >-
+                Loi de finances n° 76-21 pour 2022, BO n° 7049 bis, article 5,
+                tableau G-I et paragraphe III, p. 2617
+              href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf
+          2023-01-01:
+            - title: >-
+                Loi de finances n° 76-21 pour 2022, BO n° 7049 bis, article 5,
+                tableau G-I et paragraphe III, p. 2617
+              href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf
+          2024-01-01:
+            - title: >-
+                Loi de finances n° 76-21 pour 2022, BO n° 7049 bis, article 5,
+                tableau G-I et paragraphe III, p. 2617
+              href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf
+          2025-01-01:
+            - title: >-
+                Loi de finances n° 76-21 pour 2022, BO n° 7049 bis, article 5,
+                tableau G-I et paragraphe III, p. 2617
+              href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf
+          2026-01-01:
+            - title: >-
+                Loi de finances n° 76-21 pour 2022, BO n° 7049 bis, article 5,
+                tableau G-I et paragraphe III, p. 2617
+              href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf
       values:
         2022-01-01:
           value: 100
@@ -48,10 +69,31 @@ tabacs:
       unit: /1
       metadata:
         reference:
-          - title: >-
-              Loi de finances n° 76-21 pour 2022, BO n° 7049 bis, article 5,
-              tableau G-I et paragraphe III, p. 2617
-            href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf
+          2022-01-01:
+            - title: >-
+                Loi de finances n° 76-21 pour 2022, BO n° 7049 bis, article 5,
+                tableau G-I et paragraphe III, p. 2617
+              href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf
+          2023-01-01:
+            - title: >-
+                Loi de finances n° 76-21 pour 2022, BO n° 7049 bis, article 5,
+                tableau G-I et paragraphe III, p. 2617
+              href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf
+          2024-01-01:
+            - title: >-
+                Loi de finances n° 76-21 pour 2022, BO n° 7049 bis, article 5,
+                tableau G-I et paragraphe III, p. 2617
+              href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf
+          2025-01-01:
+            - title: >-
+                Loi de finances n° 76-21 pour 2022, BO n° 7049 bis, article 5,
+                tableau G-I et paragraphe III, p. 2617
+              href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf
+          2026-01-01:
+            - title: >-
+                Loi de finances n° 76-21 pour 2022, BO n° 7049 bis, article 5,
+                tableau G-I et paragraphe III, p. 2617
+              href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf
       values:
         2022-01-01:
           value: 0.67
@@ -69,10 +111,31 @@ tabacs:
       unit: currency-MAD
       metadata:
         reference:
-          - title: >-
-              Loi de finances n° 76-21 pour 2022, BO n° 7049 bis, article 5,
-              tableau G-I et paragraphe III, p. 2617
-            href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf
+          2022-01-01:
+            - title: >-
+                Loi de finances n° 76-21 pour 2022, BO n° 7049 bis, article 5,
+                tableau G-I et paragraphe III, p. 2617
+              href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf
+          2023-01-01:
+            - title: >-
+                Loi de finances n° 76-21 pour 2022, BO n° 7049 bis, article 5,
+                tableau G-I et paragraphe III, p. 2617
+              href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf
+          2024-01-01:
+            - title: >-
+                Loi de finances n° 76-21 pour 2022, BO n° 7049 bis, article 5,
+                tableau G-I et paragraphe III, p. 2617
+              href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf
+          2025-01-01:
+            - title: >-
+                Loi de finances n° 76-21 pour 2022, BO n° 7049 bis, article 5,
+                tableau G-I et paragraphe III, p. 2617
+              href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf
+          2026-01-01:
+            - title: >-
+                Loi de finances n° 76-21 pour 2022, BO n° 7049 bis, article 5,
+                tableau G-I et paragraphe III, p. 2617
+              href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf
       values:
         2022-01-01:
           value: 710.2
@@ -95,10 +158,11 @@ boissons_alcools:
       unit: currency-MAD
       metadata:
         reference:
-          - title: >-
-              Loi de finances n° 55-23 pour 2024, BO n° 7259 bis, article 5,
-              tableau A-I-a, p. 2926
-            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
+          2024-01-01:
+            - title: >-
+                Loi de finances n° 55-23 pour 2024, BO n° 7259 bis, article 5,
+                tableau A-I-a, p. 2926
+              href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
       values:
         2024-01-01:
           value: 30
@@ -109,10 +173,11 @@ boissons_alcools:
       unit: currency-MAD
       metadata:
         reference:
-          - title: >-
-              Loi de finances n° 55-23 pour 2024, BO n° 7259 bis, article 5,
-              tableau A-I-a, p. 2926
-            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
+          2024-01-01:
+            - title: >-
+                Loi de finances n° 55-23 pour 2024, BO n° 7259 bis, article 5,
+                tableau A-I-a, p. 2926
+              href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
       values:
         2024-01-01:
           value: 40
@@ -123,10 +188,11 @@ boissons_alcools:
       unit: currency-MAD
       metadata:
         reference:
-          - title: >-
-              Loi de finances n° 55-23 pour 2024, BO n° 7259 bis, article 5,
-              tableau A-I-a, p. 2926
-            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
+          2024-01-01:
+            - title: >-
+                Loi de finances n° 55-23 pour 2024, BO n° 7259 bis, article 5,
+                tableau A-I-a, p. 2926
+              href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
       values:
         2024-01-01:
           value: 45
@@ -136,10 +202,11 @@ boissons_alcools:
       unit: currency-MAD
       metadata:
         reference:
-          - title: >-
-              Loi de finances n° 55-23 pour 2024, BO n° 7259 bis, article 5,
-              tableau A-I, p. 2926
-            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
+          2024-01-01:
+            - title: >-
+                Loi de finances n° 55-23 pour 2024, BO n° 7259 bis, article 5,
+                tableau A-I, p. 2926
+              href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
       values:
         2024-01-01:
           value: 20
@@ -149,10 +216,11 @@ boissons_alcools:
     unit: currency-MAD
     metadata:
       reference:
-        - title: >-
-            Loi de finances n° 55-23 pour 2024, BO n° 7259 bis, article 5,
-            tableau A-II, p. 2926
-          href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
+        2024-01-01:
+          - title: >-
+              Loi de finances n° 55-23 pour 2024, BO n° 7259 bis, article 5,
+              tableau A-II, p. 2926
+            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
     values:
       2024-01-01:
         value: 1550
@@ -162,10 +230,11 @@ boissons_alcools:
     unit: currency-MAD
     metadata:
       reference:
-        - title: >-
-            Loi de finances n° 55-23 pour 2024, BO n° 7259 bis, article 5,
-            tableau A-III, p. 2926
-          href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
+        2024-01-01:
+          - title: >-
+              Loi de finances n° 55-23 pour 2024, BO n° 7259 bis, article 5,
+              tableau A-III, p. 2926
+            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
     values:
       2024-01-01:
         value: 1150
@@ -176,10 +245,11 @@ boissons_alcools:
     unit: currency-MAD
     metadata:
       reference:
-        - title: >-
-            Loi de finances n° 55-23 pour 2024, BO n° 7259 bis, article 5,
-            tableau A-IV-d, p. 2926
-          href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
+        2024-01-01:
+          - title: >-
+              Loi de finances n° 55-23 pour 2024, BO n° 7259 bis, article 5,
+              tableau A-IV-d, p. 2926
+            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
     values:
       2024-01-01:
         value: 25500
@@ -192,10 +262,11 @@ produits_energetiques:
     unit: currency-MAD
     metadata:
       reference:
-        - title: >-
-            Loi de finances n° 60-24 pour 2025, BO n° 7362, article 5,
-            tableau C, p. 2976
-          href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7362_fr.pdf
+        2025-01-01:
+          - title: >-
+              Loi de finances n° 60-24 pour 2025, BO n° 7362, article 5,
+              tableau C, p. 2976
+            href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7362_fr.pdf
     values:
       2025-01-01:
         value: 24.24
@@ -205,10 +276,11 @@ produits_energetiques:
     unit: currency-MAD
     metadata:
       reference:
-        - title: >-
-            Loi de finances n° 60-24 pour 2025, BO n° 7362, article 5,
-            tableau C, p. 2976
-          href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7362_fr.pdf
+        2025-01-01:
+          - title: >-
+              Loi de finances n° 60-24 pour 2025, BO n° 7362, article 5,
+              tableau C, p. 2976
+            href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7362_fr.pdf
     values:
       2025-01-01:
         value: 24.24
@@ -219,10 +291,11 @@ produits_energetiques:
     unit: currency-MAD
     metadata:
       reference:
-        - title: >-
-            Loi de finances n° 60-24 pour 2025, BO n° 7362, article 5,
-            tableau C, p. 2976
-          href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7362_fr.pdf
+        2025-01-01:
+          - title: >-
+              Loi de finances n° 60-24 pour 2025, BO n° 7362, article 5,
+              tableau C, p. 2976
+            href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7362_fr.pdf
     values:
       2025-01-01:
         value: 12.48
@@ -233,10 +306,11 @@ produits_energetiques:
     unit: currency-MAD
     metadata:
       reference:
-        - title: >-
-            Loi de finances n° 60-24 pour 2025, BO n° 7362, article 5,
-            tableau C, p. 2976
-          href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7362_fr.pdf
+        2025-01-01:
+          - title: >-
+              Loi de finances n° 60-24 pour 2025, BO n° 7362, article 5,
+              tableau C, p. 2976
+            href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7362_fr.pdf
     values:
       2025-01-01:
         value: 51
@@ -247,10 +321,11 @@ produits_energetiques:
     unit: currency-MAD
     metadata:
       reference:
-        - title: >-
-            Loi de finances n° 60-24 pour 2025, BO n° 7362, article 5,
-            tableau C, p. 2976
-          href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7362_fr.pdf
+        2025-01-01:
+          - title: >-
+              Loi de finances n° 60-24 pour 2025, BO n° 7362, article 5,
+              tableau C, p. 2976
+            href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7362_fr.pdf
     values:
       2025-01-01:
         value: 234
@@ -260,14 +335,16 @@ produits_energetiques:
     unit: currency-MAD
     metadata:
       reference:
-        - title: >-
-            Loi de finances n° 42-94 pour 1995, BO n° 4287 bis, article 10,
-            tableau C, p. 698
-          href: https://www.sgg.gov.ma/BO/bo_fr/1994/BO_4287-bis_Fr.pdf
-        - title: >-
-            Décret n° 2-96-629 du 31 juillet 1996, BO n° 4400, p. 443,
-            annexe au tableau C de l'article 9
-          href: https://www.sgg.gov.ma/BO/bo_fr/1996/BO_4400_Fr.pdf
+        1995-01-01:
+          - title: >-
+              Loi de finances n° 42-94 pour 1995, BO n° 4287 bis, article 10,
+              tableau C, p. 698
+            href: https://www.sgg.gov.ma/BO/bo_fr/1994/BO_4287-bis_Fr.pdf
+        1996-07-31:
+          - title: >-
+              Décret n° 2-96-629 du 31 juillet 1996, BO n° 4400, p. 443,
+              annexe au tableau C de l'article 9
+            href: https://www.sgg.gov.ma/BO/bo_fr/1996/BO_4400_Fr.pdf
     values:
       1995-01-01:
         value: 222.20
@@ -280,10 +357,11 @@ produits_energetiques:
     unit: currency-MAD
     metadata:
       reference:
-        - title: >-
-            Loi de finances n° 42-94 pour 1995, BO n° 4287 bis, article 10,
-            tableau C, p. 698
-          href: https://www.sgg.gov.ma/BO/bo_fr/1994/BO_4287-bis_Fr.pdf
+        1995-01-01:
+          - title: >-
+              Loi de finances n° 42-94 pour 1995, BO n° 4287 bis, article 10,
+              tableau C, p. 698
+            href: https://www.sgg.gov.ma/BO/bo_fr/1994/BO_4287-bis_Fr.pdf
     values:
       1995-01-01:
         value: 376.40
