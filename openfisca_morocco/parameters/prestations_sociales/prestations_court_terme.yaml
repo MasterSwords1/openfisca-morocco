@@ -76,11 +76,20 @@ maladie:
         1972-08-23:
           - title: >-
               Dahir portant loi n° 1-72-184 du 27 juillet 1972, article 35
-              (deux tiers du salaire journalier moyen), BO n° 3121 du
-              23 août 1972, p. 1153
+              (1/2 pendant 26 semaines puis 2/3 ; remplacé par 2/3 uniforme),
+              BO n° 3121 du 23 août 1972, p. 1153
             href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf#page=5
+        1992-12-30:
+          - title: >-
+              Loi n° 2-91 (dahir n° 1-91-130 du 9 novembre 1992) modifiant
+              l'article 35 du dahir portant loi n° 1-72-184 (deux tiers du
+              salaire journalier moyen, plancher deux tiers du SMIG),
+              BO n° 4183 bis du 30 décembre 1992, p. 678
+            href: https://www.sgg.gov.ma/BO/bo_fr/1992/bo_4183-bis_fr.pdf#page=88
     values:
       1972-08-23:
+        value: 0.6666666666666666
+      1992-12-30:
         value: 0.6666666666666666
 
 maternite:
@@ -119,21 +128,28 @@ maternite:
         value: 98
   taux_remplacement:
     description: >-
-      Taux de remplacement de l'IJMat (100 % du salaire journalier moyen
-      plafonné ; point à vérifier : folio du décret/loi ayant porté le taux
-      à 100 %)
+      Taux de remplacement de l'IJMat (50 % en 1972, porté à 100 % du salaire
+      journalier moyen plafonné par la loi n° 2-91)
     unit: /1
     metadata:
       reference:
         1972-08-23:
           - title: >-
               Dahir portant loi n° 1-72-184 du 27 juillet 1972, article 38
-              (base de calcul de l'indemnité journalière de maternité ; point à
-              vérifier : folio exact du texte portant le taux à 100 %),
-              BO n° 3121 du 23 août 1972, p. 1153
+              (moitié du salaire journalier moyen), BO n° 3121 du 23 août 1972,
+              p. 1153
             href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf#page=5
+        1992-12-30:
+          - title: >-
+              Loi n° 2-91 (dahir n° 1-91-130 du 9 novembre 1992) modifiant
+              l'article 38 du dahir portant loi n° 1-72-184 (100 % du salaire
+              journalier moyen défini au 2e alinéa de l'article 35),
+              BO n° 4183 bis du 30 décembre 1992, p. 678
+            href: https://www.sgg.gov.ma/BO/bo_fr/1992/bo_4183-bis_fr.pdf#page=88
     values:
       1972-08-23:
+        value: 0.5
+      1992-12-30:
         value: 1.0
 
 deces:
@@ -172,20 +188,20 @@ deces:
         value: 60
   plancher:
     description: >-
-      Montant plancher de l'allocation au décès (10 000 DH ; point à vérifier :
-      folio exact du décret fixant le plancher à 10 000 DH)
+      Montant plancher de l'allocation au décès (10 000 DH depuis le
+      1er janvier 1991)
     unit: currency-MAD
     metadata:
       reference:
-        1972-08-23:
+        1991-01-01:
           - title: >-
-              Dahir portant loi n° 1-72-184 du 27 juillet 1972, article 44
-              al. 3 (plancher réglementaire de l'allocation au décès ; point à
-              vérifier : folio exact du décret fixant 10 000 DH), BO n° 3121 du
-              23 août 1972, p. 1154
-            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf#page=6
+              Décret n° 2-91-52 du 20 février 1991 modifiant l'article 12 du
+              décret n° 2-72-541 du 30 décembre 1972 (plancher de l'allocation
+              au décès fixé à 10 000 DH à compter du 1er janvier 1991),
+              BO n° 4088 du 6 mars 1991, p. 106
+            href: https://www.sgg.gov.ma/BO/bo_fr/1991/bo_4088_fr.pdf#page=8
     values:
-      1972-08-23:
+      1991-01-01:
         value: 10000.0
   plafond_frais_funeraires_jours:
     description: >-
