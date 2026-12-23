@@ -336,7 +336,7 @@ index b9f3b67..2eeafc0 100644
              }
            </section>
          </div>
-@@ -124,6 +126,378 @@ class SearchResults extends React.Component {
+@@ -124,6 +126,403 @@ class SearchResults extends React.Component {
    }
  }
  
@@ -502,6 +502,31 @@ index b9f3b67..2eeafc0 100644
 +  'indemnite_frais_professionnels': 'impot_revenu',
 +  'indemnite_licenciement_legale': 'code_travail',
 +  'indemnite_perte_emploi_mensuelle': 'prestations_sociales',
++  'assure_cnss': 'prestations_sociales',
++  'salaire_moyen_6_mois': 'prestations_sociales',
++  'salaire_moyen_10_mois': 'prestations_sociales',
++  'jours_cotisation_6_mois': 'prestations_sociales',
++  'jours_cotisation_10_mois': 'prestations_sociales',
++  'accident_non_professionnel': 'prestations_sociales',
++  'accident_travail_ou_maladie_pro': 'prestations_sociales',
++  'jours_arret_maladie': 'prestations_sociales',
++  'jours_ijm_deja_indemnises_24_mois': 'prestations_sociales',
++  'salaire_maintenu_journalier': 'prestations_sociales',
++  'cesse_tout_travail_maternite': 'prestations_sociales',
++  'reside_au_maroc': 'prestations_sociales',
++  'jours_conge_maternite': 'prestations_sociales',
++  'jours_ijmat_deja_indemnises': 'prestations_sociales',
++  'ayants_droit_deces': 'prestations_sociales',
++  'frais_funeraires_reels': 'prestations_sociales',
++  'titulaire_pension_cnss_deces': 'prestations_sociales',
++  'eligible_ijm': 'prestations_sociales',
++  'indemnite_journaliere_maladie_taux_jour': 'prestations_sociales',
++  'indemnite_journaliere_maladie': 'prestations_sociales',
++  'eligible_ijmat': 'prestations_sociales',
++  'indemnite_journaliere_maternite_taux_jour': 'prestations_sociales',
++  'indemnite_journaliere_maternite': 'prestations_sociales',
++  'eligible_allocation_deces': 'prestations_sociales',
++  'allocation_deces': 'prestations_sociales',
 +  'inscrit_anapec': 'prestations_sociales',
 +  'interets_bruts': 'impot_revenu',
 +  'interets_pret_logement': 'impot_revenu',

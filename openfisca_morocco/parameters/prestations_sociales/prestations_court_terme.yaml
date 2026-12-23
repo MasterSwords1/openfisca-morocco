@@ -1,0 +1,205 @@
+# Prestations à court terme servies par la CNSS :
+# - Indemnité journalière de maladie (IJM), articles 32 à 36
+# - Indemnité journalière de maternité (IJMat), articles 37 à 38
+# - Allocation au décès et frais funéraires, articles 43 à 46
+#
+# Sources :
+# - Dahir portant loi n° 1-72-184 du 27 juillet 1972 relatif au régime de
+#   sécurité sociale (BO n° 3121 du 23 août 1972, pp. 1150, 1153-1154)
+# - Loi n° 17-02 (Dahir n° 1-04-127 du 4 novembre 2004, BO n° 5266 du
+#   18 novembre 2004, pp. 2056-2057) portant la durée du congé de maternité
+#   à 14 semaines.
+
+description: Prestations à court terme de la CNSS (maladie, maternité, décès)
+documentation: |-
+  Paramètres des prestations à court terme servies par la CNSS au titre du
+  dahir portant loi n° 1-72-184 du 27 juillet 1972 (articles 32 à 46) :
+  indemnité journalière de maladie (IJM), indemnité journalière de maternité
+  (IJMat) et allocation au décès (y compris frais funéraires).
+
+maladie:
+  description: Indemnité journalière de maladie (IJM)
+  jours_cotisation_requis:
+    description: >-
+      Nombre minimal de jours de cotisations requis au cours des 6 mois civils
+      précédant l'incapacité de travail (hors accident non professionnel)
+    unit: day
+    metadata:
+      reference:
+        1972-08-23:
+          - title: >-
+              Dahir portant loi n° 1-72-184 du 27 juillet 1972, article 32
+              (54 jours de cotisations pendant les 6 mois civils précédents),
+              BO n° 3121 du 23 août 1972, p. 1153
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf#page=5
+    values:
+      1972-08-23:
+        value: 54
+  delai_carence_jours:
+    description: >-
+      Délai de carence avant le versement de l'indemnité journalière de
+      maladie (versée à compter du 4ème jour d'incapacité)
+    unit: day
+    metadata:
+      reference:
+        1972-08-23:
+          - title: >-
+              Dahir portant loi n° 1-72-184 du 27 juillet 1972, article 34
+              (versée à partir du 4ème jour suivant le début de l'incapacité),
+              BO n° 3121 du 23 août 1972, p. 1153
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf#page=5
+    values:
+      1972-08-23:
+        value: 3
+  duree_maximale_jours:
+    description: >-
+      Durée maximale d'indemnisation (52 semaines = 364 jours) au cours d'une
+      période de 24 mois consécutifs
+    unit: day
+    metadata:
+      reference:
+        1972-08-23:
+          - title: >-
+              Dahir portant loi n° 1-72-184 du 27 juillet 1972, article 34
+              (52 semaines au cours de 24 mois consécutifs), BO n° 3121 du
+              23 août 1972, p. 1153
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf#page=5
+    values:
+      1972-08-23:
+        value: 364
+  taux_remplacement:
+    description: >-
+      Taux de remplacement de l'IJM (2/3 du salaire journalier moyen plafonné)
+    unit: /1
+    metadata:
+      reference:
+        1972-08-23:
+          - title: >-
+              Dahir portant loi n° 1-72-184 du 27 juillet 1972, article 35
+              (deux tiers du salaire journalier moyen), BO n° 3121 du
+              23 août 1972, p. 1153
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf#page=5
+    values:
+      1972-08-23:
+        value: 0.6666666666666666
+
+maternite:
+  description: Indemnité journalière de maternité (IJMat)
+  jours_cotisation_requis:
+    description: >-
+      Nombre minimal de jours de cotisations requis au cours des 10 mois
+      civils précédant l'arrêt de travail pour maternité
+    unit: day
+    metadata:
+      reference:
+        1972-08-23:
+          - title: >-
+              Dahir portant loi n° 1-72-184 du 27 juillet 1972, article 37
+              (54 jours de cotisations pendant les 10 mois civils précédents),
+              BO n° 3121 du 23 août 1972, p. 1153
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf#page=5
+    values:
+      1972-08-23:
+        value: 54
+  duree_maximale_jours:
+    description: >-
+      Durée maximale d'indemnisation du congé de maternité (14 semaines =
+      98 jours, dont au moins 7 semaines après l'accouchement)
+    unit: day
+    metadata:
+      reference:
+        2004-11-18:
+          - title: >-
+              Loi n° 17-02 modifiant l'article 37 du dahir portant loi
+              n° 1-72-184 (14 semaines dont au moins 7 semaines après
+              l'accouchement), BO n° 5266 du 18 novembre 2004, p. 2056
+            href: https://www.sgg.gov.ma/BO/bo_fr/2004/bo_5266_fr.pdf#page=6
+    values:
+      2004-11-18:
+        value: 98
+  taux_remplacement:
+    description: >-
+      Taux de remplacement de l'IJMat (100 % du salaire journalier moyen
+      plafonné ; point à vérifier : folio du décret/loi ayant porté le taux
+      à 100 %)
+    unit: /1
+    metadata:
+      reference:
+        1972-08-23:
+          - title: >-
+              Dahir portant loi n° 1-72-184 du 27 juillet 1972, article 38
+              (base de calcul de l'indemnité journalière de maternité ; point à
+              vérifier : folio exact du texte portant le taux à 100 %),
+              BO n° 3121 du 23 août 1972, p. 1153
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf#page=5
+    values:
+      1972-08-23:
+        value: 1.0
+
+deces:
+  description: Allocation au décès et frais funéraires
+  jours_cotisation_requis:
+    description: >-
+      Nombre minimal de jours de cotisations requis au cours des 6 mois civils
+      précédant le décès (hors accident ou titulaire de pension)
+    unit: day
+    metadata:
+      reference:
+        1972-08-23:
+          - title: >-
+              Dahir portant loi n° 1-72-184 du 27 juillet 1972, article 43
+              (54 jours de cotisations pendant les 6 mois civils précédents),
+              BO n° 3121 du 23 août 1972, p. 1154
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf#page=6
+    values:
+      1972-08-23:
+        value: 54
+  multiplicateur_salaire_journalier:
+    description: >-
+      Multiplicateur appliqué au salaire journalier moyen plafonné pour
+      calculer l'allocation au décès (60 jours)
+    unit: day
+    metadata:
+      reference:
+        1972-08-23:
+          - title: >-
+              Dahir portant loi n° 1-72-184 du 27 juillet 1972, article 44
+              (60 fois le salaire journalier moyen), BO n° 3121 du
+              23 août 1972, p. 1154
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf#page=6
+    values:
+      1972-08-23:
+        value: 60
+  plancher:
+    description: >-
+      Montant plancher de l'allocation au décès (10 000 DH ; point à vérifier :
+      folio exact du décret fixant le plancher à 10 000 DH)
+    unit: currency-MAD
+    metadata:
+      reference:
+        1972-08-23:
+          - title: >-
+              Dahir portant loi n° 1-72-184 du 27 juillet 1972, article 44
+              al. 3 (plancher réglementaire de l'allocation au décès ; point à
+              vérifier : folio exact du décret fixant 10 000 DH), BO n° 3121 du
+              23 août 1972, p. 1154
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf#page=6
+    values:
+      1972-08-23:
+        value: 10000.0
+  plafond_frais_funeraires_jours:
+    description: >-
+      Plafond de remboursement des frais funéraires versé au tiers sans
+      ayants droit, en jours de salaire journalier moyen plafonné (30 jours)
+    unit: day
+    metadata:
+      reference:
+        1972-08-23:
+          - title: >-
+              Dahir portant loi n° 1-72-184 du 27 juillet 1972, article 46
+              (remboursement des frais funéraires dans la limite de 30 fois le
+              salaire journalier moyen), BO n° 3121 du 23 août 1972, p. 1154
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf#page=6
+    values:
+      1972-08-23:
+        value: 30

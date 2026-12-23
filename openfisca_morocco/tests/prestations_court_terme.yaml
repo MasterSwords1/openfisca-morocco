@@ -1,0 +1,127 @@
+- name: IJM - cas nominal au plafond de 6 000 DH avec carence de 3 jours
+  period: 2025-01
+  absolute_error_margin: 0.01
+  input:
+    assure_cnss: true
+    salaire_moyen_6_mois: 8000
+    jours_cotisation_6_mois: 54
+    jours_arret_maladie: 10
+  output:
+    eligible_ijm: true
+    indemnite_journaliere_maladie_taux_jour: 133.33
+    indemnite_journaliere_maladie: 933.33
+
+- name: IJM - plancher légal des 2/3 du SMIG (salaire inférieur au SMIG)
+  period: 2025-01
+  absolute_error_margin: 0.01
+  input:
+    assure_cnss: true
+    salaire_moyen_6_mois: 2000
+    jours_cotisation_6_mois: 60
+    jours_arret_maladie: 13
+  output:
+    eligible_ijm: true
+    indemnite_journaliere_maladie_taux_jour: 72.58
+    indemnite_journaliere_maladie: 725.80
+
+- name: IJM - exclusion si moins de 54 jours de cotisations (hors accident)
+  period: 2025-01
+  input:
+    assure_cnss: true
+    salaire_moyen_6_mois: 5000
+    jours_cotisation_6_mois: 53
+    jours_arret_maladie: 10
+  output:
+    eligible_ijm: false
+    indemnite_journaliere_maladie: 0
+
+- name: IJM - accident non professionnel dispense du stage de 54 jours
+  period: 2025-01
+  absolute_error_margin: 0.01
+  input:
+    assure_cnss: true
+    salaire_moyen_6_mois: 6000
+    jours_cotisation_6_mois: 10
+    accident_non_professionnel: true
+    jours_arret_maladie: 6
+  output:
+    eligible_ijm: true
+    indemnite_journaliere_maladie: 400.00
+
+- name: IJM - exclusion en cas d'accident du travail ou maladie professionnelle
+  period: 2025-01
+  input:
+    assure_cnss: true
+    salaire_moyen_6_mois: 6000
+    jours_cotisation_6_mois: 120
+    accident_travail_ou_maladie_pro: true
+    jours_arret_maladie: 15
+  output:
+    eligible_ijm: false
+    indemnite_journaliere_maladie: 0
+
+- name: IJM - réduction en cas de maintien de salaire par l'employeur (art. 36)
+  period: 2025-01
+  absolute_error_margin: 0.01
+  input:
+    assure_cnss: true
+    salaire_moyen_6_mois: 6000
+    jours_cotisation_6_mois: 60
+    salaire_maintenu_journalier: 120
+    jours_arret_maladie: 13
+  output:
+    eligible_ijm: true
+    indemnite_journaliere_maladie_taux_jour: 80.00
+    indemnite_journaliere_maladie: 800.00
+
+- name: IJMat - congé de maternité à 100 % du salaire plafonné à 6 000 DH
+  period: 2025-01
+  absolute_error_margin: 0.01
+  input:
+    assure_cnss: true
+    cesse_tout_travail_maternite: true
+    reside_au_maroc: true
+    salaire_moyen_10_mois: 9000
+    jours_cotisation_10_mois: 54
+    jours_conge_maternite: 30
+  output:
+    eligible_ijmat: true
+    indemnite_journaliere_maternite_taux_jour: 200.00
+    indemnite_journaliere_maternite: 6000.00
+
+- name: Allocation au décès - plancher de 10 000 DH
+  period: 2025-01
+  absolute_error_margin: 0.01
+  input:
+    assure_cnss: true
+    salaire_moyen_6_mois: 3000
+    jours_cotisation_6_mois: 54
+    ayants_droit_deces: true
+  output:
+    eligible_allocation_deces: true
+    allocation_deces: 10000.00
+
+- name: Allocation au décès - plafond de 12 000 DH (60 x 200 DH)
+  period: 2025-01
+  absolute_error_margin: 0.01
+  input:
+    assure_cnss: true
+    salaire_moyen_6_mois: 9000
+    jours_cotisation_6_mois: 54
+    ayants_droit_deces: true
+  output:
+    eligible_allocation_deces: true
+    allocation_deces: 12000.00
+
+- name: Allocation au décès - frais funéraires plafonnés à 30 x SJM (sans ayants droit)
+  period: 2025-01
+  absolute_error_margin: 0.01
+  input:
+    assure_cnss: true
+    salaire_moyen_6_mois: 6000
+    jours_cotisation_6_mois: 54
+    ayants_droit_deces: false
+    frais_funeraires_reels: 8000
+  output:
+    eligible_allocation_deces: true
+    allocation_deces: 6000.00

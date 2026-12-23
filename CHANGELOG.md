@@ -1,3 +1,17 @@
+## 0.21.0 - [#183](https://github.com/MasterSwords1/openfisca-morocco/issues/183)
+
+* CNSS short-term benefits (*prestations à court terme*): IJM, IJMat, and death grant (*allocation au décès*).
+* Impacted areas: `openfisca_morocco/parameters/prestations_sociales/prestations_court_terme.yaml`,
+  `openfisca_morocco/variables/prestations_court_terme.py`,
+  `openfisca_morocco/tests/prestations_court_terme.yaml`,
+  `openfisca_morocco/tests/test_prestations_court_terme.py`,
+  `explorer/patches/legislation-explorer.patch`,
+  `pyproject.toml`, `uv.lock`, `CHANGELOG.md`
+* Details:
+  - **IJM (`indemnite_journaliere_maladie`):** 54-day affiliation in 6 months (waived for non-work accidents), 3-day waiting period, 364-day cap over 24 months, 2/3 of capped SJM (6,000 DH/month) with 2/3 SMIG floor, AT/MP exclusion, and employer salary-maintenance cap (Dahir 1-72-184 arts. 32–36).
+  - **IJMat (`indemnite_journaliere_maternite`):** 54-day affiliation in 10 months, 14-week (98-day) duration (Loi 17-02, BO 5266), 100% of capped SJM (arts. 37–38).
+  - **Allocation au décès (`allocation_deces`):** 60× capped SJM with 10,000 DH floor (12,000 DH cap) for dependents, or actual funeral expenses capped at 30× SJM for third parties without dependents (arts. 43–46).
+
 ## 0.20.3 - [#182](https://github.com/MasterSwords1/openfisca-morocco/issues/182)
 
 * IS 2023–2026 convergence trajectory and BO page-fragment verifications.
