@@ -42,7 +42,12 @@ def test_manifest_is_valid():
 
 def test_every_parameter_file_is_recorded():
     recorded = set(load_manifest()["verified"])
-    files = {str(path.relative_to(PARAMETERS)) for path in PARAMETERS.rglob("*.yaml")}
+    # index.yaml files only title their directory: they hold no value to date.
+    files = {
+        str(path.relative_to(PARAMETERS))
+        for path in PARAMETERS.rglob("*.yaml")
+        if path.name != "index.yaml"
+    }
     assert not files - recorded, f"not recorded: {sorted(files - recorded)}"
     assert not recorded - files, f"recorded but missing: {sorted(recorded - files)}"
 

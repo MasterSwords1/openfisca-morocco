@@ -4,7 +4,7 @@ requires = ["setuptools-scm"]
 
 [project]
 name = "openfisca-morocco"
-version = "0.19.2"
+version = "0.19.3"
 description = "OpenFisca Rules as Code model for Morocco."
 readme = "README.md"
 keywords = [ "benefit", "microsimulation", "rac", "rules-as-code", "tax" ]
@@ -78,6 +78,7 @@ exclude = ["explorer*"]
 
 [tool.setuptools.package-data]
 openfisca_morocco = [
+    "units.yaml",
     "data/*.json",
     "parameters/**/*.yaml",
     "situation_examples/*.json",
