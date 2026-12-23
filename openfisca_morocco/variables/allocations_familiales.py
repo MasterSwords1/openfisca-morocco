@@ -88,7 +88,7 @@ class enfant_scolarise_cnss(Variable):
     definition_period = MONTH
     default_value = False
     label = "Enfant scolarisé ou poursuivant des études de 12 à moins de 21 ans au sens des allocations familiales CNSS"
-    reference = "https://www.cnss.ma/fr/assure/salarie/prestations-sociales/allocations-familiales"
+    reference = "https://www.sgg.gov.ma/BO/bo_ar/2008/BO_5649_ar.pdf#page=7"
 
 
 class enfant_apprenti_cnss(Variable):
@@ -97,7 +97,7 @@ class enfant_apprenti_cnss(Variable):
     definition_period = MONTH
     default_value = False
     label = "Enfant en apprentissage de 12 à moins de 18 ans au sens des allocations familiales CNSS"
-    reference = "https://www.cnss.ma/fr/assure/salarie/prestations-sociales/allocations-familiales"
+    reference = "https://www.sgg.gov.ma/BO/bo_ar/2008/BO_5649_ar.pdf#page=7"
 
 
 class enfant_etudes_superieures_cnss(Variable):
@@ -106,7 +106,7 @@ class enfant_etudes_superieures_cnss(Variable):
     definition_period = MONTH
     default_value = False
     label = "Enfant de 12 à moins de 21 ans poursuivant des études supérieures (variante de enfant_scolarise_cnss)"
-    reference = "https://www.cnss.ma/fr/assure/salarie/prestations-sociales/allocations-familiales"
+    reference = "https://www.sgg.gov.ma/BO/bo_ar/2008/BO_5649_ar.pdf#page=7"
 
 
 class enfant_handicape_cnss(Variable):
@@ -118,7 +118,7 @@ class enfant_handicape_cnss(Variable):
         "Enfant en situation de handicap survenu avant la limite d'âge applicable, "
         "au sens des allocations familiales CNSS"
     )
-    reference = "https://www.cnss.ma/fr/assure/salarie/prestations-sociales/allocations-familiales"
+    reference = "https://www.sgg.gov.ma/BO/bo_ar/2008/BO_5649_ar.pdf#page=7"
 
 
 class enfant_handicape_sans_revenu_cnss(Variable):
@@ -130,7 +130,7 @@ class enfant_handicape_sans_revenu_cnss(Variable):
         "Enfant handicapé sans revenu stable ; la condition de ressources du père "
         "(loi n° 07-92, art. 21) doit être vérifiée par l'appelant"
     )
-    reference = "https://www.cnss.ma/fr/assure/salarie/prestations-sociales/allocations-familiales"
+    reference = "https://www.sgg.gov.ma/BO/bo_ar/2008/BO_5649_ar.pdf#page=7"
 
 
 class remplit_condition_salaire_af(Variable):
@@ -160,7 +160,7 @@ class remplit_condition_108_jours_af(Variable):
         "Assuré justifiant de 108 jours de cotisations pendant six mois civils "
         "d'immatriculation à la CNSS (condition d'affiliation, vrai par défaut)"
     )
-    reference = "https://www.cnss.ma/fr/assure/salarie/prestations-sociales/allocations-familiales"  # Dahir 1-72-184, art. 40
+    reference = "https://www.sgg.gov.ma/BO/bo_ar/2008/BO_5649_ar.pdf#page=7"  # Dahir 1-72-184, art. 40
 
 
 class nombre_enfants(Variable):
@@ -209,7 +209,7 @@ class allocations_familiales(Variable):
     definition_period = MONTH
     unit = "currency-MAD"
     label = "Montant mensuel des allocations familiales CNSS servies au ménage"
-    reference = "https://www.cnss.ma/fr/assure/salarie/prestations-sociales/allocations-familiales"  # Dahir 1-72-184, arts. 40-41 ; Décret 2-08-358
+    reference = "https://www.sgg.gov.ma/BO/bo_ar/2008/BO_5649_ar.pdf#page=7"  # Dahir 1-72-184, arts. 40-41 ; Décret 2-08-358
 
     def formula(household, period, parameters):
         """Calcule les allocations familiales mensuelles de la CNSS selon le barème réglementaire.

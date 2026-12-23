@@ -80,10 +80,9 @@ is where a candidate becomes planned or excluded.
 | Domain | Peer evidence | What a Morocco model would cover | Verdict |
 |---|---|---|---|
 | **AMO reimbursement, bounded** | No peer models full reimbursement: Tunisia's `sante` is a hospital-tariff stub with no reimbursement logic; France models only targeted health aids | user-supplied cost of a few acts, reimbursement rate, annual ceiling, reste à charge | Candidate: a bounded calculator, not a care basket |
-| **CNSS short-term benefits** | Contributions are modeled here, benefits are not; France models daily allowances | sickness and maternity daily allowances, death grant, conditions and ceilings | Candidate: feasible once the data is sourced |
+| **Stock exchange tax** | France models capital taxation; Morocco has a stock exchange tax, not yet modeled | rates, base, exemptions | Candidate: small and self-contained |
 | **Work accidents (AT/MP)** | Tunisia models the contribution (`cotisations_forfaitaires_accidents_travail`); the Moroccan payroll model has no AT/MP line | employer contribution by risk class, then benefit rules | Candidate: contribution first |
 | **Subsidized products and administered prices** | Tunisia models `energie` and `produits_subventionnes` (bread, flour, sugar, oil, milk) | butane, sugar, flour, fuel; the excise model already covers the compensation amounts | Candidate: expand the excise scope rather than open a new domain |
-| **Stock exchange tax and small indirect taxes** | France models capital taxation; Morocco has a stock exchange tax, taxe de séjour and taxe sur les débits de boissons, none modeled | rates, base, exemptions | Candidate: small and self-contained |
 | **Public-sector pay** | Tunisia has `fonction_publique` | pay scales, indemnities, CMR | Candidate: assessment only, low priority |
 
 **Customs is not a candidate.** No active OpenFisca country package models it:

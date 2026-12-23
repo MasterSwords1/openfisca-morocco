@@ -34,7 +34,9 @@ class salaire_brut(Variable):
         "Rémunération brute mensuelle soumise à cotisations sociales, y compris "
         "indemnités, primes et avantages en argent ou en nature"
     )
-    reference = "https://www.cnss.ma/"  # Dahir 1-72-184, art. 19
+    reference = (
+        "https://www.sgg.gov.ma/BO/bo_fr/2002/bo_4988_fr.pdf"  # Dahir 1-72-184, art. 19
+    )
 
     # Entrée : l'article 19 assied les cotisations sur l'ensemble des
     # rémunérations, y compris les indemnités, primes, gratifications et tous
@@ -77,9 +79,7 @@ class cotisation_amo_salarie(Variable):
     definition_period = MONTH
     unit = "currency-MAD"
     label = "Cotisation AMO salariale mensuelle sans plafond"
-    reference = (
-        "https://www.cnss.ma/"  # Loi 65-00, art. 114 ; Décret 2-05-734 mod. 2-14-707
-    )
+    reference = "https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6314_Fr.pdf"  # Loi 65-00, art. 114 ; Décret 2-05-734 mod. 2-14-707
 
     def formula(person, period, parameters):
         base = person("salaire_brut", period)
@@ -93,7 +93,7 @@ class cotisations_sociales_salarie(Variable):
     definition_period = MONTH
     unit = "currency-MAD"
     label = "Total des cotisations sociales salariales mensuelles (CNSS + AMO)"
-    reference = "https://www.cnss.ma/"
+    reference = "https://www.sgg.gov.ma/BO/bo_fr/2002/bo_4988_fr.pdf"
 
     def formula(person, period, parameters):
         return person("cotisation_cnss_salarie", period) + person(
@@ -143,7 +143,7 @@ class cotisation_amo_employeur(Variable):
     definition_period = MONTH
     unit = "currency-MAD"
     label = "Cotisation AMO patronale mensuelle sans plafond (base + solidarité)"
-    reference = "https://www.cnss.ma/"  # Loi 65-00 ; Décret 2-05-734 mod. 2-14-707
+    reference = "https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6314_Fr.pdf"  # Loi 65-00 ; Décret 2-05-734 mod. 2-14-707
 
     def formula(person, period, parameters):
         base = person("salaire_brut", period)
@@ -162,7 +162,7 @@ class cotisations_sociales_employeur(Variable):
     definition_period = MONTH
     unit = "currency-MAD"
     label = "Total des cotisations et contributions sociales patronales mensuelles"
-    reference = "https://www.cnss.ma/"
+    reference = "https://www.sgg.gov.ma/BO/bo_fr/2002/bo_4988_fr.pdf"
 
     def formula(person, period, parameters):
         return person("cotisation_cnss_employeur", period) + person(
@@ -176,7 +176,7 @@ class cout_employeur(Variable):
     definition_period = MONTH
     unit = "currency-MAD"
     label = "Coût global employeur mensuel (salaire brut + cotisations patronales)"
-    reference = "https://www.cnss.ma/"
+    reference = "https://www.sgg.gov.ma/BO/bo_fr/2002/bo_4988_fr.pdf"
 
     def formula(person, period, parameters):
         return person("salaire_brut", period) + person(

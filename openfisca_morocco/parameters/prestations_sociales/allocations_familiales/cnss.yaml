@@ -48,11 +48,7 @@ part_smig_minimale:
             Décret n° 2-08-358 du 9 juillet 2008 (BO n° 5649 du 21 juillet 2008,
             édition générale en arabe, art. 2, p. 2235) — salaire mensuel au
             moins égal à 60 % du SMIG/SMAG
-          href: https://www.sgg.gov.ma/BO/bo_ar/2008/BO_5649_ar.pdf
-        - title: >-
-            CNSS — conditions pour bénéficier des allocations familiales
-            (60 % du SMIG/SMAG et 108 jours de cotisation)
-          href: https://www.cnss.ma/fr/assure/salarie/prestations-sociales/allocations-familiales
+          href: https://www.sgg.gov.ma/BO/bo_ar/2008/BO_5649_ar.pdf#page=7
   values:
     2008-07-01:
       value: 0.60

@@ -24,8 +24,8 @@ mois_ouverture_droit:
   metadata:
     reference:
       2004-07-01:
-        - title: Code du travail, article 231 (Loi n° 65-99), sans folio
-          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+        - title: Code du travail, article 231 (Loi n° 65-99), p. 4040
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=74
   values:
     2004-07-01:
       value: 6
@@ -35,8 +35,8 @@ jours_par_mois:
   metadata:
     reference:
       2004-07-01:
-        - title: Code du travail, article 231 (Loi n° 65-99), sans folio
-          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+        - title: Code du travail, article 231 (Loi n° 65-99), p. 4040
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=74
   values:
     2004-07-01:
       value: 1.5
@@ -46,8 +46,8 @@ jours_par_mois_mineur:
   metadata:
     reference:
       2004-07-01:
-        - title: Code du travail, article 231 (Loi n° 65-99), sans folio
-          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+        - title: Code du travail, article 231 (Loi n° 65-99), p. 4040
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=74
   values:
     2004-07-01:
       value: 2.0
@@ -57,8 +57,8 @@ annees_par_periode_supplementaire:
   metadata:
     reference:
       2004-07-01:
-        - title: Code du travail, article 232 (Loi n° 65-99), sans folio
-          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+        - title: Code du travail, article 232 (Loi n° 65-99), p. 4040
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=74
   values:
     2004-07-01:
       value: 5
@@ -68,8 +68,8 @@ jours_supplementaires_par_periode:
   metadata:
     reference:
       2004-07-01:
-        - title: Code du travail, article 232 (Loi n° 65-99), sans folio
-          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+        - title: Code du travail, article 232 (Loi n° 65-99), p. 4040
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=74
   values:
     2004-07-01:
       value: 1.5
@@ -79,8 +79,8 @@ plafond_jours:
   metadata:
     reference:
       2004-07-01:
-        - title: Code du travail, article 232 (Loi n° 65-99), sans folio
-          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+        - title: Code du travail, article 232 (Loi n° 65-99), p. 4040
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=74
   values:
     2004-07-01:
       value: 30

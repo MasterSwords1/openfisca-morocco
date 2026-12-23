@@ -34,7 +34,7 @@ class enfant_place_institution(Variable):
     definition_period = MONTH
     default_value = False
     label = "Enfant hébergé dans un établissement de protection sociale"
-    reference = "https://www.anss.gov.ma/fr/typologies-d-aides"  # Loi 58-23, art. 16
+    reference = "https://www.sgg.gov.ma/BO/AR/3111/2023/BO_7253_Ar.pdf#page=3"  # Loi 58-23, art. 16
 
 
 class aide_speciale_accordee(Variable):
@@ -45,9 +45,7 @@ class aide_speciale_accordee(Variable):
     definition_period = MONTH
     default_value = False
     label = "Demande d'aide spéciale acceptée"
-    reference = (
-        "https://www.anss.gov.ma/fr/typologies-d-aides"  # Décret 2-25-1064, art. 9
-    )
+    reference = "https://www.sgg.gov.ma/BO/AR/3111/2025/BO_7468_Ar.pdf#page=4"  # Décret 2-25-1064, art. 9
 
 
 class aide_speciale_enfant_place(Variable):
@@ -58,9 +56,7 @@ class aide_speciale_enfant_place(Variable):
     definition_period = MONTH
     unit = "currency-MAD"
     label = "Aide spéciale mensuelle de l'enfant placé en institution"
-    reference = (
-        "https://www.anss.gov.ma/fr/typologies-d-aides"  # Décret 2-25-1064, art. 11
-    )
+    reference = "https://www.sgg.gov.ma/BO/AR/3111/2025/BO_7468_Ar.pdf#page=4"  # Décret 2-25-1064, art. 11
 
     def formula(person, period, parameters):
         params = parameters(
