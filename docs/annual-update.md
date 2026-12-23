@@ -70,6 +70,7 @@ latest finance law modelled:
     state why in one line). The links were correct; the printed page was
     missing from the title.
   - The packaged TVA catalogs had drifted from the corpus (#105, fixed).
-  - Several references still point at the generic `BulletinOfficiel.aspx`
-    index rather than a specific issue; that is allowed but less useful.
+  - Several references pointed at the generic `BulletinOfficiel.aspx`
+    index rather than a specific issue (#177, #179, resolved in #180 via
+    Legimaroc: all parameter references now point to direct SGG BO PDFs).
 - OpenFisca and pytest suites pass with the corpus (see the CI matrix).
