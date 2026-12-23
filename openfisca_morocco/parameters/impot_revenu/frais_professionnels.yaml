@@ -18,6 +18,8 @@
 #     législateur a prévu un seuil, pas un taux progressif. La Loi de finances
 #     2025 n'a pas modifié l'article 59.
 description: Déduction forfaitaire pour frais professionnels - article 59 du CGI
+metadata:
+  label_ar: الخصم الجزافي للمصاريف المرتبطة بالوظيفة أو العمل - المادة 59 من المدونة العامة للضرائب
 documentation: |-
   Frais professionnels forfaitaires (article 59). Taux uniforme de 20 % de 2010
   à 2022, puis 35 % jusqu'à 78 000 DH et 25 % au-delà depuis 2023, avec plafond
@@ -28,6 +30,7 @@ taux_2010_2022:
   description: Taux uniforme applicable du 2010-01-01 au 2022-12-31
   unit: /1
   metadata:
+    label_ar: السعر الموحد المطبق من 2010-01-01 إلى 2022-12-31
     reference:
       2010-01-01:
         - title: >-
@@ -45,6 +48,7 @@ taux_basse_remuneration:
     seuil
   unit: /1
   metadata:
+    label_ar: السعر المطبق منذ 2023 على الأجور الإجمالية التي لا تتجاوز العتبة
     reference:
       2023-01-01:
         - title: >-
@@ -61,6 +65,7 @@ taux_haute_remuneration:
     Taux applicable depuis 2023 aux rémunérations brutes excédant le seuil
   unit: /1
   metadata:
+    label_ar: السعر المطبق منذ 2023 على الأجور الإجمالية التي تتجاوز العتبة
     reference:
       2023-01-01:
         - title: >-
@@ -77,6 +82,7 @@ seuil_taux_basse_remuneration:
     Seuil annuel de rémunération brute séparant les deux taux à partir de 2023
   unit: currency-MAD
   metadata:
+    label_ar: عتبة الأجر الإجمالي السنوي الفاصلة بين السعرين ابتداء من 2023
     reference:
       2023-01-01:
         - title: >-
@@ -92,6 +98,7 @@ plafond:
   description: Plafond annuel de la déduction
   unit: currency-MAD
   metadata:
+    label_ar: السقف السنوي للخصم
     reference:
       2010-01-01:
         - title: >-

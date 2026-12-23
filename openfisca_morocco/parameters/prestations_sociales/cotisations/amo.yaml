@@ -10,6 +10,8 @@
 # date d'entrée en vigueur de l'AMO (les textes de 2005 et 2014 la fondent).
 
 description: Assurance Maladie Obligatoire (AMO) et participation patronale de solidarité
+metadata:
+  label_ar: التأمين الإجباري الأساسي عن المرض والمساهمة التضامنية للمشغل
 documentation: |-
   Taux de l'AMO de base (article 114 de la loi 65-00 ; décret 2-05-734 modifié
   par 2-14-707) : 2,26 % salarié et 2,26 % employeur, plus 1,85 % de solidarité
@@ -19,10 +21,13 @@ documentation: |-
 
 base:
   description: Cotisation AMO de base sans plafond pour les salariés du secteur privé
+  metadata:
+    label_ar: الاشتراك الأساسي في التأمين الإجباري عن المرض دون سقف بالنسبة لأجراء القطاع الخاص
   salarie:
     description: Part salariale AMO de base (2,26 %)
     unit: /1
     metadata:
+      label_ar: حصة الأجير في التأمين الإجباري الأساسي عن المرض (2,26 %)
       reference:
         2016-01-01:
           - title: Loi n° 65-00, article 114 et Décret n° 2-05-734 tel que modifié par Décret n° 2-14-707 — part salariale AMO (2,26 %)
@@ -34,6 +39,7 @@ base:
     description: Part patronale AMO de base (2,26 %)
     unit: /1
     metadata:
+      label_ar: حصة المشغل في التأمين الإجباري الأساسي عن المرض (2,26 %)
       reference:
         2016-01-01:
           - title: Loi n° 65-00, article 114 et Décret n° 2-05-734 tel que modifié par Décret n° 2-14-707 — part patronale AMO (2,26 %)
@@ -44,10 +50,13 @@ base:
 
 solidarite:
   description: Contribution patronale de solidarité AMO sans plafond
+  metadata:
+    label_ar: المساهمة التضامنية للمشغل في التأمين الإجباري الأساسي عن المرض دون سقف
   employeur:
     description: Part patronale solidarité AMO (1,85 %)
     unit: /1
     metadata:
+      label_ar: حصة المشغل في المساهمة التضامنية للتأمين الإجباري الأساسي عن المرض (1,85 %)
       reference:
         2016-01-01:
           - title: Décret n° 2-05-734 tel que modifié par Décret n° 2-14-707 — participation patronale de solidarité AMO (1,85 %)

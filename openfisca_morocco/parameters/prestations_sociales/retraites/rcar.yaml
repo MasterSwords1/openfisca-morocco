@@ -11,6 +11,8 @@
 #   https://www.rcar.ma/fr/regime-general : règles de liquidation en vigueur.
 
 description: Paramètres du régime général du RCAR
+metadata:
+  label_ar: مقاييس النظام العام للنظام الجماعي لمنح رواتب التقاعد
 documentation: |-
   Taux et conditions de liquidation du régime général du RCAR. La pension
   annuelle brute est le produit du salaire annuel moyen de carrière
@@ -27,6 +29,7 @@ age_legal:
   description: Âge normal de jouissance de l'allocation de retraite RCAR
   unit: year
   metadata:
+    label_ar: السن العادية للاستفادة من راتب التقاعد في النظام الجماعي لمنح رواتب التقاعد
     reference:
       1977-10-04:
         - title: >-
@@ -41,6 +44,7 @@ age_anticipe:
   description: Âge minimal de jouissance de la retraite anticipée RCAR
   unit: year
   metadata:
+    label_ar: السن الدنيا للاستفادة من التقاعد المبكر في النظام الجماعي لمنح رواتب التقاعد
     reference:
       1977-10-04:
         - title: >-
@@ -55,6 +59,7 @@ duree_minimum_annees:
   description: Durée minimale de services valables ouvrant droit à une pension RCAR
   unit: year
   metadata:
+    label_ar: المدة الدنيا للخدمات المعتبرة المخولة للحق في معاش النظام الجماعي لمنح رواتب التقاعد
     reference:
       1977-10-04:
         - title: >-
@@ -69,6 +74,7 @@ taux_par_annee:
   description: Taux de pension par année de service valable (2 %)
   unit: /1
   metadata:
+    label_ar: نسبة المعاش عن كل سنة من الخدمات المعتبرة (2 %)
     reference:
       1977-10-04:
         - title: >-
@@ -83,6 +89,7 @@ seuil_taux_validation:
   description: Taux au-delà duquel la validation de services antérieurs est majorée (60 %)
   unit: /1
   metadata:
+    label_ar: النسبة التي ترفع فوقها كلفة تصحيح الخدمات السابقة (60 %)
     reference:
       1977-10-04:
         - title: >-
@@ -97,6 +104,7 @@ taux_par_annee_validation:
   description: Taux de pension par année de validation de services antérieurs (1 %)
   unit: /1
   metadata:
+    label_ar: نسبة المعاش عن كل سنة من الخدمات السابقة المصححة (1 %)
     reference:
       1977-10-04:
         - title: >-
@@ -111,6 +119,7 @@ taux_maximum_invalidite:
   description: Taux maximal de la pension d'invalidité (60 %)
   unit: /1
   metadata:
+    label_ar: النسبة القصوى لراتب الزمانة (60 %)
     reference:
       1977-10-04:
         - title: >-
@@ -124,6 +133,7 @@ abattement_proportionnelle:
   description: Abattement appliqué à la retraite proportionnelle (30 %)
   unit: /1
   metadata:
+    label_ar: التخفيض المطبق على المعاش النسبي (30 %)
     reference:
       1977-10-04:
         - title: >-
@@ -138,6 +148,7 @@ reduction_anticipation_par_mois:
   description: Réduction de la pension par mois d'anticipation (0,5 %)
   unit: /1
   metadata:
+    label_ar: التخفيض من المعاش عن كل شهر تسبيق (0,5 %)
     reference:
       1977-10-04:
         - title: >-
@@ -152,6 +163,7 @@ reduction_anticipation_maximum:
   description: Réduction maximale pour anticipation (30 %)
   unit: /1
   metadata:
+    label_ar: التخفيض الأقصى بسبب التسبيق (30 %)
     reference:
       1977-10-04:
         - title: >-
@@ -166,6 +178,7 @@ part_conjoint:
   description: Part de la pension de décès attribuée à l'ensemble des conjoints (50 %)
   unit: /1
   metadata:
+    label_ar: حصة معاش الوفاة الممنوحة لمجموع الأزواج (50 %)
     reference:
       1977-10-04:
         - title: >-
@@ -180,6 +193,7 @@ part_orphelins:
   description: Part de la pension de décès attribuée aux orphelins (50 %)
   unit: /1
   metadata:
+    label_ar: حصة معاش الوفاة الممنوحة للأيتام (50 %)
     reference:
       1977-10-04:
         - title: >-
@@ -194,6 +208,7 @@ taux_capitalisation_pecule:
   description: Taux annuel de capitalisation du pécule RCAR (4,75 %)
   unit: /1
   metadata:
+    label_ar: النسبة السنوية لرسملة الرصيد في النظام الجماعي لمنح رواتب التقاعد (4,75 %)
     reference:
       1977-10-04:
         - title: >-
@@ -208,6 +223,7 @@ salaire_annuel_moyen_regime_initial:
   description: Salaire annuel moyen du régime à la première année d'application
   unit: currency-MAD
   metadata:
+    label_ar: متوسط الأجر السنوي للنظام في السنة الأولى للتطبيق
     reference:
       1977-10-04:
         - title: >-
@@ -220,6 +236,8 @@ salaire_annuel_moyen_regime_initial:
 
 revalorisation:
   description: Taux annuel de revalorisation du régime
+  metadata:
+    label_ar: النسبة السنوية لمراجعة معاشات النظام
   documentation: |-
     Le taux est égal aux deux tiers du taux d'évolution du salaire annuel
     moyen du régime, plafonné par l'évolution de l'indice des prix à la
@@ -231,6 +249,7 @@ revalorisation:
     description: Fraction du taux d'évolution du salaire annuel moyen retenue (2/3)
     unit: /1
     metadata:
+      label_ar: الجزء المعتمد من نسبة تطور متوسط الأجر السنوي (2/3)
       reference:
         2021-07-27:
           - title: Décret n° 2-20-935, article 35, BO n° 7036
@@ -242,6 +261,7 @@ revalorisation:
     description: Taux plancher de revalorisation (0)
     unit: /1
     metadata:
+      label_ar: النسبة الدنيا للمراجعة (0)
       reference:
         2021-07-27:
           - title: Décret n° 2-20-935, article 35, BO n° 7036

@@ -7,6 +7,8 @@
 # L'abattement s'applique au montant brut imposable, après déduction des
 # cotisations et primes visées à l'article 59 (III et IV).
 description: Abattement forfaitaire sur les pensions et rentes viagères - article 60-I du CGI
+metadata:
+  label_ar: الخصم الجزافي من المعاشات والإيرادات العمرية - المادة 60-I من المدونة العامة للضرائب
 documentation: |-
   L'abattement de l'article 60-I s'applique au montant brut imposable des
   pensions et rentes viagères, après déduction des cotisations et primes
@@ -18,6 +20,7 @@ seuil_premiere_tranche:
   description: Montant brut annuel supportant le taux de 70 %, en dirhams
   unit: currency-MAD
   metadata:
+    label_ar: المبلغ الإجمالي السنوي الخاضع لنسبة 70 %، بالدرهم
     reference:
       2016-01-01:
         - title: >-
@@ -31,6 +34,7 @@ taux_premiere_tranche:
   description: Taux d'abattement sur la fraction annuelle inférieure ou égale au seuil
   unit: /1
   metadata:
+    label_ar: نسبة التخفيض المطبقة على الجزء السنوي الذي يساوي العتبة أو يقل عنها
     reference:
       2010-01-01:
         - title: >-
@@ -44,6 +48,7 @@ taux_surplus:
   description: Taux d'abattement sur la fraction annuelle supérieure au seuil
   unit: /1
   metadata:
+    label_ar: نسبة التخفيض المطبقة على الجزء السنوي الذي يفوق العتبة
     reference:
       2010-01-01:
         - title: >-

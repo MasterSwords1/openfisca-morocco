@@ -8,6 +8,8 @@
 # 2004 (article 589). Les montants mensuels sont ceux publiés (heure × 191),
 # arrondis au centime.
 description: SMIG non agricole - article 356 du Code du travail
+metadata:
+  label_ar: الحد الأدنى القانوني للأجر في النشاطات غير الفلاحية - المادة 356 من مدونة الشغل
 documentation: |-
   SMIG non agricole (article 356 du Code du travail), sur la base de 191 heures
   par mois. Les montants suivent les décrets de revalorisation : 17,10 DH/heure
@@ -20,6 +22,7 @@ heures_mensuelles:
     2 288 / 12 = 190,67 heures
   unit: hour
   metadata:
+    label_ar: "عدد الساعات الشهرية المرجعية للحد الأدنى القانوني للأجر: 191، بتقريب 2288 / 12 = 190,67 ساعة"
     reference:
       2004-07-01:
         - title: >-
@@ -34,6 +37,7 @@ smig_horaire:
   description: SMIG horaire dans les activités non agricoles
   unit: currency-MAD
   metadata:
+    label_ar: الحد الأدنى القانوني للأجر بالساعة في النشاطات غير الفلاحية
     reference:
       2004-07-01:
         - title: >-
@@ -191,6 +195,7 @@ smig_mensuel:
   description: SMIG mensuel dans les activités non agricoles (191 heures)
   unit: currency-MAD
   metadata:
+    label_ar: الحد الأدنى القانوني للأجر الشهري في النشاطات غير الفلاحية (191 ساعة)
     reference:
       2004-07-01:
         - title: >-

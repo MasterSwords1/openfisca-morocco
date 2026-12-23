@@ -22,6 +22,8 @@
 # et autres zones ».
 
 description: Taxe sur les terrains urbains non bâtis
+metadata:
+  label_ar: الرسم على الأراضي الحضرية غير المبنية
 documentation: |-
   Fourchettes légales du tarif communal au mètre carré, par zone, et franchise.
   Le taux effectif est fixé par délibération communale et fourni par
@@ -31,12 +33,17 @@ tarif_communal:
   description: >-
     Fourchette légale du tarif communal (dirhams par mètre carré) ; le taux
     effectif est une délibération de la commune
+  metadata:
+    label_ar: الحدود القانونية للتعريفة الجماعية (بالدرهم للمتر المربع)؛ السعر الفعلي يحدد بمقرر للجماعة
   zone_immeuble:
     description: Zone immeuble (classification du texte de 2007, jusqu'au 2 juillet 2025)
+    metadata:
+      label_ar: منطقة العمارات (تصنيف نص 2007، إلى غاية 2 يوليوز 2025)
     minimum:
       description: Tarif communal minimum en zone immeuble
       unit: currency-MAD/m2
       metadata:
+        label_ar: التعريفة الجماعية الدنيا في منطقة العمارات
         reference:
           2008-01-01:
             - title: >-
@@ -50,6 +57,7 @@ tarif_communal:
       description: Tarif communal maximum en zone immeuble
       unit: currency-MAD/m2
       metadata:
+        label_ar: التعريفة الجماعية القصوى في منطقة العمارات
         reference:
           2008-01-01:
             - title: >-
@@ -63,10 +71,13 @@ tarif_communal:
     description: >-
       Zones villa, logement individuel et autres zones (classification du texte
       de 2007, jusqu'au 2 juillet 2025)
+    metadata:
+      label_ar: مناطق الفيلات والسكن الفردي والمناطق الأخرى (تصنيف نص 2007، إلى غاية 2 يوليوز 2025)
     minimum:
       description: Tarif communal minimum en zone villa, logement individuel et autres zones
       unit: currency-MAD/m2
       metadata:
+        label_ar: التعريفة الجماعية الدنيا في منطقة الفيلات والسكن الفردي والمناطق الأخرى
         reference:
           2008-01-01:
             - title: >-
@@ -80,6 +91,7 @@ tarif_communal:
       description: Tarif communal maximum en zone villa, logement individuel et autres zones
       unit: currency-MAD/m2
       metadata:
+        label_ar: التعريفة الجماعية القصوى في منطقة الفيلات والسكن الفردي والمناطق الأخرى
         reference:
           2008-01-01:
             - title: >-
@@ -93,10 +105,13 @@ tarif_communal:
     description: >-
       Zones équipées disposant de la totalité ou de la majorité des services et
       réseaux publics essentiels (depuis le 3 juillet 2025)
+    metadata:
+      label_ar: المناطق المجهزة التي تتوفر على جميع الخدمات والشبكات العمومية الأساسية أو أغلبها (منذ 3 يوليوز 2025)
     minimum:
       description: Tarif communal minimum en zone équipée
       unit: currency-MAD/m2
       metadata:
+        label_ar: التعريفة الجماعية الدنيا في المنطقة المجهزة
         reference:
           2025-07-03:
             - title: >-
@@ -110,6 +125,7 @@ tarif_communal:
       description: Tarif communal maximum en zone équipée
       unit: currency-MAD/m2
       metadata:
+        label_ar: التعريفة الجماعية القصوى في المنطقة المجهزة
         reference:
           2025-07-03:
             - title: >-
@@ -123,10 +139,13 @@ tarif_communal:
     description: >-
       Zones à niveau d'équipement intermédiaire disposant au moins de voirie,
       de réseaux d'électricité et d'eau (depuis le 3 juillet 2025)
+    metadata:
+      label_ar: المناطق ذات مستوى التجهيز المتوسط التي تتوفر على الأقل على الطرق وشبكات الكهرباء والماء (منذ 3 يوليوز 2025)
     minimum:
       description: Tarif communal minimum en zone à équipement intermédiaire
       unit: currency-MAD/m2
       metadata:
+        label_ar: التعريفة الجماعية الدنيا في المنطقة ذات التجهيز المتوسط
         reference:
           2025-07-03:
             - title: >-
@@ -140,6 +159,7 @@ tarif_communal:
       description: Tarif communal maximum en zone à équipement intermédiaire
       unit: currency-MAD/m2
       metadata:
+        label_ar: التعريفة الجماعية القصوى في المنطقة ذات التجهيز المتوسط
         reference:
           2025-07-03:
             - title: >-
@@ -154,10 +174,13 @@ tarif_communal:
       Zones à niveau d'équipement faible, caractérisées par l'absence totale ou
       quasi-totale de services et réseaux publics essentiels (depuis le
       3 juillet 2025)
+    metadata:
+      label_ar: المناطق ذات مستوى التجهيز الضعيف، التي تتميز بالغياب التام أو شبه التام للخدمات والشبكات العمومية الأساسية (منذ 3 يوليوز 2025)
     minimum:
       description: Tarif communal minimum en zone à équipement faible
       unit: currency-MAD/m2
       metadata:
+        label_ar: التعريفة الجماعية الدنيا في المنطقة ذات التجهيز الضعيف
         reference:
           2025-07-03:
             - title: >-
@@ -171,6 +194,7 @@ tarif_communal:
       description: Tarif communal maximum en zone à équipement faible
       unit: currency-MAD/m2
       metadata:
+        label_ar: التعريفة الجماعية القصوى في المنطقة ذات التجهيز الضعيف
         reference:
           2025-07-03:
             - title: >-
@@ -185,6 +209,7 @@ franchise:
   description: Montant en dessous duquel la taxe n'est ni émise ni payée
   unit: currency-MAD
   metadata:
+    label_ar: المبلغ الذي لا يصدر الرسم ولا يؤدى دونه
     reference:
       2008-01-01:
         - title: >-

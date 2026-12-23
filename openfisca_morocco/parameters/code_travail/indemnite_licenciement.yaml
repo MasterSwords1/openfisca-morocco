@@ -7,6 +7,8 @@
 # années 6 à 10, 192 heures pour les années 11 à 15 et 240 heures au-delà
 # (art. 53). Une fraction d'année compte comme une année entière.
 description: Indemnité légale de licenciement - articles 52 et 53 du Code du travail
+metadata:
+  label_ar: التعويض القانوني عن الفصل - المادتان 52 و53 من مدونة الشغل
 documentation: |-
   Indemnité légale de licenciement du Code du travail (loi n° 65-99).
   L'ancienneté ouvre le droit après le minimum de l'article 52 ; l'indemnité est
@@ -17,6 +19,7 @@ anciennete_minimale_mois:
   description: Ancienneté minimale ouvrant droit à l'indemnité
   unit: month
   metadata:
+    label_ar: الأقدمية الدنيا المخولة للحق في التعويض
     reference:
       2004-07-01:
         - title: Code du travail, article 52 (Loi n° 65-99), p. 3992
@@ -28,6 +31,7 @@ heures_par_annee_1_5:
   description: Heures de salaire par année d'ancienneté pour les cinq premières années
   unit: hour
   metadata:
+    label_ar: ساعات الأجر عن كل سنة أقدمية بالنسبة للسنوات الخمس الأولى
     reference:
       2004-07-01:
         - title: Code du travail, article 53 (Loi n° 65-99), p. 3992
@@ -39,6 +43,7 @@ heures_par_annee_6_10:
   description: Heures de salaire par année d'ancienneté pour les années 6 à 10
   unit: hour
   metadata:
+    label_ar: ساعات الأجر عن كل سنة أقدمية من السنة 6 إلى السنة 10
     reference:
       2004-07-01:
         - title: Code du travail, article 53 (Loi n° 65-99), p. 3992
@@ -50,6 +55,7 @@ heures_par_annee_11_15:
   description: Heures de salaire par année d'ancienneté pour les années 11 à 15
   unit: hour
   metadata:
+    label_ar: ساعات الأجر عن كل سنة أقدمية من السنة 11 إلى السنة 15
     reference:
       2004-07-01:
         - title: Code du travail, article 53 (Loi n° 65-99), p. 3992
@@ -61,6 +67,7 @@ heures_par_annee_16_plus:
   description: Heures de salaire par année d'ancienneté au-delà de quinze ans
   unit: hour
   metadata:
+    label_ar: ساعات الأجر عن كل سنة أقدمية تتجاوز خمس عشرة سنة
     reference:
       2004-07-01:
         - title: Code du travail, article 53 (Loi n° 65-99), p. 3992

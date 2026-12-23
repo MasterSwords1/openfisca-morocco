@@ -14,6 +14,8 @@
 # `benefice_sous_seuil_trois_ans` ; les exclusions du taux de 35 % par
 # `exclusion_taux_35`.
 description: Taux de l'impôt sur les sociétés - article 19 du CGI
+metadata:
+  label_ar: أسعار الضريبة على الشركات - المادة 19 من المدونة العامة للضرائب
 documentation: |-
   Taux de l'IS (article 19) : 20 % normal, 35 % au-delà de 100 millions de DH de
   bénéfice net, 40 % pour les établissements financiers. Le modèle s'applique à
@@ -24,6 +26,7 @@ taux_normal:
   description: Taux normal de l'impôt sur les sociétés
   unit: /1
   metadata:
+    label_ar: السعر العادي للضريبة على الشركات
     reference:
       2026-01-01:
         - title: >-
@@ -37,6 +40,7 @@ taux_eleve:
   description: Taux applicable aux bénéfices nets égaux ou supérieurs au seuil
   unit: /1
   metadata:
+    label_ar: السعر المطبق على الأرباح الصافية التي تساوي العتبة أو تفوقها
     reference:
       2026-01-01:
         - title: >-
@@ -52,6 +56,7 @@ taux_financier:
     et aux entreprises d'assurances et de réassurance
   unit: /1
   metadata:
+    label_ar: السعر المطبق على مؤسسات الائتمان وبنك المغرب وصندوق الإيداع والتدبير ومقاولات التأمين وإعادة التأمين
     reference:
       2026-01-01:
         - title: >-
@@ -65,6 +70,7 @@ seuil_taux_eleve:
   description: Seuil de bénéfice net à partir duquel le taux de 35 % s'applique
   unit: currency-MAD
   metadata:
+    label_ar: عتبة الربح الصافي التي يطبق ابتداء منها سعر 35 %
     reference:
       2026-01-01:
         - title: >-

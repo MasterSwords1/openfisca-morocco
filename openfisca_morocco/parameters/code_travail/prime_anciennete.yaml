@@ -12,6 +12,8 @@
 # bénéfices, remboursements de frais et primes de sujétion. Le modèle prend
 # `salaire_de_base` comme assiette : l'appelant y agrège les éléments retenus.
 description: Prime d'ancienneté - article 350 du Code du travail
+metadata:
+  label_ar: علاوة الأقدمية - المادة 350 من مدونة الشغل
 documentation: |-
   Prime d'ancienneté de l'article 350 du Code du travail : 5 % après deux ans,
   puis 10, 15, 20 et 25 % aux seuils suivants. L'assiette de l'article 353 inclut
@@ -22,6 +24,7 @@ seuil_2_ans:
   description: Ancienneté minimale pour le taux de 5 %
   unit: year
   metadata:
+    label_ar: الأقدمية الدنيا المخولة لنسبة 5 %
     reference:
       2004-07-01:
         - title: Code du travail, article 350 (Loi n° 65-99), p. 4069
@@ -33,6 +36,7 @@ taux_2_ans:
   description: Taux de la prime après deux ans de service
   unit: /1
   metadata:
+    label_ar: نسبة العلاوة بعد سنتين من الشغل
     reference:
       2004-07-01:
         - title: Code du travail, article 350 (Loi n° 65-99), p. 4069
@@ -44,6 +48,7 @@ seuil_5_ans:
   description: Ancienneté minimale pour le taux de 10 %
   unit: year
   metadata:
+    label_ar: الأقدمية الدنيا المخولة لنسبة 10 %
     reference:
       2004-07-01:
         - title: Code du travail, article 350 (Loi n° 65-99), p. 4069
@@ -55,6 +60,7 @@ taux_5_ans:
   description: Taux de la prime après cinq ans de service
   unit: /1
   metadata:
+    label_ar: نسبة العلاوة بعد خمس سنوات من الشغل
     reference:
       2004-07-01:
         - title: Code du travail, article 350 (Loi n° 65-99), p. 4069
@@ -66,6 +72,7 @@ seuil_12_ans:
   description: Ancienneté minimale pour le taux de 15 %
   unit: year
   metadata:
+    label_ar: الأقدمية الدنيا المخولة لنسبة 15 %
     reference:
       2004-07-01:
         - title: Code du travail, article 350 (Loi n° 65-99), p. 4069
@@ -77,6 +84,7 @@ taux_12_ans:
   description: Taux de la prime après douze ans de service
   unit: /1
   metadata:
+    label_ar: نسبة العلاوة بعد اثنتي عشرة سنة من الشغل
     reference:
       2004-07-01:
         - title: Code du travail, article 350 (Loi n° 65-99), p. 4069
@@ -88,6 +96,7 @@ seuil_20_ans:
   description: Ancienneté minimale pour le taux de 20 %
   unit: year
   metadata:
+    label_ar: الأقدمية الدنيا المخولة لنسبة 20 %
     reference:
       2004-07-01:
         - title: Code du travail, article 350 (Loi n° 65-99), p. 4069
@@ -99,6 +108,7 @@ taux_20_ans:
   description: Taux de la prime après vingt ans de service
   unit: /1
   metadata:
+    label_ar: نسبة العلاوة بعد عشرين سنة من الشغل
     reference:
       2004-07-01:
         - title: Code du travail, article 350 (Loi n° 65-99), p. 4069
@@ -110,6 +120,7 @@ seuil_25_ans:
   description: Ancienneté minimale pour le taux de 25 %
   unit: year
   metadata:
+    label_ar: الأقدمية الدنيا المخولة لنسبة 25 %
     reference:
       2004-07-01:
         - title: Code du travail, article 350 (Loi n° 65-99), p. 4069
@@ -121,6 +132,7 @@ taux_25_ans:
   description: Taux de la prime après vingt-cinq ans de service
   unit: /1
   metadata:
+    label_ar: نسبة العلاوة بعد خمس وعشرين سنة من الشغل
     reference:
       2004-07-01:
         - title: Code du travail, article 350 (Loi n° 65-99), p. 4069

@@ -11,6 +11,8 @@
 # taux de cette taxe.
 
 description: Taxe de services communaux
+metadata:
+  label_ar: رسم الخدمات الجماعية
 documentation: |-
   Taux proportionnels appliqués à la même valeur locative que la taxe
   d'habitation, y compris pour les immeubles exonérés de celle-ci
@@ -23,6 +25,7 @@ taux_urbain:
     des centres délimités et des stations
   unit: /1
   metadata:
+    label_ar: السعر المطبق على الأملاك الواقعة داخل مدار الجماعات الحضرية والمراكز المحددة والمحطات
     reference:
       2008-01-01:
         - title: >-
@@ -37,6 +40,7 @@ taux_peripherie:
   description: Taux applicable aux biens situés dans les zones périphériques des communes urbaines
   unit: /1
   metadata:
+    label_ar: السعر المطبق على الأملاك الواقعة في المناطق المحيطة بالجماعات الحضرية
     reference:
       2008-01-01:
         - title: >-

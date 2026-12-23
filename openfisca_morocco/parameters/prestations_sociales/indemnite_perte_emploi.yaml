@@ -12,6 +12,8 @@
 # code_travail/smig.yaml).
 
 description: Indemnité pour perte d'emploi (IPE)
+metadata:
+  label_ar: التعويض عن فقدان الشغل
 documentation: |-
   Conditions, taux et durée de l'indemnité pour perte d'emploi (loi n° 03-14,
   articles 46 bis à 46 quinquies) : 780 jours d'assurance sur 36 mois dont
@@ -24,6 +26,7 @@ taux_remplacement:
   description: Taux de remplacement appliqué au salaire mensuel moyen déclaré
   unit: /1
   metadata:
+    label_ar: نسبة التعويض المطبقة على متوسط الأجر الشهري المصرح به
     reference:
       2014-12-01:
         - title: >-
@@ -43,6 +46,7 @@ duree_indemnisation_mois:
   description: Durée maximale de service de l'indemnité, en mois
   unit: month
   metadata:
+    label_ar: المدة القصوى لصرف التعويض، بالأشهر
     reference:
       2014-12-01:
         - title: >-
@@ -63,6 +67,7 @@ jours_assurance_requis_36_mois:
     (l'assurance volontaire ne compte pas)
   unit: day
   metadata:
+    label_ar: أيام التأمين المطلوبة خلال الستة والثلاثين شهرا السابقة لفقدان الشغل (لا يحتسب التأمين الاختياري)
     reference:
       2014-12-01:
         - title: >-
@@ -78,6 +83,7 @@ jours_assurance_requis_12_mois:
     Jours d'assurance requis sur les 12 mois précédant la perte d'emploi
   unit: day
   metadata:
+    label_ar: أيام التأمين المطلوبة خلال الاثني عشر شهرا السابقة لفقدان الشغل
     reference:
       2014-12-01:
         - title: >-
@@ -94,6 +100,7 @@ delai_demande_jours:
     sous peine de forclusion
   unit: day
   metadata:
+    label_ar: أجل إيداع الطلب لدى الصندوق الوطني للضمان الاجتماعي بعد فقدان الشغل، تحت طائلة سقوط الحق
     reference:
       2014-12-01:
         - title: >-

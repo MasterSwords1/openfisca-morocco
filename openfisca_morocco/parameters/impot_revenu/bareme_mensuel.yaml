@@ -22,6 +22,7 @@
 # professionnels ; la déduction pour charges de famille est appliquée ensuite.
 description: Barème mensuel de la retenue à la source sur les salaires - article 73-I du CGI
 metadata:
+  label_ar: الجدول الشهري للحجز في المنبع على الأجور - المادة 73-I من المدونة العامة للضرائب
   # openfisca-web-api exposes only metadata for scales (not documentation),
   # so the scale documentation lives here to be visible in the Explorer.
   documentation: |-

@@ -10,6 +10,8 @@
 #   - 600 DH à partir de 2026, plafond de 3 600 DH (Loi de finances n° 50-25
 #     pour 2026, article 7).
 description: Déduction pour charges de famille - article 74 du CGI
+metadata:
+  label_ar: الخصم عن الأعباء العائلية - المادة 74 من المدونة العامة للضرائب
 documentation: |-
   Déduction pour charges de famille de l'article 74 : 600 DH par personne à
   charge depuis 2026 (500 DH en 2025, 360 DH auparavant), dans la limite de six
@@ -19,6 +21,7 @@ montant_par_personne:
   description: Montant annuel déduit par personne à charge
   unit: currency-MAD
   metadata:
+    label_ar: المبلغ السنوي المخصوم عن كل شخص في الكفالة
     reference:
       2010-01-01:
         - title: >-
@@ -52,6 +55,7 @@ nombre_maximum_personnes:
   description: Nombre maximum de personnes à charge prises en compte
   unit: /1
   metadata:
+    label_ar: العدد الأقصى للأشخاص في الكفالة المأخوذين في الاعتبار
     reference:
       2010-01-01:
         - title: >-

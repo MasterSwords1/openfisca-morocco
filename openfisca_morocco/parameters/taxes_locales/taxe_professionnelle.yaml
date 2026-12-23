@@ -17,6 +17,8 @@
 # article 8) ; elle est une entrée du modèle, jamais un paramètre national.
 
 description: Taxe professionnelle
+metadata:
+  label_ar: الرسم المهني
 documentation: |-
   Taux de l'article 9-I par classe de la nomenclature annexée (10 %, 20 %,
   30 %), droit minimum de l'article 9-II pour les redevables qui paient par
@@ -26,6 +28,7 @@ taux_classe_3:
   description: Taux applicable à la valeur locative des activités de classe 3 (C3)
   unit: /1
   metadata:
+    label_ar: السعر المطبق على القيمة الإيجارية لأنشطة الصنف 3 (C3)
     reference:
       2008-01-01:
         - title: >-
@@ -40,6 +43,7 @@ taux_classe_2:
   description: Taux applicable à la valeur locative des activités de classe 2 (C2)
   unit: /1
   metadata:
+    label_ar: السعر المطبق على القيمة الإيجارية لأنشطة الصنف 2 (C2)
     reference:
       2008-01-01:
         - title: >-
@@ -54,6 +58,7 @@ taux_classe_1:
   description: Taux applicable à la valeur locative des activités de classe 1 (C1)
   unit: /1
   metadata:
+    label_ar: السعر المطبق على القيمة الإيجارية لأنشطة الصنف 1 (C1)
     reference:
       2008-01-01:
         - title: >-
@@ -68,6 +73,7 @@ minimum_classe_3_commune_avec_perimetre_urbain:
   description: Droit minimum de la classe 3 dans une commune dont le ressort inclut un périmètre urbain
   unit: currency-MAD
   metadata:
+    label_ar: الحد الأدنى للرسم بالنسبة للصنف 3 في جماعة يشمل نفوذها مدارا حضريا
     reference:
       2008-01-01:
         - title: >-
@@ -82,6 +88,7 @@ minimum_classe_3_commune_sans_perimetre_urbain:
   description: Droit minimum de la classe 3 dans une commune dont le ressort n'inclut pas de périmètre urbain
   unit: currency-MAD
   metadata:
+    label_ar: الحد الأدنى للرسم بالنسبة للصنف 3 في جماعة لا يشمل نفوذها مدارا حضريا
     reference:
       2008-01-01:
         - title: >-
@@ -102,6 +109,7 @@ minimum_classe_2_commune_avec_perimetre_urbain:
   description: Droit minimum de la classe 2 dans une commune dont le ressort inclut un périmètre urbain
   unit: currency-MAD
   metadata:
+    label_ar: الحد الأدنى للرسم بالنسبة للصنف 2 في جماعة يشمل نفوذها مدارا حضريا
     reference:
       2008-01-01:
         - title: >-
@@ -116,6 +124,7 @@ minimum_classe_2_commune_sans_perimetre_urbain:
   description: Droit minimum de la classe 2 dans une commune dont le ressort n'inclut pas de périmètre urbain
   unit: currency-MAD
   metadata:
+    label_ar: الحد الأدنى للرسم بالنسبة للصنف 2 في جماعة لا يشمل نفوذها مدارا حضريا
     reference:
       2008-01-01:
         - title: >-
@@ -136,6 +145,7 @@ minimum_classe_1_commune_avec_perimetre_urbain:
   description: Droit minimum de la classe 1 dans une commune dont le ressort inclut un périmètre urbain
   unit: currency-MAD
   metadata:
+    label_ar: الحد الأدنى للرسم بالنسبة للصنف 1 في جماعة يشمل نفوذها مدارا حضريا
     reference:
       2008-01-01:
         - title: >-
@@ -150,6 +160,7 @@ minimum_classe_1_commune_sans_perimetre_urbain:
   description: Droit minimum de la classe 1 dans une commune dont le ressort n'inclut pas de périmètre urbain
   unit: currency-MAD
   metadata:
+    label_ar: الحد الأدنى للرسم بالنسبة للصنف 1 في جماعة لا يشمل نفوذها مدارا حضريا
     reference:
       2008-01-01:
         - title: >-
@@ -164,6 +175,7 @@ franchise:
   description: Montant en dessous duquel la taxe professionnelle n'est pas émise
   unit: currency-MAD
   metadata:
+    label_ar: المبلغ الذي لا يصدر الرسم المهني دونه
     reference:
       2008-01-01:
         - title: >-

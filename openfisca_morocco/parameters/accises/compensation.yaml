@@ -11,6 +11,8 @@
 # une subvention remplacée garde sa dernière valeur pour les périodes passées.
 
 description: Compensation des prix du butane, du sucre et de la farine
+metadata:
+  label_ar: مقاصة أسعار البوتان والسكر والدقيق
 documentation: |-
   Subventions à la consommation lues dans le rapport thématique de la Cour des
   comptes « Le système de compensation au Maroc » (2014). Les montants sont
@@ -27,6 +29,7 @@ butane:
       (part du prix de vente couverte par la compensation), en proportion
     unit: /1
     metadata:
+      label_ar: متوسط دعم غاز البوتان منسوبا إلى ثمن البيع للعموم (حصة ثمن البيع التي تغطيها المقاصة)، كنسبة
       reference:
         2008-01-01:
           - title: >-
@@ -86,6 +89,7 @@ butane:
       et 53,38 DH dans la section II.1.1 : la première valeur est retenue.
     unit: currency-MAD
     metadata:
+      label_ar: "متوسط دعم الدولة عن كل قنينة غاز البوتان من فئة 12 كلغ، بالدرهم للقنينة. وهو متوسط يناير-غشت من كل سنة، مؤرخ بفاتح يناير من السنة التي يغطيها؛ ولا تغطي سنة 2026 إلا يناير-غشت. بالنسبة لسنة 2025، يورد التقرير 53,47 درهم في الملخص التنفيذي و53,38 درهم في القسم II.1.1: اعتمدت القيمة الأولى."
       reference:
         2025-01-01:
           - title: >-
@@ -111,6 +115,7 @@ butane:
       Charge de compensation du gaz butane, en dirhams par an
     unit: currency-MAD
     metadata:
+      label_ar: نفقات مقاصة غاز البوتان، بالدرهم في السنة
       reference:
         2008-01-01:
           - title: >-
@@ -168,6 +173,7 @@ sucre:
       Subvention unitaire moyenne du sucre, en dirhams par kg
     unit: currency-MAD
     metadata:
+      label_ar: متوسط الدعم الأحادي للسكر، بالدرهم للكيلوغرام
       reference:
         2000-01-01:
           - title: >-
@@ -239,6 +245,7 @@ sucre:
       Charge de compensation du sucre, en dirhams par an
     unit: currency-MAD
     metadata:
+      label_ar: نفقات مقاصة السكر، بالدرهم في السنة
       reference:
         2000-01-01:
           - title: >-
@@ -311,6 +318,7 @@ sucre:
       décisions qui l'ont fixée
     unit: currency-MAD
     metadata:
+      label_ar: الدعم الجزافي للسكر، بالدرهم للطن، في تواريخ القرارات التي حددته
       reference:
         1996-08-30:
           - title: >-
@@ -355,6 +363,7 @@ sucre:
       faute d'une autre modification identifiée.
     unit: currency-MAD
     metadata:
+      label_ar: "الدعم الجزافي لاستهلاك السكر المكرر، بالدرهم للطن، ابتداء من الزيادة بنسبة 27 % التي دخلت حيز التنفيذ في 14 أبريل 2023. سلسلة منفصلة عن `subvention_forfaitaire`: قيم 2013-2023 غير متحقق منها ولا تستكمل بالاستيفاء. مبلغ 3,67 درهم للكيلوغرام هو المنشور سنة 2026؛ وقد نسب إلى تاريخ الزيادة في غياب تعديل آخر معروف."
       reference:
         2023-04-14:
           - title: >-
@@ -376,6 +385,7 @@ farine:
       rapport publié en 2014, datée à sa publication faute de date d'effet
     unit: currency-MAD
     metadata:
+      label_ar: الدعم الأحادي للدقيق الوطني للقمح اللين خارج الأقاليم الجنوبية، بالدرهم للقنطار؛ قيمة مثبتة في التقرير المنشور سنة 2014، مؤرخة بتاريخ نشره في غياب تاريخ السريان
       reference:
         2014-01-01:
           - title: >-
@@ -392,6 +402,7 @@ farine:
       dirhams par quintal ; valeur constatée dans le rapport publié en 2014
     unit: currency-MAD
     metadata:
+      label_ar: الدعم الأحادي للدقيق الوطني للقمح اللين الموجه للأقاليم الجنوبية، بالدرهم للقنطار؛ قيمة مثبتة في التقرير المنشور سنة 2014
       reference:
         2014-01-01:
           - title: >-
@@ -409,6 +420,7 @@ farine:
       constatée dans le rapport publié en 2014
     unit: currency-MAD
     metadata:
+      label_ar: الدعم الأحادي للدقيق الخاص من القمح اللين الموجه للأقاليم الجنوبية، بالدرهم للقنطار؛ قيمة مثبتة في التقرير المنشور سنة 2014
       reference:
         2014-01-01:
           - title: >-
@@ -425,6 +437,7 @@ farine:
       dirhams par an
     unit: currency-MAD
     metadata:
+      label_ar: نفقات مقاصة الدقيق الوطني للقمح اللين والدقيق الخاص، بالدرهم في السنة
       reference:
         2001-01-01:
           - title: >-

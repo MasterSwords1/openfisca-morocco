@@ -17,6 +17,8 @@
 # cercle, au taux de la nature du bien transmis (4 %, 5 %, 6 % ou 3 %).
 
 description: Droits d'enregistrement sur les transmissions à titre gratuit
+metadata:
+  label_ar: واجبات التسجيل المفروضة على نقل الملكية بالمجان
 documentation: |-
   Taux applicables aux donations entre vifs, aux partages successoraux, aux
   inventaires après décès, aux délivrances de legs et aux testaments (CGI,
@@ -26,6 +28,8 @@ documentation: |-
 
 taux:
   description: Taux des droits proportionnels
+  metadata:
+    label_ar: أسعار الواجبات النسبية
 
   donation_famille:
     description: >-
@@ -33,6 +37,7 @@ taux:
       profit d'un enfant pris en charge par kafala (article 133-I-C-4°)
     unit: /1
     metadata:
+      label_ar: الهبة بين الأحياء في الخط المباشر وبين الأزواج والإخوة والأخوات أو لفائدة طفل مكفول (المادة 133-I-C-4°)
       reference:
         2026-01-01:
           - title: >-
@@ -51,6 +56,7 @@ taux:
       (article 133-I-C-6°)
     unit: /1
     metadata:
+      label_ar: قسمة الأموال المنقولة أو العقارية بين الشركاء في الملك والورثة والشركاء، على أساس مبلغ الأصول الصافية المراد قسمتها (المادة 133-I-C-6°)
       reference:
         2026-01-01:
           - title: >-
@@ -68,6 +74,7 @@ taux:
       (article 133-I-D-9°)
     unit: /1
     metadata:
+      label_ar: الجرد المنجز بعد الوفاة، المصفى على أساس الأصول الإجمالية (المادة 133-I-D-9°)
       reference:
         2026-01-01:
           - title: >-
@@ -83,6 +90,7 @@ taux:
       Délivrance de legs (article 133-I-D-4°)
     unit: /1
     metadata:
+      label_ar: تسليم الوصايا (المادة 133-I-D-4°)
       reference:
         2026-01-01:
           - title: >-
@@ -97,11 +105,14 @@ taux:
     description: >-
       Donation entre vifs hors du cercle familial, au taux de la nature du bien
       transmis
+    metadata:
+      label_ar: الهبة بين الأحياء خارج الدائرة العائلية، بالسعر المطبق على طبيعة المال المنقول ملكيته
 
     immeuble_bati:
       description: Donation d'un immeuble bâti (article 133-I-F-1°)
       unit: /1
       metadata:
+        label_ar: هبة عقار مبني (المادة 133-I-F-1°)
         reference:
           2026-01-01:
             - title: >-
@@ -118,6 +129,7 @@ taux:
         (article 133-I-G-1°)
       unit: /1
       metadata:
+        label_ar: هبة أرض عارية أو بناء معد للهدم (المادة 133-I-G-1°)
         reference:
           2026-01-01:
             - title: >-
@@ -132,6 +144,7 @@ taux:
       description: Donation d'un fonds de commerce ou d'une clientèle (article 133-I-A-1°)
       unit: /1
       metadata:
+        label_ar: هبة أصل تجاري أو زبناء (المادة 133-I-A-1°)
         reference:
           2026-01-01:
             - title: >-
@@ -146,6 +159,7 @@ taux:
       description: Donation de biens meubles (article 133-I-B-5°)
       unit: /1
       metadata:
+        label_ar: هبة منقولات (المادة 133-I-B-5°)
         reference:
           2026-01-01:
             - title: >-
@@ -158,6 +172,8 @@ taux:
 
 droit_fixe:
   description: Droits fixes
+  metadata:
+    label_ar: الواجبات الثابتة
 
   testament:
     description: >-
@@ -166,6 +182,7 @@ droit_fixe:
       (article 135-II-2°)
     unit: currency-MAD
     metadata:
+      label_ar: الوصايا وإلغاؤها وعقود التبرع التي لا تتضمن إلا مقتضيات معلقة على حدوث الوفاة (المادة 135-II-2°)
       reference:
         2026-01-01:
           - title: >-
@@ -182,6 +199,7 @@ minimum_perception:
     droits proportionnels (article 133-II)
   unit: currency-MAD
   metadata:
+    label_ar: الحد الأدنى للاستخلاص البالغ 100 درهم بالنسبة للعقود والتحويلات الخاضعة للواجبات النسبية (المادة 133-II)
     reference:
       2026-01-01:
         - title: Code Général des Impôts (édition 2026), article 133-II, p. 63

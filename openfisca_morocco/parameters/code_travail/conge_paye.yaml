@@ -12,6 +12,8 @@
 # Les éditions numérisées du BO n° 5167 n'ont pas de couche texte : les
 # références au Code du travail n'indiquent donc pas de folio.
 description: Congé annuel payé - acquisition et indemnité
+metadata:
+  label_ar: العطلة السنوية المؤدى عنها - اكتسابها والتعويض عنها
 documentation: |-
   Droits acquis de l'article 231 (1,5 jour par mois, 2 jours pour un mineur,
   après 6 mois de service), majoration de l'article 232 (1,5 jour par période
@@ -22,6 +24,7 @@ mois_ouverture_droit:
   description: Service continu minimal ouvrant droit au congé annuel
   unit: month
   metadata:
+    label_ar: مدة الشغل المتصل الدنيا المخولة للحق في العطلة السنوية
     reference:
       2004-07-01:
         - title: Code du travail, article 231 (Loi n° 65-99), sans folio
@@ -33,6 +36,7 @@ jours_par_mois:
   description: Jours de congé acquis par mois de service
   unit: day
   metadata:
+    label_ar: أيام العطلة المكتسبة عن كل شهر من الشغل
     reference:
       2004-07-01:
         - title: Code du travail, article 231 (Loi n° 65-99), sans folio
@@ -44,6 +48,7 @@ jours_par_mois_mineur:
   description: Jours de congé acquis par mois pour un salarié de moins de 18 ans
   unit: day
   metadata:
+    label_ar: أيام العطلة المكتسبة عن كل شهر بالنسبة لأجير يقل سنه عن 18 سنة
     reference:
       2004-07-01:
         - title: Code du travail, article 231 (Loi n° 65-99), sans folio
@@ -55,6 +60,7 @@ annees_par_periode_supplementaire:
   description: Années de service par période ouvrant droit à la majoration
   unit: year
   metadata:
+    label_ar: عدد سنوات العمل في كل فترة تخول الحق في الزيادة
     reference:
       2004-07-01:
         - title: Code du travail, article 232 (Loi n° 65-99), sans folio
@@ -66,6 +72,7 @@ jours_supplementaires_par_periode:
   description: Jours de congé ajoutés par période de cinq années de service
   unit: day
   metadata:
+    label_ar: أيام العطلة المضافة عن كل فترة خمس سنوات من الشغل
     reference:
       2004-07-01:
         - title: Code du travail, article 232 (Loi n° 65-99), sans folio
@@ -77,6 +84,7 @@ plafond_jours:
   description: Durée totale maximale du congé annuel payé
   unit: day
   metadata:
+    label_ar: المدة الإجمالية القصوى للعطلة السنوية المؤدى عنها
     reference:
       2004-07-01:
         - title: Code du travail, article 232 (Loi n° 65-99), sans folio
