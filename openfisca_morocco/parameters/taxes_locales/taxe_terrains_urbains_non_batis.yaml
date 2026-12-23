@@ -7,8 +7,11 @@
 #   p. 1269-1271 ;
 # - loi n° 07-20, BO n° 7014 du 19 août 2021, article 39 (champ d'application
 #   réécrit) et article 45 (franchise portée à 200 DH), p. 1192-1193 ;
-# - loi n° 14-25, BO n° 7418 du 3 juillet 2025, article premier (article 45
-#   abrogé et remplacé par un tarif par niveau d'équipement), p. 2233.
+# - loi n° 14-25 (dahir n° 1-25-50 du 6 juin 2025), article premier (article
+#   45 abrogé et remplacé par un tarif par niveau d'équipement) ; en vigueur à
+#   la date de sa publication au Bulletin officiel (article 4), soit le BO
+#   n° 7412 du 12 juin 2025 (édition générale, texte arabe) ; traduction
+#   française au BO n° 7418 du 3 juillet 2025, p. 2233-2234.
 #
 # Le tarif n'est pas national : l'article 45 renvoie aux « formes et conditions
 # prévues à l'article 168 », c'est-à-dire à une délibération du conseil
@@ -32,7 +35,7 @@ tarif_communal:
     Fourchette légale du tarif communal (dirhams par mètre carré) ; le taux
     effectif est une délibération de la commune
   zone_immeuble:
-    description: Zone immeuble (classification du texte de 2007, jusqu'au 2 juillet 2025)
+    description: Zone immeuble (classification du texte de 2007, jusqu'au 11 juin 2025)
     minimum:
       description: Tarif communal minimum en zone immeuble
       unit: currency-MAD/m2
@@ -41,7 +44,7 @@ tarif_communal:
           2008-01-01:
             - title: >-
                 Loi n° 47-06 relative à la fiscalité des collectivités
-                territoriales, BO n° 5584 du 6 décembre 2007, article 45, p. 1271
+                territoriales, BO n° 5584 du 6 décembre 2007, article 45, p. 1270
               href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
       values:
         2008-01-01:
@@ -54,7 +57,7 @@ tarif_communal:
           2008-01-01:
             - title: >-
                 Loi n° 47-06 relative à la fiscalité des collectivités
-                territoriales, BO n° 5584 du 6 décembre 2007, article 45, p. 1271
+                territoriales, BO n° 5584 du 6 décembre 2007, article 45, p. 1270
               href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
       values:
         2008-01-01:
@@ -62,7 +65,7 @@ tarif_communal:
   zone_villa_et_autres:
     description: >-
       Zones villa, logement individuel et autres zones (classification du texte
-      de 2007, jusqu'au 2 juillet 2025)
+      de 2007, jusqu'au 11 juin 2025)
     minimum:
       description: Tarif communal minimum en zone villa, logement individuel et autres zones
       unit: currency-MAD/m2
@@ -71,7 +74,7 @@ tarif_communal:
           2008-01-01:
             - title: >-
                 Loi n° 47-06 relative à la fiscalité des collectivités
-                territoriales, BO n° 5584 du 6 décembre 2007, article 45, p. 1271
+                territoriales, BO n° 5584 du 6 décembre 2007, article 45, p. 1270
               href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
       values:
         2008-01-01:
@@ -84,7 +87,7 @@ tarif_communal:
           2008-01-01:
             - title: >-
                 Loi n° 47-06 relative à la fiscalité des collectivités
-                territoriales, BO n° 5584 du 6 décembre 2007, article 45, p. 1271
+                territoriales, BO n° 5584 du 6 décembre 2007, article 45, p. 1270
               href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
       values:
         2008-01-01:
@@ -92,93 +95,111 @@ tarif_communal:
   zone_equipee:
     description: >-
       Zones équipées disposant de la totalité ou de la majorité des services et
-      réseaux publics essentiels (depuis le 3 juillet 2025)
+      réseaux publics essentiels (depuis le 12 juin 2025)
     minimum:
       description: Tarif communal minimum en zone équipée
       unit: currency-MAD/m2
       metadata:
         reference:
-          2025-07-03:
+          2025-06-12:
             - title: >-
-                Loi n° 14-25 modifiant et complétant la loi n° 47-06, BO n° 7418
-                du 3 juillet 2025, article premier (article 45), p. 2233
-              href: https://www.sgg.gov.ma/BO/bo_fr/2025/BO_7418_fr.pdf
+                Loi n° 14-25 modifiant et complétant la loi n° 47-06, article
+                premier (article 45), en vigueur à sa publication au BO
+                (article 4) : BO n° 7412 du 12 juin 2025 (édition générale,
+                texte arabe) ; traduction française au BO n° 7418 du
+                3 juillet 2025, p. 2233
+              href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7418_fr.pdf#page=3
       values:
-        2025-07-03:
+        2025-06-12:
           value: 15.0
     maximum:
       description: Tarif communal maximum en zone équipée
       unit: currency-MAD/m2
       metadata:
         reference:
-          2025-07-03:
+          2025-06-12:
             - title: >-
-                Loi n° 14-25 modifiant et complétant la loi n° 47-06, BO n° 7418
-                du 3 juillet 2025, article premier (article 45), p. 2233
-              href: https://www.sgg.gov.ma/BO/bo_fr/2025/BO_7418_fr.pdf
+                Loi n° 14-25 modifiant et complétant la loi n° 47-06, article
+                premier (article 45), en vigueur à sa publication au BO
+                (article 4) : BO n° 7412 du 12 juin 2025 (édition générale,
+                texte arabe) ; traduction française au BO n° 7418 du
+                3 juillet 2025, p. 2233
+              href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7418_fr.pdf#page=3
       values:
-        2025-07-03:
+        2025-06-12:
           value: 30.0
   zone_intermediaire:
     description: >-
       Zones à niveau d'équipement intermédiaire disposant au moins de voirie,
-      de réseaux d'électricité et d'eau (depuis le 3 juillet 2025)
+      de réseaux d'électricité et d'eau (depuis le 12 juin 2025)
     minimum:
       description: Tarif communal minimum en zone à équipement intermédiaire
       unit: currency-MAD/m2
       metadata:
         reference:
-          2025-07-03:
+          2025-06-12:
             - title: >-
-                Loi n° 14-25 modifiant et complétant la loi n° 47-06, BO n° 7418
-                du 3 juillet 2025, article premier (article 45), p. 2233
-              href: https://www.sgg.gov.ma/BO/bo_fr/2025/BO_7418_fr.pdf
+                Loi n° 14-25 modifiant et complétant la loi n° 47-06, article
+                premier (article 45), en vigueur à sa publication au BO
+                (article 4) : BO n° 7412 du 12 juin 2025 (édition générale,
+                texte arabe) ; traduction française au BO n° 7418 du
+                3 juillet 2025, p. 2233
+              href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7418_fr.pdf#page=3
       values:
-        2025-07-03:
+        2025-06-12:
           value: 5.0
     maximum:
       description: Tarif communal maximum en zone à équipement intermédiaire
       unit: currency-MAD/m2
       metadata:
         reference:
-          2025-07-03:
+          2025-06-12:
             - title: >-
-                Loi n° 14-25 modifiant et complétant la loi n° 47-06, BO n° 7418
-                du 3 juillet 2025, article premier (article 45), p. 2233
-              href: https://www.sgg.gov.ma/BO/bo_fr/2025/BO_7418_fr.pdf
+                Loi n° 14-25 modifiant et complétant la loi n° 47-06, article
+                premier (article 45), en vigueur à sa publication au BO
+                (article 4) : BO n° 7412 du 12 juin 2025 (édition générale,
+                texte arabe) ; traduction française au BO n° 7418 du
+                3 juillet 2025, p. 2233
+              href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7418_fr.pdf#page=3
       values:
-        2025-07-03:
+        2025-06-12:
           value: 15.0
   zone_faible:
     description: >-
       Zones à niveau d'équipement faible, caractérisées par l'absence totale ou
       quasi-totale de services et réseaux publics essentiels (depuis le
-      3 juillet 2025)
+      12 juin 2025)
     minimum:
       description: Tarif communal minimum en zone à équipement faible
       unit: currency-MAD/m2
       metadata:
         reference:
-          2025-07-03:
+          2025-06-12:
             - title: >-
-                Loi n° 14-25 modifiant et complétant la loi n° 47-06, BO n° 7418
-                du 3 juillet 2025, article premier (article 45), p. 2233
-              href: https://www.sgg.gov.ma/BO/bo_fr/2025/BO_7418_fr.pdf
+                Loi n° 14-25 modifiant et complétant la loi n° 47-06, article
+                premier (article 45), en vigueur à sa publication au BO
+                (article 4) : BO n° 7412 du 12 juin 2025 (édition générale,
+                texte arabe) ; traduction française au BO n° 7418 du
+                3 juillet 2025, p. 2233
+              href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7418_fr.pdf#page=3
       values:
-        2025-07-03:
+        2025-06-12:
           value: 0.5
     maximum:
       description: Tarif communal maximum en zone à équipement faible
       unit: currency-MAD/m2
       metadata:
         reference:
-          2025-07-03:
+          2025-06-12:
             - title: >-
-                Loi n° 14-25 modifiant et complétant la loi n° 47-06, BO n° 7418
-                du 3 juillet 2025, article premier (article 45), p. 2233
-              href: https://www.sgg.gov.ma/BO/bo_fr/2025/BO_7418_fr.pdf
+                Loi n° 14-25 modifiant et complétant la loi n° 47-06, article
+                premier (article 45), en vigueur à sa publication au BO
+                (article 4) : BO n° 7412 du 12 juin 2025 (édition générale,
+                texte arabe) ; traduction française au BO n° 7418 du
+                3 juillet 2025, p. 2233
+              href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7418_fr.pdf#page=3
       values:
-        2025-07-03:
+        2025-06-12:
           value: 2.0
 
 franchise:
@@ -189,7 +210,7 @@ franchise:
       2008-01-01:
         - title: >-
             Loi n° 47-06 relative à la fiscalité des collectivités territoriales,
-            BO n° 5584 du 6 décembre 2007, article 45 (100 DH), p. 1271
+            BO n° 5584 du 6 décembre 2007, article 45 (100 DH), p. 1270
           href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
       2021-01-01:
         - title: >-

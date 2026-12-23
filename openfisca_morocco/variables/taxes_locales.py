@@ -22,8 +22,9 @@ Les taux, barèmes, planchers et franchises sont en revanche nationaux et vivent
 dans ``parameters/taxes_locales`` avec leur date d'application et leur source
 au Bulletin officiel (BO n° 5584 du 6 décembre 2007 pour le texte de base,
 BO n° 7014 du 19 août 2021 pour les modifications de la loi n° 07-20, entrées
-en vigueur le 1er janvier 2021, et BO n° 7418 du 3 juillet 2025 pour la loi
-n° 14-25).
+en vigueur le 1er janvier 2021, et BO n° 7412 du 12 juin 2025 pour la loi
+n° 14-25, en vigueur à sa publication — traduction française au BO n° 7418
+du 3 juillet 2025).
 """
 
 from numpy import ceil, maximum as max_, round as round_, select, where
@@ -316,7 +317,7 @@ class taux_tub_legal_minimum(Variable):
             0.0,
         )
 
-    def formula_2025_07_03(menage, period, parameters):
+    def formula_2025_06_12(menage, period, parameters):
         p = parameters(
             period
         ).taxes_locales.taxe_terrains_urbains_non_batis.tarif_communal
@@ -355,7 +356,7 @@ class taux_tub_legal_maximum(Variable):
             0.0,
         )
 
-    def formula_2025_07_03(menage, period, parameters):
+    def formula_2025_06_12(menage, period, parameters):
         p = parameters(
             period
         ).taxes_locales.taxe_terrains_urbains_non_batis.tarif_communal

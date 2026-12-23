@@ -1,6 +1,8 @@
 """Tests unitaires et adversariaux des taxes locales indirectes (loi n° 47-06)."""
 
 import numpy as np
+import pytest
+from openfisca_core.errors import ParameterNotFoundError
 from openfisca_core.simulation_builder import SimulationBuilder
 
 from openfisca_morocco import CountryTaxBenefitSystem
@@ -27,6 +29,30 @@ def test_parametres_debits_boissons_et_sejour():
     assert p_sejour.hotel_3_etoiles.maximum == 7.0
     assert p_sejour.hotel_1_2_etoiles.minimum == 2.0
     assert p_sejour.hotel_1_2_etoiles.maximum == 5.0
+    # Loi n° 07-20, art. 73-d (BO n° 7014, p. 1194) : riads et maisons loués
+    # aux touristes, 10 à 25 DH, depuis le 1er janvier 2021.
+    assert p_sejour.riad_maison_touristes.minimum == 10.0
+    assert p_sejour.riad_maison_touristes.maximum == 25.0
+
+
+def test_dates_d_effet_loi_07_20_et_loi_14_25():
+    tbs = _build_tbs()
+    # Catégorie de l'art. 73-d absente avant la loi n° 07-20 (1er janvier 2021).
+    p_2020 = tbs.parameters("2020-12-31").taxes_locales.taxe_sejour.tarif_communal
+    with pytest.raises(ParameterNotFoundError):
+        _ = p_2020.riad_maison_touristes.minimum
+    # Loi n° 14-25, art. 4 : en vigueur à la publication au BO n° 7412 du
+    # 12 juin 2025 (texte arabe) ; nouvelles zones de l'art. 45 à cette date.
+    tub = "taxe_terrains_urbains_non_batis"
+    p_avant = getattr(tbs.parameters("2025-06-11").taxes_locales, tub).tarif_communal
+    p_apres = getattr(tbs.parameters("2025-06-12").taxes_locales, tub).tarif_communal
+    assert p_apres.zone_equipee.minimum == 15.0
+    assert p_apres.zone_equipee.maximum == 30.0
+    assert p_apres.zone_intermediaire.minimum == 5.0
+    assert p_apres.zone_faible.minimum == 0.5
+    assert p_apres.zone_faible.maximum == 2.0
+    with pytest.raises(ParameterNotFoundError):
+        _ = p_avant.zone_equipee.minimum
 
 
 def test_adversarial_negative_inputs_and_excess_children():

@@ -2,9 +2,15 @@
 # territoriales, articles 5 à 18).
 #
 # Sources : loi n° 47-06, BO n° 5584 du 6 décembre 2007 (dahir n° 1-07-195),
-# article 9 (taux et droit minimum) et article 10-II (franchise), p. 1264 ;
-# loi n° 07-20, BO n° 7014 du 19 août 2021, article 9-II et 10-II (droit
-# minimum et franchise portée à 200 DH), p. 1191. La loi n° 14-25 (BO n° 7418)
+# article 9 (taux et droit minimum), p. 1264, et article 10-II (franchise),
+# p. 1265 ; loi n° 07-20, BO n° 7014 du 19 août 2021, article 9-II et 10-II
+# (droit minimum et franchise portée à 200 DH), p. 1190.
+#
+# Le tableau du droit minimum réécrit par la loi n° 07-20 n'imprime que deux
+# montants, dans la colonne des communes dont le ressort n'inclut pas de
+# périmètre urbain (200 DH, classe 3 ; 300 DH, aligné sur la classe 2) ; les
+# autres cases sont en pointillés. Les autres montants de 2007 sont conservés
+# faute de texte coordonné. La loi n° 14-25 (BO n° 7418)
 # ne modifie ni la base ni les taux de cette taxe.
 #
 # Le droit minimum ne s'applique qu'aux redevables visés à l'article
@@ -90,7 +96,7 @@ minimum_classe_3_commune_sans_perimetre_urbain:
       2021-01-01:
         - title: >-
             Loi n° 07-20 modifiant la loi n° 47-06, BO n° 7014 du 19 août 2021,
-            article 9-II (200 DH), p. 1191
+            article 9-II (200 DH), p. 1190
           href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7014_fr.pdf
   values:
     2008-01-01:
@@ -124,7 +130,7 @@ minimum_classe_2_commune_sans_perimetre_urbain:
       2021-01-01:
         - title: >-
             Loi n° 07-20 modifiant la loi n° 47-06, BO n° 7014 du 19 août 2021,
-            article 9-II (300 DH), p. 1191
+            article 9-II (300 DH), p. 1190
           href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7014_fr.pdf
   values:
     2008-01-01:
@@ -167,12 +173,12 @@ franchise:
     reference:
       2008-01-01:
         - title: >-
-            Loi n° 47-06, BO n° 5584 du 6 décembre 2007, article 10-II (100 DH), p. 1264
+            Loi n° 47-06, BO n° 5584 du 6 décembre 2007, article 10-II (100 DH), p. 1265
           href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
       2021-01-01:
         - title: >-
             Loi n° 07-20 modifiant la loi n° 47-06, BO n° 7014 du 19 août 2021,
-            article 10-II (200 DH), p. 1191
+            article 10-II (200 DH), p. 1190
           href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7014_fr.pdf
   values:
     2008-01-01:

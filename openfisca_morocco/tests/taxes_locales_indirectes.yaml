@@ -70,7 +70,7 @@
         categorie_etablissement_sejour: hotel_1_2_etoiles
         nuitees_totales: 200
         taux_communal_sejour: 3
-      auberge_exoneree:
+      auberge_ancienne_exoneree:
         categorie_etablissement_sejour: exonere
         nuitees_totales: 1000
         taux_communal_sejour: 10
@@ -86,8 +86,11 @@
         taxe_sejour: 1500
       hotel_2:
         taxe_sejour: 600
-      auberge_exoneree:
-        taxe_sejour: 0
+      # Loi n° 07-20, art. 71 (BO 7014, p. 1197) : seuls les enfants de moins
+      # de 12 ans restent exonérés ; tarif de la catégorie g) de l'art. 73,
+      # 2 à 5 DH (p. 1194) : 10 DH borné à 5 DH x 1 000 nuitées.
+      auberge_ancienne_exoneree:
+        taxe_sejour: 5000
 
 - name: Taxe de séjour — bornage du tarif communal aux fourchettes légales
   period: 2026
@@ -110,3 +113,48 @@
         taxe_sejour: 1500
       luxe_haut:
         taxe_sejour: 3000
+
+- name: Taxe de séjour 2020 — exonération des hôtels non classés, auberges, etc. (art. 71 de 2007)
+  period: 2020
+  input:
+    persons:
+      gerant: {}
+    companies:
+      auberge_exoneree:
+        membres: [gerant]
+        categorie_etablissement_sejour: exonere
+        nuitees_totales: 1000
+        taux_communal_sejour: 10
+  output:
+    companies:
+      auberge_exoneree:
+        taxe_sejour: 0
+
+- name: Taxe de séjour 2021 — riads et maisons loués aux touristes, 10 à 25 DH (loi n° 07-20, art. 73-d)
+  period: 2021
+  input:
+    persons:
+      gerant: {}
+    companies:
+      riad_bas:
+        membres: [gerant]
+        categorie_etablissement_sejour: riad_maison_touristes
+        nuitees_totales: 300
+        nuitees_enfants_moins_12_ans: 100
+        taux_communal_sejour: 5
+      riad_milieu:
+        categorie_etablissement_sejour: riad_maison_touristes
+        nuitees_totales: 100
+        taux_communal_sejour: 20
+      riad_haut:
+        categorie_etablissement_sejour: riad_maison_touristes
+        nuitees_totales: 100
+        taux_communal_sejour: 40
+  output:
+    companies:
+      riad_bas:
+        taxe_sejour: 2000   # (300 - 100) x 10 DH (minimum légal)
+      riad_milieu:
+        taxe_sejour: 2000   # 100 x 20 DH
+      riad_haut:
+        taxe_sejour: 2500   # 100 x 25 DH (maximum légal)

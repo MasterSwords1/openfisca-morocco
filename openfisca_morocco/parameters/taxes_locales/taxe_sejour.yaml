@@ -4,7 +4,17 @@
 # Sources :
 # - loi n° 47-06, BO n° 5584 du 6 décembre 2007 (dahir n° 1-07-195),
 #   articles 70 à 76, p. 1273-1274 ;
-# - loi n° 07-20, BO n° 7014 du 19 août 2021, article 70.
+# - loi n° 07-20, BO n° 7014 du 19 août 2021, articles 70, 71 et 73,
+#   p. 1194 et 1197, en vigueur le 1er janvier 2021 (article 6, p. 1199).
+#
+# Depuis 2021 (loi n° 07-20), l'article 73 compte sept catégories : a) maisons
+# d'hôtes, centres et palais de congrès, hôtels de luxe ; b) [alinéa imprimé en
+# pointillés : l'échelle des hôtels par étoiles de 2007 est conservée faute de
+# texte coordonné] ; c) clubs hôteliers (les « clubs privés » de 2007) ;
+# d) riads et maisons loués aux touristes (catégorie nouvelle) ; e) villages de
+# vacances ; f) résidences touristiques ; g) établissements et autres formes
+# d'hébergement touristique. L'article 71 n'exonère plus que les enfants de
+# moins de 12 ans.
 #
 # Le tarif effectif par personne et par nuitée est fixé par délibération du
 # conseil communal dans la fourchette légale de chaque catégorie
@@ -15,8 +25,9 @@ description: Taxe de séjour
 documentation: |-
   Fourchettes légales du tarif communal par personne et par nuitée selon la
   catégorie de l'établissement d'hébergement touristique (article 73).
-  Sont exonérés les hôtels non classés, pensions, camping-caravanings, auberges
-  de jeunesse et les enfants de moins de 12 ans (article 71).
+  Jusqu'en 2020, sont exonérés les hôtels non classés, pensions,
+  camping-caravanings, auberges de jeunesse et les enfants de moins de 12 ans ;
+  depuis 2021, seuls les enfants de moins de 12 ans (article 71).
 
 tarif_communal:
   description: >-
@@ -33,6 +44,11 @@ tarif_communal:
                 Loi n° 47-06 relative à la fiscalité des collectivités
                 territoriales, BO n° 5584 du 6 décembre 2007, article 73, p. 1274
               href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf#page=20
+          2021-01-01:
+            - title: >-
+                Loi n° 07-20 modifiant et complétant la loi n° 47-06, BO n° 7014
+                du 19 août 2021, article 73-a, p. 1194
+              href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7014_fr.pdf#page=12
       values:
         2008-01-01:
           value: 15.0
@@ -46,11 +62,16 @@ tarif_communal:
                 Loi n° 47-06 relative à la fiscalité des collectivités
                 territoriales, BO n° 5584 du 6 décembre 2007, article 73, p. 1274
               href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf#page=20
+          2021-01-01:
+            - title: >-
+                Loi n° 07-20 modifiant et complétant la loi n° 47-06, BO n° 7014
+                du 19 août 2021, article 73-a, p. 1194
+              href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7014_fr.pdf#page=12
       values:
         2008-01-01:
           value: 30.0
   hotel_5_etoiles:
-    description: Hôtels 5 étoiles et clubs privés
+    description: Hôtels 5 étoiles et clubs privés (clubs hôteliers depuis 2021)
     minimum:
       description: Tarif minimum (hôtels 5 étoiles et clubs privés)
       unit: currency-MAD
@@ -61,6 +82,11 @@ tarif_communal:
                 Loi n° 47-06 relative à la fiscalité des collectivités
                 territoriales, BO n° 5584 du 6 décembre 2007, article 73, p. 1274
               href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf#page=20
+          2021-01-01:
+            - title: >-
+                Loi n° 07-20 modifiant et complétant la loi n° 47-06, BO n° 7014
+                du 19 août 2021, article 73-c (clubs hôteliers), p. 1194
+              href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7014_fr.pdf#page=12
       values:
         2008-01-01:
           value: 10.0
@@ -74,6 +100,11 @@ tarif_communal:
                 Loi n° 47-06 relative à la fiscalité des collectivités
                 territoriales, BO n° 5584 du 6 décembre 2007, article 73, p. 1274
               href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf#page=20
+          2021-01-01:
+            - title: >-
+                Loi n° 07-20 modifiant et complétant la loi n° 47-06, BO n° 7014
+                du 19 août 2021, article 73-c (clubs hôteliers), p. 1194
+              href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7014_fr.pdf#page=12
       values:
         2008-01-01:
           value: 25.0
@@ -89,6 +120,11 @@ tarif_communal:
                 Loi n° 47-06 relative à la fiscalité des collectivités
                 territoriales, BO n° 5584 du 6 décembre 2007, article 73, p. 1274
               href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf#page=20
+          2021-01-01:
+            - title: >-
+                Loi n° 07-20 modifiant et complétant la loi n° 47-06, BO n° 7014
+                du 19 août 2021, article 73-e (villages de vacances), p. 1194
+              href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7014_fr.pdf#page=12
       values:
         2008-01-01:
           value: 5.0
@@ -102,6 +138,11 @@ tarif_communal:
                 Loi n° 47-06 relative à la fiscalité des collectivités
                 territoriales, BO n° 5584 du 6 décembre 2007, article 73, p. 1274
               href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf#page=20
+          2021-01-01:
+            - title: >-
+                Loi n° 07-20 modifiant et complétant la loi n° 47-06, BO n° 7014
+                du 19 août 2021, article 73-e (villages de vacances), p. 1194
+              href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7014_fr.pdf#page=12
       values:
         2008-01-01:
           value: 10.0
@@ -117,6 +158,11 @@ tarif_communal:
                 Loi n° 47-06 relative à la fiscalité des collectivités
                 territoriales, BO n° 5584 du 6 décembre 2007, article 73, p. 1274
               href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf#page=20
+          2021-01-01:
+            - title: >-
+                Loi n° 07-20 modifiant et complétant la loi n° 47-06, BO n° 7014
+                du 19 août 2021, article 73-f (résidences touristiques), p. 1194
+              href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7014_fr.pdf#page=12
       values:
         2008-01-01:
           value: 3.0
@@ -130,11 +176,18 @@ tarif_communal:
                 Loi n° 47-06 relative à la fiscalité des collectivités
                 territoriales, BO n° 5584 du 6 décembre 2007, article 73, p. 1274
               href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf#page=20
+          2021-01-01:
+            - title: >-
+                Loi n° 07-20 modifiant et complétant la loi n° 47-06, BO n° 7014
+                du 19 août 2021, article 73-f (résidences touristiques), p. 1194
+              href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7014_fr.pdf#page=12
       values:
         2008-01-01:
           value: 7.0
   hotel_1_2_etoiles:
-    description: Hôtels 2 étoiles et 1 étoile, motels, gîtes, relais et autres
+    description: >-
+      Hôtels 2 étoiles et 1 étoile, motels, gîtes, relais et autres ; depuis
+      2021, établissements et autres formes d'hébergement touristique (73-g)
     minimum:
       description: Tarif minimum (hôtels 1-2 étoiles et autres)
       unit: currency-MAD
@@ -145,6 +198,11 @@ tarif_communal:
                 Loi n° 47-06 relative à la fiscalité des collectivités
                 territoriales, BO n° 5584 du 6 décembre 2007, article 73, p. 1274
               href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf#page=20
+          2021-01-01:
+            - title: >-
+                Loi n° 07-20 modifiant et complétant la loi n° 47-06, BO n° 7014
+                du 19 août 2021, article 73-g, p. 1194
+              href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7014_fr.pdf#page=12
       values:
         2008-01-01:
           value: 2.0
@@ -158,6 +216,40 @@ tarif_communal:
                 Loi n° 47-06 relative à la fiscalité des collectivités
                 territoriales, BO n° 5584 du 6 décembre 2007, article 73, p. 1274
               href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf#page=20
+          2021-01-01:
+            - title: >-
+                Loi n° 07-20 modifiant et complétant la loi n° 47-06, BO n° 7014
+                du 19 août 2021, article 73-g, p. 1194
+              href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7014_fr.pdf#page=12
       values:
         2008-01-01:
           value: 5.0
+
+  riad_maison_touristes:
+    description: Riads et maisons loués aux touristes (catégorie créée par la loi n° 07-20)
+    minimum:
+      description: Tarif minimum (riads et maisons loués aux touristes)
+      unit: currency-MAD
+      metadata:
+        reference:
+          2021-01-01:
+            - title: >-
+                Loi n° 07-20 modifiant et complétant la loi n° 47-06, BO n° 7014
+                du 19 août 2021, article 73-d, p. 1194
+              href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7014_fr.pdf#page=12
+      values:
+        2021-01-01:
+          value: 10.0
+    maximum:
+      description: Tarif maximum (riads et maisons loués aux touristes)
+      unit: currency-MAD
+      metadata:
+        reference:
+          2021-01-01:
+            - title: >-
+                Loi n° 07-20 modifiant et complétant la loi n° 47-06, BO n° 7014
+                du 19 août 2021, article 73-d, p. 1194
+              href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7014_fr.pdf#page=12
+      values:
+        2021-01-01:
+          value: 25.0
