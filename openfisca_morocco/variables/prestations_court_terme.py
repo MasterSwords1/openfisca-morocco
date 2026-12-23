@@ -284,9 +284,7 @@ class indemnite_journaliere_maladie(Variable):
         jours_arret = max_(0, person("jours_arret_maladie", period))
         deja_indemnises = max_(0, person("jours_ijm_deja_indemnises_24_mois", period))
         jours_restants = max_(0, p.duree_maximale_jours - deja_indemnises)
-        jours_indemnises = clip(
-            jours_arret - p.delai_carence_jours, 0, jours_restants
-        )
+        jours_indemnises = clip(jours_arret - p.delai_carence_jours, 0, jours_restants)
         return taux_jour * jours_indemnises
 
 
@@ -359,9 +357,7 @@ class eligible_allocation_deces(Variable):
         jours = person("jours_cotisation_6_mois", period)
         accident = person("accident_non_professionnel", period)
         pension = person("titulaire_pension_cnss_deces", period)
-        return assure & (
-            (jours >= p.jours_cotisation_requis) | accident | pension
-        )
+        return assure & ((jours >= p.jours_cotisation_requis) | accident | pension)
 
 
 class allocation_deces(Variable):
