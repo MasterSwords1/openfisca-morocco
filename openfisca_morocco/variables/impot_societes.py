@@ -159,14 +159,24 @@ class taux_is_applique(Variable):
 
     def formula(company, period, parameters):
         params = parameters(period).impot_societes.taux
+        benefice = company("benefice_fiscal", period)
         au_dessus = company("benefice_atteint_100m", period)
         taux_eleve = (au_dessus | ~company("benefice_sous_seuil_trois_ans", period)) & (
             ~company("exclusion_taux_35", period)
         )
+        taux_normal_applique = where(
+            benefice <= params.seuil_tranche_1,
+            params.taux_normal_tranche_1,
+            where(
+                benefice <= params.seuil_tranche_2,
+                params.taux_normal,
+                params.taux_normal_tranche_3,
+            ),
+        )
         return where(
             company("est_etablissement_financier", period),
             params.taux_financier,
-            where(taux_eleve, params.taux_eleve, params.taux_normal),
+            where(taux_eleve, params.taux_eleve, taux_normal_applique),
         )
 
 

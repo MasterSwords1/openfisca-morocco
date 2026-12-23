@@ -104,14 +104,70 @@ def test_rates_are_vectorized_across_companies():
     )
 
 
-def test_is_before_2026_raises():
+def test_is_before_2023_raises():
     simulation = _company(
-        year=2025,
+        year=2022,
         benefice_fiscal=500_000,
         chiffre_affaires_annuel=2_000_000,
     )
     with pytest.raises(ParameterNotFoundError):
-        simulation.calculate("is_theorique", "2025")
+        simulation.calculate("is_theorique", "2022")
+
+
+@pytest.mark.parametrize(
+    ("year", "benefice", "expected_rate"),
+    [
+        (2023, 300_000, 0.125),
+        (2024, 300_000, 0.15),
+        (2025, 300_000, 0.175),
+        (2026, 300_000, 0.20),
+        (2023, 500_000, 0.20),
+        (2024, 500_000, 0.20),
+        (2025, 500_000, 0.20),
+        (2026, 500_000, 0.20),
+        (2023, 2_000_000, 0.2825),
+        (2024, 2_000_000, 0.255),
+        (2025, 2_000_000, 0.2275),
+        (2026, 2_000_000, 0.20),
+        (2023, 100_000_000, 0.32),
+        (2024, 100_000_000, 0.33),
+        (2025, 100_000_000, 0.34),
+        (2026, 100_000_000, 0.35),
+    ],
+)
+def test_is_convergence_2023_to_2026(year, benefice, expected_rate):
+    simulation = _company(
+        year=year,
+        benefice_fiscal=benefice,
+        chiffre_affaires_annuel=1_000_000,
+    )
+    assert simulation.calculate("taux_is_applique", str(year))[0] == pytest.approx(
+        expected_rate
+    )
+    assert simulation.calculate("is_theorique", str(year))[0] == pytest.approx(
+        benefice * expected_rate
+    )
+
+
+@pytest.mark.parametrize(
+    ("year", "expected_rate"),
+    [
+        (2023, 0.3775),
+        (2024, 0.385),
+        (2025, 0.3925),
+        (2026, 0.40),
+    ],
+)
+def test_is_financial_convergence_2023_to_2026(year, expected_rate):
+    simulation = _company(
+        year=year,
+        benefice_fiscal=50_000_000,
+        chiffre_affaires_annuel=100_000_000,
+        est_etablissement_financier=True,
+    )
+    assert simulation.calculate("taux_is_applique", str(year))[0] == pytest.approx(
+        expected_rate
+    )
 
 
 def test_negative_credit_cannot_increase_the_tax():

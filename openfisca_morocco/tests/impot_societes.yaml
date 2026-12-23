@@ -195,3 +195,68 @@
         cotisation_minimale: 3000
         is_du_brut: 3000
         is_net_a_payer: 3000
+
+- name: Convergence IS 2023 — tranche <= 300 000 DH à 12,5 %
+  period: 2023
+  input:
+    persons:
+      Gerant: {}
+    companies:
+      Societe:
+        membres: [Gerant]
+        benefice_fiscal: {2023: 200000}
+        chiffre_affaires_annuel: {2023: 1000000}
+  output:
+    companies:
+      Societe:
+        taux_is_applique: 0.125
+        is_theorique: 25000
+
+- name: Convergence IS 2024 — tranche 1 000 001 à < 100 M DH à 25,5 %
+  period: 2024
+  input:
+    persons:
+      Gerant: {}
+    companies:
+      Societe:
+        membres: [Gerant]
+        benefice_fiscal: {2024: 2000000}
+        chiffre_affaires_annuel: {2024: 10000000}
+  output:
+    companies:
+      Societe:
+        taux_is_applique: 0.255
+        is_theorique: 510000
+
+- name: Convergence IS 2025 — grande entreprise >= 100 M DH à 34 %
+  period: 2025
+  input:
+    persons:
+      Gerant: {}
+    companies:
+      Societe:
+        membres: [Gerant]
+        benefice_fiscal: {2025: 100000000}
+        chiffre_affaires_annuel: {2025: 500000000}
+  output:
+    companies:
+      Societe:
+        taux_is_applique: 0.34
+        is_theorique: 34000000
+
+- name: Convergence IS 2025 — établissement financier à 39,25 %
+  period: 2025
+  input:
+    persons:
+      Gerant: {}
+    companies:
+      Societe:
+        membres: [Gerant]
+        benefice_fiscal: {2025: 50000000}
+        chiffre_affaires_annuel: {2025: 100000000}
+        est_etablissement_financier: true
+  output:
+    companies:
+      Societe:
+        taux_is_applique: 0.3925
+        is_theorique: 19625000

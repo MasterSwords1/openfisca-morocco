@@ -1,3 +1,28 @@
+## 0.20.3 - [#182](https://github.com/MasterSwords1/openfisca-morocco/issues/182)
+
+* IS 2023–2026 convergence trajectory and BO page-fragment verifications.
+* Impacted areas: `openfisca_morocco/parameters/impot_societes/taux.yaml`,
+  `openfisca_morocco/variables/impot_societes.py`,
+  `openfisca_morocco/parameters/prestations_sociales/allocations_familiales/cnss.yaml`,
+  `openfisca_morocco/parameters/accises/tic.yaml`,
+  `openfisca_morocco/tests/impot_societes.yaml`,
+  `openfisca_morocco/tests/test_impot_societes.py`,
+  `docs/coverage.md`, `pyproject.toml`, `uv.lock`, `CHANGELOG.md`
+* Details:
+  - **IS 2023–2026 convergence (`taux.yaml`, `impot_societes.py`):** Encode the
+    2023–2026 transitional IS rates from LF n° 50-22 (BO n° 7154 bis, CGI
+    art. 19 and art. 247-XXXVII-A) across all three normal-regime brackets
+    (`<= 300 000 DH`, `300 001 – 1 000 000 DH`, `1 000 001 – < 100M DH`),
+    `taux_eleve` (`>= 100M DH`), and `taux_financier`, while preserving
+    backwards compatibility for 2026.
+  - **Loi n° 17-02 (`cnss.yaml`, `docs/coverage.md`):** Update `plafond_enfants`
+    reference and coverage note after visual verification of `bo_5266_fr.pdf`
+    (`#page=7`, pp. 2057–2058): Loi n° 17-02 only amended the double-payment
+    prohibition clause in art. 40; the 6-child cap predates it in Dahir
+    portant loi n° 1-72-184 (BO n° 3121).
+  - **TIC (`tic.yaml`):** Add verified `#page=6` to `BO_4287-bis_Fr.pdf` and
+    `#page=3` to `BO_4400_Fr.pdf`.
+
 ## 0.20.2 - [#176](https://github.com/MasterSwords1/openfisca-morocco/issues/176), [#177](https://github.com/MasterSwords1/openfisca-morocco/issues/177), [#178](https://github.com/MasterSwords1/openfisca-morocco/issues/178), [#179](https://github.com/MasterSwords1/openfisca-morocco/issues/179)
 
 * Legislation metadata and effective-date audit (Legimaroc + official BO PDF verification).
