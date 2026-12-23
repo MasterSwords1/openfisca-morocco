@@ -1,52 +1,181 @@
 # Taux de l'impôt sur les sociétés (IS).
 #
-# Article 19 du Code Général des Impôts (édition 2026) :
-#   - 20 % (19-I-A) ;
-#   - 35 % lorsque le bénéfice net est égal ou supérieur à 100 000 000 DH
-#     (19-I-B), sous réserve des exclusions de cet article ;
-#   - 40 % pour les établissements de crédit et organismes assimilés, Bank
-#     Al-Maghrib, la Caisse de dépôt et de gestion et les entreprises
-#     d'assurances et de réassurance (19-I-C).
+# Article 19 et article 247-XXXVII-A du Code Général des Impôts (LF n° 50-22
+# pour 2023, BO n° 7154 bis du 23 décembre 2022, pp. 2153 et 2164–2165) :
+# convergence progressive de 2023 à 2026 vers les taux cibles :
+#   - 20 % (19-I-A) pour les bénéfices < 100 000 000 DH :
+#       * <= 300 000 DH : 12,5 % (2023), 15 % (2024), 17,5 % (2025), 20 % (2026)
+#       * 300 001 à 1 000 000 DH : 20 % (2023 à 2026)
+#       * 1 000 001 à < 100 000 000 DH : 28,25 % (2023), 25,5 % (2024),
+#         22,75 % (2025), 20 % (2026)
+#   - 35 % (19-I-B) lorsque le bénéfice net est >= 100 000 000 DH :
+#       32 % (2023), 33 % (2024), 34 % (2025), 35 % (2026), sous réserve des
+#       exclusions de cet article ;
+#   - 40 % (19-I-C) pour les établissements de crédit et organismes assimilés,
+#       Bank Al-Maghrib, la CDG et les entreprises d'assurances et de
+#       réassurance : 37,75 % (2023), 38,5 % (2024), 39,25 % (2025), 40 % (2026).
 #
-# Le taux de 20 % ne s'applique à un bénéfice inférieur à 100 000 000 DH que
+# Le taux normal ne s'applique à un bénéfice inférieur à 100 000 000 DH que
 # si ce bénéfice est resté inférieur à ce montant pendant trois exercices
 # consécutifs (19-I-B, alinéas finaux). Cette condition est portée par
 # `benefice_sous_seuil_trois_ans` ; les exclusions du taux de 35 % par
 # `exclusion_taux_35`.
-#
-# Note de modélisation (RFC §3.1) : la date d'ancrage 2026-01-01 est un choix de
-# modélisation correspondant à l'instantané 2026 du modèle (taux en vigueur
-# depuis la LF n° 50-22 pour 2023).
-description: Taux de l'impôt sur les sociétés - article 19 du CGI
+description: Taux de l'impôt sur les sociétés - articles 19 et 247-XXXVII-A du CGI
 documentation: |-
-  Taux de l'IS (article 19) : 20 % normal, 35 % au-delà de 100 millions de DH de
-  bénéfice net, 40 % pour les établissements financiers. Le modèle s'applique à
-  l'entité `Company`. Les régimes particuliers (zones d'accélération
-  industrielle, sociétés exonérées, etc.) ne sont pas modélisés.
+  Taux de l'IS (articles 19 et 247-XXXVII-A) : convergence 2023-2026 vers 20 %
+  normal, 35 % au-delà de 100 millions de DH de bénéfice net, 40 % pour les
+  établissements financiers. Le modèle s'applique à l'entité `Company`. Les
+  régimes particuliers (zones d'accélération industrielle, sociétés exonérées,
+  etc.) ne sont pas modélisés.
 
-taux_normal:
-  description: Taux normal de l'impôt sur les sociétés
+taux_normal_tranche_1:
+  description: Taux normal de l'IS pour la tranche de bénéfice net <= 300 000 DH
   unit: /1
   metadata:
     reference:
+      2023-01-01:
+        - title: >-
+            Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
+            2022, CGI art. 247-XXXVII-A, pp. 2164–2165 — taux transitoire de 12,5 %
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
+      2024-01-01:
+        - title: >-
+            Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
+            2022, CGI art. 247-XXXVII-A, pp. 2164–2165 — taux transitoire de 15 %
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
+      2025-01-01:
+        - title: >-
+            Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
+            2022, CGI art. 247-XXXVII-A, pp. 2164–2165 — taux transitoire de 17,5 %
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
       2026-01-01:
         - title: >-
-            Loi de finances n° 50-22 pour 2023, BO n° 7154 bis — taux de 20 %, p. 2153
+            Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
+            2022, CGI art. 19-I-A et art. 247-XXXVII-A, pp. 2153, 2164–2165 —
+            taux cible de 20 %
           href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
   values:
+    2023-01-01:
+      value: 0.125
+    2024-01-01:
+      value: 0.15
+    2025-01-01:
+      value: 0.175
     2026-01-01:
       value: 0.20
+
+taux_normal:
+  description: Taux normal de l'impôt sur les sociétés (tranche 300 001 – 1 000 000 DH et taux unifié à compter de 2026)
+  unit: /1
+  metadata:
+    reference:
+      2023-01-01:
+        - title: >-
+            Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
+            2022, CGI art. 19-I-A et art. 247-XXXVII-A, pp. 2153, 2164–2165 —
+            taux de 20 %
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
+  values:
+    2023-01-01:
+      value: 0.20
+
+taux_normal_tranche_3:
+  description: Taux normal de l'IS pour la tranche de bénéfice net de 1 000 001 à < 100 000 000 DH
+  unit: /1
+  metadata:
+    reference:
+      2023-01-01:
+        - title: >-
+            Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
+            2022, CGI art. 247-XXXVII-A, pp. 2164–2165 — taux transitoire de 28,25 %
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
+      2024-01-01:
+        - title: >-
+            Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
+            2022, CGI art. 247-XXXVII-A, pp. 2164–2165 — taux transitoire de 25,5 %
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
+      2025-01-01:
+        - title: >-
+            Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
+            2022, CGI art. 247-XXXVII-A, pp. 2164–2165 — taux transitoire de 22,75 %
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
+      2026-01-01:
+        - title: >-
+            Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
+            2022, CGI art. 19-I-A et art. 247-XXXVII-A, pp. 2153, 2164–2165 —
+            taux cible de 20 %
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
+  values:
+    2023-01-01:
+      value: 0.2825
+    2024-01-01:
+      value: 0.255
+    2025-01-01:
+      value: 0.2275
+    2026-01-01:
+      value: 0.20
+
+seuil_tranche_1:
+  description: Plafond de la première tranche du barème proportionnel de l'IS (<= 300 000 DH)
+  unit: currency-MAD
+  metadata:
+    reference:
+      2023-01-01:
+        - title: >-
+            Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
+            2022, CGI art. 247-XXXVII-A, pp. 2164–2165 — seuil de 300 000 DH
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
+  values:
+    2023-01-01:
+      value: 300000.0
+
+seuil_tranche_2:
+  description: Plafond de la deuxième tranche du barème proportionnel de l'IS (<= 1 000 000 DH)
+  unit: currency-MAD
+  metadata:
+    reference:
+      2023-01-01:
+        - title: >-
+            Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
+            2022, CGI art. 247-XXXVII-A, pp. 2164–2165 — seuil de 1 000 000 DH
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
+  values:
+    2023-01-01:
+      value: 1000000.0
 
 taux_eleve:
   description: Taux applicable aux bénéfices nets égaux ou supérieurs au seuil
   unit: /1
   metadata:
     reference:
+      2023-01-01:
+        - title: >-
+            Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
+            2022, CGI art. 247-XXXVII-A, pp. 2164–2165 — taux transitoire de 32 %
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
+      2024-01-01:
+        - title: >-
+            Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
+            2022, CGI art. 247-XXXVII-A, pp. 2164–2165 — taux transitoire de 33 %
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
+      2025-01-01:
+        - title: >-
+            Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
+            2022, CGI art. 247-XXXVII-A, pp. 2164–2165 — taux transitoire de 34 %
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
       2026-01-01:
         - title: >-
-            Loi de finances n° 50-22 pour 2023, BO n° 7154 bis — taux de 35 %, p. 2153
+            Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
+            2022, CGI art. 19-I-B et art. 247-XXXVII-A, pp. 2153, 2164–2165 —
+            taux cible de 35 %
           href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
   values:
+    2023-01-01:
+      value: 0.32
+    2024-01-01:
+      value: 0.33
+    2025-01-01:
+      value: 0.34
     2026-01-01:
       value: 0.35
 
@@ -57,24 +186,48 @@ taux_financier:
   unit: /1
   metadata:
     reference:
+      2023-01-01:
+        - title: >-
+            Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
+            2022, CGI art. 247-XXXVII-A, pp. 2164–2165 — taux transitoire de 37,75 %
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
+      2024-01-01:
+        - title: >-
+            Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
+            2022, CGI art. 247-XXXVII-A, pp. 2164–2165 — taux transitoire de 38,5 %
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
+      2025-01-01:
+        - title: >-
+            Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
+            2022, CGI art. 247-XXXVII-A, pp. 2164–2165 — taux transitoire de 39,25 %
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
       2026-01-01:
         - title: >-
-            Loi de finances n° 50-22 pour 2023, BO n° 7154 bis — taux de 40 %, p. 2153
+            Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
+            2022, CGI art. 19-I-C et art. 247-XXXVII-A, pp. 2153, 2164–2165 —
+            taux cible de 40 %
           href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
   values:
+    2023-01-01:
+      value: 0.3775
+    2024-01-01:
+      value: 0.385
+    2025-01-01:
+      value: 0.3925
     2026-01-01:
       value: 0.40
 
 seuil_taux_eleve:
-  description: Seuil de bénéfice net à partir duquel le taux de 35 % s'applique
+  description: Seuil de bénéfice net à partir duquel le taux élevé s'applique
   unit: currency-MAD
   metadata:
     reference:
-      2026-01-01:
+      2023-01-01:
         - title: >-
-            Loi de finances n° 50-22 pour 2023, BO n° 7154 bis — seuil de
-            100 000 000 DH du taux de 35 %, p. 2153
+            Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
+            2022, CGI art. 19-I-B et art. 247-XXXVII-A, pp. 2153, 2164–2165 —
+            seuil de 100 000 000 DH
           href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
   values:
-    2026-01-01:
+    2023-01-01:
       value: 100000000.0

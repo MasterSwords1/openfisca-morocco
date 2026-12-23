@@ -661,10 +661,12 @@ Stated plainly, because they determine what you may conclude from a simulation:
   1–3, 36 DH for ranks 4–6, so the 200 DH first-tier amount of that schedule is
   encoded); the earlier 1972 schedule under Décret n° 2-79-691 is not encoded.
   The 300 DH amount for ranks 1–3 applies from 2019-07 under Décret n° 2-19-750.
-  The six-child cap is applied from 2008-07, where the modelled series starts:
-  Loi n° 17-02 (dahir n° 1-04-127 of 4 November 2004) amended Dahir 1-72-184
-  art. 40 earlier, but its exact effective date was not verified in the
-  Bulletin officiel (point à vérifier).
+  The six-child cap is applied from 2008-07, where the modelled series starts;
+  visual verification of BO n° 5266 (pp. 2057–2058) confirmed that Loi n° 17-02
+  (dahir n° 1-04-127 of 4 November 2004) only amended the double-payment
+  prohibition clause in Dahir 1-72-184 art. 40, and that the six-child cap
+  itself predates it in Dahir portant loi n° 1-72-184 (BO n° 3121 of 23 August
+  1972).
 - **CNSS family-allowance amounts changed in 2023.** The 4th–6th child amount
   is 36 DH/month from 2008-07 to 2022-12 and 100 DH/month from 2023-01-01,
   following the retroactive effect of Décret n° 2-23-715 (BO n° 7453); the

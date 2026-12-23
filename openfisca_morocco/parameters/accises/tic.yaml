@@ -339,12 +339,12 @@ produits_energetiques:
           - title: >-
               Loi de finances n° 42-94 pour 1995, BO n° 4287 bis, article 10,
               tableau C, p. 698
-            href: https://www.sgg.gov.ma/BO/bo_fr/1994/BO_4287-bis_Fr.pdf
+            href: https://www.sgg.gov.ma/BO/bo_fr/1994/BO_4287-bis_Fr.pdf#page=6
         1996-07-31:
           - title: >-
               Décret n° 2-96-629 du 31 juillet 1996, BO n° 4400, p. 443,
               annexe au tableau C de l'article 9
-            href: https://www.sgg.gov.ma/BO/bo_fr/1996/BO_4400_Fr.pdf
+            href: https://www.sgg.gov.ma/BO/bo_fr/1996/BO_4400_Fr.pdf#page=3
     values:
       1995-01-01:
         value: 222.20
@@ -361,7 +361,7 @@ produits_energetiques:
           - title: >-
               Loi de finances n° 42-94 pour 1995, BO n° 4287 bis, article 10,
               tableau C, p. 698
-            href: https://www.sgg.gov.ma/BO/bo_fr/1994/BO_4287-bis_Fr.pdf
+            href: https://www.sgg.gov.ma/BO/bo_fr/1994/BO_4287-bis_Fr.pdf#page=6
     values:
       1995-01-01:
         value: 376.40

@@ -4,10 +4,12 @@
 # - Dahir portant loi n° 1-72-184 du 27 juillet 1972 relatif au régime de
 #   sécurité sociale (articles 40 et 41 ; article 40 pour l'affiliation, la
 #   résidence et le plafond, article 41 pour le taux) : affiliation, résidence,
-#   plafond de six enfants, dans sa rédaction issue de la loi n° 17-02 (dahir
-#   n° 1-04-127 du 4 novembre 2004). La date d'effet de cette rédaction n'a pas
-#   été vérifiée au Bulletin officiel (point à vérifier) ; le plafond est
-#   appliqué au 2008-07-01, début de la série modélisée.
+#   plafond de six enfants. La loi n° 17-02 (dahir n° 1-04-127 du 4 novembre
+#   2004, BO n° 5266 du 18 novembre 2004, pp. 2057–2058) n'a modifié que la
+#   clause d'interdiction de double versement de l'article 40 ; le plafond de
+#   six enfants lui est antérieur dans le dahir portant loi n° 1-72-184
+#   (BO n° 3121 du 23 août 1972). Le plafond est appliqué au 2008-07-01, début
+#   de la série modélisée.
 # - Décret n° 2-72-541, article 6 (modifié par le décret n° 2-96-319) : âges
 #   limites (12 ans, 18 ans pour l'apprentissage, 21 ans pour les études,
 #   sans limite pour l'enfant handicapé).
@@ -63,11 +65,12 @@ plafond_enfants:
       2008-07-01:
         - title: >-
             Loi n° 17-02 (dahir n° 1-04-127 du 4 novembre 2004, BO n° 5266 du
-            18 novembre 2004, p. 2055) — rédaction de l'article 40 du dahir
-            1-72-184 qui limite le droit à six enfants ; date d'effet non
-            vérifiée au Bulletin officiel (point à vérifier), plafond appliqué au
-            2008-07-01, début de la série modélisée
-          href: https://www.sgg.gov.ma/BO/bo_fr/2004/bo_5266_fr.pdf#page=5
+            18 novembre 2004, pp. 2057–2058) — vérification visuelle : la loi
+            n° 17-02 n'a modifié que la clause d'interdiction de double
+            versement de l'article 40 ; le plafond de six enfants est antérieur
+            dans le dahir portant loi n° 1-72-184 (BO n° 3121 du 23 août 1972),
+            appliqué au 2008-07-01, début de la série modélisée
+          href: https://www.sgg.gov.ma/BO/bo_fr/2004/bo_5266_fr.pdf#page=7
   values:
     2008-07-01:
       value: 6
