@@ -79,7 +79,6 @@ is where a candidate becomes planned or excluded.
 
 | Domain | Peer evidence | What a Morocco model would cover | Verdict |
 |---|---|---|---|
-| **AMO reimbursement, bounded** | No peer models full reimbursement: Tunisia's `sante` is a hospital-tariff stub with no reimbursement logic; France models only targeted health aids | user-supplied cost of a few acts, reimbursement rate, annual ceiling, reste à charge | Candidate: a bounded calculator, not a care basket |
 | **Stock exchange tax** | France models capital taxation; Morocco has a stock exchange tax, not yet modeled | rates, base, exemptions | Candidate: small and self-contained |
 | **Work accidents (AT/MP)** | Tunisia models the contribution (`cotisations_forfaitaires_accidents_travail`); the Moroccan payroll model has no AT/MP line | employer contribution by risk class, then benefit rules | Candidate: contribution first |
 | **Subsidized products and administered prices** | Tunisia models `energie` and `produits_subventionnes` (bread, flour, sugar, oil, milk) | butane, sugar, flour, fuel; the excise model already covers the compensation amounts | Candidate: expand the excise scope rather than open a new domain |
