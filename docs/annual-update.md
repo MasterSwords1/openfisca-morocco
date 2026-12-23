@@ -25,6 +25,7 @@ manifest, or when its verification date is older than `latest_finance_law`.
 | Source | What it publishes | Where |
 |---|---|---|
 | Bulletin Officiel (SGG) | the finance law, the decrees, the *bis* editions | <https://www.sgg.gov.ma/BulletinOfficiel.aspx> |
+| Legimaroc (SGG full-text search) | official BO summaries and OCR search across the BO editions, with links to the official PDFs | <https://sgg.gov.ma/legimaroc/> |
 | Direction Générale des Impôts | the consolidated CGI and the practical notes | <https://www.tax.gov.ma> |
 | CNSS | contribution rates, ceilings, benefit amounts | <https://www.cnss.ma> |
 | ANSS | direct social assistance amounts and eligibility | <https://www.anss.gov.ma> |
@@ -37,9 +38,13 @@ manifest, or when its verification date is older than `latest_finance_law`.
    text) and list every article that touches a modelled parameter: IR scale,
    family deduction, professional expenses, IS rates, VAT rates and lists,
    registration duties, CNSS/AMO rates and ceilings, social assistance
-   amounts, SMIG.
+   amounts, SMIG. Legimaroc can locate the issue, article and page; its OCR
+   page text is only a finding aid and the published BO PDF controls, so verify
+   each value on the official PDF page and record the reading mode when it is
+   ambiguous.
 2. **Update the parameters** file by file. Each value keeps its effective date
-   and cites the LF article and the BO page; never overwrite the history.
+   and cites the LF article and the BO page (prefer the direct official PDF
+   URL); never overwrite the history.
 3. **Add or update a YAML test** in `openfisca_morocco/tests/` for each
    changed amount, with a situation that reaches the branch.
 4. **Run the suites** (`make test`, `pytest -q`) and the Explorer build if a

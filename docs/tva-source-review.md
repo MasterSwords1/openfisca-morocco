@@ -4,6 +4,18 @@ Reviewed 2026-11-13 for the company TVA model in issue #6.
 
 ## Parsed legal sources
 
+### Legimaroc (SGG full-text BO search)
+
+Legimaroc (`https://sgg.gov.ma/legimaroc/`) is the SGG's official full-text
+search over the *Bulletin officiel*: official summary titles, an automatically
+recognised OCR index of the PDF pages, and links to the official PDFs on
+`www.sgg.gov.ma`. It is an official discovery tool for locating older BO issues
+and candidate pages, including the historical finance-law texts still missing
+from the catalog. Its OCR page text can contain recognition errors and is only
+a finding aid; the SGG site states that only the published BO is authoritative.
+Every historical value or amendment date must still be confirmed on the
+official BO PDF (text layer or page image), with the printed folio recorded.
+
 ### Ma Loi
 
 Ma Loi publishes the current CGI article by article in French and Arabic. Its
@@ -188,5 +200,6 @@ every corpus row — but the corpus's own
 upstream register and the packaged result disagree. To close the remaining gaps,
 use an authorized article-history export from Legal IQ or Corpus, or reconstruct
 the missing editions from official annual CGI publications and each controlling
-finance-law amendment. Preserve the amendment text and effective date for each
-change rather than extending a snapshot across intervening years.
+finance-law amendment located through the SGG Bulletin officiel or Legimaroc
+and read in the official BO PDF. Preserve the amendment text and effective date
+for each change rather than extending a snapshot across intervening years.
