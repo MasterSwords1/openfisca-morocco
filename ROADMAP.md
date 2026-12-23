@@ -1,7 +1,7 @@
 # Roadmap
 
-**Current release:** 0.18.19 on [PyPI](https://pypi.org/project/openfisca-morocco/)
-(checked 2026-12-16); `main` is ahead, with its version in
+**Current release:** 0.20.1 on [PyPI](https://pypi.org/project/openfisca-morocco/)
+(checked 2026-12-23); `main` is ahead, with its version in
 [`pyproject.toml`](pyproject.toml). The package models IR, IS, TVA, CNSS/AMO
 contributions, family allowances, direct social assistance, unemployment
 benefit, the Code du travail, registration duties, local taxes and pensions,
@@ -25,8 +25,9 @@ issues are closed, not when a date passes.
 
 ## Milestones
 
-Snapshot of 2026-12-16, reconciled with the tracker in
-[#149](https://github.com/MasterSwords1/openfisca-morocco/issues/149). The live
+Snapshot of 2026-12-23, reconciled with the tracker (originally in
+[#149](https://github.com/MasterSwords1/openfisca-morocco/issues/149), refreshed
+after [#180](https://github.com/MasterSwords1/openfisca-morocco/pull/180)). The live
 view is the
 [milestone page](https://github.com/MasterSwords1/openfisca-morocco/milestones);
 only open work is listed here.
@@ -44,6 +45,8 @@ only open work is listed here.
 | Issue | Work |
 |---|---|
 | #151 | Create `openfisca-morocco-data` when survey fixtures or calibration targets exist |
+| #173 | Review Arabic labels (`label_ar`) for the parameter explorer (human review, alongside PR #172) |
+| #174 | Standardize parameter and variable directory tree (`prélèvements / prestations / revenus / marché du travail`), blocked only on PR #172 |
 
 ### Completed milestones
 
