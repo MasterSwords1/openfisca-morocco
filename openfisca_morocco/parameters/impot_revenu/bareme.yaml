@@ -12,6 +12,7 @@
 #     (sommes à déduire : 0 / 4 000 / 10 000 / 18 000 / 22 000 / 27 400)
 description: Barème de l'impôt sur le revenu - article 73-I du CGI
 metadata:
+  label_ar: جدول الضريبة على الدخل - المادة 73-I من المدونة العامة للضرائب
   # openfisca-web-api exposes only metadata for scales (not documentation),
   # so the scale documentation lives here to be visible in the Explorer.
   documentation: |-

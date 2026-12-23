@@ -4,6 +4,8 @@
 # articles 64-IV et 73-II-F-12° (option libératoire de 20 % sur les loyers).
 
 description: Déductions du revenu global imposable
+metadata:
+  label_ar: الخصوم من الدخل الإجمالي الخاضع للضريبة
 documentation: |-
   Plafonds et taux des déductions du revenu global (article 28) : intérêts de
   prêt logement, primes d'assurance retraite, et option libératoire sur les
@@ -15,6 +17,7 @@ taux_plafond_logement:
   description: Plafond de la déduction des intérêts de prêt logement, en pourcentage du revenu global
   unit: /1
   metadata:
+    label_ar: سقف خصم فوائد قروض السكن، بنسبة مئوية من الدخل الإجمالي
     reference:
       2026-01-01:
         - title: Code Général des Impôts, article 28-II — limite de 10 %, p. 22
@@ -29,6 +32,7 @@ taux_plafond_retraite:
     revenu global
   unit: /1
   metadata:
+    label_ar: سقف خصم أقساط التأمين على التقاعد، بنسبة مئوية من الدخل الإجمالي
     reference:
       2026-01-01:
         - title: Code Général des Impôts, article 28-III-A — limite de 10 %, p. 22
@@ -43,6 +47,7 @@ taux_plafond_retraite_salaire:
     disposant uniquement de revenus salariaux, en pourcentage du salaire net
   unit: /1
   metadata:
+    label_ar: سقف خصم أقساط التأمين على التقاعد بالنسبة لخاضع للضريبة لا يتوفر إلا على دخول الأجور، بنسبة مئوية من الأجر الصافي
     reference:
       2026-01-01:
         - title: Code Général des Impôts, article 28-III-A — limite de 50 % du salaire net, p. 22
@@ -55,6 +60,7 @@ taux_foncier_liberatoire:
   description: Taux libératoire optionnel applicable au montant brut des loyers
   unit: /1
   metadata:
+    label_ar: السعر الإبرائي الاختياري المطبق على المبلغ الإجمالي للأكرية
     reference:
       2025-01-01:
         - title: >-

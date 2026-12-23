@@ -16,6 +16,8 @@
 #   (charge exclusive de l'employeur), article 6 (recouvrement par la CNSS)
 
 description: Cotisations de sécurité sociale (CNSS) et taxes annexes
+metadata:
+  label_ar: اشتراكات الضمان الاجتماعي (الصندوق الوطني للضمان الاجتماعي) والرسوم الملحقة بها
 documentation: |-
   Taux et plafond des cotisations CNSS (dahir 1-72-184, article 19 ; décret
   2-02-175) : court terme, long terme et IPE salarié/employeur sur un plafond
@@ -26,6 +28,7 @@ plafond_mensuel:
   description: Plafond mensuel des rémunérations soumises à cotisation CNSS (court terme, long terme et IPE)
   unit: currency-MAD
   metadata:
+    label_ar: السقف الشهري للأجور الخاضعة لاشتراك الصندوق الوطني للضمان الاجتماعي (التعويضات القصيرة الأمد والطويلة الأمد والتعويض عن فقدان الشغل)
     reference:
       2002-07-11:
         - title: Dahir portant loi n° 1-72-184, article 19 et Décret n° 2-02-175 du 11 juillet 2002 fixant le plafond des rémunérations soumises à cotisation CNSS à 6 000 DH par mois
@@ -36,10 +39,13 @@ plafond_mensuel:
 
 court_terme:
   description: Prestations sociales de court terme (indemnités journalières de maladie, maternité et congé de naissance)
+  metadata:
+    label_ar: التعويضات القصيرة الأمد (التعويضات اليومية عن المرض والأمومة ورخصة الولادة)
   salarie:
     description: Part salariale des cotisations court terme (0,33 %)
     unit: /1
     metadata:
+      label_ar: حصة الأجير في اشتراكات التعويضات القصيرة الأمد (0,33 %)
       reference:
         2002-07-11:
           - title: Dahir portant loi n° 1-72-184, article 19 et Décret n° 2-02-175 — cotisation salariale court terme (0,33 %)
@@ -51,6 +57,7 @@ court_terme:
     description: Part patronale des cotisations court terme (0,67 %)
     unit: /1
     metadata:
+      label_ar: حصة المشغل في اشتراكات التعويضات القصيرة الأمد (0,67 %)
       reference:
         2002-07-11:
           - title: Dahir portant loi n° 1-72-184, article 19 et Décret n° 2-02-175 — cotisation patronale court terme (0,67 %)
@@ -61,10 +68,13 @@ court_terme:
 
 long_terme:
   description: Prestations sociales de long terme (pensions de vieillesse, d'invalidité et de survivants)
+  metadata:
+    label_ar: التعويضات الطويلة الأمد (رواتب الشيخوخة والزمانة والمتوفى عنهم)
   salarie:
     description: Part salariale des cotisations long terme (3,96 %)
     unit: /1
     metadata:
+      label_ar: حصة الأجير في اشتراكات التعويضات الطويلة الأمد (3,96 %)
       reference:
         2002-07-11:
           - title: Dahir portant loi n° 1-72-184, article 19 et Décret n° 2-02-175 — cotisation salariale long terme (3,96 %)
@@ -76,6 +86,7 @@ long_terme:
     description: Part patronale des cotisations long terme (7,93 %)
     unit: /1
     metadata:
+      label_ar: حصة المشغل في اشتراكات التعويضات الطويلة الأمد (7,93 %)
       reference:
         2002-07-11:
           - title: Dahir portant loi n° 1-72-184, article 19 et Décret n° 2-02-175 — cotisation patronale long terme (7,93 %)
@@ -86,10 +97,13 @@ long_terme:
 
 indemnite_perte_emploi:
   description: Indemnité pour perte d'emploi (IPE)
+  metadata:
+    label_ar: التعويض عن فقدان الشغل
   salarie:
     description: Part salariale IPE (0,19 %)
     unit: /1
     metadata:
+      label_ar: حصة الأجير في التعويض عن فقدان الشغل (0,19 %)
       reference:
         2014-12-01:
           - title: Loi n° 03-14 complétant le Dahir 1-72-184 (articles 46 bis à 46 sexies) et Décret n° 2-14-540 — cotisation salariale IPE (0,19 %)
@@ -101,6 +115,7 @@ indemnite_perte_emploi:
     description: Part patronale IPE (0,38 %)
     unit: /1
     metadata:
+      label_ar: حصة المشغل في التعويض عن فقدان الشغل (0,38 %)
       reference:
         2014-12-01:
           - title: Loi n° 03-14 complétant le Dahir 1-72-184 (articles 46 bis à 46 sexies) et Décret n° 2-14-540 — cotisation patronale IPE (0,38 %)
@@ -111,10 +126,13 @@ indemnite_perte_emploi:
 
 prestations_familiales:
   description: Allocations familiales versées aux salariés ayant des enfants à charge
+  metadata:
+    label_ar: التعويضات العائلية الممنوحة للأجراء الذين لهم أطفال في الكفالة
   employeur:
     description: Part patronale allocations familiales (6,40 % sans plafond)
     unit: /1
     metadata:
+      label_ar: حصة المشغل في التعويضات العائلية (6,40 % دون سقف)
       reference:
         2009-01-01:
           - title: >-
@@ -128,10 +146,13 @@ prestations_familiales:
 
 taxe_formation_professionnelle:
   description: Taxe finançant les programmes de formation professionnelle continue (OFPPT)
+  metadata:
+    label_ar: الرسم الممول لبرامج التكوين المهني المستمر (مكتب التكوين المهني وإنعاش الشغل)
   employeur:
     description: Part patronale taxe de formation professionnelle (1,60 % sans plafond)
     unit: /1
     metadata:
+      label_ar: حصة المشغل في رسم التكوين المهني (1,60 % دون سقف)
       reference:
         1997-01-01:
           - title: >-

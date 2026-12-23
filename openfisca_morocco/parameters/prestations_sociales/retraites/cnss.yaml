@@ -19,6 +19,8 @@
 # référence de la pension.
 
 description: Pensions d'invalidité, de vieillesse et de survivants de la CNSS
+metadata:
+  label_ar: رواتب الزمانة والشيخوخة والمتوفى عنهم التي يصرفها الصندوق الوطني للضمان الاجتماعي
 documentation: |-
   Règles de liquidation du régime général (dahir 1-72-184) : taux de base de
   50 % du salaire mensuel moyen de référence, majoré de 1 % par période de
@@ -38,6 +40,7 @@ minimum_mensuel:
     CNSS, ce qui porte le minimum servi à 600 DH.
   unit: currency-MAD
   metadata:
+    label_ar: المبلغ الشهري الأدنى لرواتب الزمانة أو الشيخوخة
     reference:
       1996-10-14:
         - title: >-
@@ -56,10 +59,13 @@ minimum_mensuel:
 
 revalorisation_2020:
   description: Revalorisation des pensions en vigueur avant le 1er janvier 2020
+  metadata:
+    label_ar: الزيادة في المعاشات الجارية قبل فاتح يناير 2020
   taux:
     description: Taux d'augmentation des pensions (5 %)
     unit: /1
     metadata:
+      label_ar: نسبة الزيادة في المعاشات (5 %)
       reference:
         2020-01-01:
           - title: >-
@@ -73,6 +79,7 @@ revalorisation_2020:
     description: Augmentation minimale par mois (100 DH)
     unit: currency-MAD
     metadata:
+      label_ar: الزيادة الشهرية الدنيا (100 درهم)
       reference:
         2020-01-01:
           - title: >-
@@ -88,6 +95,7 @@ vieillesse:
     description: Âge légal d'ouverture du droit à la pension de vieillesse
     unit: year
     metadata:
+      label_ar: السن القانونية لاستحقاق راتب الشيخوخة
       reference:
         1972-07-27:
           - title: >-
@@ -101,6 +109,7 @@ vieillesse:
     description: Durée d'assurance minimale en jours (3 240 jours, soit 9 ans)
     unit: /1
     metadata:
+      label_ar: الحد الأدنى لمدة التأمين بالأيام (3240 يوما، أي 9 سنوات)
       reference:
         1972-07-27:
           - title: Dahir n° 1-72-184, article 53 - au moins 3 240 jours d'assurance
@@ -112,6 +121,7 @@ vieillesse:
     description: Durée d'assurance au-delà de laquelle le taux est majoré (3 240 jours)
     unit: /1
     metadata:
+      label_ar: مدة التأمين التي يرفع بعدها المعدل (3240 يوما)
       reference:
         1972-07-27:
           - title: Dahir n° 1-72-184, article 56 - majoration au-delà de 3 240 jours
@@ -123,6 +133,7 @@ vieillesse:
     description: Taux de base de la pension (50 % du salaire moyen)
     unit: /1
     metadata:
+      label_ar: النسبة الأساسية للمعاش (50 % من الأجر المتوسط)
       reference:
         1972-07-27:
           - title: Dahir n° 1-72-184, article 55 - 50 % du salaire moyen
@@ -134,6 +145,7 @@ vieillesse:
     description: Durée d'une tranche d'assurance donnant lieu à majoration (216 jours)
     unit: /1
     metadata:
+      label_ar: مدة شريحة التأمين المخولة للزيادة (216 يوما)
       reference:
         1972-07-27:
           - title: Dahir n° 1-72-184, article 56 - 1 % par période de 216 jours
@@ -145,6 +157,7 @@ vieillesse:
     description: Majoration du taux par tranche de 216 jours au-delà de 3 240 jours (1 %)
     unit: /1
     metadata:
+      label_ar: الزيادة في النسبة عن كل شريحة من 216 يوما تتجاوز 3240 يوما (1 %)
       reference:
         1972-07-27:
           - title: Dahir n° 1-72-184, article 56 - 1 % par période de 216 jours
@@ -156,6 +169,7 @@ vieillesse:
     description: Taux maximal de la pension de vieillesse (70 %)
     unit: /1
     metadata:
+      label_ar: النسبة القصوى لراتب الشيخوخة (70 %)
       reference:
         1972-07-27:
           - title: Dahir n° 1-72-184, article 56 - sans dépasser 70 %
@@ -169,6 +183,7 @@ invalidite:
     description: Âge de fin de la pension d'invalidité, remplacée par la pension de vieillesse
     unit: year
     metadata:
+      label_ar: سن انتهاء راتب الزمانة، الذي يعوضه راتب الشيخوخة
       reference:
         1972-07-27:
           - title: >-
@@ -182,6 +197,7 @@ invalidite:
     description: Durée d'assurance minimale en jours (1 080 jours)
     unit: /1
     metadata:
+      label_ar: الحد الأدنى لمدة التأمين بالأيام (1080 يوما)
       reference:
         1972-07-27:
           - title: Dahir n° 1-72-184, article 47 - au moins 1 080 jours d'assurance
@@ -193,6 +209,7 @@ invalidite:
     description: Jours d'assurance requis dans les douze mois précédant l'incapacité (108)
     unit: /1
     metadata:
+      label_ar: أيام التأمين المطلوبة خلال الاثني عشر شهرا السابقة للعجز (108)
       reference:
         1972-07-27:
           - title: >-
@@ -206,6 +223,7 @@ invalidite:
     description: Durée d'assurance au-delà de laquelle le taux est majoré (3 240 jours)
     unit: /1
     metadata:
+      label_ar: مدة التأمين التي يرفع بعدها المعدل (3240 يوما)
       reference:
         1972-07-27:
           - title: Dahir n° 1-72-184, article 51 - majoration au-delà de 3 240 jours
@@ -217,6 +235,7 @@ invalidite:
     description: Taux de base de la pension d'invalidité (50 %)
     unit: /1
     metadata:
+      label_ar: النسبة الأساسية لراتب الزمانة (50 %)
       reference:
         1972-07-27:
           - title: Dahir n° 1-72-184, article 50 - 50 % du salaire mensuel moyen
@@ -228,6 +247,7 @@ invalidite:
     description: Durée d'une tranche d'assurance donnant lieu à majoration (216 jours)
     unit: /1
     metadata:
+      label_ar: مدة شريحة التأمين المخولة للزيادة (216 يوما)
       reference:
         1972-07-27:
           - title: Dahir n° 1-72-184, article 51 - 1 % par période de 216 jours
@@ -239,6 +259,7 @@ invalidite:
     description: Majoration du taux par tranche de 216 jours au-delà de 3 240 jours (1 %)
     unit: /1
     metadata:
+      label_ar: الزيادة في النسبة عن كل شريحة من 216 يوما تتجاوز 3240 يوما (1 %)
       reference:
         1972-07-27:
           - title: Dahir n° 1-72-184, article 51 - 1 % par période de 216 jours
@@ -250,6 +271,7 @@ invalidite:
     description: Taux maximal de la pension d'invalidité (70 %)
     unit: /1
     metadata:
+      label_ar: النسبة القصوى لراتب الزمانة (70 %)
       reference:
         1972-07-27:
           - title: Dahir n° 1-72-184, article 51 - sans dépasser 70 %
@@ -261,6 +283,7 @@ invalidite:
     description: Majoration du taux en cas d'assistance d'une tierce personne (10 % du salaire moyen)
     unit: /1
     metadata:
+      label_ar: الزيادة في النسبة عند الاستعانة بشخص آخر (10 % من الأجر المتوسط)
       reference:
         1972-07-27:
           - title: >-
@@ -276,6 +299,7 @@ survivants:
     description: Part de la pension attribuée à l'ensemble des conjoints survivants (50 %)
     unit: /1
     metadata:
+      label_ar: حصة المعاش الممنوحة لمجموع الأزواج المتوفى عنهم (50 %)
       reference:
         1972-07-27:
           - title: Dahir n° 1-72-184, article 60 - 50 % pour le conjoint ou l'ensemble des épouses
@@ -287,6 +311,7 @@ survivants:
     description: Part par orphelin de père et de mère (50 %)
     unit: /1
     metadata:
+      label_ar: الحصة عن كل يتيم الأب والأم (50 %)
       reference:
         1972-07-27:
           - title: Dahir n° 1-72-184, article 60 - 50 % pour l'orphelin de père et de mère
@@ -298,6 +323,7 @@ survivants:
     description: Part par orphelin de père ou de mère (25 %)
     unit: /1
     metadata:
+      label_ar: الحصة عن كل يتيم الأب أو الأم (25 %)
       reference:
         1972-07-27:
           - title: Dahir n° 1-72-184, article 60 - 25 % pour l'orphelin de père ou de mère

@@ -11,6 +11,8 @@
 # 89-I-12° et 91-VI-1° soumises à l'IR : il ne s'applique pas à l'entité
 # `Company` et n'est pas encodé ici.
 description: Cotisation minimale - article 144 du CGI
+metadata:
+  label_ar: الحد الأدنى للضريبة - المادة 144 من المدونة العامة للضرائب
 documentation: |-
   Cotisation minimale de l'IS (article 144) : 0,25 % du chiffre d'affaires,
   0,15 % pour les produits à taux réduit, avec un minimum de 3 000 DH pour les
@@ -21,6 +23,7 @@ taux_normal:
   description: Taux normal de la cotisation minimale
   unit: /1
   metadata:
+    label_ar: السعر العادي للحد الأدنى للضريبة
     reference:
       2026-01-01:
         - title: >-
@@ -36,6 +39,7 @@ taux_produits_reduits:
     sucre, farine, eau, électricité et médicaments
   unit: /1
   metadata:
+    label_ar: السعر المطبق على مبيعات المنتجات البترولية والغاز والزبدة والزيت والسكر والدقيق والماء والكهرباء والأدوية
     reference:
       2026-01-01:
         - title: >-
@@ -51,6 +55,7 @@ minimum_societe:
     l'IS, même en l'absence de chiffre d'affaires
   unit: currency-MAD
   metadata:
+    label_ar: المبلغ الأدنى للحد الأدنى للضريبة بالنسبة للخاضعين للضريبة على الشركات، ولو في غياب رقم الأعمال
     reference:
       2026-01-01:
         - title: >-

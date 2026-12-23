@@ -17,6 +17,7 @@ documentation: |-
   des travailleurs indépendants, nuptialité-natalité) sont saisies par un
   booléen. Édition 2026 du CGI uniquement.
 metadata:
+  label_ar: الرسم على عقود التأمين (المدونة العامة للضرائب، المادتان 283 و284)
   reference:
     2026-01-01:
       - title: Code Général des Impôts, édition 2026, articles 283 et 284 (BO n° 7465 bis)
@@ -27,6 +28,7 @@ taux:
     description: Corps de navires et responsabilité civile des véhicules fluviaux et maritimes (art. 284-1°)
     unit: /1
     metadata:
+      label_ar: هياكل السفن والمسؤولية المدنية عن المراكب النهرية والبحرية (المادة 284-1°)
       reference:
         2026-01-01:
           - title: CGI 2026, article 284-1°
@@ -38,6 +40,7 @@ taux:
     description: Assurance temporaire décès au bénéfice des organismes prêteurs ou banques participatives (art. 284-2°)
     unit: /1
     metadata:
+      label_ar: التأمين المؤقت على الوفاة لفائدة الهيئات المقرضة أو البنوك التشاركية (المادة 284-2°)
       reference:
         2026-01-01:
           - title: CGI 2026, article 284-2°
@@ -49,6 +52,7 @@ taux:
     description: Autres opérations d'assurance et de réassurance (art. 284-3°)
     unit: /1
     metadata:
+      label_ar: عمليات التأمين وإعادة التأمين الأخرى (المادة 284-3°)
       reference:
         2026-01-01:
           - title: CGI 2026, article 284-3°

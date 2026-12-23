@@ -25,6 +25,8 @@
 # études (21 ans).
 
 description: Barème des allocations familiales servies par la CNSS aux assurés sociaux
+metadata:
+  label_ar: جدول التعويضات العائلية التي يصرفها الصندوق الوطني للضمان الاجتماعي للمؤمن لهم
 documentation: |-
   Allocations familiales du régime général (dahir 1-72-184, article 40 ;
   décret 2-08-358 modifié) : montant mensuel par enfant pour les rangs 1 à 3 et
@@ -40,6 +42,7 @@ part_smig_minimale:
     au cours du mois pour ouvrir droit aux allocations familiales
   unit: /1
   metadata:
+    label_ar: الجزء الأدنى من الحد الأدنى القانوني للأجر (الحد الأدنى للأجر في الفلاحة) الذي يجب أن يتقاضاه المؤمن له خلال الشهر ليستحق التعويضات العائلية
     reference:
       2008-07-01:
         - title: >-
@@ -59,6 +62,7 @@ plafond_enfants:
   description: Nombre maximum d'enfants à charge ouvrant droit aux allocations familiales
   unit: /1
   metadata:
+    label_ar: العدد الأقصى للأطفال في الكفالة المخولين للحق في التعويضات العائلية
     reference:
       2008-07-01:
         - title: Dahir portant loi n° 1-72-184, article 40 — plafond de 6 enfants par assuré social
@@ -77,6 +81,7 @@ montant_enfants_1_a_3:
   description: Montant mensuel de l'allocation familiale par enfant pour les 3 premiers enfants (rangs 1 à 3)
   unit: currency-MAD
   metadata:
+    label_ar: المبلغ الشهري للتعويض العائلي عن كل طفل بالنسبة للأطفال الثلاثة الأوائل (الرتب من 1 إلى 3)
     reference:
       2008-07-01:
         - title: >-
@@ -98,6 +103,7 @@ montant_enfants_4_a_6:
   description: Montant mensuel de l'allocation familiale par enfant pour les enfants de rangs 4 à 6
   unit: currency-MAD
   metadata:
+    label_ar: المبلغ الشهري للتعويض العائلي عن كل طفل بالنسبة للأطفال من الرتبة 4 إلى 6
     reference:
       2008-07-01:
         - title: >-

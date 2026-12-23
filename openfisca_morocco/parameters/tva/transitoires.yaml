@@ -10,6 +10,8 @@
 # `laws/ma_tax_law/data/tva_rate_history.json` (champ `transitional_schedules`),
 # lui-même gardé par `tests/test_tva_rate_history.py`.
 description: Taux transitoires de la TVA (article 247-XXXXI du CGI, loi n° 55-23)
+metadata:
+  label_ar: الأسعار الانتقالية للضريبة على القيمة المضافة (المادة 247-XXXXI من المدونة العامة للضرائب، القانون رقم 55.23)
 documentation: |-
   Taux transitoires de la loi de finances 55-23 pour 2024 (article 247-XXXXI)
   sur l'électricité, le sucre, le transport et les courtiers d'assurances, avec
@@ -17,10 +19,13 @@ documentation: |-
   ne calcule pas la convergence elle-même.
 electricite:
   description: Énergie électrique — taux de 14 % majoré jusqu'au taux normal
+  metadata:
+    label_ar: الطاقة الكهربائية — سعر 14 % المرفوع إلى السعر العادي
   taux:
     description: Taux applicable aux opérations portant sur l'énergie électrique
     unit: /1
     metadata:
+      label_ar: السعر المطبق على العمليات المتعلقة بالطاقة الكهربائية
       reference:
         2024-01-01:
           - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-B — énergie électrique 16 % / 18 % / 20 %; BO n° 7259 bis du 25 décembre 2023, p. 2938-2939
@@ -40,10 +45,13 @@ electricite:
         value: 0.2
 compteur_electricite:
   description: Location du compteur d'électricité — taux de 7 % majoré jusqu'au taux normal
+  metadata:
+    label_ar: إيجار عداد الكهرباء — سعر 7 % المرفوع إلى السعر العادي
   taux:
     description: Taux applicable à la location du compteur d'électricité
     unit: /1
     metadata:
+      label_ar: السعر المطبق على إيجار عداد الكهرباء
       reference:
         2024-01-01:
           - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-C — location du compteur d'électricité 11 % / 15 % / 20 %; BO n° 7259 bis du 25 décembre 2023, p. 2938-2939
@@ -63,10 +71,13 @@ compteur_electricite:
         value: 0.2
 electricite_renouvelable:
   description: Ventes des producteurs d'électricité produite à partir d'énergies renouvelables — taux de 14 % minoré jusqu'à 10 %
+  metadata:
+    label_ar: مبيعات منتجي الكهرباء المنتجة من مصادر الطاقات المتجددة — سعر 14 % المخفض إلى 10 %
   taux:
     description: Taux applicable aux ventes des producteurs d'électricité renouvelable
     unit: /1
     metadata:
+      label_ar: السعر المطبق على مبيعات منتجي الكهرباء المتجددة
       reference:
         2024-01-01:
           - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-D — électricité renouvelable 12 % / 10 %; BO n° 7259 bis du 25 décembre 2023, p. 2938-2939
@@ -81,10 +92,13 @@ electricite_renouvelable:
         value: 0.1
 sucre:
   description: Sucre raffiné ou aggloméré — taux de 7 % majoré jusqu'à 10 %
+  metadata:
+    label_ar: السكر المصفى أو المكتل — سعر 7 % المرفوع إلى 10 %
   taux:
     description: Taux applicable au sucre raffiné ou aggloméré
     unit: /1
     metadata:
+      label_ar: السعر المطبق على السكر المصفى أو المكتل
       reference:
         2024-01-01:
           - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-E — sucre 8 % / 9 % / 10 %; BO n° 7259 bis du 25 décembre 2023, p. 2938-2939
@@ -104,10 +118,13 @@ sucre:
         value: 0.1
 transport_hors_urbain_et_routier:
   description: Transport de voyageurs et de marchandises, hors transport urbain et hors transport routier — taux de 14 % majoré jusqu'au taux normal
+  metadata:
+    label_ar: نقل المسافرين والبضائع، باستثناء النقل الحضري والنقل عبر الطرق — سعر 14 % المرفوع إلى السعر العادي
   taux:
     description: Taux applicable au transport hors transport urbain et hors transport routier
     unit: /1
     metadata:
+      label_ar: السعر المطبق على النقل باستثناء النقل الحضري والنقل عبر الطرق
       reference:
         2024-01-01:
           - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-F — transport (hors urbain et routier) 16 % / 18 % / 20 %; BO n° 7259 bis du 25 décembre 2023, p. 2938-2939
@@ -127,10 +144,13 @@ transport_hors_urbain_et_routier:
         value: 0.2
 transport_urbain_et_routier:
   description: Transport urbain et transport routier de voyageurs et de marchandises — taux de 14 % minoré jusqu'à 10 %
+  metadata:
+    label_ar: النقل الحضري ونقل المسافرين والبضائع عبر الطرق — سعر 14 % المخفض إلى 10 %
   taux:
     description: Taux applicable au transport urbain et au transport routier
     unit: /1
     metadata:
+      label_ar: السعر المطبق على النقل الحضري والنقل عبر الطرق
       reference:
         2024-01-01:
           - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-G — transport urbain et routier 13 % / 12 % / 10 %; BO n° 7259 bis du 25 décembre 2023, p. 2938-2939
@@ -150,10 +170,13 @@ transport_urbain_et_routier:
         value: 0.1
 courtier_assurances:
   description: Prestations des agents démarcheurs et courtiers d'assurances — taux de 14 % minoré jusqu'à 10 %
+  metadata:
+    label_ar: خدمات الوكلاء المتجولين وسماسرة التأمين — سعر 14 % المخفض إلى 10 %
   taux:
     description: Taux applicable aux prestations des démarcheurs et courtiers d'assurances
     unit: /1
     metadata:
+      label_ar: السعر المطبق على خدمات الوكلاء المتجولين وسماسرة التأمين
       reference:
         2024-01-01:
           - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-H — courtiers d'assurances 12 % / 10 %; BO n° 7259 bis du 25 décembre 2023, p. 2938-2939

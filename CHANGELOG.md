@@ -1,3 +1,30 @@
+## 0.21.0 - Arabic labels of the parameters
+
+* Minor change.
+* Impacted periods: all.
+* Impacted areas: `openfisca_morocco/parameters/**` (48 files),
+  `scripts/libelles_ar.py`, `scripts/libelles_ar.csv`,
+  `docs/notes/libelles-ar.md`, `pyproject.toml`, `uv.lock`, `CHANGELOG.md`
+* Details:
+  - Add `metadata.label_ar`, an Arabic label read by the
+    [legislation-parameters-explorer](https://git.leximpact.dev/leximpact/legislation-parameters-explorer)
+    viewer for its `/ar/` pages, to the 391 parameters, nodes and directory
+    titles that have a `description` (48 files, including the 12 `index.yaml`
+    titles from 0.19.3), as done for openfisca-tunisia.
+  - `scripts/libelles_ar.py` extracts the French descriptions into
+    `scripts/libelles_ar.csv` (387 distinct labels, 391 parameter names) and
+    writes the reviewed Arabic labels back into the YAML, idempotently and
+    without rewriting the rest of the files.
+  - Each label has a status: `valide` (14) when the whole label is a term read
+    in an official Arabic text (Bulletin officiel, CGI in Arabic) or in the
+    bilingual glossary of the Morocco policy guide; `provisoire` (373) for
+    translations that still need a review by an Arabic speaker.
+    `docs/notes/libelles-ar.md` lists the sources and the doubtful terms.
+  - No change to values, formulas or references. The parameter explorer needs a
+    json-model version that accepts `label_ar` before this metadata is
+    published; the pull request stays draft until then and until the Arabic
+    review tracked in #173.
+
 ## 0.20.0 - [#171](https://github.com/MasterSwords1/openfisca-morocco/pull/171)
 
 * Technical change (parameter metadata).

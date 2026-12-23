@@ -11,6 +11,7 @@ documentation: |-
   sur les quittances en espèces (0,25 %) et les annonces publicitaires sur
   écran (5 %). Édition 2026 du CGI uniquement.
 metadata:
+  label_ar: واجبات التمبر (المدونة العامة للضرائب، المواد من 249 إلى 253)
   reference:
     2026-01-01:
       - title: Code Général des Impôts, édition 2026, articles 249 à 253 (BO n° 7465 bis)
@@ -21,6 +22,7 @@ documents:
     description: Passeport et chacune de ses prorogations (art. 252-II-B-3°)
     unit: currency-MAD
     metadata:
+      label_ar: جواز السفر وكل تمديد لصلاحيته (المادة 252-II-B-3°)
       reference:
         2026-01-01:
           - title: CGI 2026, article 252-II-B-3°
@@ -32,6 +34,7 @@ documents:
     description: Permis de conduire, échange ou duplicata (art. 252-II-C-3°)
     unit: currency-MAD
     metadata:
+      label_ar: رخصة السياقة، استبدالها أو نظيرها (المادة 252-II-C-3°)
       reference:
         2026-01-01:
           - title: CGI 2026, article 252-II-C-3°
@@ -43,6 +46,7 @@ documents:
     description: Permis de chasse, par année de validité (art. 252-II-C-2°)
     unit: currency-MAD
     metadata:
+      label_ar: رخص الصيد البري، عن كل سنة من مدة صلاحيتها (المادة 252-II-C-2°)
       reference:
         2026-01-01:
           - title: CGI 2026, article 252-II-C-2°
@@ -54,6 +58,7 @@ documents:
     description: Carte nationale d'identité électronique, délivrance ou renouvellement (art. 252-II-F-1°)
     unit: currency-MAD
     metadata:
+      label_ar: البطاقة الوطنية للتعريف الإلكترونية، تسليمها أو تجديدها (المادة 252-II-F-1°)
       reference:
         2026-01-01:
           - title: CGI 2026, article 252-II-F-1°
@@ -65,6 +70,7 @@ documents:
     description: Carte nationale d'identité électronique d'un enfant de moins de 12 ans (art. 252-II-G-5°)
     unit: currency-MAD
     metadata:
+      label_ar: البطاقة الوطنية للتعريف الإلكترونية لطفل يقل سنه عن 12 سنة (المادة 252-II-G-5°)
       reference:
         2026-01-01:
           - title: CGI 2026, article 252-II-G-5°
@@ -76,6 +82,7 @@ documents:
     description: Certificat de visite périodique des véhicules (art. 252-II-G-1°)
     unit: currency-MAD
     metadata:
+      label_ar: شهادة الفحص التقني الدوري للمركبات (المادة 252-II-G-1°)
       reference:
         2026-01-01:
           - title: CGI 2026, article 252-II-G-1°
@@ -87,6 +94,7 @@ documents:
     description: Récépissé de mise en circulation, par cheval-vapeur de puissance fiscale (art. 252-II-G-3°-1)
     unit: currency-MAD
     metadata:
+      label_ar: وصل التسجيل (البطاقة الرمادية)، عن كل حصان بخاري من القوة الجبائية (المادة 252-II-G-3°-1)
       reference:
         2026-01-01:
           - title: CGI 2026, article 252-II-G-3°-1
@@ -98,6 +106,7 @@ documents:
     description: Effets de commerce négociables (art. 252-II-J-1°)
     unit: currency-MAD
     metadata:
+      label_ar: الأوراق التجارية القابلة للتداول (المادة 252-II-J-1°)
       reference:
         2026-01-01:
           - title: CGI 2026, article 252-II-J-1°
@@ -109,6 +118,7 @@ documents:
     description: Reçu de dépôt d'espèces dans un établissement de crédit (art. 252-II-K-2°)
     unit: currency-MAD
     metadata:
+      label_ar: الوصولات التي تثبت إيداع مبالغ نقدية لدى مؤسسة ائتمان (المادة 252-II-K-2°)
       reference:
         2026-01-01:
           - title: CGI 2026, article 252-II-K-2°
@@ -120,6 +130,7 @@ documents:
     description: Taux sur les quittances pures et simples réglées en espèces (art. 252-I-B)
     unit: /1
     metadata:
+      label_ar: السعر المطبق على الوصولات والإبراءات البسيطة المؤداة نقدا (المادة 252-I-B)
       reference:
         2026-01-01:
           - title: CGI 2026, article 252-I-B
@@ -131,6 +142,7 @@ documents:
     description: Taux sur les annonces publicitaires sur écran (art. 252-I-A-1°)
     unit: /1
     metadata:
+      label_ar: السعر المطبق على إعلانات الإشهار على الشاشة (المادة 252-I-A-1°)
       reference:
         2026-01-01:
           - title: CGI 2026, article 252-I-A-1°

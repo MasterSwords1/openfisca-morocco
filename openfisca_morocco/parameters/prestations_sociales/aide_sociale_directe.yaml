@@ -9,6 +9,8 @@
 # (https://www.anss.gov.ma/fr/typologies-d-aides).
 
 description: Barème de l'aide sociale directe (ASD)
+metadata:
+  label_ar: جدول نظام الدعم الاجتماعي المباشر
 documentation: |-
   Montants de l'aide sociale directe (loi 58-23, décrets 2-23-1067 et
   2-23-1068) : allocation mensuelle par enfant selon la scolarisation et le rang,
@@ -29,6 +31,7 @@ seuil_score_rsu:
     ménage calculé par le RSU (9,743001 dans le texte officiel)
   unit: /1
   metadata:
+    label_ar: عتبة الاستفادة من نظام الدعم الاجتماعي المباشر، المطبقة على المؤشر الاجتماعي والاقتصادي للأسرة المحتسب من طرف السجل الاجتماعي الموحد (9,743001 في النص الرسمي)
     reference:
       2023-12-01:
         - title: >-
@@ -47,6 +50,7 @@ plancher_mensuel:
   description: Plancher minimum global mensuel garanti au ménage bénéficiaire
   unit: currency-MAD
   metadata:
+    label_ar: الحد الأدنى الإجمالي الشهري المضمون للأسرة المستفيدة
     reference:
       2023-12-01:
         - title: >-
@@ -73,6 +77,7 @@ montant_enfant_scolarise_ou_moins_de_6_ans:
     âgé de moins de six ans ou en situation de handicap lourd
   unit: currency-MAD
   metadata:
+    label_ar: المنحة الشهرية الأساسية عن كل ولد من بين الأولاد الثلاثة الأوائل، متمدرس أو يقل سنه عن ست سنوات أو في وضعية إعاقة عميقة
     reference:
       2023-12-01:
         - title: >-
@@ -103,6 +108,7 @@ montant_enfant_non_scolarise_6_ans_et_plus:
     ans, parmi les trois premiers
   unit: currency-MAD
   metadata:
+    label_ar: المنحة الشهرية الأساسية عن كل ولد غير متمدرس يبلغ ست سنوات على الأقل، من بين الأولاد الثلاثة الأوائل
     reference:
       2023-12-01:
         - title: >-
@@ -131,6 +137,7 @@ montant_enfant_scolarise_rang_4_a_6:
   description: Allocation mensuelle de base par enfant scolarisé de rang 4 à 6
   unit: currency-MAD
   metadata:
+    label_ar: المنحة الشهرية الأساسية عن كل ولد متمدرس من الرتبة 4 إلى 6
     reference:
       2023-12-01:
         - title: Décret n° 2-23-1067, annexe — 36 DH par enfant scolarisé de rang 4 à 6 (montant non revalorisé)
@@ -143,6 +150,7 @@ montant_enfant_non_scolarise_rang_4_a_6:
   description: Allocation mensuelle de base par enfant non scolarisé de rang 4 à 6
   unit: currency-MAD
   metadata:
+    label_ar: المنحة الشهرية الأساسية عن كل ولد غير متمدرس من الرتبة 4 إلى 6
     reference:
       2023-12-01:
         - title: Décret n° 2-23-1067, annexe — 24 DH par enfant non scolarisé de rang 4 à 6 (montant non revalorisé)
@@ -160,6 +168,7 @@ montant_complement_orphelin:
     ménages de mères-veuves
   unit: currency-MAD
   metadata:
+    label_ar: "الدعم التكميلي الشهري عن كل ولد يتيم من جهة الأب من بين الأولاد الثلاثة الأوائل، إذا كان متمدرسا أو يقل سنه عن ست سنوات (الشرط الوارد في الملحق لا يشمل الإعاقة). يضاف إلى المبلغ الأساسي: 200/250/300 + 150/125/100 = 350/375/400 درهم بالنسبة لأسر الأمهات الأرامل"
     reference:
       2023-12-01:
         - title: >-
@@ -193,6 +202,7 @@ montant_complement_handicap:
     à tous les rangs (le rang 7 et plus ne perçoit que ce soutien)
   unit: currency-MAD
   metadata:
+    label_ar: الدعم التكميلي الشهري عن كل ولد في وضعية إعاقة عميقة، في جميع الرتب (لا يستفيد الولد من الرتبة 7 فما فوق إلا من هذا الدعم)
     reference:
       2023-12-01:
         - title: >-
@@ -209,6 +219,7 @@ aide_forfaitaire_mensuelle:
     éligible (personnes de 21 ans et plus)
   unit: currency-MAD
   metadata:
+    label_ar: الإعانة الجزافية الشهرية الممنوحة للأسر المؤهلة التي ليس لها أولاد في الكفالة (الأشخاص البالغون 21 سنة فأكثر)
     reference:
       2023-12-01:
         - title: >-
@@ -235,6 +246,7 @@ plafond_enfants:
     parcourt les rangs 1 à 6 : une valeur supérieure à 6 n'étend pas la boucle.
   unit: /1
   metadata:
+    label_ar: "سقف ستة أولاد يؤخذون في الاعتبار بالنسبة للمبالغ الأساسية. يمر الحساب على الرتب من 1 إلى 6: القيمة التي تفوق 6 لا توسع الحلقة."
     reference:
       2023-12-01:
         - title: Loi n° 58-23, article 2 — plafond de six enfants à charge
@@ -247,6 +259,7 @@ prime_naissance_premier_enfant:
   description: Prime forfaitaire lors de la première naissance
   unit: currency-MAD
   metadata:
+    label_ar: المنحة الجزافية عن الولادة الأولى
     reference:
       2023-12-01:
         - title: Loi n° 58-23, article 2, paragraphe 3 et Décret n° 2-23-1067, annexe — première naissance
@@ -259,6 +272,7 @@ prime_naissance_deuxieme_enfant:
   description: Prime forfaitaire lors de la deuxième naissance
   unit: currency-MAD
   metadata:
+    label_ar: المنحة الجزافية عن الولادة الثانية
     reference:
       2023-12-01:
         - title: Loi n° 58-23, article 2, paragraphe 3 et Décret n° 2-23-1067, annexe — deuxième naissance
@@ -284,11 +298,14 @@ prime_naissance_deuxieme_enfant:
 
 aide_rentree_scolaire:
   description: Aide de rentrée scolaire de l'ASD
+  metadata:
+    label_ar: منحة الدخول المدرسي في إطار نظام الدعم الاجتماعي المباشر
 
   montant_primaire_collegial:
     description: Montant par enfant scolarisé au primaire ou au secondaire collégial
     unit: currency-MAD
     metadata:
+      label_ar: المبلغ عن كل ولد متمدرس في التعليم الابتدائي أو الثانوي الإعدادي
       reference:
         2024-09-01:
           - title: >-
@@ -306,6 +323,7 @@ aide_rentree_scolaire:
     description: Montant par enfant scolarisé au secondaire qualifiant
     unit: currency-MAD
     metadata:
+      label_ar: المبلغ عن كل ولد متمدرس في التعليم الثانوي التأهيلي
       reference:
         2024-09-01:
           - title: >-
@@ -324,6 +342,7 @@ aide_rentree_scolaire:
       le plafond porte sur le nombre d'enfants, pas sur leur rang
     unit: /1
     metadata:
+      label_ar: العدد الأقصى للأولاد المتمدرسين المخولين للحق في منحة الدخول المدرسي؛ يتعلق السقف بعدد الأولاد لا برتبتهم
       reference:
         2024-09-01:
           - title: >-
@@ -342,6 +361,8 @@ aide_rentree_scolaire:
 
 aide_speciale_enfant_place:
   description: Aide spéciale mensuelle aux enfants placés en établissement
+  metadata:
+    label_ar: الإعانة الخاصة الشهرية الممنوحة للأطفال نزلاء مؤسسات الرعاية الاجتماعية
 
   montant_mensuel:
     description: >-
@@ -349,6 +370,7 @@ aide_speciale_enfant_place:
       établissement de protection sociale (nul avant l'entrée en vigueur)
     unit: currency-MAD
     metadata:
+      label_ar: المبلغ الشهري عن كل طفل يتيم أو مهمل نزيل مؤسسة للرعاية الاجتماعية (منعدم قبل دخول النص حيز التنفيذ)
       reference:
         2026-03-25:
           - title: >-
@@ -365,6 +387,8 @@ aide_speciale_enfant_place:
 
 prime_exceptionnelle:
   description: Prime exceptionnelle après une déclaration à la CNSS
+  metadata:
+    label_ar: المنحة الاستثنائية بعد التصريح لدى الصندوق الوطني للضمان الاجتماعي
 
   mois_max:
     description: >-
@@ -372,6 +396,7 @@ prime_exceptionnelle:
       l'entrée en vigueur du décret d'application)
     unit: month
     metadata:
+      label_ar: المدة القصوى للمنحة، بالأشهر المتصلة أو غير المتصلة (منعدمة قبل دخول مرسوم التطبيق حيز التنفيذ)
       reference:
         2026-07-30:
           - title: >-

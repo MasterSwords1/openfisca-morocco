@@ -13,6 +13,8 @@
 # 2019 (premier exercice modélisé) pour que la variable annuelle les lise.
 
 description: Cotisations AMO et retraite des travailleurs indépendants
+metadata:
+  label_ar: اشتراكات التأمين الإجباري الأساسي عن المرض والتقاعد الخاصة بالعمال غير الأجراء
 documentation: |-
   Taux des régimes des professionnels, travailleurs indépendants et personnes
   non salariées (lois n° 98-15 et n° 99-15), par régime :
@@ -31,6 +33,8 @@ documentation: |-
 
 amo:
   description: Assurance Maladie Obligatoire des indépendants
+  metadata:
+    label_ar: التأمين الإجباري الأساسي عن المرض الخاص بالعمال غير الأجراء
 
   taux_forfaitaire:
     description: >-
@@ -38,6 +42,7 @@ amo:
       forfaitaire de la catégorie (décret n° 2.18.623, article 1er)
     unit: /1
     metadata:
+      label_ar: سعر اشتراك التأمين الإجباري الأساسي عن المرض الخاص بالعمال غير الأجراء المحتسب على أساس الدخل الجزافي للفئة (المرسوم رقم 2.18.623، المادة الأولى)
       reference:
         2019-01-01:
           - title: Décret n° 2.18.623 du 17 janvier 2019, article 1er (6,37 % du revenu forfaitaire), BO n° 6745, p. 151
@@ -48,6 +53,8 @@ amo:
 
 retraite:
   description: Régime de pensions des indépendants (loi n° 99-15)
+  metadata:
+    label_ar: نظام المعاشات الخاص بالعمال غير الأجراء (القانون رقم 99.15)
 
   taux_forfaitaire:
     description: >-
@@ -56,6 +63,7 @@ retraite:
       pris pour l'application de l'article 16 de la loi n° 99-15)
     unit: /1
     metadata:
+      label_ar: سعر الاشتراك في نظام المعاشات الخاص بالعمال غير الأجراء المحتسب على أساس الدخل الجزافي للفئة (المرسوم رقم 2.18.625، المادة 2، الصادر لتطبيق المادة 16 من القانون رقم 99.15)
       reference:
         2019-01-01:
           - title: Décret n° 2.18.625 du 17 janvier 2019, article 2 (10 % du revenu forfaitaire), BO n° 6745, p. 153
@@ -71,6 +79,7 @@ retraite:
       et auto-entrepreneur
     unit: /1
     metadata:
+      label_ar: المعامل المطبق على اشتراك التأمين الإجباري الأساسي عن المرض (المساوي هو نفسه للواجبات التكميلية) للحصول على اشتراك التقاعد في نظامي المساهمة المهنية الموحدة والمقاول الذاتي
       reference:
         2022-01-01:
           - title: Décret n° 2.21.928 du 29 novembre 2021, article 4 (retraite = 1,57 × AMO), modifié par le décret n° 2.22.208 ; décret n° 2.21.749, article 3 (CPU)

@@ -11,6 +11,8 @@
 # (article 73-II-B-7°, G-3°, C-1° et F-2°) : ils ne s'ajoutent pas au barème.
 
 description: Taux et seuils des catégories de revenus de l'impôt sur le revenu
+metadata:
+  label_ar: أسعار وعتبات أصناف الدخول الخاضعة للضريبة على الدخل
 documentation: |-
   Règles des revenus par catégorie : abattement foncier de 40 % (article 64-II),
   retenue foncière (article 160 bis), taux réduits et taux libératoires des
@@ -19,6 +21,8 @@ documentation: |-
 
 revenus_fonciers:
   description: Revenus fonciers (locations d'immeubles)
+  metadata:
+    label_ar: الدخول العقارية (كراء العقارات)
 
   abattement:
     description: >-
@@ -26,6 +30,7 @@ revenus_fonciers:
       revenu net imposable (article 64-II)
     unit: /1
     metadata:
+      label_ar: التخفيض الجزافي المطبق على الدخل العقاري الإجمالي للحصول على الدخل الصافي الخاضع للضريبة (المادة 64-II)
       reference:
         2026-01-01:
           - title: Code Général des Impôts, article 64-II — abattement de 40 %, p. 33
@@ -41,6 +46,7 @@ revenus_fonciers:
       (article 73-II-C-4°)
     unit: currency-MAD
     metadata:
+      label_ar: المبلغ الإجمالي للدخول العقارية الذي يطبق دونه سعر 10 % (المادة 73-II-B-5°)؛ وابتداء من هذا المبلغ يكون السعر 15 % (المادة 73-II-C-4°)
       reference:
         2026-01-01:
           - title: Code Général des Impôts, article 73-II-B-5° et C-4°, p. 36
@@ -53,6 +59,7 @@ revenus_fonciers:
     description: Taux applicable au revenu foncier brut inférieur à 120 000 DH
     unit: /1
     metadata:
+      label_ar: السعر المطبق على الدخل العقاري الإجمالي الذي يقل عن 120 000 درهم
       reference:
         2026-01-01:
           - title: Code Général des Impôts, article 73-II-B-5°, p. 36
@@ -65,6 +72,7 @@ revenus_fonciers:
     description: Taux applicable au revenu foncier brut égal ou supérieur à 120 000 DH
     unit: /1
     metadata:
+      label_ar: السعر المطبق على الدخل العقاري الإجمالي الذي يساوي 120 000 درهم أو يفوقه
       reference:
         2026-01-01:
           - title: Code Général des Impôts, article 73-II-C-4°, p. 36
@@ -79,6 +87,7 @@ revenus_fonciers:
       n'opère pas la retenue à la source de l'article 160 bis
     unit: currency-MAD
     metadata:
+      label_ar: المبلغ الإجمالي السنوي للدخول العقارية الذي لا يقوم المدين دونه بالحجز في المنبع المنصوص عليه في المادة 160 المكررة
       reference:
         2025-01-01:
           - title: Code Général des Impôts, article 160 bis, tel que modifié par la Loi de finances n° 60-24 pour 2025 (seuil de 40 000 DH), BO n° 7362 du 19 décembre 2024, p. 2986
@@ -89,6 +98,8 @@ revenus_fonciers:
 
 capitaux_mobiliers:
   description: Revenus et profits de capitaux mobiliers à taux libératoire
+  metadata:
+    label_ar: عائدات وأرباح رؤوس الأموال المنقولة الخاضعة للسعر الإبرائي
 
   taux_dividendes:
     description: >-
@@ -96,6 +107,7 @@ capitaux_mobiliers:
       barème dégressif de l'article 247-XXXVII-C
     unit: /1
     metadata:
+      label_ar: السعر الإبرائي لعائدات الأسهم وحصص المشاركة، المحدد بالجدول التنازلي الوارد في المادة 247-XXXVII-C
       reference:
         2025-01-01:
           - title: >-
@@ -132,6 +144,7 @@ capitaux_mobiliers:
       (article 73-II-G-3°)
     unit: /1
     metadata:
+      label_ar: السعر الإبرائي لعائدات التوظيفات ذات الدخل الثابت (المادة 73-II-G-3°)
       reference:
         2026-01-01:
           - title: Code Général des Impôts, article 73-II-G-3°, p. 36
@@ -146,6 +159,7 @@ capitaux_mobiliers:
       (article 73-II-C-1°)
     unit: /1
     metadata:
+      label_ar: سعر الأرباح الصافية الناتجة عن تفويت الأسهم المسعرة في البورصة (المادة 73-II-C-1°)
       reference:
         2026-01-01:
           - title: Code Général des Impôts, article 73-II-C-1°, p. 36
@@ -160,6 +174,7 @@ capitaux_mobiliers:
       d'autres titres (article 73-II-F-2°)
     unit: /1
     metadata:
+      label_ar: سعر الأرباح الصافية الناتجة عن تفويت الأسهم غير المسعرة والسندات وغيرها من الأوراق المالية (المادة 73-II-F-2°)
       reference:
         2026-01-01:
           - title: Code Général des Impôts, article 73-II-F-2°, p. 36

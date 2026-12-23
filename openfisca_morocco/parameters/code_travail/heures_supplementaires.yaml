@@ -17,6 +17,8 @@
 # Les éditions numérisées du BO n° 5167 n'ont pas de couche texte : les
 # références au Code du travail n'indiquent donc pas de folio.
 description: Heures supplémentaires - majorations, heures mensuelles et plafond annuel
+metadata:
+  label_ar: الساعات الإضافية - الزيادات والساعات الشهرية والسقف السنوي
 documentation: |-
   Majorations des heures supplémentaires de l'article 201 du Code du travail
   (25 % le jour, 50 % la nuit, 50 % et 100 % le jour du repos hebdomadaire),
@@ -28,6 +30,7 @@ majoration_jour:
   description: Majoration des heures supplémentaires effectuées de 6 h à 21 h
   unit: /1
   metadata:
+    label_ar: الزيادة عن الساعات الإضافية المنجزة فيما بين السادسة صباحا والتاسعة ليلا
     reference:
       2004-07-01:
         - title: Code du travail, article 201 (Loi n° 65-99), sans folio
@@ -39,6 +42,7 @@ majoration_nuit:
   description: Majoration des heures supplémentaires effectuées de 21 h à 6 h
   unit: /1
   metadata:
+    label_ar: الزيادة عن الساعات الإضافية المنجزة فيما بين التاسعة ليلا والسادسة صباحا
     reference:
       2004-07-01:
         - title: Code du travail, article 201 (Loi n° 65-99), sans folio
@@ -50,6 +54,7 @@ majoration_repos_jour:
   description: Majoration des heures supplémentaires du jour de repos hebdomadaire, de 6 h à 21 h
   unit: /1
   metadata:
+    label_ar: الزيادة عن الساعات الإضافية المنجزة في يوم الراحة الأسبوعية فيما بين السادسة صباحا والتاسعة ليلا
     reference:
       2004-07-01:
         - title: Code du travail, article 201 (Loi n° 65-99), sans folio
@@ -61,6 +66,7 @@ majoration_repos_nuit:
   description: Majoration des heures supplémentaires du jour de repos hebdomadaire, de 21 h à 6 h
   unit: /1
   metadata:
+    label_ar: الزيادة عن الساعات الإضافية المنجزة في يوم الراحة الأسبوعية فيما بين التاسعة ليلا والسادسة صباحا
     reference:
       2004-07-01:
         - title: Code du travail, article 201 (Loi n° 65-99), sans folio
@@ -72,6 +78,7 @@ plafond_annuel:
   description: Plafond annuel d'heures supplémentaires par salarié
   unit: hour
   metadata:
+    label_ar: السقف السنوي للساعات الإضافية عن كل أجير
     reference:
       2004-07-01:
         - title: Décret n° 2-04-570 du 29 décembre 2004, article 2, BO n° 5280, p. 29
@@ -83,6 +90,7 @@ plafond_annuel_avec_accord:
   description: Plafond annuel après consultation des délégués des salariés
   unit: hour
   metadata:
+    label_ar: السقف السنوي بعد استشارة مندوبي الأجراء
     reference:
       2004-07-01:
         - title: Décret n° 2-04-570 du 29 décembre 2004, article 2, BO n° 5280, p. 29

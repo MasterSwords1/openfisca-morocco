@@ -4,6 +4,8 @@
 # et 73-II-C-2° / F-5° / F-6°.
 
 description: Patrimoine immobilier et revenus étrangers
+metadata:
+  label_ar: الأملاك العقارية والدخول الأجنبية
 documentation: |-
   Impôt sur les profits de cession d'immeubles et taux libératoires des revenus
   de capitaux (articles 63-II, 65-II, 73-II). Les exonérations encodées
@@ -15,6 +17,7 @@ taux_plus_value_immobiliere:
   description: Taux applicable au profit net de cession d'immeubles
   unit: /1
   metadata:
+    label_ar: السعر المطبق على الربح الصافي الناتج عن تفويت العقارات
     reference:
       2026-01-01:
         - title: Code Général des Impôts, article 73-II-F-6° — 20 %, p. 36
@@ -29,6 +32,7 @@ seuil_exoneration_cessions:
     est exonéré (article 63-II-A)
   unit: currency-MAD
   metadata:
+    label_ar: المبلغ الإجمالي السنوي لتفويت العقارات الذي يعفى الربح دونه (المادة 63-II-A)
     reference:
       2026-01-01:
         - title: Code Général des Impôts, article 63-II-A — 140 000 DH, p. 33
@@ -41,6 +45,7 @@ duree_habitation_principale:
   description: Durée minimale de détention comme habitation principale ouvrant l'exonération
   unit: year
   metadata:
+    label_ar: المدة الدنيا لتخصيص العقار للسكنى الرئيسية المخولة للإعفاء
     reference:
       2026-01-01:
         - title: Code Général des Impôts, article 63-II-B — cinq ans, p. 33
@@ -55,6 +60,7 @@ frais_acquisition_forfait:
     d'acquisition (article 65-II)
   unit: /1
   metadata:
+    label_ar: مصاريف الاقتناء المقدرة جزافيا بنسبة مئوية من ثمن الاقتناء (المادة 65-II)
     reference:
       2026-01-01:
         - title: Code Général des Impôts, article 65-II — 15 % du prix d'acquisition, p. 33
@@ -67,6 +73,7 @@ taux_revenus_capitaux_etrangers:
   description: Taux applicable aux revenus bruts de capitaux mobiliers de source étrangère
   unit: /1
   metadata:
+    label_ar: السعر المطبق على الدخول الإجمالية لرؤوس الأموال المنقولة ذات المصدر الأجنبي
     reference:
       2026-01-01:
         - title: Code Général des Impôts, article 73-II-C-2° — 15 %, p. 36
@@ -79,6 +86,7 @@ taux_profits_capitaux_etrangers:
   description: Taux applicable aux profits bruts de capitaux mobiliers de source étrangère
   unit: /1
   metadata:
+    label_ar: السعر المطبق على الأرباح الإجمالية لرؤوس الأموال المنقولة ذات المصدر الأجنبي
     reference:
       2026-01-01:
         - title: Code Général des Impôts, article 73-II-F-5° — 20 %, p. 36
