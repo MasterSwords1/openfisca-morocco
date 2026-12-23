@@ -38,18 +38,30 @@ maladie:
   delai_carence_jours:
     description: >-
       Délai de carence avant le versement de l'indemnité journalière de
-      maladie (versée à compter du 4ème jour d'incapacité)
+      maladie (versée à compter du 4ème jour d'incapacité depuis la loi
+      n° 17-02 ; dès le premier jour de 1992 à 2004 ; en 1972, l'article 34
+      renvoie le point de départ à un décret, non encodé)
     unit: day
     metadata:
       reference:
-        1972-08-23:
+        1992-12-30:
           - title: >-
-              Dahir portant loi n° 1-72-184 du 27 juillet 1972, article 34
-              (versée à partir du 4ème jour suivant le début de l'incapacité),
-              BO n° 3121 du 23 août 1972, p. 1153
-            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf#page=5
+              Loi n° 2-91 (dahir n° 1-91-130 du 9 novembre 1992) modifiant
+              l'article 34 du dahir portant loi n° 1-72-184 (indemnités dues
+              « à compter du premier jour de l'incapacité »),
+              BO n° 4183 bis du 30 décembre 1992, p. 678
+            href: https://www.sgg.gov.ma/BO/bo_fr/1992/bo_4183-bis_fr.pdf#page=88
+        2004-11-18:
+          - title: >-
+              Loi n° 17-02 (dahir n° 1-04-127 du 4 novembre 2004) modifiant
+              l'article 34 du dahir portant loi n° 1-72-184 (indemnités
+              accordées « à partir du quatrième jour »),
+              BO n° 5266 du 18 novembre 2004, p. 2056
+            href: https://www.sgg.gov.ma/BO/bo_fr/2004/bo_5266_fr.pdf#page=6
     values:
-      1972-08-23:
+      1992-12-30:
+        value: 0
+      2004-11-18:
         value: 3
   duree_maximale_jours:
     description: >-
@@ -112,11 +124,24 @@ maternite:
         value: 54
   duree_maximale_jours:
     description: >-
-      Durée maximale d'indemnisation du congé de maternité (14 semaines =
-      98 jours, dont au moins 7 semaines après l'accouchement)
+      Durée maximale d'indemnisation du congé de maternité (10 semaines en
+      1972, 12 semaines en 1992, 14 semaines = 98 jours depuis 2004)
     unit: day
     metadata:
       reference:
+        1972-08-23:
+          - title: >-
+              Dahir portant loi n° 1-72-184 du 27 juillet 1972, article 37
+              (dix semaines dont six au minimum après l'accouchement),
+              BO n° 3121 du 23 août 1972, p. 1153
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf#page=5
+        1992-12-30:
+          - title: >-
+              Loi n° 2-91 (dahir n° 1-91-130 du 9 novembre 1992) modifiant
+              l'article 37 du dahir portant loi n° 1-72-184 (douze semaines
+              dont six au minimum après l'accouchement),
+              BO n° 4183 bis du 30 décembre 1992, p. 678
+            href: https://www.sgg.gov.ma/BO/bo_fr/1992/bo_4183-bis_fr.pdf#page=88
         2004-11-18:
           - title: >-
               Loi n° 17-02 modifiant l'article 37 du dahir portant loi
@@ -124,6 +149,10 @@ maternite:
               l'accouchement), BO n° 5266 du 18 novembre 2004, p. 2056
             href: https://www.sgg.gov.ma/BO/bo_fr/2004/bo_5266_fr.pdf#page=6
     values:
+      1972-08-23:
+        value: 70
+      1992-12-30:
+        value: 84
       2004-11-18:
         value: 98
   taux_remplacement:
