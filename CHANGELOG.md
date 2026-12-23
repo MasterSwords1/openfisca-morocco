@@ -1,4 +1,4 @@
-## 0.23.1 - fix/taxes-locales-07-20
+## 0.23.1 - [#195](https://github.com/MasterSwords1/openfisca-morocco/pull/195)
 
 * Patch release (taxes locales: align taxe de séjour, TNB effective date and BO folios with Loi n° 07-20 and Loi n° 14-25).
 * Impacted areas: `openfisca_morocco/parameters/taxes_locales/taxe_sejour.yaml`,
