@@ -948,7 +948,7 @@ index 97e5307..186eb8b 100644
      const multilineId = parameter.id.replace(/\./g, '<wbr>.')
 +    const rawReference = (parameter.metadata && parameter.metadata.reference) || []
 +    const references = (Array.isArray(rawReference) || rawReference.title ? [].concat(rawReference) : [].concat(...Object.keys(rawReference).sort().reverse().map(date => rawReference[date])))
-+      .filter((reference, index, all) => reference && reference.title && reference.href && all.findIndex(other => other.href === reference.href && other.title === reference.title) === index)
++      .filter((reference, index, all) => reference && reference.title && reference.href && all.findIndex(other => other && other.href === reference.href && other.title === reference.title) === index)
  
      return (
        <DocumentTitle title={parameter.id + ' — ' + this.props.intl.formatMessage({ id: 'appName' })}>

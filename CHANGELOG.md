@@ -8,7 +8,8 @@
   entries themselves are unchanged).
 * Impacted areas: `openfisca_morocco/parameters/**` (36 files),
   `openfisca_morocco/tests/test_parameter_{provenance,references,schema}.py`,
-  `explorer/patches/legislation-explorer.patch`
+  `explorer/patches/legislation-explorer.patch`, `pyproject.toml`, `uv.lock`,
+  `CHANGELOG.md`
 * Details:
   - Each reference is attached to the value date(s) it sources, so that
     parameter explorers (LexImpact legislation-parameters-explorer) show it on
@@ -20,18 +21,19 @@
     finance law, the list of SMIG decrees) and a permanent base article (CGI,
     Code du travail) are repeated at every date. A value of 0 marking a benefit
     not yet in force carries no reference.
-  - Only the shape changes: every title and href is kept verbatim; a check
-    compared the YAML before and after (values, units, descriptions and
-    reference entries).
+  - Apart from the CNSS entries below, only the shape changes: every title and
+    href is kept verbatim; a check compared the YAML before and after (values,
+    units, descriptions and reference entries).
   - The tests accept the date-keyed form with a list per date and check that
     its keys are ISO dates.
   - The legacy Legislation Explorer patch flattens the dated references
     (newest first, without duplicates).
-  - Rebased on 0.19.2 (#166): the CNSS family allowance references are keyed
-    to the 2008-07-01, 2019-07-01 and 2023-01-01 value dates; Décrets 2-19-750
-    and 2-23-715 now cite their Bulletin officiel issue, article and page
-    (BO n° 6808, p. 5929; BO n° 7453, p. 8357) and link to the PDFs on
-    sgg.gov.ma instead of the cnss.ma home page. Their titles are shortened
+  - Rebased on 0.19.2 (#166) and 0.19.3 (#170): the CNSS family allowance
+    references are keyed to the 2008-07-01, 2019-07-01 and 2023-01-01 value
+    dates; Décrets 2-19-750 and 2-23-715 now cite their Bulletin officiel
+    issue, article and page (BO n° 6808, p. 5929; BO n° 7453, p. 8357) and
+    link to the PDFs on sgg.gov.ma instead of the cnss.ma home page. Their
+    titles are shortened
     to the citation (text, article, BO issue and page), the amounts being
     already in the values, so that tables built from the parameters stay
     readable. These are the only title and href changes.
