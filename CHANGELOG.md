@@ -1,3 +1,20 @@
+## 0.22.0 - [#184](https://github.com/MasterSwords1/openfisca-morocco/issues/184)
+
+* Minor change (new local indirect taxes: *taxe de séjour* and *taxe sur les débits de boissons*).
+* Impacted periods: 2008-01-01 onwards.
+* Impacted areas: `openfisca_morocco/parameters/taxes_locales/taxe_debits_boissons.yaml`,
+  `openfisca_morocco/parameters/taxes_locales/taxe_sejour.yaml`,
+  `openfisca_morocco/variables/taxes_locales_indirectes.py`,
+  `openfisca_morocco/tests/taxes_locales_indirectes.yaml`,
+  `openfisca_morocco/tests/test_taxes_locales_indirectes.py`,
+  `explorer/patches/legislation-explorer.patch`,
+  `openfisca_morocco/data/parameter_vintage.json`,
+  `pyproject.toml`, `uv.lock`, `CHANGELOG.md`
+* Details:
+  - Model **taxe sur les débits de boissons** (Loi n° 47-06, arts. 64–69, BO n° 5584 p. 1273) on `Company` (`YEAR`) with municipal rate clamping in the 2 %–10 % statutory band (art. 66) on gross beverage receipts excluding VAT (art. 65).
+  - Model **taxe de séjour** (Loi n° 47-06, arts. 70–76, BO n° 5584 pp. 1273–1274, mod. Loi n° 07-20 BO n° 7014) on `Company` (`YEAR`) across all art. 73 accommodation brackets (`luxe` 15–30 DH, `5★`/clubs privés 10–25 DH, `4★`/villages de vacances 5–10 DH, `3★`/résidences touristiques 3–7 DH, `1–2★`/autres 2–5 DH), with art. 71 exemptions (unclassified/exempt establishments and children under 12).
+  - Register all 8 new variables in the Legislation Explorer patch and record both parameter files in `parameter_vintage.json`.
+
 ## 0.21.0 - [#183](https://github.com/MasterSwords1/openfisca-morocco/issues/183)
 
 * CNSS short-term benefits (*prestations à court terme*): IJM, IJMat, and death grant (*allocation au décès*).

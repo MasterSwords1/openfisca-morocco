@@ -1,0 +1,163 @@
+# Taxe de séjour (loi n° 47-06 relative à la fiscalité des collectivités
+# territoriales, articles 70 à 76).
+#
+# Sources :
+# - loi n° 47-06, BO n° 5584 du 6 décembre 2007 (dahir n° 1-07-195),
+#   articles 70 à 76, p. 1273-1274 ;
+# - loi n° 07-20, BO n° 7014 du 19 août 2021, article 70.
+#
+# Le tarif effectif par personne et par nuitée est fixé par délibération du
+# conseil communal dans la fourchette légale de chaque catégorie
+# d'établissement (article 73) et fourni par l'utilisateur
+# (taux_communal_sejour).
+
+description: Taxe de séjour
+documentation: |-
+  Fourchettes légales du tarif communal par personne et par nuitée selon la
+  catégorie de l'établissement d'hébergement touristique (article 73).
+  Sont exonérés les hôtels non classés, pensions, camping-caravanings, auberges
+  de jeunesse et les enfants de moins de 12 ans (article 71).
+
+tarif_communal:
+  description: >-
+    Fourchette légale du tarif communal par personne et par nuitée (dirhams)
+  luxe:
+    description: Maisons d'hôtes, centres et palais de congrès, hôtels de luxe
+    minimum:
+      description: Tarif minimum (luxe)
+      unit: currency-MAD
+      metadata:
+        reference:
+          2008-01-01:
+            - title: >-
+                Loi n° 47-06 relative à la fiscalité des collectivités
+                territoriales, BO n° 5584 du 6 décembre 2007, article 73, p. 1274
+              href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf#page=20
+      values:
+        2008-01-01:
+          value: 15.0
+    maximum:
+      description: Tarif maximum (luxe)
+      unit: currency-MAD
+      metadata:
+        reference:
+          2008-01-01:
+            - title: >-
+                Loi n° 47-06 relative à la fiscalité des collectivités
+                territoriales, BO n° 5584 du 6 décembre 2007, article 73, p. 1274
+              href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf#page=20
+      values:
+        2008-01-01:
+          value: 30.0
+  hotel_5_etoiles:
+    description: Hôtels 5 étoiles et clubs privés
+    minimum:
+      description: Tarif minimum (hôtels 5 étoiles et clubs privés)
+      unit: currency-MAD
+      metadata:
+        reference:
+          2008-01-01:
+            - title: >-
+                Loi n° 47-06 relative à la fiscalité des collectivités
+                territoriales, BO n° 5584 du 6 décembre 2007, article 73, p. 1274
+              href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf#page=20
+      values:
+        2008-01-01:
+          value: 10.0
+    maximum:
+      description: Tarif maximum (hôtels 5 étoiles et clubs privés)
+      unit: currency-MAD
+      metadata:
+        reference:
+          2008-01-01:
+            - title: >-
+                Loi n° 47-06 relative à la fiscalité des collectivités
+                territoriales, BO n° 5584 du 6 décembre 2007, article 73, p. 1274
+              href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf#page=20
+      values:
+        2008-01-01:
+          value: 25.0
+  hotel_4_etoiles:
+    description: Hôtels 4 étoiles et villages de vacances
+    minimum:
+      description: Tarif minimum (hôtels 4 étoiles et villages de vacances)
+      unit: currency-MAD
+      metadata:
+        reference:
+          2008-01-01:
+            - title: >-
+                Loi n° 47-06 relative à la fiscalité des collectivités
+                territoriales, BO n° 5584 du 6 décembre 2007, article 73, p. 1274
+              href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf#page=20
+      values:
+        2008-01-01:
+          value: 5.0
+    maximum:
+      description: Tarif maximum (hôtels 4 étoiles et villages de vacances)
+      unit: currency-MAD
+      metadata:
+        reference:
+          2008-01-01:
+            - title: >-
+                Loi n° 47-06 relative à la fiscalité des collectivités
+                territoriales, BO n° 5584 du 6 décembre 2007, article 73, p. 1274
+              href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf#page=20
+      values:
+        2008-01-01:
+          value: 10.0
+  hotel_3_etoiles:
+    description: Hôtels 3 étoiles et résidences touristiques
+    minimum:
+      description: Tarif minimum (hôtels 3 étoiles et résidences touristiques)
+      unit: currency-MAD
+      metadata:
+        reference:
+          2008-01-01:
+            - title: >-
+                Loi n° 47-06 relative à la fiscalité des collectivités
+                territoriales, BO n° 5584 du 6 décembre 2007, article 73, p. 1274
+              href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf#page=20
+      values:
+        2008-01-01:
+          value: 3.0
+    maximum:
+      description: Tarif maximum (hôtels 3 étoiles et résidences touristiques)
+      unit: currency-MAD
+      metadata:
+        reference:
+          2008-01-01:
+            - title: >-
+                Loi n° 47-06 relative à la fiscalité des collectivités
+                territoriales, BO n° 5584 du 6 décembre 2007, article 73, p. 1274
+              href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf#page=20
+      values:
+        2008-01-01:
+          value: 7.0
+  hotel_1_2_etoiles:
+    description: Hôtels 2 étoiles et 1 étoile, motels, gîtes, relais et autres
+    minimum:
+      description: Tarif minimum (hôtels 1-2 étoiles et autres)
+      unit: currency-MAD
+      metadata:
+        reference:
+          2008-01-01:
+            - title: >-
+                Loi n° 47-06 relative à la fiscalité des collectivités
+                territoriales, BO n° 5584 du 6 décembre 2007, article 73, p. 1274
+              href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf#page=20
+      values:
+        2008-01-01:
+          value: 2.0
+    maximum:
+      description: Tarif maximum (hôtels 1-2 étoiles et autres)
+      unit: currency-MAD
+      metadata:
+        reference:
+          2008-01-01:
+            - title: >-
+                Loi n° 47-06 relative à la fiscalité des collectivités
+                territoriales, BO n° 5584 du 6 décembre 2007, article 73, p. 1274
+              href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf#page=20
+      values:
+        2008-01-01:
+          value: 5.0
