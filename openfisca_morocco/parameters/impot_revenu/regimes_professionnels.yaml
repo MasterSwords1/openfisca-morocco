@@ -6,6 +6,9 @@
 # (n° 65-20, BO 6944 bis), 2022 (n° 76-21, BO 7049 bis), 2019 (n° 80-18,
 # BO 6736 bis) et 2014 (n° 110-13, BO 6217 bis) ; l'abattement des centres de
 # gestion reste dans le BO 5487 bis (CGI 2007).
+#
+# Note de modélisation (RFC §3.1) : la date d'ancrage 2026-01-01 est un choix de
+# modélisation correspondant à l'instantané 2026 du modèle.
 
 description: Régimes de détermination du revenu professionnel
 documentation: |-

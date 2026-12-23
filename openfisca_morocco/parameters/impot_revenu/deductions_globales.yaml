@@ -2,6 +2,9 @@
 #
 # Sources : Code Général des Impôts (édition 2026), article 28 (déductions) et
 # articles 64-IV et 73-II-F-12° (option libératoire de 20 % sur les loyers).
+#
+# Note de modélisation (RFC §3.1) : la date d'ancrage 2026-01-01 des plafonds
+# de l'article 28 est un choix de modélisation correspondant à l'instantané 2026.
 
 description: Déductions du revenu global imposable
 documentation: |-

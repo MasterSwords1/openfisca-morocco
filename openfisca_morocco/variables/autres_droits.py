@@ -1,6 +1,6 @@
 """Autres droits et taxes : droits de timbre et taxe sur les contrats d'assurance.
 
-Code Général des Impôts, édition 2026 (BO n° 7465 bis) :
+Code Général des Impôts (LF 2009 n° 40-08, BO n° 5695 bis ; LF 2018 n° 68-17, BO n° 6633 bis ; LF 2020 n° 70-19, BO n° 6838 bis) :
 
 - droits de timbre (articles 249 à 253) : droits fixes par classe de document
   et droits proportionnels sur les quittances en espèces (0,25 %) et les
@@ -22,7 +22,8 @@ from openfisca_core.variables import Variable
 
 from openfisca_morocco.entities import Household
 
-CGI_2026 = "https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf"
+CGI_TIMBRE = "https://www.sgg.gov.ma/BO/bo_fr/2017/BO_6633-bis_fr.pdf"
+CGI_ASSURANCE = "https://www.sgg.gov.ma/BO/bo_fr/2019/BO_6838-bis_Fr.pdf#page=24"
 DATE_ENTREE_VIGUEUR = (2026, 1)
 
 
@@ -59,7 +60,7 @@ class type_document_timbre(Variable):
     entity = Household
     definition_period = MONTH
     label = "Classe du document soumis aux droits de timbre"
-    reference = CGI_2026
+    reference = CGI_TIMBRE
 
 
 class valeur_document_timbre(Variable):
@@ -71,7 +72,7 @@ class valeur_document_timbre(Variable):
         "Base du droit proportionnel de timbre (montant de la quittance ou de "
         "l'annonce publicitaire)"
     )
-    reference = CGI_2026
+    reference = CGI_TIMBRE
 
 
 class puissance_fiscale_vehicule(Variable):
@@ -79,7 +80,7 @@ class puissance_fiscale_vehicule(Variable):
     entity = Household
     definition_period = MONTH
     label = "Puissance fiscale du véhicule en chevaux-vapeur (carte grise)"
-    reference = CGI_2026
+    reference = CGI_TIMBRE
 
 
 class droit_timbre(Variable):
@@ -88,7 +89,7 @@ class droit_timbre(Variable):
     definition_period = MONTH
     unit = "currency-MAD"
     label = "Droit de timbre dû sur le document"
-    reference = CGI_2026
+    reference = CGI_TIMBRE
 
     def formula(menage, period, parameters):
         if _avant_entree_en_vigueur(period):
@@ -146,7 +147,7 @@ class branche_assurance(Variable):
     entity = Household
     definition_period = MONTH
     label = "Branche du contrat d'assurance"
-    reference = CGI_2026
+    reference = CGI_ASSURANCE
 
 
 class prime_assurance(Variable):
@@ -155,7 +156,7 @@ class prime_assurance(Variable):
     definition_period = MONTH
     unit = "currency-MAD"
     label = "Prime, surprime ou cotisation du contrat d'assurance"
-    reference = CGI_2026
+    reference = CGI_ASSURANCE
 
 
 class assurance_exoneree(Variable):
@@ -167,7 +168,7 @@ class assurance_exoneree(Variable):
         "Contrat exonéré de la taxe (accidents du travail, risques de guerre, "
         "maladie-maternité des indépendants, nuptialité-natalité ; art. 283)"
     )
-    reference = CGI_2026
+    reference = CGI_ASSURANCE
 
 
 class taxe_assurance(Variable):
@@ -176,7 +177,7 @@ class taxe_assurance(Variable):
     definition_period = MONTH
     unit = "currency-MAD"
     label = "Taxe due sur le contrat d'assurance"
-    reference = CGI_2026
+    reference = CGI_ASSURANCE
 
     def formula(menage, period, parameters):
         if _avant_entree_en_vigueur(period):

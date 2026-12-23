@@ -36,10 +36,9 @@ taux:
       reference:
         2026-01-01:
           - title: >-
-              Code Général des Impôts (édition 2026), article 133-I-C-4° ;
-              taux de 1,5 % applicable depuis la loi de finances n° 38-07 pour
-              2008, p. 63
-            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+              Loi de finances n° 38-07 pour 2008, BO n° 5591 bis du 31 décembre
+              2007 — donation familiale à 1,5 % (CGI, article 133-I-C-4°), p. 1757
+            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5591-bis_fr.pdf#page=13
     values:
       2026-01-01:
         value: 0.015
@@ -54,10 +53,9 @@ taux:
       reference:
         2026-01-01:
           - title: >-
-              Code Général des Impôts (édition 2026), article 133-I-C-6° ;
-              taux de 1,5 % applicable depuis la loi de finances n° 38-07 pour
-              2008, p. 63
-            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+              Loi de finances n° 38-07 pour 2008, BO n° 5591 bis du 31 décembre
+              2007 — partage successoral à 1,5 % (CGI, article 133-I-C-6°), p. 1758
+            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5591-bis_fr.pdf#page=14
     values:
       2026-01-01:
         value: 0.015

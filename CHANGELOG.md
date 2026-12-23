@@ -1,3 +1,41 @@
+## 0.20.2 - [#176](https://github.com/MasterSwords1/openfisca-morocco/issues/176), [#177](https://github.com/MasterSwords1/openfisca-morocco/issues/177), [#178](https://github.com/MasterSwords1/openfisca-morocco/issues/178), [#179](https://github.com/MasterSwords1/openfisca-morocco/issues/179)
+
+* Legislation metadata and effective-date audit (Legimaroc + official BO PDF verification).
+* Impacted areas: `openfisca_morocco/parameters/autres_droits/`,
+  `openfisca_morocco/parameters/code_travail/`,
+  `openfisca_morocco/parameters/enregistrement/`,
+  `openfisca_morocco/parameters/impot_revenu/`,
+  `openfisca_morocco/parameters/impot_societes/`,
+  `openfisca_morocco/parameters/prestations_sociales/`,
+  `openfisca_morocco/variables/autres_droits.py`,
+  `pyproject.toml`, `uv.lock`, `CHANGELOG.md`
+* Details:
+  - **#176 (`autres_droits`):** Replace incorrect `BO_7465-bis_fr.pdf` (LF 2026)
+    citations on `taxe_assurance.yaml`, `timbre.yaml` and `autres_droits.py` with
+    verified enacting/amending BO PDFs (`BO_6736 bis_fr.pdf`, `BO_6838-bis_Fr.pdf#page=24`,
+    `bo_5695-bis_fr.pdf`, `BO_6633-bis_fr.pdf`) and complete leaf titles.
+  - **#177 (`code_travail`):** Replace all bare `BulletinOfficiel.aspx` and omnibus
+    citations in `smig.yaml` (`2004-07-01`–`2023-09-01`) with individual date-keyed
+    official SGG BO PDF URLs and folios (plus `p. 62` on `2025-01-01`). Move
+    `heures_supplementaires.yaml` `plafond_annuel*` start date from retroactive
+    `2004-07-01` to `2005-01-01` (modelling choice for Décret n° 2-04-570,
+    BO n° 5280 du 6 janvier 2005, p. 28).
+  - **#178 (`impot_societes`, `impot_revenu`, `enregistrement`):** Back-date
+    `cotisation_minimale.yaml` rates (`2023-01-01`, LF 50-22) and `minimum_societe`
+    (`2014-01-01`, LF 110-13, `BO_6217-bis_Fr.pdf#page=11` p. 2903). Replace
+    anachronistic `bo_5487-bis_fr.pdf` on `revenus_fonciers.*` with LF 2019
+    (`BO_6736 bis_fr.pdf#page=13`, p. 1971), align `taux_dividendes` `href` with
+    `BO_7362_fr.pdf` (`p. 2989`), align `transmissions_gratuites.yaml` `href` with
+    `bo_5591-bis_fr.pdf` (pp. 1757–1758), and mark `2026-01-01` snapshot anchors
+    as modelling choices.
+  - **#179 (`prestations_sociales`):** Replace secondary `anss.gov.ma`, `cnss.ma`,
+    `rcar.ma` and bare `BulletinOfficiel.aspx` links across `aide_sociale_directe.yaml`,
+    `allocations_familiales/cnss.yaml`, `cotisations/{amo,cnss,independants}.yaml`,
+    `indemnite_perte_emploi.yaml` and `retraites/rcar.yaml` with verified official
+    SGG BO PDF URLs (correcting `Décret n° 2-02-175` to `Décret n° 2-01-2723` in
+    BO n° 4988, and citing `bo_3870-bis_fr.pdf#page=29` for TFP 1.60%,
+    `bo_5266_fr.pdf#page=5` for Loi 17-02, and `BO_7321_Ar.pdf#page=4` for Décret 2-24-706).
+
 ## 0.20.1 - [#175](https://github.com/MasterSwords1/openfisca-morocco/pull/175)
 
 * Minor change (source policy and reference allowlist).

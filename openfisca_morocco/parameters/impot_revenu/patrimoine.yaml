@@ -2,6 +2,9 @@
 #
 # Sources : Code Général des Impôts (édition 2026), articles 25, 61-II, 63, 65
 # et 73-II-C-2° / F-5° / F-6°.
+#
+# Note de modélisation (RFC §3.1) : la date d'ancrage 2026-01-01 est un choix de
+# modélisation correspondant à l'instantané 2026 du modèle.
 
 description: Patrimoine immobilier et revenus étrangers
 documentation: |-

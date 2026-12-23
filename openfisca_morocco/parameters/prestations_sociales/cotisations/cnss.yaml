@@ -4,7 +4,7 @@
 # dataset `laws/ma_social_protection/data/social_security_rates.json`.
 # Textes légaux de référence :
 # - Dahir portant loi n° 1-72-184 du 27 juillet 1972 relatif au régime de sécurité sociale
-# - Décret n° 2-02-175 du 11 juillet 2002 fixant le plafond à 6 000 DH/mois
+# - Décret n° 2-01-2723 du 12 mars 2002 (BO n° 4988 du 21 mars 2002) fixant le plafond à 6 000 DH/mois
 # - Loi n° 03-14 et Décret n° 2-14-540 instituant l'indemnité pour perte d'emploi (IPE)
 # - Décret n° 2-01-2723 du 12 mars 2002, article 1, tel que modifié par le
 #   décret n° 2-08-359 — cotisation patronale allocations familiales de 6,40 %
@@ -18,7 +18,7 @@
 description: Cotisations de sécurité sociale (CNSS) et taxes annexes
 documentation: |-
   Taux et plafond des cotisations CNSS (dahir 1-72-184, article 19 ; décret
-  2-02-175) : court terme, long terme et IPE salarié/employeur sur un plafond
+  2-01-2723) : court terme, long terme et IPE salarié/employeur sur un plafond
   mensuel de 6 000 DH, allocations familiales et taxe de formation
   professionnelle sans plafond. Les cotisations AT/MP ne sont pas modélisées.
 
@@ -28,8 +28,8 @@ plafond_mensuel:
   metadata:
     reference:
       2002-07-11:
-        - title: Dahir portant loi n° 1-72-184, article 19 et Décret n° 2-02-175 du 11 juillet 2002 fixant le plafond des rémunérations soumises à cotisation CNSS à 6 000 DH par mois
-          href: https://www.cnss.ma/
+        - title: Dahir portant loi n° 1-72-184, article 19 et Décret n° 2-01-2723 du 12 mars 2002 (BO n° 4988 du 21 mars 2002) fixant le plafond des rémunérations soumises à cotisation CNSS à 6 000 DH par mois
+          href: https://www.sgg.gov.ma/BO/bo_fr/2002/bo_4988_fr.pdf
   values:
     2002-07-11:
       value: 6000.0
@@ -42,8 +42,8 @@ court_terme:
     metadata:
       reference:
         2002-07-11:
-          - title: Dahir portant loi n° 1-72-184, article 19 et Décret n° 2-02-175 — cotisation salariale court terme (0,33 %)
-            href: https://www.cnss.ma/
+          - title: Dahir portant loi n° 1-72-184, article 19 et Décret n° 2-01-2723 du 12 mars 2002 (BO n° 4988 du 21 mars 2002) — cotisation salariale court terme (0,33 %)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2002/bo_4988_fr.pdf
     values:
       2002-07-11:
         value: 0.0033
@@ -53,8 +53,8 @@ court_terme:
     metadata:
       reference:
         2002-07-11:
-          - title: Dahir portant loi n° 1-72-184, article 19 et Décret n° 2-02-175 — cotisation patronale court terme (0,67 %)
-            href: https://www.cnss.ma/
+          - title: Dahir portant loi n° 1-72-184, article 19 et Décret n° 2-01-2723 du 12 mars 2002 (BO n° 4988 du 21 mars 2002) — cotisation patronale court terme (0,67 %)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2002/bo_4988_fr.pdf
     values:
       2002-07-11:
         value: 0.0067
@@ -67,8 +67,8 @@ long_terme:
     metadata:
       reference:
         2002-07-11:
-          - title: Dahir portant loi n° 1-72-184, article 19 et Décret n° 2-02-175 — cotisation salariale long terme (3,96 %)
-            href: https://www.cnss.ma/
+          - title: Dahir portant loi n° 1-72-184, article 19 et Décret n° 2-01-2723 du 12 mars 2002 (BO n° 4988 du 21 mars 2002) — cotisation salariale long terme (3,96 %)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2002/bo_4988_fr.pdf
     values:
       2002-07-11:
         value: 0.0396
@@ -78,8 +78,8 @@ long_terme:
     metadata:
       reference:
         2002-07-11:
-          - title: Dahir portant loi n° 1-72-184, article 19 et Décret n° 2-02-175 — cotisation patronale long terme (7,93 %)
-            href: https://www.cnss.ma/
+          - title: Dahir portant loi n° 1-72-184, article 19 et Décret n° 2-01-2723 du 12 mars 2002 (BO n° 4988 du 21 mars 2002) — cotisation patronale long terme (7,93 %)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2002/bo_4988_fr.pdf
     values:
       2002-07-11:
         value: 0.0793
@@ -92,8 +92,8 @@ indemnite_perte_emploi:
     metadata:
       reference:
         2014-12-01:
-          - title: Loi n° 03-14 complétant le Dahir 1-72-184 (articles 46 bis à 46 sexies) et Décret n° 2-14-540 — cotisation salariale IPE (0,19 %)
-            href: https://www.cnss.ma/
+          - title: Loi n° 03-14 complétant le Dahir 1-72-184 (articles 46 bis à 46 sexies) et Décret n° 2-14-540 (BO n° 6292 du 18 septembre 2014) — cotisation salariale IPE (0,19 %)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6292_Fr.pdf
     values:
       2014-12-01:
         value: 0.0019
@@ -103,8 +103,8 @@ indemnite_perte_emploi:
     metadata:
       reference:
         2014-12-01:
-          - title: Loi n° 03-14 complétant le Dahir 1-72-184 (articles 46 bis à 46 sexies) et Décret n° 2-14-540 — cotisation patronale IPE (0,38 %)
-            href: https://www.cnss.ma/
+          - title: Loi n° 03-14 complétant le Dahir 1-72-184 (articles 46 bis à 46 sexies) et Décret n° 2-14-540 (BO n° 6292 du 18 septembre 2014) — cotisation patronale IPE (0,38 %)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6292_Fr.pdf
     values:
       2014-12-01:
         value: 0.0038
@@ -119,9 +119,10 @@ prestations_familiales:
         2009-01-01:
           - title: >-
               Décret n° 2-01-2723 du 12 mars 2002, article 1, tel que modifié par
-              le décret n° 2-08-359 — cotisation patronale allocations familiales
-              de 6,40 % à compter du 1er janvier 2009
-            href: https://www.cnss.ma/
+              le décret n° 2-08-359 du 9 juillet 2008 (BO n° 5649 du 21 juillet 2008)
+              — cotisation patronale allocations familiales de 6,40 % à compter du
+              1er janvier 2009
+            href: https://www.sgg.gov.ma/BO/bo_ar/2008/BO_5649_Ar.pdf
     values:
       2009-01-01:
         value: 0.064
@@ -135,11 +136,10 @@ taxe_formation_professionnelle:
       reference:
         1997-01-01:
           - title: >-
-              Décret n° 2-73-633 du 22 mai 1974 (BO n° 3213), article 3 modifié
-              par le Décret n° 2-86-820 du 31 décembre 1986 — taux de 1,60 % ;
-              assiette de l'article 4, charge de l'employeur (article 5),
-              recouvrement par la CNSS (article 6)
-            href: https://www.sgg.gov.ma/BO/bo_fr/1974/BO_3213_fr.pdf
+              Décret n° 2-86-820 du 31 décembre 1986 modifiant le décret n° 2-73-633,
+              BO n° 3870 bis du 31 décembre 1986, p. 459 (taux 1,60 % à compter du
+              1er janvier 1987 ; date 1997-01-01 conservée pour la série modélisée)
+            href: https://www.sgg.gov.ma/BO/bo_fr/1986/bo_3870-bis_fr.pdf#page=29
     values:
       1997-01-01:
         value: 0.016
