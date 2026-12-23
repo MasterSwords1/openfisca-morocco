@@ -336,7 +336,7 @@ index b9f3b67..2eeafc0 100644
              }
            </section>
          </div>
-@@ -124,6 +126,411 @@ class SearchResults extends React.Component {
+@@ -124,6 +126,420 @@ class SearchResults extends React.Component {
    }
  }
  
@@ -366,6 +366,7 @@ index b9f3b67..2eeafc0 100644
 +  'accord_delegues_heures_supplementaires': 'code_travail',
 +  'adherent_centre_gestion': 'impot_revenu',
 +  'age': 'demographie',
++  'affection_longue_duree': 'prestations_sociales',
 +  'age_liquidation_rcar': 'prestations_sociales',
 +  'agent_public': 'prestations_sociales',
 +  'aide_rentree_scolaire': 'prestations_sociales',
@@ -453,6 +454,7 @@ index b9f3b67..2eeafc0 100644
 +  'elements_exoneres': 'impot_revenu',
 +  'eligible_aide_forfaitaire_asd': 'prestations_sociales',
 +  'eligible_ipe': 'prestations_sociales',
++  'eligible_remboursement_amo': 'prestations_sociales',
 +  'enfant_apprenti_cnss': 'prestations_sociales',
 +  'enfant_eligible_asd': 'prestations_sociales',
 +  'enfant_etudes_superieures_cnss': 'prestations_sociales',
@@ -464,8 +466,10 @@ index b9f3b67..2eeafc0 100644
 +  'enfant_place_institution': 'prestations_sociales',
 +  'enfant_scolarise': 'prestations_sociales',
 +  'enfant_scolarise_cnss': 'prestations_sociales',
++  'etablissement_sante_public': 'prestations_sociales',
 +  'est_etablissement_financier': 'impot_societes',
 +  'exclu_asd_article_7': 'prestations_sociales',
++  'frais_sante_engages': 'prestations_sociales',
 +  'exclusion_taux_35': 'impot_societes',
 +  'exonere_cotisation_minimale': 'impot_societes',
 +  'frais_acquisition_immobiliere_totaux': 'enregistrement',
@@ -592,10 +596,12 @@ index b9f3b67..2eeafc0 100644
 +  'quantites_article100_hors_periode': 'tva',
 +  'rang_enfant_asd': 'prestations_sociales',
 +  'regime_professionnel': 'impot_revenu',
++  'remboursement_amo': 'prestations_sociales',
 +  'remplit_condition_108_jours_af': 'prestations_sociales',
 +  'remplit_condition_salaire_af': 'prestations_sociales',
 +  'remuneration_heures_supplementaires': 'code_travail',
 +  'reprise_emploi': 'prestations_sociales',
++  'reste_a_charge_amo': 'prestations_sociales',
 +  'retenue_fonciere': 'impot_revenu',
 +  'retenue_pension_annuelle': 'impot_revenu',
 +  'retraite_independant': 'prestations_sociales',
@@ -625,6 +631,9 @@ index b9f3b67..2eeafc0 100644
 +  'salaire_reference_ipe': 'prestations_sociales',
 +  'scolarise_etablissement_public': 'prestations_sociales',
 +  'score_rsu': 'prestations_sociales',
++  'soins_exclus_amo': 'prestations_sociales',
++  'tarif_national_reference': 'prestations_sociales',
++  'taux_remboursement_amo': 'prestations_sociales',
 +  'categorie_etablissement_sejour': 'taxes_locales',
 +  'nuitees_enfants_moins_12_ans': 'taxes_locales',
 +  'nuitees_totales': 'taxes_locales',

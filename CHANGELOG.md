@@ -1,3 +1,19 @@
+## 0.23.0 - [#191](https://github.com/MasterSwords1/openfisca-morocco/issues/191)
+
+* Minor release (bounded AMO reimbursement calculator — Loi n° 65-00 & Décret n° 2-05-737 / 2-05-733).
+* Impacted areas: `openfisca_morocco/parameters/prestations_sociales/remboursement_amo.yaml`,
+  `openfisca_morocco/variables/remboursement_amo.py`,
+  `openfisca_morocco/data/parameter_vintage.json`,
+  `openfisca_morocco/tests/remboursement_amo.yaml`,
+  `openfisca_morocco/tests/test_remboursement_amo.py`,
+  `explorer/patches/legislation-explorer.patch`,
+  `docs/coverage-matrix.md`, `ROADMAP.md`, `pyproject.toml`, `uv.lock`, `CHANGELOG.md`
+* Details:
+  - Add `prestations_sociales/remboursement_amo.yaml` (`taux_standard: 0.70`, `taux_ald_hopital_public: 0.90`, effective `2005-08-18`) with date-keyed `metadata.reference` to Décret n° 2-05-737 (BO n° 5344 du 18 août 2005, p. 613).
+  - Add `openfisca_morocco/variables/remboursement_amo.py` on `Person` (`MONTH`) implementing `eligible_remboursement_amo`, `taux_remboursement_amo`, `remboursement_amo` (bounded by TNR, Loi 65-00 art. 9 & 12), and `reste_a_charge_amo`, with AT/MP (art. 7, al. 2) and art. 8 exclusions.
+  - Register all 9 new variables in `explorer/patches/legislation-explorer.patch`.
+  - Add YAML and Python adversarial tests (`remboursement_amo.yaml`, `test_remboursement_amo.py`).
+
 ## 0.22.2 - [#190](https://github.com/MasterSwords1/openfisca-morocco/issues/190)
 
 * Patch release (replace remaining secondary parameter/variable references with verified SGG BO PDFs, add `code_travail` folios, and sync `ROADMAP.md` / `README.md` / `README.fr.md`).

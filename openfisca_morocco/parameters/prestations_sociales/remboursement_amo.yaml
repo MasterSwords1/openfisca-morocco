@@ -1,0 +1,61 @@
+# Remboursement des soins au titre de l'Assurance Maladie Obligatoire (AMO — secteur privé / CNSS)
+#
+# Sources :
+# - Loi n° 65-00 portant Code de la couverture médicale de base
+#   (Dahir n° 1-02-296 du 3 octobre 2002, BO n° 5058 du 21 novembre 2002,
+#   pp. 1335-1336) :
+#   - art. 7, al. 2 (p. 1335) : exclusion des accidents du travail et maladies
+#     professionnelles (AT/MP) ;
+#   - art. 8 (p. 1336) : soins exclus (chirurgie esthétique, cures thermales,
+#     acupuncture, mésothérapie, thalassothérapie, homéopathie, médecine dite douce) ;
+#   - art. 9 et art. 12 (p. 1336) : remboursement calculé sur la base de la
+#     Tarification nationale de référence (TNR).
+# - Décret n° 2-05-737 du 18 juillet 2005 fixant les taux de couverture des
+#   prestations médicales à la charge de la CNSS au titre de l'AMO
+#   (BO n° 5344 du 18 août 2005, p. 613) :
+#   - art. 2, al. 1 : taux de couverture standard de 70 % de la TNR ;
+#   - art. 2, al. 2 : taux de 90 % de la TNR pour les affections de longue durée
+#     et affections longues et coûteuses (ALD/ALC) prises en charge dans les
+#     hôpitaux publics et établissements de santé relevant de l'État.
+# - Décret n° 2-05-733 du 18 juillet 2005 (BO n° 5344 du 18 août 2005,
+#   pp. 607-608) : modalités générales de remboursement et d'exonération ALD/ALC.
+
+description: Taux de remboursement de l'Assurance Maladie Obligatoire (AMO — CNSS)
+documentation: |-
+  Taux de couverture des frais de soins de santé pris en charge par la CNSS
+  au titre de l'Assurance Maladie Obligatoire de base (Loi n° 65-00,
+  Décret n° 2-05-737 du 18 juillet 2005, art. 2).
+
+taux_standard:
+  description: >-
+    Taux standard de remboursement de l'AMO (secteur privé / CNSS) appliqué à
+    la Tarification nationale de référence (TNR)
+  unit: /1
+  metadata:
+    reference:
+      2005-08-18:
+        - title: >-
+            Décret n° 2-05-737 du 18 juillet 2005, article 2, alinéa 1 (taux
+            standard de 70 % de la TNR), BO n° 5344 du 18 août 2005, p. 613
+          href: https://www.sgg.gov.ma/BO/bo_fr/2005/bo_5344_fr.pdf#page=9
+  values:
+    2005-08-18:
+      value: 0.70
+
+taux_ald_hopital_public:
+  description: >-
+    Taux majoré de remboursement de l'AMO pour les affections de longue durée
+    ou longues et coûteuses (ALD/ALC) prises en charge dans les hôpitaux publics
+    et établissements de santé relevant de l'État
+  unit: /1
+  metadata:
+    reference:
+      2005-08-18:
+        - title: >-
+            Décret n° 2-05-737 du 18 juillet 2005, article 2, alinéa 2 (taux de
+            90 % de la TNR pour les ALD/ALC en établissement public), BO n° 5344
+            du 18 août 2005, p. 613
+          href: https://www.sgg.gov.ma/BO/bo_fr/2005/bo_5344_fr.pdf#page=9
+  values:
+    2005-08-18:
+      value: 0.90

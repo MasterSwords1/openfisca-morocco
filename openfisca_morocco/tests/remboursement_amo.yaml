@@ -1,0 +1,101 @@
+- name: "Remboursement AMO standard (70 % de la TNR, frais <= TNR)"
+  period: 2025-01
+  input:
+    assure_cnss: true
+    frais_sante_engages: 1000
+    tarif_national_reference: 1000
+  output:
+    eligible_remboursement_amo: true
+    taux_remboursement_amo: 0.70
+    remboursement_amo: 700.0
+    reste_a_charge_amo: 300.0
+
+- name: "Remboursement AMO ALD en hôpital public (90 % de la TNR)"
+  period: 2025-01
+  input:
+    assure_cnss: true
+    frais_sante_engages: 2000
+    tarif_national_reference: 2000
+    affection_longue_duree: true
+    etablissement_sante_public: true
+  output:
+    eligible_remboursement_amo: true
+    taux_remboursement_amo: 0.90
+    remboursement_amo: 1800.0
+    reste_a_charge_amo: 200.0
+
+- name: "Remboursement AMO ALD en clinique privée (taux standard 70 %)"
+  period: 2025-01
+  input:
+    assure_cnss: true
+    frais_sante_engages: 2000
+    tarif_national_reference: 2000
+    affection_longue_duree: true
+    etablissement_sante_public: false
+  output:
+    eligible_remboursement_amo: true
+    taux_remboursement_amo: 0.70
+    remboursement_amo: 1400.0
+    reste_a_charge_amo: 600.0
+
+- name: "Dépassement d'honoraires au-delà de la TNR (reste à charge = ticket modérateur + dépassement)"
+  period: 2025-01
+  input:
+    assure_cnss: true
+    frais_sante_engages: 1500
+    tarif_national_reference: 1000
+  output:
+    eligible_remboursement_amo: true
+    taux_remboursement_amo: 0.70
+    remboursement_amo: 700.0
+    reste_a_charge_amo: 800.0
+
+- name: "Exclusion AT/MP (Loi 65-00, art. 7, al. 2)"
+  period: 2025-01
+  input:
+    assure_cnss: true
+    accident_travail_ou_maladie_pro: true
+    frais_sante_engages: 1000
+    tarif_national_reference: 1000
+  output:
+    eligible_remboursement_amo: false
+    taux_remboursement_amo: 0.0
+    remboursement_amo: 0.0
+    reste_a_charge_amo: 1000.0
+
+- name: "Exclusion soins non couverts (Loi 65-00, art. 8)"
+  period: 2025-01
+  input:
+    assure_cnss: true
+    soins_exclus_amo: true
+    frais_sante_engages: 1000
+    tarif_national_reference: 1000
+  output:
+    eligible_remboursement_amo: false
+    taux_remboursement_amo: 0.0
+    remboursement_amo: 0.0
+    reste_a_charge_amo: 1000.0
+
+- name: "Exclusion non-assuré CNSS"
+  period: 2025-01
+  input:
+    assure_cnss: false
+    frais_sante_engages: 1000
+    tarif_national_reference: 1000
+  output:
+    eligible_remboursement_amo: false
+    taux_remboursement_amo: 0.0
+    remboursement_amo: 0.0
+    reste_a_charge_amo: 1000.0
+
+- name: "Cas nul (0 frais engagés)"
+  period: 2025-01
+  input:
+    assure_cnss: true
+    frais_sante_engages: 0
+    tarif_national_reference: 0
+  output:
+    eligible_remboursement_amo: true
+    taux_remboursement_amo: 0.70
+    remboursement_amo: 0.0
+    reste_a_charge_amo: 0.0
