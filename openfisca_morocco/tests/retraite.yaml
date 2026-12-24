@@ -45,7 +45,29 @@
       2026: 3240
     salaire_moyen_reference_retraite: 100
   output:
-    pension_vieillesse_cnss: 600  # minimum de 600 DH depuis 2002
+    pension_vieillesse_cnss: 1000  # minimum de 1 000 DH depuis 2023 (décret 2-25-265)
+
+- name: CNSS vieillesse proportionnelle, 1 320 jours (loi 02-24 / décret 2-25-265)
+  period: 2026-01
+  absolute_error_margin: 0.01
+  input:
+    birth: 1966-01-01
+    duree_assurance_retraite:
+      2026: 1320
+    salaire_moyen_reference_retraite: 4000
+  output:
+    pension_vieillesse_cnss: 814.80  # 4 000 × round(0.5 × 1320 / 3240, 4) = 4 000 × 0.2037
+
+- name: CNSS vieillesse, exclusion art. 13 (né avant 1963 avec moins de 3 240 jours)
+  period: 2026-01
+  absolute_error_margin: 0.01
+  input:
+    birth: 1962-12-31
+    duree_assurance_retraite:
+      2026: 2000
+    salaire_moyen_reference_retraite: 4000
+  output:
+    pension_vieillesse_cnss: 0
 
 - name: CNSS invalidité, tierce personne incluse
   period: 2026-01

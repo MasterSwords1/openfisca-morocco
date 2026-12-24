@@ -180,7 +180,7 @@ class abattement_pension_annuel(Variable):
             - person("cotisations_pensions", period),
             0,
         )
-        # Le seuil de 168 000 DH date de 2016 : hors du champ modélisé
+        # Le seuil de 168 000 DH date de 2014 : hors du champ modélisé
         # (2026 et après), aucune pension imposable ne subsiste.
         if period.start.year < DEBUT_IMPOSITION_PENSIONS:
             return person.filled_array(0.0)

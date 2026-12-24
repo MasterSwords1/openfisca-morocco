@@ -6,7 +6,8 @@ the caller must supply, and what is out of scope.
 ## Two schemes, one package
 
 - **CNSS** covers private-sector employees: dahir portant loi n° 1-72-184 of
-  27 July 1972 (BO n° 3121), articles 47 to 61.
+  27 July 1972 (BO n° 3121), articles 47 to 61, as amended by loi n° 02-24
+  (BO n° 7383) and décret n° 2-25-265 (BO n° 7399).
 - **RCAR** covers public-sector contract staff: dahir portant loi n° 1-77-216
   and its application decree n° 2-77-551 (BO n° 3389 bis), modified by decree
   n° 2-20-935 (BO n° 7036).
@@ -25,12 +26,12 @@ model later grows a career reconstruction engine, it can move to
 | Element | Rule | Source |
 | --- | --- | --- |
 | Old-age age | 60 years (55 for miners with five underground years, not modelled) | art. 53 |
-| Old-age duration | at least 3 240 days (9 years) | art. 53 |
-| Old-age rate | 50 % of the reference monthly salary, + 1 % per 216-day period beyond 3 240 days, capped at 70 % | arts. 55-56 |
+| Old-age duration | at least 1 320 days since 1 January 2023 (3 240 days before 2023, and for insured persons born before 1 January 1963 under art. 13) | art. 53, loi 02-24 |
+| Old-age rate | 50 % × days / 3 240 (rounded to 2 decimal places) between 1 320 and 3 239 days; 50 % at 3 240 days + 1 % per 216-day period beyond, capped at 70 % | arts. 55-56, décret 2-25-265 art. 1 |
 | Invalidity duration | 1 080 days, of which 108 in the twelve months before the incapacity; waived for an accident | art. 47 |
 | Invalidity rate | 50 % + 1 % per 216-day period beyond 3 240 days, capped at 70 %; + 10 % of the average salary for permanent third-person assistance | arts. 50-52 |
 | Survivors | 50 % for all spouses together, 50 % per double orphan, 25 % per single orphan; total capped at the deceased's pension, reduced proportionally above it | arts. 60-61 |
-| Minimum pension | set by decree (loi 18-96, décret 2-96-318, raised by décret 2-01-2847) | art. 68 |
+| Minimum pension | 600 DH (2002–2022); from 1 January 2023: 1 000 DH for invalidity, and tiered 600 / 700 / 800 / 900 / 1 000 DH for old age | art. 68, décret 2-25-265 art. 2 |
 | 2020 revalorisation | + 5 % on pensions in force before 1 January 2020, with a 100 DH monthly floor | décret 2-22-910 |
 
 The reference salary is the average of the salaries subject to contribution

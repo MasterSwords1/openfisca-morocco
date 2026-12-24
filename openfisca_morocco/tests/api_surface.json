@@ -1,5 +1,5 @@
 {
- "version": "0.23.2",
+ "version": "0.24.0",
  "endpoints": [
   "/calculate",
   "/entities",
@@ -672,6 +672,12 @@
   "prestations_sociales.retraites.cnss.vieillesse.age_legal",
   "prestations_sociales.retraites.cnss.vieillesse.duree_minimum_jours",
   "prestations_sociales.retraites.cnss.vieillesse.majoration_par_tranche",
+  "prestations_sociales.retraites.cnss.vieillesse.minimum_mensuel_tranches",
+  "prestations_sociales.retraites.cnss.vieillesse.minimum_mensuel_tranches.tranche_1320_1704",
+  "prestations_sociales.retraites.cnss.vieillesse.minimum_mensuel_tranches.tranche_1705_2088",
+  "prestations_sociales.retraites.cnss.vieillesse.minimum_mensuel_tranches.tranche_2089_2472",
+  "prestations_sociales.retraites.cnss.vieillesse.minimum_mensuel_tranches.tranche_2473_2856",
+  "prestations_sociales.retraites.cnss.vieillesse.minimum_mensuel_tranches.tranche_2857_et_plus",
   "prestations_sociales.retraites.cnss.vieillesse.seuil_majoration_jours",
   "prestations_sociales.retraites.cnss.vieillesse.taux_base",
   "prestations_sociales.retraites.cnss.vieillesse.taux_maximum",

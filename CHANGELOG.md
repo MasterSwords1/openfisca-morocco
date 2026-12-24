@@ -1,3 +1,19 @@
+## 0.24.0 - [#196](https://github.com/MasterSwords1/openfisca-morocco/issues/196)
+
+* Minor release (pensions: fix CGI art. 60-I abattement history and implement CNSS Loi n° 02-24 / Décret n° 2-25-265).
+* Impacted areas: `openfisca_morocco/parameters/impot_revenu/pensions.yaml`,
+  `openfisca_morocco/parameters/prestations_sociales/retraites/cnss.yaml`,
+  `openfisca_morocco/variables/impot_pensions.py`,
+  `openfisca_morocco/variables/retraite.py`,
+  `openfisca_morocco/tests/test_impot_pensions.py`,
+  `openfisca_morocco/tests/test_retraite.py`,
+  `openfisca_morocco/tests/retraite.yaml`,
+  `openfisca_morocco/data/parameter_vintage.json`,
+  `docs/retraite.md`, `pyproject.toml`, `uv.lock`, `CHANGELOG.md`
+* Details:
+  - CGI art. 60-I (`impot_revenu/pensions.yaml`): replace erroneous LF 48-09 (2010) and LF 70-15 (2016) citations with primary-source BO-verified history (LF 43-06 for 2007: 40%; LF 115-12 for 2013: 55%; LF 110-13 for 2014 & LF 100-14 for 2015: 168 000 DH threshold and 40% surplus; LF 70-19 for 2020: 60%; LF 50-22 for 2023: 70%).
+  - CNSS pensions (`prestations_sociales/retraites/cnss.yaml`, `variables/retraite.py`): implement Loi n° 02-24 (BO n° 7383) and Décret n° 2-25-265 (BO n° 7399) from 2023-01-01: proportional old-age pension from 1 320 days (`round_(0.5 * jours / 3240, 4)`), tiered old-age minimum (600 / 700 / 800 / 900 / 1 000 DH), 1 000 DH invalidity minimum, and art. 13 exclusion for insured persons born before 1963-01-01.
+
 ## 0.23.2 - [#195](https://github.com/MasterSwords1/openfisca-morocco/pull/195)
 
 * Patch release (taxes locales: align taxe de séjour, TNB effective date and BO folios with Loi n° 07-20 and Loi n° 14-25).

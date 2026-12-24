@@ -1,9 +1,14 @@
 # Abattement forfaitaire sur les pensions et rentes viagères imposables.
 # Article 60-I du Code Général des Impôts :
-#   - 70 % sur le montant brut annuel qui ne dépasse pas 168 000 DH ;
-#   - 40 % pour le surplus.
-# Les taux de 70 % et 40 % ont été fixés par la loi de finances n° 48-09 pour
-# 2010 et le seuil de 168 000 DH par la loi de finances n° 70-15 pour 2016.
+#   - 2007-2012 : 40 % sur l'ensemble (LF n° 43-06 pour 2007, art. 5) ;
+#   - 2013      : 55 % sur l'ensemble (LF n° 115-12 pour 2013, art. 9) ;
+#   - 2014-2019 : 55 % jusqu'à 168 000 DH, 40 % pour le surplus
+#                 (LF n° 110-13 pour 2014, art. 4 ; clarifié par LF n° 100-14
+#                 pour 2015, art. 6) ;
+#   - 2020-2022 : 60 % jusqu'à 168 000 DH, 40 % pour le surplus
+#                 (LF n° 70-19 pour 2020, art. 6) ;
+#   - 2023+     : 70 % jusqu'à 168 000 DH, 40 % pour le surplus
+#                 (LF n° 50-22 pour 2023, art. 6-I).
 # L'abattement s'applique au montant brut imposable, après déduction des
 # cotisations et primes visées à l'article 59 (III et IV).
 description: Abattement forfaitaire sur les pensions et rentes viagères - article 60-I du CGI
@@ -11,45 +16,94 @@ documentation: |-
   L'abattement de l'article 60-I s'applique au montant brut imposable des
   pensions et rentes viagères, après déduction des cotisations et primes
   visées à l'article 59 (III et IV) : 70 % sur la fraction annuelle qui ne
-  dépasse pas 168 000 DH, 40 % pour le surplus. Les pensions exonérées par
-  l'article 57-27° (régimes de retraite de base et contrats de groupe de la
-  CIMR) n'entrent pas dans cette base.
+  dépasse pas 168 000 DH, 40 % pour le surplus depuis 2023 (auparavant 40 %
+  en 2007-2012, 55 % en 2013, 55 % / 40 % en 2014-2019 et 60 % / 40 % en
+  2020-2022). Les pensions exonérées par l'article 57-27° (régimes de
+  retraite de base et contrats de groupe de la CIMR) n'entrent pas dans
+  cette base.
 seuil_premiere_tranche:
-  description: Montant brut annuel supportant le taux de 70 %, en dirhams
+  description: Montant brut annuel supportant le taux de la première tranche, en dirhams
   unit: currency-MAD
   metadata:
     reference:
-      2016-01-01:
+      2014-01-01:
         - title: >-
-            Loi de finances n° 70-15 pour l'année budgétaire 2016, BO n° 6423 bis
-            (seuil de 168 000 DH)
-          href: https://www.sgg.gov.ma/BO/bo_fr/2015/BO_6423-bis_Fr.pdf
+            Loi de finances n° 110-13 pour l'année budgétaire 2014, art. 4
+            (CGI art. 60-I), BO n° 6217 bis du 31 décembre 2013, p. 2900
+            (clarifié comme marginal « pour le surplus » par LF n° 100-14 pour
+            2015, art. 6, BO n° 6320 bis du 25 décembre 2014, p. 4862)
+          href: https://www.sgg.gov.ma/BO/bo_fr/2013/bo_6217-bis_fr.pdf#page=8
+        - title: >-
+            Loi de finances n° 100-14 pour l'année budgétaire 2015, art. 6
+            (CGI art. 60-I), BO n° 6320 bis du 25 décembre 2014, p. 4862
+          href: https://www.sgg.gov.ma/BO/bo_fr/2014/bo_6320-bis_fr.pdf#page=8
   values:
-    2016-01-01:
+    2014-01-01:
       value: 168000
 taux_premiere_tranche:
   description: Taux d'abattement sur la fraction annuelle inférieure ou égale au seuil
   unit: /1
   metadata:
     reference:
-      2010-01-01:
+      2007-01-01:
         - title: >-
-            Loi de finances n° 48-09 pour l'année budgétaire 2010, BO n° 5800 bis
-            (taux de 70 %)
-          href: https://www.sgg.gov.ma/BO/bo_fr/2009/bo_5800-bis_fr.pdf
+            Loi de finances n° 43-06 pour l'année budgétaire 2007, art. 5
+            (CGI art. 60-I), BO n° 5487 bis du 1er janvier 2007, p. 32
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=32
+      2013-01-01:
+        - title: >-
+            Loi de finances n° 115-12 pour l'année budgétaire 2013, art. 9
+            (CGI art. 60-I), BO n° 6113 bis du 31 décembre 2012, p. 3024
+          href: https://www.sgg.gov.ma/BO/bo_fr/2012/bo_6113-bis_fr.pdf#page=62
+      2020-01-01:
+        - title: >-
+            Loi de finances n° 70-19 pour l'année budgétaire 2020, art. 6-I et
+            6-IV-13 (CGI art. 60-I), BO n° 6838 bis du 14 décembre 2019, p. 2407
+          href: https://www.sgg.gov.ma/BO/bo_fr/2019/BO_6838-bis_Fr.pdf#page=13
+      2023-01-01:
+        - title: >-
+            Loi de finances n° 50-22 pour l'année budgétaire 2023, art. 6-I
+            (CGI art. 60-I), BO n° 7154 bis du 23 décembre 2022, p. 2155
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=29
   values:
-    2010-01-01:
+    2007-01-01:
+      value: 0.40
+    2013-01-01:
+      value: 0.55
+    2020-01-01:
+      value: 0.60
+    2023-01-01:
       value: 0.70
 taux_surplus:
   description: Taux d'abattement sur la fraction annuelle supérieure au seuil
   unit: /1
   metadata:
     reference:
-      2010-01-01:
+      2007-01-01:
         - title: >-
-            Loi de finances n° 48-09 pour l'année budgétaire 2010, BO n° 5800 bis
-            (taux de 40 %)
-          href: https://www.sgg.gov.ma/BO/bo_fr/2009/bo_5800-bis_fr.pdf
+            Loi de finances n° 43-06 pour l'année budgétaire 2007, art. 5
+            (CGI art. 60-I), BO n° 5487 bis du 1er janvier 2007, p. 32
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=32
+      2013-01-01:
+        - title: >-
+            Loi de finances n° 115-12 pour l'année budgétaire 2013, art. 9
+            (CGI art. 60-I), BO n° 6113 bis du 31 décembre 2012, p. 3024
+          href: https://www.sgg.gov.ma/BO/bo_fr/2012/bo_6113-bis_fr.pdf#page=62
+      2014-01-01:
+        - title: >-
+            Loi de finances n° 110-13 pour l'année budgétaire 2014, art. 4
+            (CGI art. 60-I), BO n° 6217 bis du 31 décembre 2013, p. 2900
+            (clarifié comme marginal « pour le surplus » par LF n° 100-14 pour
+            2015, art. 6, BO n° 6320 bis du 25 décembre 2014, p. 4862)
+          href: https://www.sgg.gov.ma/BO/bo_fr/2013/bo_6217-bis_fr.pdf#page=8
+        - title: >-
+            Loi de finances n° 100-14 pour l'année budgétaire 2015, art. 6
+            (CGI art. 60-I), BO n° 6320 bis du 25 décembre 2014, p. 4862
+          href: https://www.sgg.gov.ma/BO/bo_fr/2014/bo_6320-bis_fr.pdf#page=8
   values:
-    2010-01-01:
+    2007-01-01:
+      value: 0.40
+    2013-01-01:
+      value: 0.55
+    2014-01-01:
       value: 0.40

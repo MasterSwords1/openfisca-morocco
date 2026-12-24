@@ -66,7 +66,7 @@ def test_vieillesse_requires_both_age_and_duration():
     )
     too_short = _person(
         birth=_birth(60),
-        duree_assurance_retraite=("year", 3239),
+        duree_assurance_retraite=("year", 1319),
         salaire_moyen_reference_retraite=("month", 6000),
     )
     assert _value(too_young, "pension_vieillesse_cnss") == 0
@@ -223,3 +223,116 @@ def test_a_period_before_the_dahir_raises_instead_of_guessing():
         _ = SYSTEM.parameters(
             "1970-01-01"
         ).prestations_sociales.retraites.cnss.vieillesse.taux_base
+
+
+@pytest.mark.parametrize(
+    ("jours", "expected_taux", "expected_min"),
+    [
+        (1320, 0.2037, 600),
+        (1704, 0.2630, 600),
+        (1705, 0.2631, 700),
+        (2088, 0.3222, 700),
+        (2089, 0.3224, 800),
+        (2472, 0.3815, 800),
+        (2473, 0.3816, 900),
+        (2856, 0.4407, 900),
+        (2857, 0.4409, 1000),
+        (3239, 0.4998, 1000),
+        (3240, 0.5000, 1000),
+    ],
+)
+def test_vieillesse_proportionnelle_taux_et_minimum_tranches(
+    jours, expected_taux, expected_min
+):
+    high_sal = _person(
+        birth=_birth(60),
+        duree_assurance_retraite=("year", jours),
+        salaire_moyen_reference_retraite=("month", 6000),
+    )
+    low_sal = _person(
+        birth=_birth(60),
+        duree_assurance_retraite=("year", jours),
+        salaire_moyen_reference_retraite=("month", 100),
+    )
+    assert _value(high_sal, "pension_vieillesse_cnss") == pytest.approx(
+        6000 * expected_taux, abs=0.01
+    )
+    assert _value(low_sal, "pension_vieillesse_cnss") == pytest.approx(
+        expected_min, abs=0.01
+    )
+
+
+def test_vieillesse_art13_exclusion():
+    excluded = _person(
+        birth=("eternity", "1962-12-31"),
+        duree_assurance_retraite=("year", 2000),
+        salaire_moyen_reference_retraite=("month", 4000),
+    )
+    eligible_born_1963 = _person(
+        birth=("eternity", "1963-01-01"),
+        duree_assurance_retraite=("year", 2000),
+        salaire_moyen_reference_retraite=("month", 4000),
+    )
+    excluded_full_career = _person(
+        birth=("eternity", "1962-12-31"),
+        duree_assurance_retraite=("year", 3240),
+        salaire_moyen_reference_retraite=("month", 100),
+    )
+    assert _value(excluded, "pension_vieillesse_cnss") == 0
+    assert _value(eligible_born_1963, "pension_vieillesse_cnss") > 0
+    assert _value(excluded_full_career, "pension_vieillesse_cnss") == pytest.approx(
+        1000
+    )
+
+
+def test_pre_2023_boundary_and_invalidite_minimum():
+    pre_short = _person(
+        birth=("eternity", "1962-01-01"),
+        duree_assurance_retraite=("year", 3239),
+        salaire_moyen_reference_retraite=("month", 4000),
+        period="2022-12",
+    )
+    pre_full_low = _person(
+        birth=("eternity", "1962-01-01"),
+        duree_assurance_retraite=("year", 3240),
+        salaire_moyen_reference_retraite=("month", 100),
+        period="2022-12",
+    )
+    inv_2022 = _person(
+        birth=("eternity", "1982-01-01"),
+        invalidite_reconnue=("month", True),
+        duree_assurance_retraite=("year", 1080),
+        jours_assurance_douze_mois_invalidite=("year", 108),
+        salaire_moyen_reference_retraite=("month", 100),
+        period="2022-12",
+    )
+    inv_2026 = _person(
+        birth=_birth(40),
+        invalidite_reconnue=("month", True),
+        duree_assurance_retraite=("year", 1080),
+        jours_assurance_douze_mois_invalidite=("year", 108),
+        salaire_moyen_reference_retraite=("month", 100),
+    )
+    assert pre_short.calculate("pension_vieillesse_cnss", "2022-12")[0] == 0
+    assert pre_full_low.calculate("pension_vieillesse_cnss", "2022-12")[
+        0
+    ] == pytest.approx(600)
+    assert inv_2022.calculate("pension_invalidite_cnss", "2022-12")[0] == pytest.approx(
+        600
+    )
+    assert _value(inv_2026, "pension_invalidite_cnss") == pytest.approx(1000)
+
+
+def test_vieillesse_adversarial_negative_inputs():
+    neg_sal = _person(
+        birth=_birth(60),
+        duree_assurance_retraite=("year", 2000),
+        salaire_moyen_reference_retraite=("month", -500),
+    )
+    neg_jours = _person(
+        birth=_birth(60),
+        duree_assurance_retraite=("year", -100),
+        salaire_moyen_reference_retraite=("month", 5000),
+    )
+    assert _value(neg_sal, "pension_vieillesse_cnss") == pytest.approx(700)
+    assert _value(neg_jours, "pension_vieillesse_cnss") == 0

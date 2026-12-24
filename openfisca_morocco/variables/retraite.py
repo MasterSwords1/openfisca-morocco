@@ -3,8 +3,10 @@
 The two schemes are separate rule sets with separate parameters:
 
 - CNSS, dahir portant loi n° 1-72-184 of 27 July 1972 (BO n° 3121), articles
-  47 to 61: invalidity, old-age and survivors' pensions, with the minimum
-  pension fixed by loi n° 18-96 and its decrees.
+  47 to 61, as amended by loi n° 02-24 (BO n° 7383) and décret n° 2-25-265
+  (BO n° 7399): invalidity, old-age (including proportional pension from 1 320
+  days since 2023-01-01) and survivors' pensions, with minimum pensions fixed
+  by decree.
 - RCAR, dahir portant loi n° 1-77-216 of 4 October 1977 and its application
   decree n° 2-77-551 (BO n° 3389 bis), modified by decree n° 2-20-935
   (BO n° 7036). The liquidation rules summarised here are the ones published
@@ -15,7 +17,15 @@ salary and the number of valid days or years, and the package applies the
 statutory rate. ``docs/retraite.md`` states what is and is not modelled.
 """
 
-from numpy import floor, maximum as max_, minimum as min_, select, where
+from numpy import (
+    datetime64,
+    floor,
+    maximum as max_,
+    minimum as min_,
+    round as round_,
+    select,
+    where,
+)
 from openfisca_core.indexed_enums import Enum
 from openfisca_core.periods import MONTH, YEAR
 from openfisca_core.variables import Variable
@@ -25,7 +35,11 @@ from openfisca_morocco.entities import Person
 # Un an compte douze mois; les taux annuels RCAR sont ramenés au mois.
 MOIS_PAR_AN = 12
 
-CNSS = "https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf"  # Dahir 1-72-184, articles 47 to 61
+CNSS = [
+    "https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf",  # Dahir 1-72-184, articles 47 to 61
+    "https://www.sgg.gov.ma/BO/AR/3111/2025/BO_7383_Ar.pdf#page=8",  # Loi 02-24
+    "https://www.sgg.gov.ma/BO/AR/3111/2025/BO_7399_Ar.pdf#page=3",  # Décret 2-25-265
+]
 RCAR = "https://www.sgg.gov.ma/BO/bo_fr/1977/bo_3389-bis_fr.pdf"  # RCAR régime général
 
 
@@ -159,13 +173,69 @@ class pension_vieillesse_cnss(Variable):
     def formula(person, period, parameters):
         parametres = parameters(period).prestations_sociales.retraites.cnss.vieillesse
         age = person("age", period)
-        jours = person("duree_assurance_retraite", period.start.year)
-        salaire = person("salaire_moyen_reference_retraite", period)
+        jours = max_(person("duree_assurance_retraite", period.start.year), 0)
+        salaire = max_(person("salaire_moyen_reference_retraite", period), 0)
         minimum = parameters(period).prestations_sociales.retraites.cnss.minimum_mensuel
         eligible = (age >= parametres.age_legal) & (
-            jours >= parametres.duree_minimum_jours
+            jours >= parametres.seuil_majoration_jours
         )
         pension = max_(salaire * _taux_cnss(jours, parametres), minimum)
+        return where(eligible, pension, 0.0)
+
+    def formula_2023_01_01(person, period, parameters):
+        """Loi n° 02-24 (BO 7383) et Décret n° 2-25-265 (BO 7399).
+
+        Note : la limite d'âge de 55 ans pour les mineurs de fond (art. 13 de
+        la loi n° 02-24) n'est pas modélisée, conformément à docs/retraite.md.
+        """
+        parametres = parameters(period).prestations_sociales.retraites.cnss.vieillesse
+        age = person("age", period)
+        birth = person("birth", period)
+        jours = max_(person("duree_assurance_retraite", period.start.year), 0)
+        salaire = max_(person("salaire_moyen_reference_retraite", period), 0)
+
+        # Art. 13 de la loi n° 02-24 : les assurés ayant atteint 60 ans avant
+        # le 1er janvier 2023 (nés avant le 1er janvier 1963) restent soumis au
+        # seuil de 3 240 jours.
+        exclu_art13 = birth < datetime64("1963-01-01")
+        duree_requise = where(
+            exclu_art13,
+            parametres.seuil_majoration_jours,
+            parametres.duree_minimum_jours,
+        )
+        eligible = (age >= parametres.age_legal) & (jours >= duree_requise)
+
+        # Décret n° 2-25-265 art. 1 : taux proportionnel arrondi à 2 décimales
+        # en pourcentage (4 décimales en ratio) entre 1 320 et 3 239 jours.
+        taux_proportionnel = round_(
+            parametres.taux_base * (jours / parametres.seuil_majoration_jours), 4
+        )
+        taux = where(
+            jours < parametres.seuil_majoration_jours,
+            taux_proportionnel,
+            _taux_cnss(jours, parametres),
+        )
+
+        # Décret n° 2-25-265 art. 2 : minimum mensuel échelonné selon la durée.
+        tranches = parametres.minimum_mensuel_tranches
+        minimum = select(
+            [
+                jours >= 2857,
+                jours >= 2473,
+                jours >= 2089,
+                jours >= 1705,
+                jours >= 1320,
+            ],
+            [
+                tranches.tranche_2857_et_plus,
+                tranches.tranche_2473_2856,
+                tranches.tranche_2089_2472,
+                tranches.tranche_1705_2088,
+                tranches.tranche_1320_1704,
+            ],
+            default=0.0,
+        )
+        pension = max_(salaire * taux, minimum)
         return where(eligible, pension, 0.0)
 
 
@@ -183,7 +253,7 @@ class pension_invalidite_cnss(Variable):
         jours_douze_mois = person(
             "jours_assurance_douze_mois_invalidite", period.start.year
         )
-        salaire = person("salaire_moyen_reference_retraite", period)
+        salaire = max_(person("salaire_moyen_reference_retraite", period), 0)
         accident = person("invalidite_origine_accident", period)
         age = person("age", period)
         minimum = parameters(period).prestations_sociales.retraites.cnss.minimum_mensuel

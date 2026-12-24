@@ -13,6 +13,16 @@
 # - Décret n° 2-22-910 du 25 novembre 2022 relatif à l'augmentation des
 #   pensions versées par la CNSS (5 % à compter du 1er janvier 2020, avec un
 #   minimum de 100 DH par mois), BO n° 7344, p. 2501.
+# - Loi n° 02-24 (dahir n° 1-25-02 du 20 février 2025) modifiant et complétant
+#   le dahir n° 1-72-184, BO n° 7383 du 3 mars 2025, pp. 1524-1529 : abaissement
+#   de la durée minimale de vieillesse à 1 320 jours (entrée en vigueur le
+#   1er avril 2025 avec effet rétroactif au 1er janvier 2023, art. 7 et 14 ;
+#   exclusion des assurés ayant atteint l'âge légal avant le 1er janvier 2023,
+#   art. 13).
+# - Décret n° 2-25-265 du 24 avril 2025 pris pour l'application de la loi
+#   n° 02-24, BO n° 7399 du 28 avril 2025, p. 2389 : taux proportionnel entre
+#   1 320 et 3 239 jours (art. 1) et barème échelonné du minimum mensuel de
+#   vieillesse (600 à 1 000 DH) et minimum de 1 000 DH (art. 2).
 #
 # Le plafond de l'assiette de cotisation (6 000 DH par mois) est encodé dans
 # prestations_sociales/cotisations/cnss.yaml ; il plafonne aussi le salaire de
@@ -20,15 +30,21 @@
 
 description: Pensions d'invalidité, de vieillesse et de survivants de la CNSS
 documentation: |-
-  Règles de liquidation du régime général (dahir 1-72-184) : taux de base de
-  50 % du salaire mensuel moyen de référence, majoré de 1 % par période de
-  216 jours d'assurance au-delà de 3 240 jours, sans dépasser 70 %. La pension
-  d'invalidité ouvre à 1 080 jours d'assurance (dont 108 dans les douze mois
-  précédents), sauf accident, et subit une majoration de 10 % du salaire moyen
-  en cas d'assistance d'une tierce personne. Les pensions de survivants sont
-  de 50 % pour l'ensemble des conjoints, 50 % par orphelin de père et de mère
-  et 25 % par orphelin de père ou de mère, le total ne pouvant dépasser la
-  pension du défunt. Le montant minimum des pensions est fixé par décret.
+  Règles de liquidation du régime général (dahir 1-72-184, modifié par la loi
+  n° 02-24 et le décret n° 2-25-265) : taux de base de 50 % du salaire mensuel
+  moyen de référence à partir de 3 240 jours d'assurance, majoré de 1 % par
+  période de 216 jours au-delà de 3 240 jours, sans dépasser 70 %. Depuis le
+  1er janvier 2023 (loi n° 02-24), une pension de vieillesse proportionnelle
+  est ouverte dès 1 320 jours d'assurance (taux = 50 % × jours / 3 240), avec
+  un minimum mensuel échelonné de 600 à 1 000 DH (décret n° 2-25-265). La
+  pension d'invalidité ouvre à 1 080 jours d'assurance (dont 108 dans les
+  douze mois précédents), sauf accident, et subit une majoration de 10 % du
+  salaire moyen en cas d'assistance d'une tierce personne. Les pensions de
+  survivants sont de 50 % pour l'ensemble des conjoints, 50 % par orphelin de
+  père et de mère et 25 % par orphelin de père ou de mère, le total ne pouvant
+  dépasser la pension du défunt. Le montant minimum des pensions est fixé par
+  décret (1 000 DH depuis le 1er janvier 2023 pour l'invalidité et à partir de
+  2 857 jours pour la vieillesse).
 
 minimum_mensuel:
   description: Montant mensuel minimum des pensions d'invalidité ou de vieillesse
@@ -48,11 +64,18 @@ minimum_mensuel:
             Décret n° 2-01-2847 du 12 mars 2002 portant augmentation du montant
             minimum, BO n° 4988
           href: https://www.sgg.gov.ma/BO/bo_fr/2002/bo_4988_fr.pdf
+      2023-01-01:
+        - title: >-
+            Décret n° 2-25-265 du 24 avril 2025, article 2, BO n° 7399 du 28 avril
+            2025, p. 2389 (minimum porté à 1 000 DH à compter du 1er janvier 2023)
+          href: https://www.sgg.gov.ma/BO/AR/3111/2025/BO_7399_Ar.pdf#page=3
   values:
     1996-10-14:
       value: 500
     2002-03-12:
       value: 600
+    2023-01-01:
+      value: 1000
 
 revalorisation_2020:
   description: Revalorisation des pensions en vigueur avant le 1er janvier 2020
@@ -98,16 +121,93 @@ vieillesse:
       1972-07-27:
         value: 60
   duree_minimum_jours:
-    description: Durée d'assurance minimale en jours (3 240 jours, soit 9 ans)
+    description: Durée d'assurance minimale en jours (3 240 jours, ramenée à 1 320 jours à compter du 1er janvier 2023)
     unit: /1
     metadata:
       reference:
         1972-07-27:
           - title: Dahir n° 1-72-184, article 53 - au moins 3 240 jours d'assurance
             href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+        2023-01-01:
+          - title: >-
+              Loi n° 02-24 (dahir n° 1-25-02 du 20 février 2025), art. 53 et art. 7,
+              BO n° 7383 du 3 mars 2025, pp. 1524 et 1528 (entrée en vigueur le
+              1er avril 2025, art. 14, avec effet rétroactif au 1er janvier 2023,
+              art. 7 ; exclusion des assurés ayant atteint l'âge légal avant le
+              1er janvier 2023, art. 13)
+            href: https://www.sgg.gov.ma/BO/AR/3111/2025/BO_7383_Ar.pdf#page=8
     values:
       1972-07-27:
         value: 3240
+      2023-01-01:
+        value: 1320
+  minimum_mensuel_tranches:
+    description: Barème échelonné du montant mensuel minimum de la pension de vieillesse (décret n° 2-25-265)
+    tranche_1320_1704:
+      description: Minimum mensuel pour une durée d'assurance de 1 320 à 1 704 jours
+      unit: currency-MAD
+      metadata:
+        reference:
+          2023-01-01:
+            - title: >-
+                Décret n° 2-25-265 du 24 avril 2025, article 2, BO n° 7399 du 28 avril
+                2025, p. 2389
+              href: https://www.sgg.gov.ma/BO/AR/3111/2025/BO_7399_Ar.pdf#page=3
+      values:
+        2023-01-01:
+          value: 600
+    tranche_1705_2088:
+      description: Minimum mensuel pour une durée d'assurance de 1 705 à 2 088 jours
+      unit: currency-MAD
+      metadata:
+        reference:
+          2023-01-01:
+            - title: >-
+                Décret n° 2-25-265 du 24 avril 2025, article 2, BO n° 7399 du 28 avril
+                2025, p. 2389
+              href: https://www.sgg.gov.ma/BO/AR/3111/2025/BO_7399_Ar.pdf#page=3
+      values:
+        2023-01-01:
+          value: 700
+    tranche_2089_2472:
+      description: Minimum mensuel pour une durée d'assurance de 2 089 à 2 472 jours
+      unit: currency-MAD
+      metadata:
+        reference:
+          2023-01-01:
+            - title: >-
+                Décret n° 2-25-265 du 24 avril 2025, article 2, BO n° 7399 du 28 avril
+                2025, p. 2389
+              href: https://www.sgg.gov.ma/BO/AR/3111/2025/BO_7399_Ar.pdf#page=3
+      values:
+        2023-01-01:
+          value: 800
+    tranche_2473_2856:
+      description: Minimum mensuel pour une durée d'assurance de 2 473 à 2 856 jours
+      unit: currency-MAD
+      metadata:
+        reference:
+          2023-01-01:
+            - title: >-
+                Décret n° 2-25-265 du 24 avril 2025, article 2, BO n° 7399 du 28 avril
+                2025, p. 2389
+              href: https://www.sgg.gov.ma/BO/AR/3111/2025/BO_7399_Ar.pdf#page=3
+      values:
+        2023-01-01:
+          value: 900
+    tranche_2857_et_plus:
+      description: Minimum mensuel pour une durée d'assurance d'au moins 2 857 jours
+      unit: currency-MAD
+      metadata:
+        reference:
+          2023-01-01:
+            - title: >-
+                Décret n° 2-25-265 du 24 avril 2025, article 2, BO n° 7399 du 28 avril
+                2025, p. 2389
+              href: https://www.sgg.gov.ma/BO/AR/3111/2025/BO_7399_Ar.pdf#page=3
+      values:
+        2023-01-01:
+          value: 1000
   seuil_majoration_jours:
     description: Durée d'assurance au-delà de laquelle le taux est majoré (3 240 jours)
     unit: /1
