@@ -1,3 +1,12 @@
+## 0.23.1
+
+* Patch release (CNSS short-term benefits: dated history of the sickness waiting period and of the maternity leave duration, read on the BO images).
+* Impacted areas: `openfisca_morocco/parameters/prestations_sociales/prestations_court_terme.yaml`,
+  `openfisca_morocco/data/parameter_vintage.json`, `pyproject.toml`, `uv.lock`, `CHANGELOG.md`
+* Details:
+  - `maladie.delai_carence_jours`: the 1972 reference cited art. 34 of BO n° 3121 for « 4ème jour », but the 1972 text leaves the starting point to a decree (« Le point de départ du début de la période ouvrant droit à l'indemnité est déterminé par décret », p. 1153). Now `0` from `1992-12-30` (Loi n° 2-91 : « à compter du premier jour de l'incapacité », BO n° 4183 bis, p. 678) and `3` from `2004-11-18` (Loi n° 17-02 : « à partir du quatrième jour », BO n° 5266, p. 2056); the 1972 value is left undefined.
+  - `maternite.duree_maximale_jours`: add `70` from `1972-08-23` (art. 37 : dix semaines dont six après l'accouchement, BO n° 3121, p. 1153) and `84` from `1992-12-30` (Loi n° 2-91 : douze semaines dont six après, BO n° 4183 bis, p. 678), before `98` from `2004-11-18`.
+
 ## 0.23.0 - [#191](https://github.com/MasterSwords1/openfisca-morocco/issues/191)
 
 * Minor release (bounded AMO reimbursement calculator — Loi n° 65-00 & Décret n° 2-05-737 / 2-05-733).
