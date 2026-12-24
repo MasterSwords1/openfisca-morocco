@@ -106,11 +106,14 @@ locative, sans plancher.
 | Classe 2 (C2) | 600 DH | 300 DH |
 | Classe 1 (C1) | 1 200 DH | 400 DH |
 
-Ces montants sont ceux de 2021 (BO n° 7014, p. 1191). Dans le texte de 2007
-(BO n° 5584, p. 1264), les colonnes étaient « communes urbaines » /
-« communes rurales » et les montants hors périmètre urbain étaient de 100,
-200 et 400 DH pour C3, C2 et C1 ; l'urbain était déjà à 300, 600 et 1 200 DH.
-La franchise de l'article 10-II est passée de 100 à 200 DH le 1er janvier 2021.
+Dans le texte de 2007 (BO n° 5584, p. 1264), les colonnes étaient « communes
+urbaines » / « communes rurales » et les montants étaient de 300, 600 et
+1 200 DH (urbaines) et de 100, 200 et 400 DH (rurales) pour C3, C2 et C1. Le
+tableau réécrit par la loi n° 07-20 (BO n° 7014, p. 1190) n'imprime que deux
+montants, hors périmètre urbain : 200 DH (C3) et 300 DH (aligné sur C2) ; les
+autres cases sont en pointillés et le modèle y garde les montants de 2007, faute
+de texte coordonné. La franchise de l'article 10-II est passée de 100 à 200 DH
+le 1er janvier 2021 (BO n° 7014, p. 1190).
 
 ## Taxe sur les terrains urbains non bâtis (articles 39 à 49)
 
@@ -126,11 +129,17 @@ La loi ne fixe qu'une fourchette par zone :
 
 | Zone | Fourchette | Période |
 |---|---:|---|
-| Zone immeuble | 4 à 20 DH/m² | 2008 au 2 juillet 2025 |
-| Zone villa, logement individuel et autres zones | 2 à 12 DH/m² | 2008 au 2 juillet 2025 |
-| Zone équipée (services et réseaux essentiels) | 15 à 30 DH/m² | depuis le 3 juillet 2025 |
-| Zone à équipement intermédiaire (voirie, électricité, eau) | 5 à 15 DH/m² | depuis le 3 juillet 2025 |
-| Zone à équipement faible | 0,5 à 2 DH/m² | depuis le 3 juillet 2025 |
+| Zone immeuble | 4 à 20 DH/m² | 2008 au 11 juin 2025 |
+| Zone villa, logement individuel et autres zones | 2 à 12 DH/m² | 2008 au 11 juin 2025 |
+| Zone équipée (services et réseaux essentiels) | 15 à 30 DH/m² | depuis le 12 juin 2025 |
+| Zone à équipement intermédiaire (voirie, électricité, eau) | 5 à 15 DH/m² | depuis le 12 juin 2025 |
+| Zone à équipement faible | 0,5 à 2 DH/m² | depuis le 12 juin 2025 |
+
+La loi n° 14-25 entre en vigueur à sa publication au Bulletin officiel
+(article 4) : le texte arabe a paru au BO n° 7412 du 12 juin 2025 (édition
+générale), la traduction française au BO n° 7418 du 3 juillet 2025. Pour une
+année entière, le modèle applique le tarif de l'année d'après les faits au
+1er janvier (art. 44) : les nouvelles zones valent à partir de 2026.
 
 Depuis 2025, les zones sont délimitées par décision du président du conseil
 communal, visée par le gouverneur. La **franchise** est de 100 DH jusqu'au
@@ -171,7 +180,10 @@ Un terrain entièrement bâti n'est pas un terrain urbain non bâti : laissez
   <https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf>
 - Loi n° 07-20 modifiant et complétant la loi n° 47-06, BO n° 7014 du
   19 août 2021 : <https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7014_fr.pdf>
-- Loi n° 14-25 modifiant et complétant la loi n° 47-06, BO n° 7418 du
-  3 juillet 2025 : <https://www.sgg.gov.ma/BO/bo_fr/2025/BO_7418_fr.pdf>
+- Loi n° 14-25 modifiant et complétant la loi n° 47-06, BO n° 7412 du
+  12 juin 2025 (texte arabe) :
+  <https://www.sgg.gov.ma/BO/AR/3111/2025/BO_7412_Ar.pdf> ; traduction
+  française au BO n° 7418 du 3 juillet 2025 :
+  <https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7418_fr.pdf>
 - Direction générale des impôts, brochure « Taxe d'habitation et taxe de
   services communaux ».

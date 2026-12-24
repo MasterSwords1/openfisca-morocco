@@ -1,3 +1,22 @@
+## 0.23.2 - [#195](https://github.com/MasterSwords1/openfisca-morocco/pull/195)
+
+* Patch release (taxes locales: align taxe de séjour, TNB effective date and BO folios with Loi n° 07-20 and Loi n° 14-25).
+* Impacted areas: `openfisca_morocco/parameters/taxes_locales/taxe_sejour.yaml`,
+  `openfisca_morocco/parameters/taxes_locales/taxe_terrains_urbains_non_batis.yaml`,
+  `openfisca_morocco/parameters/taxes_locales/taxe_professionnelle.yaml`,
+  `openfisca_morocco/parameters/taxes_locales/taxe_habitation.yaml`,
+  `openfisca_morocco/variables/taxes_locales_indirectes.py`,
+  `openfisca_morocco/variables/taxes_locales.py`,
+  `openfisca_morocco/tests/taxes_locales_indirectes.yaml`,
+  `openfisca_morocco/tests/test_taxes_locales_indirectes.py`,
+  `openfisca_morocco/data/parameter_vintage.json`,
+  `docs/taxes-locales.md`, `docs/coverage-matrix.md`, `pyproject.toml`, `uv.lock`, `CHANGELOG.md`
+* Details:
+  - Taxe de séjour (Loi n° 07-20, BO n° 7014, art. 71 p. 1197 and art. 73 p. 1194, in force 1 January 2021 per art. 6 p. 1199): add `tarif_communal.riad_maison_touristes` (10–25 DH, art. 73-d) and the `riad_maison_touristes` category; from 2021 the former `exonere` establishments (unclassified hotels, pensions, campings, youth hostels) are no longer exempt (art. 71 now exempts only children under 12) and fall under the residual category 73-g (2–5 DH). The 2007 star-rating scale is kept: the 2021 art. 73-b is printed as dots in the BO.
+  - Comments only: the art. 73-b star scale and the art. 9-II minimum duty (300/600/1 200 DH with an urban perimeter, 200/300/400 DH without) are confirmed by the Adala consolidated text of Loi 47-06 as of 3 July 2025 (pp. 14 and 45); values unchanged.
+  - TNB (Loi n° 14-25, art. 4: in force on publication in the BO): move the new art. 45 zones from 2025-07-03 (French translation, BO n° 7418) to 2025-06-12 (BO n° 7412, Arabic general edition) and fix the broken BO 7418 link (`/BO/FR/2873/2025/BO_7418_fr.pdf`).
+  - Fix BO folios: Loi 07-20 art. 9-II and 10-II p. 1190 (was 1191); Loi 47-06 art. 10-II p. 1265 (was 1264), art. 45 p. 1270 (was 1271), art. 22-I-B and 22-II p. 1267 (was 1266).
+
 ## 0.23.1
 
 * Patch release (CNSS short-term benefits: dated history of the sickness waiting period and of the maternity leave duration, read on the BO images).

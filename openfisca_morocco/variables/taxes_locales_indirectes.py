@@ -16,7 +16,7 @@ from openfisca_morocco.entities import Company
 
 BO_5584_DEBITS = "https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf#page=19"
 BO_5584_SEJOUR = "https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf#page=20"
-BO_7014 = "https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7014_fr.pdf"
+BO_7014_SEJOUR = "https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7014_fr.pdf#page=12"
 
 
 class recettes_boissons_hors_tva(Variable):
@@ -68,13 +68,18 @@ class taxe_debits_boissons(Variable):
 class CategorieEtablissementSejour(Enum):
     non_renseignee = "Non renseignée"
     luxe = "Maisons d'hôtes, centres/palais de congrès, hôtels de luxe"
-    hotel_5_etoiles = "Hôtels 5 étoiles et clubs privés"
+    hotel_5_etoiles = "Hôtels 5 étoiles et clubs privés (clubs hôteliers depuis 2021)"
     hotel_4_etoiles = "Hôtels 4 étoiles et villages de vacances"
     hotel_3_etoiles = "Hôtels 3 étoiles et résidences touristiques"
-    hotel_1_2_etoiles = "Hôtels 2 étoiles et 1 étoile, motels, gîtes, relais et autres"
+    hotel_1_2_etoiles = (
+        "Hôtels 2 étoiles et 1 étoile, motels, gîtes, relais et autres ; depuis "
+        "2021, établissements et autres formes d'hébergement touristique"
+    )
+    riad_maison_touristes = "Riads et maisons loués aux touristes (depuis 2021)"
     exonere = (
-        "Établissement exonéré (hôtel non classé, pension, "
-        "camping-caravaning, auberge de jeunesse)"
+        "Hôtel non classé, pension, camping-caravaning, auberge de jeunesse "
+        "(exonérés jusqu'en 2020 ; depuis 2021, tarif des autres formes "
+        "d'hébergement touristique)"
     )
 
 
@@ -88,7 +93,7 @@ class categorie_etablissement_sejour(Variable):
         "Catégorie de l'établissement d'hébergement touristique pour la taxe "
         "de séjour (articles 71 et 73)"
     )
-    reference = BO_5584_SEJOUR
+    reference = (BO_5584_SEJOUR, BO_7014_SEJOUR)
 
 
 class nuitees_totales(Variable):
@@ -130,49 +135,59 @@ class taxe_sejour(Variable):
     definition_period = YEAR
     unit = "currency-MAD"
     label = "Taxe de séjour annuelle (articles 70 à 76)"
-    reference = f"{BO_5584_SEJOUR} ; {BO_7014}"
+    reference = (BO_5584_SEJOUR, BO_7014_SEJOUR)
 
     def formula(entreprise, period, parameters):
+        # Texte de 2007 : les établissements de la catégorie « exonere » ne
+        # paient pas (article 71 initial).
         p = parameters(period).taxes_locales.taxe_sejour.tarif_communal
         categorie = entreprise("categorie_etablissement_sejour", period)
-        nuitees_tot = max_(entreprise("nuitees_totales", period), 0)
-        nuitees_enf = max_(entreprise("nuitees_enfants_moins_12_ans", period), 0)
-        nuitees_imposables = max_(nuitees_tot - nuitees_enf, 0)
-
-        conditions = [
-            categorie == CategorieEtablissementSejour.luxe,
-            categorie == CategorieEtablissementSejour.hotel_5_etoiles,
-            categorie == CategorieEtablissementSejour.hotel_4_etoiles,
-            categorie == CategorieEtablissementSejour.hotel_3_etoiles,
-            categorie == CategorieEtablissementSejour.hotel_1_2_etoiles,
+        categories = [
+            (CategorieEtablissementSejour.luxe, p.luxe),
+            (CategorieEtablissementSejour.hotel_5_etoiles, p.hotel_5_etoiles),
+            (CategorieEtablissementSejour.hotel_4_etoiles, p.hotel_4_etoiles),
+            (CategorieEtablissementSejour.hotel_3_etoiles, p.hotel_3_etoiles),
+            (CategorieEtablissementSejour.hotel_1_2_etoiles, p.hotel_1_2_etoiles),
         ]
-        tarif_min = select(
-            conditions,
-            [
-                p.luxe.minimum,
-                p.hotel_5_etoiles.minimum,
-                p.hotel_4_etoiles.minimum,
-                p.hotel_3_etoiles.minimum,
-                p.hotel_1_2_etoiles.minimum,
-            ],
-            0.0,
-        )
-        tarif_max = select(
-            conditions,
-            [
-                p.luxe.maximum,
-                p.hotel_5_etoiles.maximum,
-                p.hotel_4_etoiles.maximum,
-                p.hotel_3_etoiles.maximum,
-                p.hotel_1_2_etoiles.maximum,
-            ],
-            0.0,
-        )
+        return _taxe_sejour(entreprise, period, categorie, categories)
 
-        taux_saisi = entreprise("taux_communal_sejour", period)
-        tarif_effectif = where(
-            (taux_saisi > 0.0) & (tarif_max > 0.0),
-            clip(taux_saisi, tarif_min, tarif_max),
-            0.0,
-        )
-        return round_(nuitees_imposables * tarif_effectif, 2)
+    def formula_2021_01_01(entreprise, period, parameters):
+        # Loi n° 07-20 : l'article 71 n'exonère plus que les enfants de moins
+        # de 12 ans ; les anciens établissements exonérés relèvent de la
+        # catégorie résiduelle g) « établissements et autres formes
+        # d'hébergement touristique » ; les riads et maisons loués aux
+        # touristes forment la catégorie d) (article 73).
+        p = parameters(period).taxes_locales.taxe_sejour.tarif_communal
+        categorie = entreprise("categorie_etablissement_sejour", period)
+        categories = [
+            (CategorieEtablissementSejour.luxe, p.luxe),
+            (CategorieEtablissementSejour.hotel_5_etoiles, p.hotel_5_etoiles),
+            (CategorieEtablissementSejour.hotel_4_etoiles, p.hotel_4_etoiles),
+            (CategorieEtablissementSejour.hotel_3_etoiles, p.hotel_3_etoiles),
+            (CategorieEtablissementSejour.hotel_1_2_etoiles, p.hotel_1_2_etoiles),
+            (
+                CategorieEtablissementSejour.riad_maison_touristes,
+                p.riad_maison_touristes,
+            ),
+            (CategorieEtablissementSejour.exonere, p.hotel_1_2_etoiles),
+        ]
+        return _taxe_sejour(entreprise, period, categorie, categories)
+
+
+def _taxe_sejour(entreprise, period, categorie, categories):
+    """Nuitées imposables × tarif communal borné à la fourchette de la catégorie."""
+    nuitees_tot = max_(entreprise("nuitees_totales", period), 0)
+    nuitees_enf = max_(entreprise("nuitees_enfants_moins_12_ans", period), 0)
+    nuitees_imposables = max_(nuitees_tot - nuitees_enf, 0)
+
+    conditions = [categorie == valeur for valeur, _ in categories]
+    tarif_min = select(conditions, [noeud.minimum for _, noeud in categories], 0.0)
+    tarif_max = select(conditions, [noeud.maximum for _, noeud in categories], 0.0)
+
+    taux_saisi = entreprise("taux_communal_sejour", period)
+    tarif_effectif = where(
+        (taux_saisi > 0.0) & (tarif_max > 0.0),
+        clip(taux_saisi, tarif_min, tarif_max),
+        0.0,
+    )
+    return round_(nuitees_imposables * tarif_effectif, 2)

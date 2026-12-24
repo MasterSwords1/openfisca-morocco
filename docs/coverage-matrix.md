@@ -76,7 +76,7 @@ Statuses:
 |---|---|---|---|---|
 | Taxe d'habitation, taxe de services communaux, taxe professionnelle | `modeled` | `taxe_habitation`, `taxe_services_communaux`, `taxe_professionnelle` (annual, 2008+); the commune valuation and rates are caller inputs | Loi 47-06 | — |
 | Taxe sur les terrains urbains non bâtis | `modeled` | `taxe_terrains_urbains_non_batis` (annual, 2008+); the commune tariff is a caller input within the legal bounds | Loi 47-06 arts. 39–49 | — |
-| Taxe sur les débits de boissons et taxe de séjour | `modeled` | `taxe_debits_boissons`, `taxe_sejour` (Company, annual, 2008+); municipal rate/tariff clamped to legal bounds | Loi 47-06 arts. 64–76, mod. Loi 07-20 | — |
+| Taxe sur les débits de boissons et taxe de séjour | `modeled` | `taxe_debits_boissons`, `taxe_sejour` (Company, annual, 2008+); municipal rate/tariff clamped to legal bounds; from 2021 (Loi 07-20) riads category (art. 73-d) and end of the art. 71 establishment exemptions | Loi 47-06 arts. 64–76, mod. Loi 07-20 | — |
 
 ## Retirement
 
