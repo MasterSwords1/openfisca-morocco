@@ -1,4 +1,4 @@
-## 0.23.1 - [#195](https://github.com/MasterSwords1/openfisca-morocco/pull/195)
+## 0.23.2 - [#195](https://github.com/MasterSwords1/openfisca-morocco/pull/195)
 
 * Patch release (taxes locales: align taxe de séjour, TNB effective date and BO folios with Loi n° 07-20 and Loi n° 14-25).
 * Impacted areas: `openfisca_morocco/parameters/taxes_locales/taxe_sejour.yaml`,
@@ -16,6 +16,15 @@
   - Comments only: the art. 73-b star scale and the art. 9-II minimum duty (300/600/1 200 DH with an urban perimeter, 200/300/400 DH without) are confirmed by the Adala consolidated text of Loi 47-06 as of 3 July 2025 (pp. 14 and 45); values unchanged.
   - TNB (Loi n° 14-25, art. 4: in force on publication in the BO): move the new art. 45 zones from 2025-07-03 (French translation, BO n° 7418) to 2025-06-12 (BO n° 7412, Arabic general edition) and fix the broken BO 7418 link (`/BO/FR/2873/2025/BO_7418_fr.pdf`).
   - Fix BO folios: Loi 07-20 art. 9-II and 10-II p. 1190 (was 1191); Loi 47-06 art. 10-II p. 1265 (was 1264), art. 45 p. 1270 (was 1271), art. 22-I-B and 22-II p. 1267 (was 1266).
+
+## 0.23.1
+
+* Patch release (CNSS short-term benefits: dated history of the sickness waiting period and of the maternity leave duration, read on the BO images).
+* Impacted areas: `openfisca_morocco/parameters/prestations_sociales/prestations_court_terme.yaml`,
+  `openfisca_morocco/data/parameter_vintage.json`, `pyproject.toml`, `uv.lock`, `CHANGELOG.md`
+* Details:
+  - `maladie.delai_carence_jours`: the 1972 reference cited art. 34 of BO n° 3121 for « 4ème jour », but the 1972 text leaves the starting point to a decree (« Le point de départ du début de la période ouvrant droit à l'indemnité est déterminé par décret », p. 1153). Now `0` from `1992-12-30` (Loi n° 2-91 : « à compter du premier jour de l'incapacité », BO n° 4183 bis, p. 678) and `3` from `2004-11-18` (Loi n° 17-02 : « à partir du quatrième jour », BO n° 5266, p. 2056); the 1972 value is left undefined.
+  - `maternite.duree_maximale_jours`: add `70` from `1972-08-23` (art. 37 : dix semaines dont six après l'accouchement, BO n° 3121, p. 1153) and `84` from `1992-12-30` (Loi n° 2-91 : douze semaines dont six après, BO n° 4183 bis, p. 678), before `98` from `2004-11-18`.
 
 ## 0.23.0 - [#191](https://github.com/MasterSwords1/openfisca-morocco/issues/191)
 
