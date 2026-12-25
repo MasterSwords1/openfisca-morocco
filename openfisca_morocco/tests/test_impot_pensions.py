@@ -61,3 +61,28 @@ def test_pension_applies_from_2026():
     assert simulation.calculate("pension_nette_imposable_annuelle", "2026")[
         0
     ] == pytest.approx(30_000)
+
+
+@pytest.mark.parametrize(
+    ("period", "expected_taux_1", "expected_taux_surplus", "expected_seuil"),
+    [
+        ("2007-01-01", 0.40, 0.40, None),
+        ("2010-01-01", 0.40, 0.40, None),
+        ("2013-01-01", 0.55, 0.55, None),
+        ("2014-01-01", 0.55, 0.40, 168_000),
+        ("2015-01-01", 0.55, 0.40, 168_000),
+        ("2020-01-01", 0.60, 0.40, 168_000),
+        ("2023-01-01", 0.70, 0.40, 168_000),
+        ("2026-01-01", 0.70, 0.40, 168_000),
+    ],
+)
+def test_cgi_art_60_i_abattement_history(
+    period, expected_taux_1, expected_taux_surplus, expected_seuil
+):
+    params = SYSTEM.parameters(period).impot_revenu.pensions
+    assert params.taux_premiere_tranche == pytest.approx(expected_taux_1)
+    assert params.taux_surplus == pytest.approx(expected_taux_surplus)
+    if expected_seuil is None:
+        assert not hasattr(params, "seuil_premiere_tranche")
+    else:
+        assert params.seuil_premiere_tranche == pytest.approx(expected_seuil)
