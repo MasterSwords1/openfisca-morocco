@@ -1,7 +1,7 @@
 # Development and usage
 
 Installation, Python and Web API usage, period conventions, examples,
-repository layout, roadmap and release process. See the [README](../../README.md)
+repository layout and release process. See the [README](../../README.md)
 for the short overview and [coverage](../legislation/coverage.md) for the modelled scope.
 
 ## Install
@@ -368,42 +368,12 @@ snapshot records the version of the last accepted breaking change, and additions
 are allowed without regenerating it, so a drift check would fail on every
 legitimate addition.
 
-## Roadmap
-
-The path to a complete, usable package — IR on all income categories,
-CNSS/AMO contributions, TVA, family allowances, direct social support,
-realistic situation and reform examples, PyPI publication — is tracked in the
-[v1.0 milestone](https://github.com/MasterSwords1/openfisca-morocco/milestone/1).
-Each issue states its goal, scope, acceptance criteria and the issues it depends
-on.
-
 ## Publishing a release
 
-Releases are published to PyPI with the `cd.yaml` workflow and trusted
-publishing. The 1.0 release is tracked in the
-[release issue](https://github.com/MasterSwords1/openfisca-morocco/issues/12).
-
-1. Check the licence and template attribution; the repository is public.
-2. PyPI Trusted Publishing is configured for this repository, the `cd.yaml`
-   workflow, and the `pypi` GitHub environment.
-3. Once the release commit is on public `main`, run **Continuous deployment**
-   from the Actions tab on that branch. Verify that the PyPI release is
-   available and the Git tag matching `pyproject.toml` points to the release
-   commit.
-4. In a new project outside any checkout, verify installation from PyPI.
-
-   ```sh
-   uv init --bare
-   uv add openfisca-morocco   # pin the published version if needed
-   scenarios="$(uv run python -c 'from pathlib import Path; import openfisca_morocco; print(Path(openfisca_morocco.__file__).parent / "tests")')"
-   uv run openfisca test --country-package openfisca_morocco "$scenarios"
-   ```
-
-5. After publication, add the `openfisca` topic to the repository, enable the
-   PyPI badge below, and submit Morocco (`MA`) to the
-   [OpenFisca packages listing](https://openfisca.org/en/packages/).
-
-[![PyPI](https://img.shields.io/pypi/v/openfisca-morocco)](https://pypi.org/project/openfisca-morocco/)
+Releases are published automatically to PyPI on push to `main` when the version
+in `pyproject.toml` is untagged, after the full CI passes. See
+[releasing.md](releasing.md) for the release checklist and PyPI trusted
+publishing configuration.
 
 ## Contributing
 
