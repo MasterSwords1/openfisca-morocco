@@ -174,17 +174,40 @@ def test_cnss_chains_start_in_2016_01():
         ] == pytest.approx(1749.80)
 
 
-def test_employer_family_allowance_rate_starts_in_2009():
+def test_decret_2_01_2723_rates_and_ceiling_start_in_2002_04():
+    """Décret n° 2-01-2723 (BO n° 4988, pp. 159-160) enters into force 2002-04-01."""
+    cnss_2002 = TBS.parameters("2002-04-01").prestations_sociales.cotisations.cnss
+    assert cnss_2002.plafond_mensuel == pytest.approx(6000.0)
+    assert cnss_2002.court_terme.salarie == pytest.approx(0.0033)
+    assert cnss_2002.court_terme.employeur == pytest.approx(0.0067)
+    assert cnss_2002.long_terme.salarie == pytest.approx(0.0396)
+    assert cnss_2002.long_terme.employeur == pytest.approx(0.0793)
+    assert cnss_2002.prestations_familiales.employeur == pytest.approx(0.075)
+
+    for attr in ("plafond_mensuel",):
+        with pytest.raises(ParameterNotFoundError):
+            _ = getattr(
+                TBS.parameters("2002-03-31").prestations_sociales.cotisations.cnss, attr
+            )
+    with pytest.raises(ParameterNotFoundError):
+        _ = TBS.parameters(
+            "2002-03-31"
+        ).prestations_sociales.cotisations.cnss.prestations_familiales.employeur
+
+
+def test_employer_family_allowance_rate_drops_to_6_4_percent_in_2009():
+    assert (
+        TBS.parameters(
+            "2008-12-31"
+        ).prestations_sociales.cotisations.cnss.prestations_familiales.employeur
+        == pytest.approx(0.075)
+    )
     assert (
         TBS.parameters(
             "2009-01-01"
         ).prestations_sociales.cotisations.cnss.prestations_familiales.employeur
         == pytest.approx(0.064)
     )
-    with pytest.raises(ParameterNotFoundError):
-        _ = TBS.parameters(
-            "2008-12-01"
-        ).prestations_sociales.cotisations.cnss.prestations_familiales.employeur
 
 
 def test_cnss_employer_only_is_computable_before_amo():
