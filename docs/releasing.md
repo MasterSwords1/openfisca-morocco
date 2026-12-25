@@ -4,6 +4,18 @@ The package is published by the `Continuous deployment` workflow
 (`.github/workflows/cd.yaml`), not from a laptop. The workflow builds, publishes
 over PyPI trusted publishing, then pushes the git tag.
 
+## Automatic publication after validation
+
+Every push to `main` runs `cd.yaml`. If the version in `pyproject.toml` has no
+git tag yet, the workflow runs the full CI on that commit, then builds and
+publishes; otherwise it stops after the version check. A merged pull request
+that bumps the version is therefore released without a manual dispatch.
+
+The maintainer keeps the decision: protect the `pypi` environment with a
+**required reviewer** (Settings > Environments > `pypi` > Required reviewers).
+Each publication then waits for an explicit approval in the Actions tab, after
+CI has passed. Without that rule, publication is fully automatic.
+
 ## Before you dispatch
 
 1. `pyproject.toml` and `uv.lock` carry the same version, and it is higher than
@@ -27,12 +39,16 @@ OIDC. On <https://pypi.org/manage/account/publishing/>:
 | Environment name | `pypi` |
 
 The values must match exactly; a typo produces `invalid-publisher` at upload
-time. The GitHub environment `pypi` already exists and has no protection rules.
+time. The GitHub environment `pypi` already exists; add a required reviewer to
+validate each automatic publication (see above).
 
 An API token is the fallback, not the default: create a project-scoped token on
 PyPI and pass it as `UV_PUBLISH_TOKEN` to a manual `uv publish`.
 
-## Dispatch
+## Manual dispatch
+
+Still available, for instance to release a version pushed before this workflow
+change or after a failed run.
 
 ```sh
 gh workflow run cd.yaml --ref main
