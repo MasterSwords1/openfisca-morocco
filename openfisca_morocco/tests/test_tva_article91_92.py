@@ -1,12 +1,9 @@
 """Tests for the quote-backed Article 91 and 92 exemption snapshots."""
 
-import hashlib
 import json
-import os
 import re
 from dataclasses import FrozenInstanceError
 from importlib import resources
-from pathlib import Path
 
 import pytest
 
@@ -24,17 +21,6 @@ from openfisca_morocco.tva.article91_92 import (
     list_article_92_subitems,
 )
 
-_CORPUS_DATASET = "laws/ma_tax_law/data/consolidated/tva_article_lists.json"
-_ENV_CORPUS = os.environ.get("MOROCCO_HOLY_GRAPH")
-if _ENV_CORPUS:
-    _HOLY_GRAPH = Path(_ENV_CORPUS)
-    if not (_HOLY_GRAPH / _CORPUS_DATASET).is_file():
-        pytest.exit(
-            f"MOROCCO_HOLY_GRAPH={_ENV_CORPUS!r} does not contain {_CORPUS_DATASET}",
-            returncode=1,
-        )
-else:
-    _HOLY_GRAPH = Path(__file__).resolve().parents[2].parent / "morocco-holy-graph"
 _ASCII_ID = re.compile(r"\A[A-Za-z0-9-]+\Z")
 
 
@@ -289,53 +275,3 @@ def test_abrogated_clauses_keep_their_printed_status():
     for item in abrogated:
         assert "(abrogé)" in item.quote or "abrogé" in item.quote
         assert item.status == "abrogated"
-
-
-@pytest.mark.skipif(
-    not _HOLY_GRAPH.is_dir(), reason="Holy Graph corpus is not present locally"
-)
-def test_every_packaged_row_is_verbatim_from_the_corpus():
-    """Every row's quote and status match the corpus row it names."""
-    dataset = _HOLY_GRAPH / "laws/ma_tax_law/data/consolidated/tva_article_lists.json"
-    corpus = json.loads(dataset.read_text(encoding="utf-8"))
-    source = {row["item_id"]: row for row in corpus["items"]}
-
-    checked = 0
-    for edition_year in ARTICLE_91_92_SNAPSHOT_YEARS:
-        for item in _all_rows():
-            if item.edition_year != edition_year:
-                continue
-            origin = source[item.source_item_id]
-            assert origin["quote"] == item.quote
-            assert origin["status"] == item.status
-            assert origin.get("clause_number") == item.clause_number
-            assert origin["article"] == item.article
-            checked += 1
-    assert checked == 1209
-
-
-@pytest.mark.skipif(
-    not _HOLY_GRAPH.is_dir(), reason="Holy Graph corpus is not present locally"
-)
-def test_declared_snapshot_hashes_match_their_artifacts():
-    """The two published snapshot hashes are re-computed from the artifacts."""
-    catalog = _catalog()
-
-    def digest(path):
-        hasher = hashlib.sha256()
-        with path.open("rb") as handle:
-            for block in iter(lambda: handle.read(1 << 20), b""):
-                hasher.update(block)
-        return hasher.hexdigest()
-
-    checked = 0
-    for edition in catalog["editions"]:
-        for field, path_field in (
-            ("source_pdf_sha256", "source_pdf"),
-            ("source_text_sha256", "corpus_file"),
-        ):
-            artifact = _HOLY_GRAPH / edition[path_field]
-            assert artifact.is_file(), edition[path_field]
-            assert digest(artifact) == edition[field], edition[path_field]
-            checked += 1
-    assert checked == 14

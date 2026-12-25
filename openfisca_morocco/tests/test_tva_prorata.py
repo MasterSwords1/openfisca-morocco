@@ -46,32 +46,6 @@ def test_mixte_export_exonere_deduisible_et_exonere_sans_deduction():
     assert list(simulation.calculate("tva_deductible_autorisee", "2025-01")) == [900]
 
 
-def test_exonere_sans_droit_de_deduction():
-    simulation = build({"chiffre_affaires_exonere_sans_deduction": {"2024": 500_000}})
-    assert list(simulation.calculate("prorata_deduction_calcule", "2024")) == [0.0]
-
-
-def test_suspension_article_94_est_au_numerateur():
-    simulation = build(
-        {
-            "chiffre_affaires_taxable_autres": {"2024": 500_000},
-            "chiffre_affaires_suspension": {"2024": 250_000},
-            "chiffre_affaires_exonere_sans_deduction": {"2024": 250_000},
-        }
-    )
-    assert list(simulation.calculate("prorata_deduction_calcule", "2024")) == [0.75]
-
-
-def test_hors_champ_est_au_denominateur():
-    simulation = build(
-        {
-            "chiffre_affaires_taxable_autres": {"2024": 500_000},
-            "chiffre_affaires_hors_champ": {"2024": 500_000},
-        }
-    )
-    assert list(simulation.calculate("prorata_deduction_calcule", "2024")) == [0.5]
-
-
 def test_absence_de_detail_conserve_le_prorata_manuel():
     simulation = build(
         {

@@ -27,9 +27,8 @@ make test
 # 835 passed (506 pytest)
 ```
 
-The TVA corpus tests are skipped when `../morocco-holy-graph` is absent or
-`MOROCCO_HOLY_GRAPH` does not point to it. The Explorer category test is also
-skipped when the Explorer patch is not installed (an installed wheel).
+The Explorer category test is skipped when the Explorer patch is not installed
+(an installed wheel).
 
 `tests/fixtures/public_anchors.yaml` holds cases whose inputs and expected
 results come from public sources (published worked examples and payslips),

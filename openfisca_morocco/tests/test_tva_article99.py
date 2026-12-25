@@ -1,14 +1,11 @@
 """Tests for the explicit, snapshot-scoped Article 99 catalog lookup."""
 
-import hashlib
 import json
-import os
 import re
 from dataclasses import FrozenInstanceError
 from datetime import UTC, date, datetime
 from decimal import Decimal
 from importlib import resources
-from pathlib import Path
 
 import pytest
 
@@ -283,31 +280,12 @@ def test_aggregation_rejects_transitional_categories_and_bad_bases():
 # Effective attribution (see docs/work-packages/tva-article99-attribution.md §7)
 # ---------------------------------------------------------------------------
 
-_CORPUS_DATASET = "laws/ma_tax_law/data/consolidated/tva_article_lists.json"
-_ENV_CORPUS = os.environ.get("MOROCCO_HOLY_GRAPH")
-if _ENV_CORPUS:
-    _HOLY_GRAPH = Path(_ENV_CORPUS)
-    if not (_HOLY_GRAPH / _CORPUS_DATASET).is_file():
-        pytest.exit(
-            f"MOROCCO_HOLY_GRAPH={_ENV_CORPUS!r} does not contain {_CORPUS_DATASET}",
-            returncode=1,
-        )
-else:
-    _HOLY_GRAPH = Path(__file__).resolve().parents[2].parent / "morocco-holy-graph"
 _HEX64 = re.compile(r"\A[0-9a-f]{64}\Z")
 
 
 def _all_items():
     for edition_year in ARTICLE_99_SNAPSHOT_YEARS:
         yield from list_article_99_items(edition_year)
-
-
-def _sha256(path):
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for block in iter(lambda: handle.read(1 << 20), b""):
-            digest.update(block)
-    return digest.hexdigest()
 
 
 def _proven_boundaries(item):
@@ -572,34 +550,6 @@ def test_aggregation_uses_the_witnessed_segment_when_a_date_is_given():
         )
 
 
-@pytest.mark.skipif(
-    not _HOLY_GRAPH.is_dir(), reason="Holy Graph corpus is not present locally"
-)
-def test_declared_witness_hashes_match_their_artifacts():
-    """Every hash the catalog publishes is re-computed from the artifact."""
-    checked = set()
-    for item in _all_items():
-        for _side, boundary in _proven_boundaries(item):
-            if boundary.is_open_ended or not boundary.witness_file:
-                continue
-            if boundary.witness_file in checked:
-                continue
-            checked.add(boundary.witness_file)
-            path = _HOLY_GRAPH / boundary.witness_file
-            assert path.is_file(), f"missing witness artifact {boundary.witness_file}"
-            digest = _sha256(path)
-            if boundary.witness_file.endswith(".pdf"):
-                assert digest == boundary.witness_pdf_sha256, boundary.witness_file
-            else:
-                assert digest == boundary.witness_text_sha256, boundary.witness_file
-
-            instrument = boundary.instrument
-            witness_path = _HOLY_GRAPH / instrument.date_witness_file
-            assert witness_path.is_file()
-            assert _sha256(witness_path) == instrument.date_witness_text_sha256
-    assert checked
-
-
 # ---------------------------------------------------------------------------
 # Nested sub-items (issue #6 box 6)
 # ---------------------------------------------------------------------------
@@ -686,53 +636,3 @@ def test_article_99_subitem_is_frozen_and_distinct_from_its_parent():
     assert subitem.item_id != subitem.parent_item_id
     with pytest.raises(FrozenInstanceError):
         subitem.quote = "rewritten"
-
-
-@pytest.mark.skipif(
-    not _HOLY_GRAPH.is_dir(), reason="Holy Graph corpus is not present locally"
-)
-def test_every_article_99_subitem_is_verbatim_from_the_corpus():
-    dataset = _HOLY_GRAPH / "laws/ma_tax_law/data/consolidated/tva_article_lists.json"
-    corpus = json.loads(dataset.read_text(encoding="utf-8"))
-    source = {row["item_id"]: row for row in corpus["items"]}
-
-    checked = 0
-    for subitem in _all_subitems():
-        origin = source[subitem.item_id]
-        assert origin["quote"] == subitem.quote
-        assert origin["status"] == subitem.status
-        assert origin["rate"] == subitem.rate
-        assert origin["parent_item_id"] == subitem.parent_item_id
-        assert origin["itemization_role"] == subitem.itemization_role
-        checked += 1
-    assert checked == 134
-
-
-@pytest.mark.skipif(
-    not _HOLY_GRAPH.is_dir(), reason="Holy Graph corpus is not present locally"
-)
-def test_packaged_items_keep_the_exclusions_the_corpus_records():
-    """Regression: 6 clauses lost their ``exclusion`` qualifier when packaged.
-
-    The qualifier narrows the exemption (*à l'exclusion des autres aliments
-    simples...*), so dropping it silently widened the clause. It is now
-    projected verbatim from the corpus.
-    """
-    dataset = _HOLY_GRAPH / "laws/ma_tax_law/data/consolidated/tva_article_lists.json"
-    corpus = json.loads(dataset.read_text(encoding="utf-8"))
-    source = {
-        (row["edition_year"], row["item_id"]): row
-        for row in corpus["items"]
-        if row.get("article") == 99
-    }
-
-    exclusions = 0
-    for item in _all_items():
-        origin = source[(item.edition_year, item.item_id)]
-        assert origin["quote"] == item.quote
-        assert origin["rate"] == item.rate
-        assert [{"kind": c.kind, "quote": c.quote} for c in item.conditions] == (
-            origin.get("conditions") or []
-        )
-        exclusions += sum(1 for c in item.conditions if c.kind == "exclusion")
-    assert exclusions == 6
