@@ -1,20 +1,22 @@
 # OpenFisca Morocco
 
-Moroccan tax and benefit rules as code: an [OpenFisca](https://openfisca.org)
-model of income tax, corporate tax, VAT, social contributions, family
-allowances, direct social assistance, labour-code benefits and registration
-duties, with a Web API and a Legislation Explorer.
+Moroccan tax and benefit rules as code, built on [OpenFisca](https://openfisca.org)
+and verified against official Moroccan primary sources (*Bulletin officiel* and
+CGI).
+
+- **Package on PyPI:** [`openfisca-morocco`](https://pypi.org/project/openfisca-morocco/)
+- **Live Parameters Explorer:** <https://parameters.ma.tax-benefit.org/>
+- **Source repository:** [MasterSwords1/openfisca-morocco](https://github.com/MasterSwords1/openfisca-morocco)
 
 ## Quick start
 
+Install the package (Python 3.11+):
+
 ```sh
-git clone https://github.com/MasterSwords1/openfisca-morocco.git
-cd openfisca-morocco
-uv sync --locked --all-extras --dev
-uv run openfisca test --country-package openfisca_morocco openfisca_morocco/tests
+pip install openfisca-morocco
 ```
 
-Simulate a household:
+Simulate a salaried taxpayer in Python:
 
 ```python
 from openfisca_core.simulations import SimulationBuilder
@@ -32,20 +34,25 @@ simulation = SimulationBuilder().build_from_dict(
         "households": {"Menage": {"adults": ["Salarie"]}},
     },
 )
-print(simulation.calculate("impot_sur_le_revenu", "2025"))  # [7218.72]
+print(simulation.calculate("impot_sur_le_revenu", "2025").round(2))  # [7218.72]
 ```
 
-## What is here
+Or run the OpenFisca Web API locally:
 
-| Section | Content |
+```sh
+openfisca serve --country-package openfisca_morocco
+```
+
+## Sections
+
+| Section | Contents |
 |---|---|
-| [Getting started](development.md) | Install, run the tests, the period conventions. |
-| [Coverage](coverage.md) | What the model covers, article by article, and its limits. |
-| [Coverage matrix](coverage-matrix.md) | What is modeled, planned or excluded, instrument by instrument. |
-| [Legislation Explorer](explorer.md) | The parameters website, self-hosted or public. |
-| [API](api.md) | The OpenFisca Web API endpoints. |
-| [Roadmap](roadmap.md) | Milestones and the definition of done. |
+| [Legislation](legislation/coverage-matrix.md) | Instrument-level coverage matrix, legal sources, formulas and limits by domain. |
+| [API](api/api.md) | Web API endpoints, request format and API versioning policy. |
+| [Explorer](explorer/explorer.md) | Self-hosted Legislation Explorer, reference-link policy and accessibility audit. |
+| [Guides](guides/development.md) | Local setup, period conventions, annual finance-law updates, benchmarks and releases. |
+| [Project](project/contributing.md) | Contributing guide, licence notes and microsimulation assessments. |
 
-The package is licensed AGPL-3.0-or-later. It is published on PyPI as
-[`openfisca-morocco`](https://pypi.org/project/openfisca-morocco/); the 1.0
-release is tracked in the [roadmap](roadmap.md).
+Work in progress and planned domains are tracked in
+[GitHub Issues](https://github.com/MasterSwords1/openfisca-morocco/issues) and
+[Milestones](https://github.com/MasterSwords1/openfisca-morocco/milestones).

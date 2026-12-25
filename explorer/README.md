@@ -52,7 +52,7 @@ keep printed Bulletin Officiel pages in titles where known, use a PDF
 `#page=N` fragment only for a real PDF page index, use the maintained
 [`official-source-allowlist.txt`](official-source-allowlist.txt), and validate
 every URL returns HTTP 200 before publication. The full policy is in
-[`docs/explorer-links.md`](../docs/explorer-links.md).
+[`docs/explorer/explorer-links.md`](../docs/explorer/explorer-links.md).
 
 Verification checklist:
 

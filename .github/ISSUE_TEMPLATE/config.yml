@@ -4,8 +4,8 @@ contact_links:
     url: https://github.com/MasterSwords1/openfisca-morocco/security/advisories/new
     about: Report a vulnerability privately instead of opening an issue.
   - name: Documentation
-    url: https://github.com/MasterSwords1/openfisca-morocco/tree/main/docs
+    url: https://masterswords1.github.io/openfisca-morocco/
     about: Guides for installation, development, coverage and the Explorer.
-  - name: Roadmap
-    url: https://github.com/MasterSwords1/openfisca-morocco/blob/main/ROADMAP.md
-    about: What is planned, in progress or deliberately out of scope.
+  - name: Milestones
+    url: https://github.com/MasterSwords1/openfisca-morocco/milestones
+    about: Open milestones and planned work.

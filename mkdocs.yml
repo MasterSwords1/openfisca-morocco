@@ -9,10 +9,13 @@ theme:
   name: material
   language: en
   features:
+    - navigation.tabs
     - navigation.sections
     - navigation.indexes
+    - navigation.top
     - content.code.copy
     - search.suggest
+    - search.highlight
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
@@ -29,41 +32,39 @@ theme:
 
 nav:
   - Home: index.md
-  - Getting started: development.md
-  - Model:
-      - Coverage: coverage.md
-      - Coverage matrix: coverage-matrix.md
-      - Income categories: impot-revenu-categories.md
-      - Corporate tax: impot-societes.md
-      - VAT prorata: tva-prorata.md
-      - Labour code: code-travail.md
-      - Direct social assistance: aide-sociale-directe.md
-      - Unemployment benefit (IPE): indemnite-perte-emploi.md
-      - Retirement: retraite.md
-      - Registration duties: enregistrement.md
-      - Local taxes: taxes-locales.md
-      - Other taxes (stamp, insurance): autres-droits.md
-      - Excise duties: accises.md
-      - Agriculture (decision note): agriculture.md
-  - Legislation Explorer:
-      - Explorer: explorer.md
-      - Reference links: explorer-links.md
-      - Accessibility: explorer-accessibility.md
+  - Legislation:
+      - Coverage matrix: legislation/coverage-matrix.md
+      - Coverage & sources: legislation/coverage.md
+      - Income tax (IR): legislation/impot-revenu-categories.md
+      - Corporate tax (IS): legislation/impot-societes.md
+      - VAT prorata: legislation/tva-prorata.md
+      - Direct social assistance: legislation/aide-sociale-directe.md
+      - Unemployment (IPE): legislation/indemnite-perte-emploi.md
+      - Retirement (CNSS & RCAR): legislation/retraite.md
+      - Local taxes: legislation/taxes-locales.md
+      - Registration duties: legislation/enregistrement.md
+      - Other taxes (stamp, insurance): legislation/autres-droits.md
+      - Excise duties: legislation/accises.md
+      - Labour code: legislation/code-travail.md
+      - Agriculture (decision note): legislation/agriculture.md
   - API:
-      - Overview: api.md
-      - Versioning: api-versioning.md
-  - Operations:
-      - Performance: performance.md
+      - Overview: api/api.md
+      - Versioning: api/api-versioning.md
+  - Explorer:
+      - Overview: explorer/explorer.md
+      - Reference links: explorer/explorer-links.md
+      - Accessibility: explorer/explorer-accessibility.md
+  - Guides:
+      - Development: guides/development.md
+      - Annual finance law update: guides/annual-update.md
+      - Releasing: guides/releasing.md
+      - Performance: guides/performance.md
   - Project:
-      - Licence: licensing.md
-      - Annual finance law: annual-update.md
-      - Releasing: releasing.md
-  - Project:
-      - Roadmap: roadmap.md
-      - Microsimulation assessment: microsimulation-assessment.md
-      - ENCDM prototype: encdm-prototype.md
-      - Contributing: contributing.md
-      - Contribuer (français): contributing-fr.md
+      - Contributing: project/contributing.md
+      - Contribuer (français): project/contributing-fr.md
+      - Licence: project/licensing.md
+      - Microsimulation assessment: project/microsimulation-assessment.md
+      - ENCDM prototype: project/encdm-prototype.md
       - Changelog: https://github.com/MasterSwords1/openfisca-morocco/blob/main/CHANGELOG.md
       - Code of conduct: https://github.com/MasterSwords1/openfisca-morocco/blob/main/CODE_OF_CONDUCT.md
       - Security: https://github.com/MasterSwords1/openfisca-morocco/blob/main/SECURITY.md
@@ -86,7 +87,7 @@ strict: true
 
 validation:
   # The docs link to repository files outside docs/ (README, CONTRIBUTING,
-  # ROADMAP) that are not part of the site.
+  # LICENSE) that are not part of the site.
   omitted_files: ignore
   not_found: ignore
   absolute_links: ignore

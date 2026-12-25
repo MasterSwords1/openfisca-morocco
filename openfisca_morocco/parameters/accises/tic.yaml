@@ -5,7 +5,7 @@
 # accessible : seules les lignes réimprimées par une loi de finances lue ou
 # modifiées par un décret publié au Bulletin officiel sont encodées ici, avec
 # leur date d'effet. Le périmètre et ses lacunes sont décrits dans
-# docs/accises.md.
+# docs/legislation/accises.md.
 
 description: Taxe intérieure de consommation (TIC)
 documentation: |-

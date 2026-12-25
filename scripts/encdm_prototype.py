@@ -22,7 +22,7 @@ Sources (retrieved 2026-12-16):
 - metadata note: https://www.hcp.ma/file/231076/
 - data dictionary: https://catalog.ihsn.org/catalog/8571
 
-See ``docs/encdm-prototype.md`` for the survey year, the inventory and the
+See ``docs/project/encdm-prototype.md`` for the survey year, the inventory and the
 documented gaps.
 """
 
@@ -349,7 +349,7 @@ def summarize(data_dir, inventory):
     # Household amounts use the household weight and per-person amounts the
     # individual weight. This pairing reproduces the HCP published 2014
     # averages (76 317 DH per household and 15 876 DH per person) exactly;
-    # see docs/encdm-prototype.md for the metadata note's different wording.
+    # see docs/project/encdm-prototype.md for the metadata note's different wording.
     dam_mean = numpy.average(menage["DAM"], weights=menage["coef_ménage"])
     dap_mean = numpy.average(menage["DAP"], weights=menage["coef_indiv"])
     print(f"DAM mean (coef_ménage): {dam_mean:,.0f} DH")

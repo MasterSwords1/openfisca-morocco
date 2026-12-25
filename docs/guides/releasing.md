@@ -92,7 +92,7 @@ tag yourself.
 ## Release cadence
 
 The version follows [SemVer](https://semver.org) for the public API only (see
-[CONTRIBUTING.md](../CONTRIBUTING.md)):
+[CONTRIBUTING.md](../../CONTRIBUTING.md)):
 
 | Change | Version | Example |
 |---|---|---|
@@ -102,8 +102,8 @@ The version follows [SemVer](https://semver.org) for the public API only (see
 
 Maintainers decide when a release is cut: a patch may ship any time `main` is
 green, a minor release when a milestone closes, a major release with a
-migration note in `CHANGELOG.md`. There is no fixed date; the milestone list in
-[ROADMAP.md](../ROADMAP.md) is the schedule.
+migration note in `CHANGELOG.md`. There is no fixed date; open work is tracked
+in [GitHub Milestones](https://github.com/MasterSwords1/openfisca-morocco/milestones).
 
 ## Issue and pull request templates
 

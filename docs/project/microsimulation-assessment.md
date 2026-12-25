@@ -211,4 +211,4 @@ incidence", not CEQ.
 What would change the decision: public microdata from a post-2020 HCP survey
 with income variables, or funding for the scoped exercise. Until then, no
 implementation issue should be opened, and the package keeps stating that it
-ships no microdata (see [coverage](coverage.md)).
+ships no microdata (see [coverage](../legislation/coverage.md)).
