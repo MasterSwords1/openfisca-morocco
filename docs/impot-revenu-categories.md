@@ -263,21 +263,14 @@ controls in case of divergence.
 
 ## Sources
 
-- [Code Général des Impôts, article 25](https://maloi.ma/fr/law/code-impots/article/25)
-  (global income)
-- [Article 30](https://maloi.ma/fr/law/code-impots/article/30) to
-  [article 39](https://maloi.ma/fr/law/code-impots/article/39) (professional income)
-- [Article 61](https://maloi.ma/fr/law/code-impots/article/61) and
-  [article 64](https://maloi.ma/fr/law/code-impots/article/64) (rental income and
-  40 % abatement)
-- [Article 66](https://maloi.ma/fr/law/code-impots/article/66) and
-  [article 69](https://maloi.ma/fr/law/code-impots/article/69) (capital income)
-- [Article 73](https://maloi.ma/fr/law/code-impots/article/73) (barème and specific
-  rates)
-- [Article 74](https://maloi.ma/fr/law/code-impots/article/74) (family deduction,
-  as amended by Loi de finances n° 50-25 for 2026)
-- [Article 160 bis](https://maloi.ma/fr/law/code-impots/article/160%20bis) (rental
-  withholding)
+- [Code Général des Impôts (DGI)](https://www.tax.gov.ma) :
+  - Article 25 (global income)
+  - Articles 30 to 39 (professional income)
+  - Articles 61 and 64 (rental income and 40 % abatement)
+  - Articles 66 and 69 (capital income)
+  - Article 73 (barème and specific rates)
+  - Article 74 (family deduction, as amended by Loi de finances n° 50-25 for 2026)
+  - Article 160 bis (rental withholding)
 
 ## Tests
 

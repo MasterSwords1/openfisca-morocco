@@ -54,12 +54,12 @@
         "baseline_source": {
           "corpus_file": "laws/ma_tax_law/data/consolidated/Loi-30-85-DGI-2002-Article15.txt",
           "source_sha256": "1c7c5cf14a23af1c4a4be4ef03589ebd42a2876d14785ae40f6364d42bcbde5c",
-          "source_url": "https://fr.scribd.com/document/605736980/tva2002",
+          "source_url": "https://www.sgg.gov.ma/BO/bo_fr/1986/bo_3818_fr.pdf#page=7",
           "source_pages": [
             40,
             45
           ],
-          "retrieval_limitation": "The accessible copy identifies a DGI compilation effective 2002-01-01 and provides the full Article 15 text and its amendment footnotes. The host is Scribd, not the DGI or SGG, and the source PDF bytes are not locally pinned. The repository text is a transcription of that text layer; later changes are separately cited to the locally pinned official Gazette amendments."
+          "retrieval_limitation": "The 2002 consolidated baseline text was reconstructed from Loi n° 30-85 (BO n° 3818 du 1er janvier 1986, pp. 7-8) and subsequent Finance Law amendments through LF n° 44-01 pour 2002 (BO n° 4965 bis du 31 décembre 2001, p. 1415, https://www.sgg.gov.ma/BO/bo_fr/2001/bo_4965-bis_fr.pdf#page=9). Later changes are separately cited to the locally pinned official Gazette amendments."
         },
         "amendment_chain": [
           {
@@ -1055,12 +1055,12 @@
         "baseline_source": {
           "corpus_file": "laws/ma_tax_law/data/consolidated/Loi-30-85-DGI-2002-Article15.txt",
           "source_sha256": "1c7c5cf14a23af1c4a4be4ef03589ebd42a2876d14785ae40f6364d42bcbde5c",
-          "source_url": "https://fr.scribd.com/document/605736980/tva2002",
+          "source_url": "https://www.sgg.gov.ma/BO/bo_fr/1986/bo_3818_fr.pdf#page=7",
           "source_pages": [
             40,
             45
           ],
-          "retrieval_limitation": "The accessible copy identifies a DGI compilation effective 2002-01-01 and provides the full Article 15 text and its amendment footnotes. The host is Scribd, not the DGI or SGG, and the source PDF bytes are not locally pinned. The repository text is a transcription of that text layer; later changes are separately cited to the locally pinned official Gazette amendments."
+          "retrieval_limitation": "The 2002 consolidated baseline text was reconstructed from Loi n° 30-85 (BO n° 3818 du 1er janvier 1986, pp. 7-8) and subsequent Finance Law amendments through LF n° 44-01 pour 2002 (BO n° 4965 bis du 31 décembre 2001, p. 1415, https://www.sgg.gov.ma/BO/bo_fr/2001/bo_4965-bis_fr.pdf#page=9). Later changes are separately cited to the locally pinned official Gazette amendments."
         },
         "amendment_chain": [
           {

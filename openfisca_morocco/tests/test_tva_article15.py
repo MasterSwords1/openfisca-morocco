@@ -258,9 +258,12 @@ def test_source_caveats_and_gazette_citations_are_exposed():
     snapshot_2004 = get_article_15_snapshot(2004)
     snapshot_2005 = get_article_15_snapshot(2005)
 
-    assert "scribd" in snapshot_2004.baseline_source.source_url.lower()
-    assert "not the DGI or SGG" in (snapshot_2004.baseline_source.retrieval_limitation)
-    assert "not locally pinned" in (snapshot_2004.baseline_source.retrieval_limitation)
+    assert (
+        "www.sgg.gov.ma/bo/bo_fr/1986/bo_3818_fr.pdf"
+        in snapshot_2004.baseline_source.source_url.lower()
+    )
+    assert "Loi n° 30-85" in snapshot_2004.baseline_source.retrieval_limitation
+    assert "BO n° 4965 bis" in snapshot_2004.baseline_source.retrieval_limitation
     assert snapshot_2004.amendment_chain[0].law_article == 12
     assert "visually_transcribed_from_pinned_bulletin_officiel_scan" == (
         snapshot_2004.amendment_chain[0].quote_verification

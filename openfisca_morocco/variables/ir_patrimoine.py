@@ -34,7 +34,7 @@ class prix_cession_immobilier(Variable):
     definition_period = YEAR
     unit = "currency-MAD"
     label = "Prix de cession de l'immeuble"
-    reference = "https://maloi.ma/fr/law/code-impots/article/65"
+    reference = "https://www.tax.gov.ma"  # CGI, article 65
 
 
 class prix_acquisition_immobilier(Variable):
@@ -43,7 +43,7 @@ class prix_acquisition_immobilier(Variable):
     definition_period = YEAR
     unit = "currency-MAD"
     label = "Prix d'acquisition de l'immeuble cédé"
-    reference = "https://maloi.ma/fr/law/code-impots/article/65"
+    reference = "https://www.tax.gov.ma"  # CGI, article 65
 
 
 class frais_cession_immobilier(Variable):
@@ -52,7 +52,7 @@ class frais_cession_immobilier(Variable):
     definition_period = YEAR
     unit = "currency-MAD"
     label = "Frais de cession de l'immeuble"
-    reference = "https://maloi.ma/fr/law/code-impots/article/65"
+    reference = "https://www.tax.gov.ma"  # CGI, article 65
 
 
 class depenses_investissement_immobilier(Variable):
@@ -61,7 +61,7 @@ class depenses_investissement_immobilier(Variable):
     definition_period = YEAR
     unit = "currency-MAD"
     label = "Dépenses d'investissement sur l'immeuble cédé"
-    reference = "https://maloi.ma/fr/law/code-impots/article/65"
+    reference = "https://www.tax.gov.ma"  # CGI, article 65
 
 
 class total_cessions_immobilieres_annee(Variable):
@@ -70,7 +70,7 @@ class total_cessions_immobilieres_annee(Variable):
     definition_period = YEAR
     unit = "currency-MAD"
     label = "Montant total des cessions d'immeubles de l'année"
-    reference = "https://maloi.ma/fr/law/code-impots/article/63"
+    reference = "https://www.tax.gov.ma"  # CGI, article 63
 
 
 class habitation_principale_cedee(Variable):
@@ -79,7 +79,7 @@ class habitation_principale_cedee(Variable):
     definition_period = YEAR
     default_value = False
     label = "L'immeuble cédé est l'habitation principale du contribuable"
-    reference = "https://maloi.ma/fr/law/code-impots/article/63"
+    reference = "https://www.tax.gov.ma"  # CGI, article 63
 
 
 class annees_detention_habitation(Variable):
@@ -88,7 +88,7 @@ class annees_detention_habitation(Variable):
     definition_period = YEAR
     default_value = 0
     label = "Années de détention de l'immeuble comme habitation principale"
-    reference = "https://maloi.ma/fr/law/code-impots/article/63"
+    reference = "https://www.tax.gov.ma"  # CGI, article 63
 
 
 class plus_value_immobiliere_imposable(Variable):
@@ -97,7 +97,7 @@ class plus_value_immobiliere_imposable(Variable):
     definition_period = YEAR
     unit = "currency-MAD"
     label = "Profit net imposable de cession d'immeuble"
-    reference = "https://maloi.ma/fr/law/code-impots/article/65"
+    reference = "https://www.tax.gov.ma"  # CGI, article 65
 
     def formula(person, period, parameters):
         if period.start.year < DEBUT_PATRIMOINE:
@@ -139,7 +139,7 @@ class impot_plus_value_immobiliere(Variable):
     definition_period = YEAR
     unit = "currency-MAD"
     label = "Impôt sur le profit de cession d'immeuble"
-    reference = "https://maloi.ma/fr/law/code-impots/article/73"
+    reference = "https://www.tax.gov.ma"  # CGI, article 73
 
     def formula(person, period, parameters):
         if period.start.year < DEBUT_PATRIMOINE:
@@ -157,7 +157,7 @@ class revenus_etrangers_bruts(Variable):
     definition_period = YEAR
     unit = "currency-MAD"
     label = "Revenus de source étrangère compris dans le revenu global"
-    reference = "https://maloi.ma/fr/law/code-impots/article/25"
+    reference = "https://www.tax.gov.ma"  # CGI, article 25
 
 
 class revenus_capitaux_etrangers_bruts(Variable):
@@ -166,7 +166,7 @@ class revenus_capitaux_etrangers_bruts(Variable):
     definition_period = YEAR
     unit = "currency-MAD"
     label = "Revenus bruts de capitaux mobiliers de source étrangère"
-    reference = "https://maloi.ma/fr/law/code-impots/article/73"
+    reference = "https://www.tax.gov.ma"  # CGI, article 73
 
 
 class profits_capitaux_etrangers(Variable):
@@ -175,7 +175,7 @@ class profits_capitaux_etrangers(Variable):
     definition_period = YEAR
     unit = "currency-MAD"
     label = "Profits bruts de capitaux mobiliers de source étrangère"
-    reference = "https://maloi.ma/fr/law/code-impots/article/73"
+    reference = "https://www.tax.gov.ma"  # CGI, article 73
 
 
 class impot_capitaux_etrangers(Variable):
@@ -184,7 +184,7 @@ class impot_capitaux_etrangers(Variable):
     definition_period = YEAR
     unit = "currency-MAD"
     label = "Impôt sur les revenus et profits de capitaux étrangers"
-    reference = "https://maloi.ma/fr/law/code-impots/article/73"
+    reference = "https://www.tax.gov.ma"  # CGI, article 73
 
     def formula(person, period, parameters):
         if period.start.year < DEBUT_PATRIMOINE:

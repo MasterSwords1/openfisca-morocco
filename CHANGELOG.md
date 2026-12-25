@@ -1,3 +1,21 @@
+## 0.24.2 - [#204](https://github.com/MasterSwords1/openfisca-morocco/issues/204)
+
+* Patch release (replace remaining non-authoritative source URLs with official BO/DGI sources and delete obsolete scratchpad/vendor docs).
+* Impacted areas: `openfisca_morocco/variables/ir_patrimoine.py`,
+  `openfisca_morocco/variables/ir_regimes_professionnels.py`,
+  `openfisca_morocco/variables/ir_deductions_globales.py`,
+  `openfisca_morocco/data/tva_article15_catalog.json`,
+  `openfisca_morocco/data/tva_lar_2006_article101.json`,
+  `openfisca_morocco/data/tva_article100_rates.json`,
+  `openfisca_morocco/tests/fixtures/public_anchors.yaml`,
+  `openfisca_morocco/tests/test_tva_article15.py`,
+  `docs/`, `mkdocs.yml`, `README.md`, `README.fr.md`, `pyproject.toml`, `uv.lock`, `CHANGELOG.md`
+* Details:
+  - Replace all 30 `maloi.ma` `Variable.reference` URLs in `ir_*.py` and 10 links in `docs/impot-revenu-categories.md` with official DGI CGI (`www.tax.gov.ma`) references.
+  - Replace `fr.scribd.com` (`tva_article15_catalog.json`) with BO n° 3818 (p. 7, Loi n° 30-85 art. 15) / BO n° 4965 bis (p. 1415, LF n° 44-01 pour 2002 art. 9), and `ajconsulting.ma` (`tva_lar_2006_article101.json`) with BO n° 5382 bis (p. 46, LF n° 35-05 pour 2006 art. 101).
+  - Delete obsolete vendor/scratchpad docs (`docs/tva-source-review.md`, `docs/aide-sociale-directe-notes/`, `docs/work-packages/`, `docs/evidence/`).
+  - Enrich `public_anchors.yaml` worked examples with official BO / CGI primary-source citations.
+
 ## 0.24.1 - [#203](https://github.com/MasterSwords1/openfisca-morocco/issues/203)
 
 * Patch release (CNSS contributions: align effective date to `2002-04-01` and add BO n° 4988 pp. 159–160 folios and 7.50 % 2002 employer family-allowance rate from Décret n° 2-01-2723).

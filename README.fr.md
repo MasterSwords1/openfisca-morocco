@@ -147,7 +147,6 @@ pour le déploiement, l'hébergement public et les liens juridiques.
 | [`docs/impot-societes.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/impot-societes.md) | IS et cotisation minimale |
 | [`docs/enregistrement.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/enregistrement.md) | Droits d'enregistrement et conservation foncière |
 | [`docs/aide-sociale-directe.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/aide-sociale-directe.md) | Aide sociale directe |
-| [`docs/tva-source-review.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/tva-source-review.md) | Revue des sources TVA et vérifications historiques |
 | [`docs/code-travail.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/code-travail.md) | Prime d'ancienneté, indemnité de licenciement et SMIG |
 | [`explorer/README.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/explorer/README.md) | Explorateur de la législation et déploiement public |
 

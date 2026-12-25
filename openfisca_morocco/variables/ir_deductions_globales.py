@@ -30,7 +30,7 @@ class dons_organismes(Variable):
     definition_period = YEAR
     unit = "currency-MAD"
     label = "Dons aux organismes visés à l'article 10-I-B-2°"
-    reference = "https://maloi.ma/fr/law/code-impots/article/28"
+    reference = "https://www.tax.gov.ma"  # CGI, article 28
 
 
 class interets_pret_logement(Variable):
@@ -39,7 +39,7 @@ class interets_pret_logement(Variable):
     definition_period = YEAR
     unit = "currency-MAD"
     label = "Intérêts de prêt pour l'habitation principale"
-    reference = "https://maloi.ma/fr/law/code-impots/article/28"
+    reference = "https://www.tax.gov.ma"  # CGI, article 28
 
 
 class primes_assurance_retraite(Variable):
@@ -48,7 +48,7 @@ class primes_assurance_retraite(Variable):
     definition_period = YEAR
     unit = "currency-MAD"
     label = "Primes d'assurance retraite déductibles"
-    reference = "https://maloi.ma/fr/law/code-impots/article/28"
+    reference = "https://www.tax.gov.ma"  # CGI, article 28
 
 
 class option_foncier_liberatoire(Variable):
@@ -57,7 +57,7 @@ class option_foncier_liberatoire(Variable):
     definition_period = YEAR
     default_value = False
     label = "Option pour l'imposition libératoire des loyers à 20 %"
-    reference = "https://maloi.ma/fr/law/code-impots/article/64"
+    reference = "https://www.tax.gov.ma"  # CGI, article 64
 
 
 def plafond_assurance_retraite(salaire, base, autres_revenus, params):
@@ -77,7 +77,7 @@ class deductions_revenu_global(Variable):
     definition_period = YEAR
     unit = "currency-MAD"
     label = "Déductions de l'article 28, après application des plafonds"
-    reference = "https://maloi.ma/fr/law/code-impots/article/28"
+    reference = "https://www.tax.gov.ma"  # CGI, article 28
 
     def formula(person, period, parameters):
         if period.start.year < DEBUT_DEDUCTIONS_GLOBALES:
@@ -132,7 +132,7 @@ class revenu_imposable_apres_deductions(Variable):
     definition_period = YEAR
     unit = "currency-MAD"
     label = "Revenu global imposable après déductions de l'article 28"
-    reference = "https://maloi.ma/fr/law/code-impots/article/28"
+    reference = "https://www.tax.gov.ma"  # CGI, article 28
 
     def formula(person, period, parameters):
         return max_(
@@ -148,7 +148,7 @@ class impot_foncier_liberatoire(Variable):
     definition_period = YEAR
     unit = "currency-MAD"
     label = "Impôt libératoire de 20 % sur les loyers bruts"
-    reference = "https://maloi.ma/fr/law/code-impots/article/73"
+    reference = "https://www.tax.gov.ma"  # CGI, article 73
 
     def formula(person, period, parameters):
         if period.start.year < DEBUT_REVENUS_FONCIERS:
