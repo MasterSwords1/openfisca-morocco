@@ -1,6 +1,6 @@
 """Cotisations sociales obligatoires (CNSS, AMO) et charges patronales.
 
-Pipeline encodé à partir du corpus `morocco-holy-graph` (module `ma_social_protection`, CSOC)
+Pipeline encodé à partir des textes officiels (Bulletin officiel)
 et des textes législatifs et réglementaires suivants :
 - Dahir portant loi n° 1-72-184 du 27 juillet 1972 relatif au régime de sécurité sociale
   (prestations familiales, court terme, long terme)

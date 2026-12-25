@@ -13,7 +13,7 @@ des Impôts (loi n° 43-06) tel que réformé par la loi de finances n° 55-23 p
 - article 112 : déclaration mensuelle — d'où le période MONTH.
 
 Les chiffres attendus par les tests sont ceux du modèle Catala validé du corpus
-``morocco-holy-graph`` (``laws/ma_tax_law/catala/cgi_tva.catala_fr`` et son test
+CGI (``Code général des impôts``, DGI)
 ``test_tva_multi_rate_and_deductions`` : 257 000 / 150 000 / 107 000), et les
 taux datés sont ceux de ``laws/ma_tax_law/data/tva_rate_history.json``.
 

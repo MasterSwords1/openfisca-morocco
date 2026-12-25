@@ -1,7 +1,7 @@
 """Les taux de TVA déclarés doivent être ceux du corpus, date par date.
 
 Ce test est la contrepartie, côté OpenFisca, de la garde de provenance du
-corpus. Le corpus ``morocco-holy-graph`` détient un dataset vérifié
+corpus. Les taux de TVA sont vérifiés par rapport aux textes officiels
 (``laws/ma_tax_law/data/tva_rate_history.json``, PR #81) dont chaque taux est
 adossé à une citation littérale d'une loi de finances. Les tables ci-dessous
 recopient ce dataset ; si un paramètre du package s'en écarte, ce test échoue.

@@ -110,6 +110,6 @@ is derived and overridable.
 - [Loi de finances n° 110-13, BO 6217 bis](https://www.sgg.gov.ma/BO/bo_fr/2013/BO_6217-bis_fr.pdf)
   (3,000 DH CM floor)
 
-> The `morocco-holy-graph` Catala `cgi_is.catala_fr` file encodes an obsolete
+> Note: An earlier Catala transcription encoded an obsolete
 > 10/20/35 scale and a 0.50 % CM that does not match the 2026 CGI; this module
 > follows the 2026 CGI, not that stale oracle.

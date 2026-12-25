@@ -1,6 +1,6 @@
 # Tests of the Moroccan impôt sur le revenu (IR), CGI articles 59, 73-I and 74.
 # Figures cross-checked against the validated Catala encoding of the CGI in the
-# morocco-holy-graph corpus (laws/ma_tax_law/tests/test_catala_tax.py).
+# Code général des impôts (DGI).
 #
 # Pipeline: brut imposable → frais professionnels (art. 59) → net imposable →
 # barème (art. 73-I) → impôt brut → déduction charges de famille (art. 74) →

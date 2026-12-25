@@ -21,7 +21,7 @@
 #   (BO n° 7453) : 100 DH pour les 4e à 6e enfants, avec effet au 1er janvier
 #   2023.
 #
-# Le corpus `morocco-holy-graph` (module `ma_social_protection`, dataset
+# Les paramètres sont vérifiés par rapport aux textes officiels publiés au Bulletin officiel.
 # `family_allowances_grid.json`) résume les conditions d'âge ; le décret
 # 2-72-541 reste la source primaire et distingue l'apprentissage (18 ans) des
 # études (21 ans).

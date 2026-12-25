@@ -40,4 +40,4 @@ body:
     id: environment
     attributes:
       label: Environment
-      description: Python version, OS, and whether the corpus is present (`MOROCCO_HOLY_GRAPH`).
+      description: Python version, OS, and package version.

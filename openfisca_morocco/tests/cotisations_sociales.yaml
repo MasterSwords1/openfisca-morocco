@@ -1,6 +1,6 @@
 # Tests des cotisations sociales obligatoires (CNSS, AMO) et charges patronales.
 #
-# Références légales vérifiées dans morocco-holy-graph (module ma_social_protection) :
+# Références légales vérifiées au Bulletin officiel :
 # - Dahir portant loi n° 1-72-184 du 27 juillet 1972 (art. 19, 38 à 41)
 # - Décret n° 2-01-2723 du 12 mars 2002 (BO n° 4988, plafond 6 000 MAD)
 # - Loi n° 03-14 et Décret n° 2-14-540 (IPE)

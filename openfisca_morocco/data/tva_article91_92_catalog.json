@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "source_catalog": "morocco-holy-graph/laws/ma_tax_law/data/consolidated/tva_article_lists.json",
+  "source_catalog": "Code général des impôts (DGI consolidated editions 2007-2026)",
   "articles": [
     91,
     92

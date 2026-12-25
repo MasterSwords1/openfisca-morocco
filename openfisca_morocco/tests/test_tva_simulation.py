@@ -11,7 +11,7 @@ ne voient pas :
   modèle IR existant ne soit pas cassé par l'ajout de l'entité.
 
 Le premier test reproduit les montants du modèle Catala validé du corpus
-``morocco-holy-graph`` (``laws/ma_tax_law/tests/test_catala_tax.py``,
+Code général des impôts (DGI, TVA).
 ``test_tva_multi_rate_and_deductions``) : 257 000 / 150 000 / 107 000.
 """
 

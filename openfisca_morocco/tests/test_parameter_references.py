@@ -24,7 +24,7 @@ ALLOWED_VARIABLE_HOSTS = ALLOWED_PARAMETER_HOSTS | {
     "maloi.ma",
     "www.acaps.ma",
 }
-PRIVATE_MARKERS = ("morocco-holy-graph", "github.com", "/corpus/")
+PRIVATE_MARKERS = ("github.com", "/corpus/")
 LEGIMAROC_HOST = "sgg.gov.ma"
 LEGIMAROC_PATH_PREFIX = "/legimaroc/"
 PAGE_FRAGMENT = re.compile(r"#page=", re.IGNORECASE)

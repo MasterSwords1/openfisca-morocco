@@ -5,7 +5,7 @@ Explorer. They must point to official public publishers only (or an archived
 copy of one). The test allowlist currently accepts `www.sgg.gov.ma`,
 `sgg.gov.ma` (only under `/legimaroc/`), `www.anss.gov.ma`, `www.cnss.ma`,
 `www.rcar.ma`, `www.courdescomptes.ma`, `www.emploi.gov.ma` and
-`web.archive.org`. Private research corpora, including `morocco-holy-graph`,
+`web.archive.org`. Private research corpora
 and corpus paths must never appear in parameter references.
 
 Legimaroc (`https://sgg.gov.ma/legimaroc/`) is the SGG's official full-text

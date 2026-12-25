@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "article": 99,
-  "source_catalog": "morocco-holy-graph/laws/ma_tax_law/data/consolidated/tva_article_lists.json",
+  "source_catalog": "Code général des impôts (DGI consolidated editions 2007-2026)",
   "date_semantics": "edition_year identifies a consolidated text snapshot, not a continuous effective period. Effective dates come only from effective_attribution: each row records a dated segment whose boundaries are either witnessed (status 'proven', with method, instrument, artifact, SHA-256 and quote) or left as an explicit validity_bracket (status 'bracketed', no dates). valid_to is exclusive: it is the first day the successor text applied. Instruments are defined once in 'instruments' and referenced by key.",
   "unsupported_editions": {
     "2004": "There was no CGI edition in 2004. The repository contains the original 1985 Act 30-85 Articles 15–16 transcription and the 2004 Loi de finances Article 12 amendment excerpt, but not the complete TVA statute as amended and in force on 2004-01-01."

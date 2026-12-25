@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "source_catalog": "morocco-holy-graph/laws/ma_tax_law/data/consolidated/tva_article_lists.json#historical_article15_2004_2005",
+  "source_catalog": "Code général des impôts (DGI consolidated editions, Article 15, 2004-2005)",
   "historical_article15_2004_2005": {
     "law": "Loi n° 30-85 relative à la taxe sur la valeur ajoutée",
     "article": 15,
