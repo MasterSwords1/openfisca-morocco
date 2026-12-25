@@ -109,9 +109,6 @@ for period conventions, the Web API, situation examples and reforms.
 make test
 ```
 
-The five TVA corpus tests also run when `../morocco-holy-graph` exists or
-`MOROCCO_HOLY_GRAPH` points to it; otherwise they are skipped.
-
 ## Legislation Explorer / Parameters Website
 
 Start the local API and legislation browser with one command:

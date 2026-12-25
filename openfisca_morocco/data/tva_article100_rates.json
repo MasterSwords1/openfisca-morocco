@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "source_catalog": "morocco-holy-graph/laws/ma_tax_law/data/consolidated/tva_article_lists.json",
+  "source_catalog": "Code général des impôts (DGI consolidated editions 2007-2026)",
   "article": 100,
   "date_semantics": "The rate periods have continuous effective dates backed by consolidated CGI editions and the cited amending finance laws. This catalog covers the CGI Article 100 periods from 2007 through its repeal effective 2020-01-01; it does not establish the predecessor regime before 2007.",
   "rate_periods": [

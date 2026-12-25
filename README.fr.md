@@ -114,10 +114,6 @@ réformes.
 make test
 ```
 
-Les cinq tests du corpus TVA s'exécutent aussi lorsque `../morocco-holy-graph`
-existe ou que `MOROCCO_HOLY_GRAPH` pointe vers le corpus ; sinon ils sont
-ignorés.
-
 ## Explorateur de la législation / Site des paramètres
 
 Démarrez l'API locale et l'explorateur de la législation avec une seule

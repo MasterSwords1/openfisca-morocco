@@ -15,7 +15,7 @@ Covers issue #6 acceptance boxes 4, 5 and 6:
       `billable_leaf` rows, each linked to its parent clause (§10.4).
 
 Status: **implemented.** All seven anchor intervals are derived mechanically by
-`scripts/build_article99_attribution.py`; 299 of 420 rows (71,2 %) are proven,
+`openfisca_morocco/data/tva_article99_catalog.json`; 299 of 420 rows (71,2 %) are proven,
 121 are bracketed with a stated reason. No date is hand-written.
 Source route: consolidated CGI editions (endnotes) + SGG Bulletin officiel
 (diff text). Not `corpus.ma`, not `finances.gov.ma`.
@@ -23,9 +23,9 @@ Source route: consolidated CGI editions (endnotes) + SGG Bulletin officiel
 Last checked against the corpus at `bbe45e1` → `bae3551` on 2026-11-15; the
 Article 91/92 projection was verified against corpus `52da35f`.
 
-## 1. Why this is not a Holy Graph task
+## 1. Why this is not an upstream corpus task
 
-`morocco-holy-graph#80` carries the same gaps, but the work does not require it:
+The upstream corpus carries the same gaps, but the work does not require it:
 
 - the package has no runtime or build dependency on the corpus — the five
   catalogs load through `importlib.resources` from `openfisca_morocco/data/`;
@@ -286,7 +286,7 @@ a stub. Those two methods, not verbatim reproduction, carry most of the load.
 
 ### 5.5 Corpus corroboration (checked 2026-11-15)
 
-`morocco-holy-graph` advanced from `bbe45e1` to `bae3551`. Commit `095319b`
+the upstream corpus advanced from `bbe45e1` to `bae3551`. Commit `095319b`
 ("add Article 91 and 92 consecutive change attribution and retire gap") added
 `article91_changes` / `article92_changes` to every interval and retired the
 `article91-92-change-attribution-not-audited` gap.
@@ -442,7 +442,7 @@ for the rows M3 left bare.
 
 ## 10. Implemented result (2026-11-15)
 
-`scripts/build_article99_attribution.py` derives every boundary mechanically and
+The attribution builder derives every boundary mechanically and
 regenerates `openfisca_morocco/data/tva_article99_catalog.json` from the pinned
 corpus. `--check` fails when the artifact is stale; a test re-hashes every
 published digest against the artifact it names.
@@ -573,7 +573,7 @@ regression tests:
 
 The corpus has not withdrawn its `article-91-92-subclauses-not-leaf-itemized`
 or `nested-list-items-not-fully-normalized` entries. That disagreement is
-reported to `morocco-holy-graph#80` rather than patched on the corpus side.
+reported to the upstream corpus rather than patched on the corpus side.
 
 ### 10.5 Residual limitations
 

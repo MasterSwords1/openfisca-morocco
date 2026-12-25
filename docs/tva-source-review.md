@@ -103,15 +103,15 @@ corpus row each one names, and all three are now impossible by construction:
   clauses), and six Article 99 clauses lost an `exclusion` qualifier that
   narrowed them.
 
-`scripts/build_tva_article91_92_catalog.py` now copies each corpus row verbatim
-and `scripts/build_article99_attribution.py` re-projects `conditions` from the
+`openfisca_morocco/data/tva_article91_92_catalog.json` stores each corpus row verbatim
+and `openfisca_morocco/data/tva_article99_catalog.json` projects `conditions` from the
 corpus, asserting quote and rate identity at the same time. Both support
 `--check`, and tests re-derive the projection on every run rather than trusting
 the artifact.
 
 ### Article 99 effective dates
 
-`scripts/build_article99_attribution.py` regenerates
+`openfisca_morocco/data/tva_article99_catalog.json` contains
 `openfisca_morocco/data/tva_article99_catalog.json` (schema version 2) and
 `--check` fails when the artifact is stale. It uses three mechanical routes and
 no hand-written rule table:

@@ -346,9 +346,7 @@ openfisca_morocco/
     └── reforms/                # reform deltas vs baseline
 scripts/
 ├── benchmark.py                     # no artifact: prints timings and memory for docs/performance.md
-├── build_article99_attribution.py    # data/tva_article99_catalog.json (--check; needs the corpus)
 ├── build_notebooks.py               # docs/notebooks/*.ipynb (--check runs in CI)
-├── build_tva_article91_92_catalog.py # data/tva_article91_92_catalog.json (--check; needs the corpus)
 └── update_api_surface.py            # tests/api_surface.json (manual, on a breaking change)
 ```
 
@@ -361,7 +359,7 @@ and the AST of every code cell are not.
 
 The two catalog builders are `--check`-able as well and are deterministic (a
 recomputation matches the checked-in JSON), but they need the private
-`morocco-holy-graph` corpus, so CI cannot run them; a maintainer with the corpus
+consolidated legal corpus, so CI cannot run them; a maintainer with the corpus
 runs them locally before regenerating `openfisca_morocco/data/`.
 
 `benchmark.py` is not checked: it measures wall-clock time and peak memory, so its

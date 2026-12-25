@@ -5,7 +5,7 @@ Tests the statutory rules encoded from:
 - Décret n° 2-72-541, article 6 (âges limites)
 - Décret n° 2-08-358, modifié par les décrets n° 2-19-750 et n° 2-23-715
   (condition de salaire de l'article 2 et montants)
-- Corpus `morocco-holy-graph` dataset only as a historical cross-check; the
+- Historical statutory schedules as a cross-check; the
   amounts and ages follow Décrets 2-08-358 / 2-19-750 / 2-23-715 and 2-72-541
   art. 6.
 """

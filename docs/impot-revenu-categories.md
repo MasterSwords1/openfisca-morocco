@@ -257,7 +257,7 @@ withholding here, which is lost because no restitution is modelled.
 
 The rates encoded are those of the CGI 2026 edition. The reviewed text is the
 2026 consolidated edition in the project corpus
-(`morocco-holy-graph/laws/ma_tax_law/data/consolidated/CGI-2026-FR.pdf.txt`),
+(consolidated `CGI-2026-FR`),
 which reproduces the *Bulletin Officiel* and states that the Arabic edition
 controls in case of divergence.
 

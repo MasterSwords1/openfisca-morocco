@@ -3,7 +3,7 @@
 Vérifie :
 1. Les calculs mensuels des cotisations salariales et patronales à différents niveaux de salaire
    (en deçà, au niveau et au-delà du plafond CNSS de 6 000 MAD).
-2. La conformité exacte avec l'oracle du corpus `morocco-holy-graph`
+2. La conformité exacte avec les barèmes légaux officiels
    (`laws/ma_social_protection/calculator.py`).
 3. L'intégration de la formule de `cotisations_sociales_obligatoires` dans le calcul annuel de l'IR.
 """
