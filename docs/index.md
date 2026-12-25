@@ -39,13 +39,13 @@ print(simulation.calculate("impot_sur_le_revenu", "2025"))  # [7218.72]
 
 | Section | Content |
 |---|---|
-| [Getting started](development.md) | Install, run the tests, the period conventions. |
-| [Coverage](coverage.md) | What the model covers, article by article, and its limits. |
-| [Coverage matrix](coverage-matrix.md) | What is modeled, planned or excluded, instrument by instrument. |
-| [Legislation Explorer](explorer.md) | The parameters website, self-hosted or public. |
-| [API](api.md) | The OpenFisca Web API endpoints. |
-| [Roadmap](roadmap.md) | Milestones and the definition of done. |
+| [Getting started](guides/development.md) | Install, run the tests, the period conventions. |
+| [Coverage](legislation/coverage.md) | What the model covers, article by article, and its limits. |
+| [Coverage matrix](legislation/coverage-matrix.md) | What is modeled, planned or excluded, instrument by instrument. |
+| [Legislation Explorer](explorer/explorer.md) | The parameters website, self-hosted or public. |
+| [API](api/api.md) | The OpenFisca Web API endpoints. |
+| [Roadmap](project/roadmap.md) | Milestones and the definition of done. |
 
 The package is licensed AGPL-3.0-or-later. It is published on PyPI as
 [`openfisca-morocco`](https://pypi.org/project/openfisca-morocco/); the 1.0
-release is tracked in the [roadmap](roadmap.md).
+release is tracked in the [roadmap](project/roadmap.md).

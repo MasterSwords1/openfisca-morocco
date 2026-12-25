@@ -39,7 +39,7 @@ TVA turnover detail and the calculated deduction prorata use `YEAR` periods;
 the resulting prorata applies to monthly deductions in the following year.
 
 The detailed scope, legal references and known limits are in
-[`docs/coverage.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/coverage.md).
+[`docs/legislation/coverage.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/legislation/coverage.md).
 
 ## Install
 
@@ -100,7 +100,7 @@ simulation = SimulationBuilder().build_from_dict(
 print(simulation.calculate("is_net_a_payer", "2026"))  # [100000.]
 ```
 
-See [`docs/development.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/development.md)
+See [`docs/guides/development.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/guides/development.md)
 for period conventions, the Web API, situation examples and reforms.
 
 ## Tests
@@ -127,20 +127,20 @@ for deployment, public hosting and legal-link guidance.
 | Page | Contents |
 |---|---|
 | [`ROADMAP.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/ROADMAP.md) | Phases, milestones and what is out of scope |
-| [`docs/releasing.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/releasing.md) | PyPI trusted publishing, dispatch and verification |
-| [`docs/coverage-matrix.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/coverage-matrix.md) | Instrument-level register: modeled, planned and excluded |
-| [`docs/notebooks/`](https://github.com/MasterSwords1/openfisca-morocco/tree/main/docs/notebooks) | Runnable tutorials: simulation, reform comparison, Web API |
-| [`docs/annual-update.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/annual-update.md) | Keeping the model current with the finance law |
-| [`docs/performance.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/performance.md) | Benchmark and limits for a hosted demo |
-| [`docs/coverage.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/coverage.md) | What is modelled, sources and limitations |
-| [`docs/explorer-links.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/explorer-links.md) | Public reference link policy for the Legislation Explorer |
-| [`docs/tva-prorata.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/tva-prorata.md) | Annual TVA deduction prorata under CGI Article 104-I |
-| [`docs/development.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/development.md) | Install, usage, examples, layout, releases |
-| [`docs/impot-revenu-categories.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/impot-revenu-categories.md) | Professional, rental, capital and foreign income |
-| [`docs/impot-societes.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/impot-societes.md) | IS and cotisation minimale |
-| [`docs/enregistrement.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/enregistrement.md) | Registration duties and conservation fees |
-| [`docs/aide-sociale-directe.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/aide-sociale-directe.md) | Direct social assistance |
-| [`docs/code-travail.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/code-travail.md) | Seniority bonus, severance and SMIG |
+| [`docs/guides/releasing.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/guides/releasing.md) | PyPI trusted publishing, dispatch and verification |
+| [`docs/legislation/coverage-matrix.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/legislation/coverage-matrix.md) | Instrument-level register: modeled, planned and excluded |
+| [`docs/guides/notebooks/`](https://github.com/MasterSwords1/openfisca-morocco/tree/main/docs/guides/notebooks) | Runnable tutorials: simulation, reform comparison, Web API |
+| [`docs/guides/annual-update.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/guides/annual-update.md) | Keeping the model current with the finance law |
+| [`docs/guides/performance.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/guides/performance.md) | Benchmark and limits for a hosted demo |
+| [`docs/legislation/coverage.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/legislation/coverage.md) | What is modelled, sources and limitations |
+| [`docs/explorer/explorer-links.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/explorer/explorer-links.md) | Public reference link policy for the Legislation Explorer |
+| [`docs/legislation/tva-prorata.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/legislation/tva-prorata.md) | Annual TVA deduction prorata under CGI Article 104-I |
+| [`docs/guides/development.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/guides/development.md) | Install, usage, examples, layout, releases |
+| [`docs/legislation/impot-revenu-categories.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/legislation/impot-revenu-categories.md) | Professional, rental, capital and foreign income |
+| [`docs/legislation/impot-societes.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/legislation/impot-societes.md) | IS and cotisation minimale |
+| [`docs/legislation/enregistrement.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/legislation/enregistrement.md) | Registration duties and conservation fees |
+| [`docs/legislation/aide-sociale-directe.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/legislation/aide-sociale-directe.md) | Direct social assistance |
+| [`docs/legislation/code-travail.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/legislation/code-travail.md) | Seniority bonus, severance and SMIG |
 | [`explorer/README.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/explorer/README.md) | Self-hosted Legislation Explorer and public deployment |
 
 ## Status and limits
@@ -164,8 +164,8 @@ for deployment, public hosting and legal-link guidance.
 
 Contributions are welcome. Run `make test` and
 `uv run pre-commit run --all-files` before opening a pull request. See
-[`docs/development.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/development.md).
+[`docs/guides/development.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/guides/development.md).
 
 ## Licence
 
-[AGPL-3.0-or-later](https://github.com/MasterSwords1/openfisca-morocco/blob/main/LICENSE): you may use and modify it freely, and a modified version offered as a network service must offer its source. The reasoning is in [`docs/licensing.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/licensing.md).
+[AGPL-3.0-or-later](https://github.com/MasterSwords1/openfisca-morocco/blob/main/LICENSE): you may use and modify it freely, and a modified version offered as a network service must offer its source. The reasoning is in [`docs/project/licensing.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/project/licensing.md).

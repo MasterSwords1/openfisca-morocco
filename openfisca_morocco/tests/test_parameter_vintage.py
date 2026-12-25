@@ -5,7 +5,7 @@ file, the date it was last checked against its sources, and the effective date
 of the latest finance law the package models. A file checked before that date
 may miss an amendment, so it is reported as stale.
 
-The procedure to refresh a file is in ``docs/annual-update.md``.
+The procedure to refresh a file is in ``docs/guides/annual-update.md``.
 """
 
 import json
@@ -56,6 +56,6 @@ def test_no_parameter_file_is_stale():
     stale = stale_files()
     assert not stale, (
         f"{len(stale)} parameter files were not checked since the latest "
-        f"finance law: {stale}. Review them (docs/annual-update.md) and update "
+        f"finance law: {stale}. Review them (docs/guides/annual-update.md) and update "
         "openfisca_morocco/data/parameter_vintage.json."
     )

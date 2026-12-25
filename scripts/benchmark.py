@@ -4,7 +4,7 @@
 Builds ``--households`` households (one adult each) with a log-normal salary
 distribution centred on the Moroccan SMIG-to-median range, then times the
 simulation build and three representative calculations, and records the peak
-memory. The numbers feed ``docs/performance.md`` and the hosted-demo envelope.
+memory. The numbers feed ``docs/guides/performance.md`` and the hosted-demo envelope.
 
 Run with the project environment:
 

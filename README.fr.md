@@ -43,7 +43,7 @@ période `YEAR` ; le prorata s'applique aux déductions mensuelles de l'année
 suivante.
 
 Le périmètre détaillé, les références légales et les limites connues sont
-dans [`docs/coverage.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/coverage.md).
+dans [`docs/legislation/coverage.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/legislation/coverage.md).
 
 ## Installation
 
@@ -104,7 +104,7 @@ simulation = SimulationBuilder().build_from_dict(
 print(simulation.calculate("is_net_a_payer", "2026"))  # [100000.]
 ```
 
-Voir [`docs/development.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/development.md)
+Voir [`docs/guides/development.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/guides/development.md)
 pour les conventions de période, l'API Web, les exemples de situations et les
 réformes.
 
@@ -134,20 +134,20 @@ pour le déploiement, l'hébergement public et les liens juridiques.
 | Page | Contenu |
 |---|---|
 | [`ROADMAP.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/ROADMAP.md) | Phases, jalons et périmètre exclu |
-| [`docs/releasing.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/releasing.md) | Publication PyPI, déclenchement et vérification |
-| [`docs/coverage-matrix.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/coverage-matrix.md) | Registre par impôt/prestation : modélisé, prévu, exclu |
+| [`docs/guides/releasing.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/guides/releasing.md) | Publication PyPI, déclenchement et vérification |
+| [`docs/legislation/coverage-matrix.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/legislation/coverage-matrix.md) | Registre par impôt/prestation : modélisé, prévu, exclu |
 | [`CONTRIBUTING.fr.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/CONTRIBUTING.fr.md) | Guide de contribution en français |
-| [`docs/notebooks/`](https://github.com/MasterSwords1/openfisca-morocco/tree/main/docs/notebooks) | Tutoriels exécutables : simulation, comparaison de réforme, API Web |
-| [`docs/annual-update.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/annual-update.md) | Mise à jour du modèle avec la loi de finances |
-| [`docs/performance.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/performance.md) | Mesures de performance et limites d'une démo en ligne |
-| [`docs/coverage.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/coverage.md) | Périmètre, sources et limites |
-| [`docs/tva-prorata.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/tva-prorata.md) | Prorata annuel de déduction TVA selon l'article 104-I du CGI |
-| [`docs/development.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/development.md) | Installation, usage, exemples, arborescence, publication |
-| [`docs/impot-revenu-categories.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/impot-revenu-categories.md) | Revenus professionnels, fonciers, capitaux et étrangers |
-| [`docs/impot-societes.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/impot-societes.md) | IS et cotisation minimale |
-| [`docs/enregistrement.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/enregistrement.md) | Droits d'enregistrement et conservation foncière |
-| [`docs/aide-sociale-directe.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/aide-sociale-directe.md) | Aide sociale directe |
-| [`docs/code-travail.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/code-travail.md) | Prime d'ancienneté, indemnité de licenciement et SMIG |
+| [`docs/guides/notebooks/`](https://github.com/MasterSwords1/openfisca-morocco/tree/main/docs/guides/notebooks) | Tutoriels exécutables : simulation, comparaison de réforme, API Web |
+| [`docs/guides/annual-update.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/guides/annual-update.md) | Mise à jour du modèle avec la loi de finances |
+| [`docs/guides/performance.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/guides/performance.md) | Mesures de performance et limites d'une démo en ligne |
+| [`docs/legislation/coverage.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/legislation/coverage.md) | Périmètre, sources et limites |
+| [`docs/legislation/tva-prorata.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/legislation/tva-prorata.md) | Prorata annuel de déduction TVA selon l'article 104-I du CGI |
+| [`docs/guides/development.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/guides/development.md) | Installation, usage, exemples, arborescence, publication |
+| [`docs/legislation/impot-revenu-categories.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/legislation/impot-revenu-categories.md) | Revenus professionnels, fonciers, capitaux et étrangers |
+| [`docs/legislation/impot-societes.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/legislation/impot-societes.md) | IS et cotisation minimale |
+| [`docs/legislation/enregistrement.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/legislation/enregistrement.md) | Droits d'enregistrement et conservation foncière |
+| [`docs/legislation/aide-sociale-directe.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/legislation/aide-sociale-directe.md) | Aide sociale directe |
+| [`docs/legislation/code-travail.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/legislation/code-travail.md) | Prime d'ancienneté, indemnité de licenciement et SMIG |
 | [`explorer/README.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/explorer/README.md) | Explorateur de la législation et déploiement public |
 
 ## Statut et limites
@@ -174,8 +174,8 @@ pour le déploiement, l'hébergement public et les liens juridiques.
 
 Les contributions sont bienvenues. Exécutez `make test` et
 `uv run pre-commit run --all-files` avant d'ouvrir une pull request. Voir
-[`docs/development.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/development.md).
+[`docs/guides/development.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/guides/development.md).
 
 ## Licence
 
-[AGPL-3.0-or-later](https://github.com/MasterSwords1/openfisca-morocco/blob/main/LICENSE) : usage et modification libres, et une version modifiée offerte en service réseau doit offrir sa source. Le raisonnement est dans [`docs/licensing.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/licensing.md).
+[AGPL-3.0-or-later](https://github.com/MasterSwords1/openfisca-morocco/blob/main/LICENSE) : usage et modification libres, et une version modifiée offerte en service réseau doit offrir sa source. Le raisonnement est dans [`docs/project/licensing.md`](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/project/licensing.md).

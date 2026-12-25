@@ -3,7 +3,7 @@
 
 The snapshot is the baseline for ``test_api_surface.py``: a removal must come
 with a minor version bump (a breaking change under 0.x SemVer), a policy
-documented in ``docs/api-versioning.md``.
+documented in ``docs/api/api-versioning.md``.
 
 Run after an intentional breaking change and version bump:
 

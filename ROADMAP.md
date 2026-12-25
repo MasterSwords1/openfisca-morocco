@@ -74,7 +74,7 @@ polish.
 
 Not committed to a milestone. Each row names the peer evidence and the decision
 needed before it becomes an issue; the
-[coverage matrix](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/coverage-matrix.md)
+[coverage matrix](https://github.com/MasterSwords1/openfisca-morocco/blob/main/docs/legislation/coverage-matrix.md)
 is where a candidate becomes planned or excluded.
 
 | Domain | Peer evidence | What a Morocco model would cover | Verdict |
@@ -120,5 +120,5 @@ the change is merged. A milestone is done when all of its issues are closed.
 
 ## Releasing
 
-See [`docs/releasing.md`](docs/releasing.md) for the trusted-publishing setup,
+See [`docs/guides/releasing.md`](docs/guides/releasing.md) for the trusted-publishing setup,
 the dispatch command and the verification steps.

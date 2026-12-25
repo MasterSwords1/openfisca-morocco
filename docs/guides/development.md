@@ -1,8 +1,8 @@
 # Development and usage
 
 Installation, Python and Web API usage, period conventions, examples,
-repository layout, roadmap and release process. See the [README](../README.md)
-for the short overview and [coverage](coverage.md) for the modelled scope.
+repository layout, roadmap and release process. See the [README](../../README.md)
+for the short overview and [coverage](../legislation/coverage.md) for the modelled scope.
 
 ## Install
 
@@ -407,9 +407,9 @@ publishing. The 1.0 release is tracked in the
 
 ## Contributing
 
-Read [CONTRIBUTING](../CONTRIBUTING.md), open a pull request against `main`, and
+Read [CONTRIBUTING](../../CONTRIBUTING.md), open a pull request against `main`, and
 follow the version and changelog rules described there.
 
 ## Licence
 
-AGPL-3.0-or-later. See [LICENSE](../LICENSE).
+AGPL-3.0-or-later. See [LICENSE](../../LICENSE).
