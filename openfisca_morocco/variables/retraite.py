@@ -14,7 +14,7 @@ The two schemes are separate rule sets with separate parameters:
 
 Career reconstruction is out of scope: the caller supplies the reference
 salary and the number of valid days or years, and the package applies the
-statutory rate. ``docs/retraite.md`` states what is and is not modelled.
+statutory rate. ``docs/legislation/retraite.md`` states what is and is not modelled.
 """
 
 from numpy import (
@@ -186,7 +186,7 @@ class pension_vieillesse_cnss(Variable):
         """Loi n° 02-24 (BO 7383) et Décret n° 2-25-265 (BO 7399).
 
         Note : la limite d'âge de 55 ans pour les mineurs de fond (art. 13 de
-        la loi n° 02-24) n'est pas modélisée, conformément à docs/retraite.md.
+        la loi n° 02-24) n'est pas modélisée, conformément à docs/legislation/retraite.md.
         """
         parametres = parameters(period).prestations_sociales.retraites.cnss.vieillesse
         age = person("age", period)
@@ -420,5 +420,5 @@ class pension_retraite_rcar(Variable):
             default=0.0,
         )
         # Below three years of valid service the RCAR pays a pécule, not a
-        # pension; the pécule is not modelled (see docs/retraite.md).
+        # pension; the pécule is not modelled (see docs/legislation/retraite.md).
         return where(annees >= parametres.duree_minimum_annees, pension, 0.0)

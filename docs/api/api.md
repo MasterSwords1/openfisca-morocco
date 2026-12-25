@@ -64,4 +64,4 @@ The API version is the package version, reported in `GET /spec` as
 deprecated, is described in [Versioning](api-versioning.md).
 
 The API is read-only over public legislation and stores no personal data. See
-the [performance envelope](performance.md) before exposing it publicly.
+the [performance envelope](../guides/performance.md) before exposing it publicly.

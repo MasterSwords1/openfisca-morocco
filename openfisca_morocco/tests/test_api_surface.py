@@ -1,7 +1,7 @@
 """The public contract may only lose names on a breaking (minor) version bump.
 
 ``api_surface.json`` records the variables, parameter paths and endpoints at a
-given package version (see ``docs/api-versioning.md``). Additions are always
+given package version (see ``docs/api/api-versioning.md``). Additions are always
 allowed; a removal fails here until the version's ``major.minor`` changes and
 the snapshot is regenerated with ``scripts/update_api_surface.py``.
 """

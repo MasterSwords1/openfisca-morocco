@@ -12,7 +12,7 @@ import json
 import sys
 from pathlib import Path
 
-OUT = Path("docs/notebooks")
+OUT = Path("docs/guides/notebooks")
 
 
 def markdown(*lines):
@@ -57,7 +57,7 @@ SIMULATE = notebook(
         "withholding for an employee earning 10 000 DH per month in 2025, then shows",
         "the parameters the calculation uses.",
         "",
-        "Run it from a checkout with `uv run --with jupyter jupyter lab docs/notebooks`,",
+        "Run it from a checkout with `uv run --with jupyter jupyter lab docs/guides/notebooks`,",
         "or open it in your editor.",
     ),
     code(
@@ -111,7 +111,7 @@ SIMULATE = notebook(
         "the annual scale divided by twelve. The annual tax remains the reference:",
         "no annual regularisation of the twelve withholdings is modelled.",
         "",
-        "See `docs/coverage.md` for the modelled perimeter and its limits.",
+        "See `docs/legislation/coverage.md` for the modelled perimeter and its limits.",
     ),
 )
 

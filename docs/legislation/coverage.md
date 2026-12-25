@@ -1,8 +1,8 @@
 # Coverage and provenance
 
 This page documents what the package models, the legal sources and the known
-limitations. See the [README](../README.md) for a short overview and
-[development](development.md) for installation and usage.
+limitations. See the [README](../../README.md) for a short overview and
+[development](../guides/development.md) for installation and usage.
 
 ## Scope
 
@@ -728,8 +728,8 @@ Stated plainly, because they determine what you may conclude from a simulation:
 - **No microdata.** The package computes on situations you provide; it ships no
   survey or administrative dataset. The survey data available for a future
   incidence layer are assessed in
-  [microsimulation-assessment.md](microsimulation-assessment.md).
+  [microsimulation-assessment.md](../project/microsimulation-assessment.md).
 - **Pre-1.0 API.** The package is published on PyPI as `openfisca-morocco`; the
   API may still change until 1.0
   ([#12](https://github.com/MasterSwords1/openfisca-morocco/issues/12)). See
-  [development](development.md) for installation.
+  [development](../guides/development.md) for installation.
