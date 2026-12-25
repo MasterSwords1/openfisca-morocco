@@ -20,6 +20,23 @@
 #   1er juillet 2019), puis par le décret n° 2-23-715 du 29 octobre 2025
 #   (BO n° 7453) : 100 DH pour les 4e à 6e enfants, avec effet au 1er janvier
 #   2023.
+# - Montants antérieurs à 2008 (BO, édition de traduction officielle, lus sur
+#   l'image) : 36 DH par enfant au 1er janvier 1979 (décret n° 2-78-622) ;
+#   54 DH pour chacun des trois premiers enfants et 36 DH pour les suivants au
+#   1er janvier 1988 (décret n° 2-87-745) ; 80 DH au 1er janvier 1991
+#   (n° 2-91-51) ; 100 DH au 1er juillet 1994 (n° 2-94-529) ; 150 DH au
+#   1er juillet 1996 (n° 2-96-808). Avant 1988, le montant ne dépend pas du
+#   rang : les deux paramètres portent alors la même valeur.
+# - Avant le 1er juillet 2008, la condition de salaire est un montant fixe et
+#   non une part du SMIG : 80 DH dans le mois (décret n° 2-78-622, 1979), puis
+#   500 DH (décret n° 2-01-2722, BO n° 4988, au 21 mars 2002). Elle n'est pas
+#   modélisée ici : `part_smig_minimale` et `plafond_enfants` commencent au
+#   2008-07-01, si bien qu'une simulation de `allocations_familiales` avant
+#   cette date échoue (ParameterNotFoundError) ; seuls les montants sont
+#   historisés. Le plafond antérieur (six enfants déclarés à l'état civil et
+#   quatre non déclarés, dahir n° 1-59-148 et dahir portant loi n° 1-72-184 ;
+#   texte qui retire les quatre enfants non déclarés non identifié avec
+#   certitude) n'est pas non plus modélisé.
 #
 # Les paramètres sont vérifiés par rapport aux textes officiels publiés au Bulletin officiel.
 # `family_allowances_grid.json`) résume les conditions d'âge ; le décret
@@ -76,6 +93,33 @@ montant_enfants_1_a_3:
   unit: currency-MAD
   metadata:
     reference:
+      1979-01-01:
+        - title: >-
+            Décret n° 2-78-622 du 23 avril 1979, art. 1 (BO n° 3469 du 25 avril
+            1979, p. 258) — 36 DH par enfant au 1er janvier 1979, quel que soit
+            son rang
+          href: https://www.sgg.gov.ma/BO/bo_fr/1979/bo_3469_fr.pdf#page=10
+      1988-01-01:
+        - title: >-
+            Décret n° 2-87-745 du 30 décembre 1987, art. 1, nouvel art. 2 du
+            décret n° 2-79-691 (BO n° 3923 du 6 janvier 1988, p. 47) — 54 DH par
+            enfant dans la limite de trois enfants, 36 DH pour chacun des suivants
+          href: https://www.sgg.gov.ma/BO/bo_fr/1988/bo_3923_fr.pdf#page=47
+      1991-01-01:
+        - title: >-
+            Décret n° 2-91-51 du 20 février 1991, art. 1 (BO n° 4088 du 6 mars
+            1991, p. 105) — 80 DH
+          href: https://www.sgg.gov.ma/BO/bo_fr/1991/bo_4088_fr.pdf#page=7
+      1994-07-01:
+        - title: >-
+            Décret n° 2-94-529 du 5 août 1994, art. 1 (BO n° 4268 du 17 août
+            1994, p. 401-402) — 100 DH
+          href: https://www.sgg.gov.ma/BO/bo_fr/1994/bo_4268_fr.pdf#page=11
+      1996-07-01:
+        - title: >-
+            Décret n° 2-96-808 du 11 novembre 1996, art. 1 (BO n° 4436 du
+            5 décembre 1996, p. 785-786) — 150 DH
+          href: https://www.sgg.gov.ma/BO/bo_fr/1996/bo_4436_fr.pdf#page=7
       2008-07-01:
         - title: >-
             Décret n° 2-08-358 du 9 juillet 2008, art. 1 à 3 (BO n° 5649,
@@ -87,6 +131,16 @@ montant_enfants_1_a_3:
             p. 5929)
           href: https://www.sgg.gov.ma/BO/bo_ar/2019/BO_6808_Ar.pdf
   values:
+    1979-01-01:
+      value: 36.0
+    1988-01-01:
+      value: 54.0
+    1991-01-01:
+      value: 80.0
+    1994-07-01:
+      value: 100.0
+    1996-07-01:
+      value: 150.0
     2008-07-01:
       value: 200.0
     2019-07-01:
@@ -97,6 +151,18 @@ montant_enfants_4_a_6:
   unit: currency-MAD
   metadata:
     reference:
+      1979-01-01:
+        - title: >-
+            Décret n° 2-78-622 du 23 avril 1979, art. 1 (BO n° 3469 du 25 avril
+            1979, p. 258) — 36 DH par enfant au 1er janvier 1979, quel que soit
+            son rang
+          href: https://www.sgg.gov.ma/BO/bo_fr/1979/bo_3469_fr.pdf#page=10
+      1988-01-01:
+        - title: >-
+            Décret n° 2-87-745 du 30 décembre 1987, art. 1, nouvel art. 2 du
+            décret n° 2-79-691 (BO n° 3923 du 6 janvier 1988, p. 47) — 54 DH par
+            enfant dans la limite de trois enfants, 36 DH pour chacun des suivants
+          href: https://www.sgg.gov.ma/BO/bo_fr/1988/bo_3923_fr.pdf#page=47
       2008-07-01:
         - title: >-
             Décret n° 2-08-358 du 9 juillet 2008, art. 1 à 3 (BO n° 5649,
@@ -107,6 +173,8 @@ montant_enfants_4_a_6:
             Décret n° 2-23-715 du 29 octobre 2025, art. 1 (BO n° 7453, p. 8357)
           href: https://www.sgg.gov.ma/BO/AR/3111/2025/BO_7453_Ar.pdf
   values:
+    1979-01-01:
+      value: 36.0
     2008-07-01:
       value: 36.0
     2023-01-01:
