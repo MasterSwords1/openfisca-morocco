@@ -100,7 +100,7 @@ class regime_professionnel(Variable):
     possible_values = RegimeProfessionnel
     default_value = RegimeProfessionnel.net_reel
     label = "Régime de détermination du revenu professionnel"
-    reference = "https://maloi.ma/fr/law/code-impots/article/32"
+    reference = "https://www.tax.gov.ma"  # CGI, article 32
 
 
 class categorie_professionnelle(Variable):
@@ -110,7 +110,7 @@ class categorie_professionnelle(Variable):
     possible_values = CategorieProfessionnelle
     default_value = CategorieProfessionnelle.autres_prestations
     label = "Catégorie de professions pour la contribution professionnelle unique"
-    reference = "https://maloi.ma/fr/law/code-impots/article/40"
+    reference = "https://www.tax.gov.ma"  # CGI, article 40
 
 
 class nature_activite_professionnelle(Variable):
@@ -120,7 +120,7 @@ class nature_activite_professionnelle(Variable):
     possible_values = NatureActivite
     default_value = NatureActivite.commercial
     label = "Nature de l'activité professionnelle (commerciale ou de services)"
-    reference = "https://maloi.ma/fr/law/code-impots/article/41"
+    reference = "https://www.tax.gov.ma"  # CGI, article 41
 
 
 class chiffre_affaires_professionnel(Variable):
@@ -129,7 +129,7 @@ class chiffre_affaires_professionnel(Variable):
     definition_period = YEAR
     unit = "currency-MAD"
     label = "Chiffre d'affaires annuel du régime professionnel"
-    reference = "https://maloi.ma/fr/law/code-impots/article/40"
+    reference = "https://www.tax.gov.ma"  # CGI, article 40
 
 
 class adherent_centre_gestion(Variable):
@@ -138,7 +138,7 @@ class adherent_centre_gestion(Variable):
     definition_period = YEAR
     default_value = False
     label = "Adhérent d'un centre de gestion de comptabilité agréé"
-    reference = "https://maloi.ma/fr/law/code-impots/article/38"
+    reference = "https://www.tax.gov.ma"  # CGI, article 38
 
 
 class deficit_professionnel_reportable(Variable):
@@ -147,7 +147,7 @@ class deficit_professionnel_reportable(Variable):
     definition_period = YEAR
     unit = "currency-MAD"
     label = "Déficit professionnel antérieur reportable"
-    reference = "https://maloi.ma/fr/law/code-impots/article/12"
+    reference = "https://www.tax.gov.ma"  # CGI, article 12
 
     # Entrée : l'appelant ne fournit que les déficits des quatre exercices
     # précédents (article 12) ; le modèle ne conserve pas l'historique.
@@ -159,7 +159,7 @@ class revenu_professionnel_imposable(Variable):
     definition_period = YEAR
     unit = "currency-MAD"
     label = "Revenu professionnel imposable après report déficitaire et abattement"
-    reference = "https://maloi.ma/fr/law/code-impots/article/37"
+    reference = "https://www.tax.gov.ma"  # CGI, article 37
 
     def formula(person, period, parameters):
         regime = person("regime_professionnel", period)
@@ -296,7 +296,7 @@ class impot_contribution_professionnelle_unique(Variable):
     definition_period = YEAR
     unit = "currency-MAD"
     label = "Contribution professionnelle unique (libératoire)"
-    reference = "https://maloi.ma/fr/law/code-impots/article/40"
+    reference = "https://www.tax.gov.ma"  # CGI, article 40
 
     def formula(person, period, parameters):
         if not _guard_regimes_professionnels(person, period):
@@ -313,7 +313,7 @@ class impot_auto_entrepreneur(Variable):
     definition_period = YEAR
     unit = "currency-MAD"
     label = "Impôt libératoire de l'auto-entrepreneur"
-    reference = "https://maloi.ma/fr/law/code-impots/article/73"
+    reference = "https://www.tax.gov.ma"  # CGI, article 73
 
     def formula(person, period, parameters):
         if not _guard_regimes_professionnels(person, period):
@@ -452,7 +452,7 @@ class impot_regimes_professionnels(Variable):
     definition_period = YEAR
     unit = "currency-MAD"
     label = "Impôts libératoires des régimes professionnels (CPU et auto-entrepreneur)"
-    reference = "https://maloi.ma/fr/law/code-impots/article/73"
+    reference = "https://www.tax.gov.ma"  # CGI, article 73
 
     def formula(person, period, parameters):
         return person("impot_contribution_professionnelle_unique", period) + person(

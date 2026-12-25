@@ -277,7 +277,7 @@ def test_aggregation_rejects_transitional_categories_and_bad_bases():
 
 
 # ---------------------------------------------------------------------------
-# Effective attribution (see docs/work-packages/tva-article99-attribution.md §7)
+# Effective attribution
 # ---------------------------------------------------------------------------
 
 _HEX64 = re.compile(r"\A[0-9a-f]{64}\Z")

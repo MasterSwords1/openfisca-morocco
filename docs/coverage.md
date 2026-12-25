@@ -697,8 +697,7 @@ Stated plainly, because they determine what you may conclude from a simulation:
   rates from 2007 through 2019. Its pre-2007 predecessor regime is not encoded:
   the 2006 text does contain the same specific rates but numbers them Article
   102, with 99/100/101/102 where 2007+ has 97/98/99/100, so exposing them as
-  Article 100 would conflate the two numberings (see
-  `evidence/bo-5382-bis-2006-tva-rates.ocr.txt`). Article 100 was repealed
+  Article 100 would conflate the two numberings (BO n° 5382 bis). Article 100 was repealed
   in 2020 and later treatment is not inferred from its former rates. Non-zero
   quantities outside the verified interval are flagged.
 - **Registration duties model the 2 % surcharge through a single flag.** The

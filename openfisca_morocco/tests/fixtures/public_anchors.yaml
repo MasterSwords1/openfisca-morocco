@@ -7,7 +7,12 @@
 # recursively, so these cases run with `make test` and `pytest`.
 
 # --- Impôt sur le revenu, cas d'un salarié ---
-# Source: Salairi, "Calculer l'IR sur son salaire : la méthode pas à pas",
+# Primary legal sources:
+# - CGI arts. 59-I, 59-II, 73-I, 74 (LF n° 60-24 pour 2025, BO n° 7362 du 19 décembre 2024,
+#   https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7362_fr.pdf)
+# - Décret n° 2-01-2723 (BO n° 4988, https://www.sgg.gov.ma/BO/bo_fr/2002/bo_4988_fr.pdf#page=11)
+# - Loi n° 65-00 / Décret n° 2-14-707 (AMO)
+# Worked example: Salairi, "Calculer l'IR sur son salaire : la méthode pas à pas",
 # updated 2026-11-11. https://salairi.ma/calcul-ir-salaire-maroc/
 # Example: single private-sector employee, gross 11 444,14 DH/month in 2026.
 - name: IR 2026 - brut mensuel 11 444,14 DH, célibataire (Salairi)
@@ -47,7 +52,8 @@
     deduction_charges_famille_mensuelle: 150
     ir_prelevement_source_mensuel: 766.70
 
-# Source: Salairi, "SMIG 2026 au Maroc", updated 2026-11-11 (décret n° 2.25.983, BO n° 7469).
+# Primary legal source: Décret n° 2-25-983, BO n° 7469 (see openfisca_morocco/parameters/code_travail/smig.yaml)
+# Worked example: Salairi, "SMIG 2026 au Maroc", updated 2026-11-11 (décret n° 2.25.983, BO n° 7469).
 # https://salairi.ma/smig-maroc-2026/
 # SMIG non agricole 17,92 DH/h × 191 h = 3 422,72 DH brut. The source prints the
 # net as "≈ 3 192 DH"; the exact components below give 3 192,03.
@@ -67,7 +73,8 @@
     ir_prelevement_source_mensuel: 0
     salaire_net_a_payer: 3192.03
 
-# Source: Upsilon Consulting, "Cotisations CNSS 2026 Maroc : tableau employeur
+# Primary legal sources: CNSS & AMO statutory rates (see openfisca_morocco/parameters/cotisations/)
+# Worked example: Upsilon Consulting, "Cotisations CNSS 2026 Maroc : tableau employeur
 # et salarié", published 2026-03-26. https://www.upsilon-consulting.com/cotisations-cnss-maroc-2026/
 # Payslip example: gross 10 000 DH fully subject to contributions, single
 # employee. Source lines: CNSS salarié 494,80 DH (268,80 + AMO 226,00),
@@ -90,7 +97,8 @@
     ir_brut_mensuel: 601.56
     salaire_net_a_payer: 8903.64
 
-# Source: Upsilon Consulting, "Charges sociales patronales Maroc 2026 : coût
+# Primary legal sources: CNSS & AMO employer statutory rates (see openfisca_morocco/parameters/cotisations/)
+# Worked example: Upsilon Consulting, "Charges sociales patronales Maroc 2026 : coût
 # total employeur", published 2026-04-20.
 # https://www.upsilon-consulting.com/charges-sociales-patronales-maroc/
 # Example: gross 8 000 DH. Source table: allocations familiales 512,00 ;
@@ -109,7 +117,9 @@
     cout_employeur: 9507.60
 
 # --- TVA d'entreprise ---
-# Source: CMCG, "Calcul de la TVA au Maroc : méthode et exercices corrigés",
+# Primary legal sources: CGI arts. 98, 99, 101 (LF n° 55-23 pour 2024, BO n° 7259 bis,
+# https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf)
+# Worked example: CMCG, "Calcul de la TVA au Maroc : méthode et exercices corrigés",
 # updated 2026-12-07, exercise 4.
 # https://cmcg.ma/fr/articles/calcul-tva-maroc-exercices-corriges
 # Exercise: one month, sales 60 000 DH HT at 20 % and 10 000 DH HT at 10 %;
