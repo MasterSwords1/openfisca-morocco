@@ -9,7 +9,6 @@ on:
       - "mkdocs.yml"
       - "README.md"
       - "README.fr.md"
-      - "ROADMAP.md"
       - "CONTRIBUTING.md"
       - "CONTRIBUTING.fr.md"
       - ".github/workflows/docs.yml"

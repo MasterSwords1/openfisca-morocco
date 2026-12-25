@@ -88,7 +88,7 @@ Statuses:
 
 | Instrument | Status | Reason |
 |---|---|---|
-| Full care-basket health reimbursement | `excluded` | Needs acts, tariffs and consumption patterns; no peer country package models it. A bounded AMO calculator is a candidate in ROADMAP.md. |
+| Full care-basket health reimbursement | `excluded` | Needs acts, tariffs and consumption patterns; no peer country package models it. A bounded AMO reimbursement calculator (`remboursement_amo`) covers the statutory 70 % / 90 % TNR subset. |
 | Public-sector pay and pensions (CMR) | `excluded` | HR-specific scales, not a household tax-benefit rule. |
 | Customs duties | `excluded` | Separate legal domain (tariff nomenclature, origin, procedures); no active OpenFisca package models it. |
 | Informal-sector income | `excluded` | No assessable base; a proxy would be a guess. |
