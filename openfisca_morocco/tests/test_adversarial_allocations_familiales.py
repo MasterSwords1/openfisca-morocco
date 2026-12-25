@@ -410,11 +410,17 @@ def test_large_vector_override_population():
 
 
 def test_temporal_boundary_prior_to_decree():
-    """Querying parameters before Décret 2-08-358 (2008-07-01) raises ParameterNotFoundError."""
+    """Amounts are historised from 1979 (Décret 2-78-622); the wage condition
+    (part_smig_minimale) starts with Décret 2-08-358 (2008-07-01), so a
+    simulation before that date raises ParameterNotFoundError."""
+    with pytest.raises(ParameterNotFoundError):
+        _ = TBS.parameters(
+            "1978-12"
+        ).prestations_sociales.allocations_familiales.cnss.montant_enfants_1_a_3
     with pytest.raises(ParameterNotFoundError):
         _ = TBS.parameters(
             "2008-06"
-        ).prestations_sociales.allocations_familiales.cnss.montant_enfants_1_a_3
+        ).prestations_sociales.allocations_familiales.cnss.part_smig_minimale
 
     sim = SimulationBuilder().build_from_dict(
         TBS,

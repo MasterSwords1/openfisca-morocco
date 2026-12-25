@@ -433,3 +433,23 @@ def test_wage_condition_threshold_and_108_day_input(tbs):
     assert allowance(threshold) == 300.0
     assert allowance(threshold - 0.01) == 0.0
     assert allowance(threshold, jours=False) == 0.0
+
+
+@pytest.mark.parametrize(
+    ("period", "rangs_1_a_3", "rangs_4_a_6"),
+    [
+        ("1979-01", 36, 36),  # décret 2-78-622, BO 3469 p. 258
+        ("1987-12", 36, 36),
+        ("1988-01", 54, 36),  # décret 2-87-745, BO 3923 p. 47
+        ("1991-01", 80, 36),  # décret 2-91-51, BO 4088 p. 105
+        ("1994-06", 80, 36),
+        ("1994-07", 100, 36),  # décret 2-94-529, BO 4268 p. 401-402
+        ("1996-07", 150, 36),  # décret 2-96-808, BO 4436 p. 785-786
+        ("2008-06", 150, 36),
+        ("2008-07", 200, 36),  # décret 2-08-358, BO 5649 p. 2235
+    ],
+)
+def test_family_allowance_amounts_history(tbs, period, rangs_1_a_3, rangs_4_a_6):
+    params = tbs.parameters(period).prestations_sociales.allocations_familiales.cnss
+    assert params.montant_enfants_1_a_3 == rangs_1_a_3
+    assert params.montant_enfants_4_a_6 == rangs_4_a_6

@@ -1,3 +1,15 @@
+## 0.25.0
+
+* Minor change (historical values of CNSS family allowance amounts, 1979-2008).
+* Impacted areas: `openfisca_morocco/parameters/prestations_sociales/allocations_familiales/cnss.yaml`,
+  `openfisca_morocco/tests/test_allocations_familiales.py`,
+  `openfisca_morocco/tests/test_adversarial_allocations_familiales.py`, `pyproject.toml`, `uv.lock`, `CHANGELOG.md`
+* Details:
+  - `montant_enfants_1_a_3`: 36 DH (1979-01-01, décret 2-78-622, BO 3469 p. 258), 54 DH (1988-01-01, décret 2-87-745, BO 3923 p. 47), 80 DH (1991-01-01, décret 2-91-51, BO 4088 p. 105), 100 DH (1994-07-01, décret 2-94-529, BO 4268 p. 401-402), 150 DH (1996-07-01, décret 2-96-808, BO 4436 p. 785-786), before the existing 200 DH (2008-07-01).
+  - `montant_enfants_4_a_6`: 36 DH from 1979-01-01 (same amount for every rank before 1988).
+  - The pre-2008 wage condition was a fixed amount (80 DH in 1979, 500 DH from 21 March 2002, décret 2-01-2722, BO 4988 p. 159), not a share of the SMIG; it is documented but not modelled, so `part_smig_minimale` and `plafond_enfants` still start on 2008-07-01 and `allocations_familiales` before that date still raises `ParameterNotFoundError`.
+  - All texts read on the page images of the French edition (édition de traduction officielle) of the Bulletin officiel.
+
 ## 0.24.3 - [#205](https://github.com/MasterSwords1/openfisca-morocco/issues/205)
 
 * Patch release (reorganize `docs/` into structured subdirectories, modernize `README.md`/`README.fr.md`/`docs/index.md`, remove stale `ROADMAP.md` and legacy `.github/ISSUE_TEMPLATE.md`, and upgrade `mkdocs.yml`).
