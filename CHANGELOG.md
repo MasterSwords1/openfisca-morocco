@@ -1,3 +1,13 @@
+## 0.24.1 - [#203](https://github.com/MasterSwords1/openfisca-morocco/issues/203)
+
+* Patch release (CNSS contributions: align effective date to `2002-04-01` and add BO n° 4988 pp. 159–160 folios and 7.50 % 2002 employer family-allowance rate from Décret n° 2-01-2723).
+* Impacted areas: `openfisca_morocco/parameters/prestations_sociales/cotisations/cnss.yaml`,
+  `openfisca_morocco/tests/test_cotisations_sociales.py`,
+  `openfisca_morocco/data/parameter_vintage.json`, `pyproject.toml`, `uv.lock`, `CHANGELOG.md`
+* Details:
+  - Move `plafond_mensuel`, `court_terme.{salarie,employeur}`, and `long_terme.{salarie,employeur}` start date from `2002-07-11` (left over from the nonexistent Décret n° 2-02-175) to `2002-04-01` (Décret n° 2-01-2723 art. 6, BO n° 4988 du 21 mars 2002, pp. 159–160).
+  - Add the `2002-04-01` employer family-allowance contribution rate (`7.50 %`, Décret n° 2-01-2723 art. 1er, BO n° 4988 p. 159) before the `2009-01-01` reduction to `6.40 %` (Décret n° 2-08-359).
+
 ## 0.24.0 - [#196](https://github.com/MasterSwords1/openfisca-morocco/issues/196)
 
 * Minor release (pensions: fix CGI art. 60-I abattement history and implement CNSS Loi n° 02-24 / Décret n° 2-25-265).

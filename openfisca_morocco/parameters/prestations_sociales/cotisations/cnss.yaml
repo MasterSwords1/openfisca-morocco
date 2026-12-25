@@ -1,14 +1,15 @@
 # Cotisations de sécurité sociale (CNSS) et taxes annexes.
 #
 # Source: textes officiels publiés au Bulletin officiel (Dahir n° 1-72-184 et décrets d'application).
-# dataset `laws/ma_social_protection/data/social_security_rates.json`.
 # Textes légaux de référence :
 # - Dahir portant loi n° 1-72-184 du 27 juillet 1972 relatif au régime de sécurité sociale
-# - Décret n° 2-01-2723 du 12 mars 2002 (BO n° 4988 du 21 mars 2002) fixant le plafond à 6 000 DH/mois
+# - Décret n° 2-01-2723 du 12 mars 2002 (BO n° 4988 du 21 mars 2002, pp. 159-160),
+#   entré en vigueur le 1er avril 2002 (art. 6) : taux des cotisations (art. 1 à 3)
+#   et plafond mensuel de 6 000 DH (art. 4)
 # - Loi n° 03-14 et Décret n° 2-14-540 instituant l'indemnité pour perte d'emploi (IPE)
-# - Décret n° 2-01-2723 du 12 mars 2002, article 1, tel que modifié par le
-#   décret n° 2-08-359 — cotisation patronale allocations familiales de 6,40 %
-#   à compter du 1er janvier 2009
+# - Décret n° 2-08-359 du 9 juillet 2008 (BO n° 5649 du 21 juillet 2008) modifiant
+#   l'article 1er du décret n° 2-01-2723 — cotisation patronale allocations familiales
+#   ramenée de 7,50 % à 6,40 % à compter du 1er janvier 2009
 # - Décret n° 2-73-633 du 22 mai 1974 relatif à la taxe de formation
 #   professionnelle : article 3 (taux de 1,60 %, tel que modifié par le
 #   décret n° 2-86-820 du 31 décembre 1986), article 4 (assiette :
@@ -27,11 +28,14 @@ plafond_mensuel:
   unit: currency-MAD
   metadata:
     reference:
-      2002-07-11:
-        - title: Dahir portant loi n° 1-72-184, article 19 et Décret n° 2-01-2723 du 12 mars 2002 (BO n° 4988 du 21 mars 2002) fixant le plafond des rémunérations soumises à cotisation CNSS à 6 000 DH par mois
-          href: https://www.sgg.gov.ma/BO/bo_fr/2002/bo_4988_fr.pdf
+      2002-04-01:
+        - title: >-
+            Décret n° 2-01-2723 du 12 mars 2002, articles 4 et 6, BO n° 4988 du
+            21 mars 2002, p. 160 (plafond mensuel fixé à 6 000 DH à compter du
+            1er avril 2002)
+          href: https://www.sgg.gov.ma/BO/bo_fr/2002/bo_4988_fr.pdf#page=12
   values:
-    2002-07-11:
+    2002-04-01:
       value: 6000.0
 
 court_terme:
@@ -41,22 +45,28 @@ court_terme:
     unit: /1
     metadata:
       reference:
-        2002-07-11:
-          - title: Dahir portant loi n° 1-72-184, article 19 et Décret n° 2-01-2723 du 12 mars 2002 (BO n° 4988 du 21 mars 2002) — cotisation salariale court terme (0,33 %)
-            href: https://www.sgg.gov.ma/BO/bo_fr/2002/bo_4988_fr.pdf
+        2002-04-01:
+          - title: >-
+              Décret n° 2-01-2723 du 12 mars 2002, articles 2 et 6, BO n° 4988 du
+              21 mars 2002, pp. 159-160 — cotisation salariale court terme (0,33 %
+              à compter du 1er avril 2002)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2002/bo_4988_fr.pdf#page=11
     values:
-      2002-07-11:
+      2002-04-01:
         value: 0.0033
   employeur:
     description: Part patronale des cotisations court terme (0,67 %)
     unit: /1
     metadata:
       reference:
-        2002-07-11:
-          - title: Dahir portant loi n° 1-72-184, article 19 et Décret n° 2-01-2723 du 12 mars 2002 (BO n° 4988 du 21 mars 2002) — cotisation patronale court terme (0,67 %)
-            href: https://www.sgg.gov.ma/BO/bo_fr/2002/bo_4988_fr.pdf
+        2002-04-01:
+          - title: >-
+              Décret n° 2-01-2723 du 12 mars 2002, articles 2 et 6, BO n° 4988 du
+              21 mars 2002, pp. 159-160 — cotisation patronale court terme (0,67 %
+              à compter du 1er avril 2002)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2002/bo_4988_fr.pdf#page=11
     values:
-      2002-07-11:
+      2002-04-01:
         value: 0.0067
 
 long_terme:
@@ -66,22 +76,28 @@ long_terme:
     unit: /1
     metadata:
       reference:
-        2002-07-11:
-          - title: Dahir portant loi n° 1-72-184, article 19 et Décret n° 2-01-2723 du 12 mars 2002 (BO n° 4988 du 21 mars 2002) — cotisation salariale long terme (3,96 %)
-            href: https://www.sgg.gov.ma/BO/bo_fr/2002/bo_4988_fr.pdf
+        2002-04-01:
+          - title: >-
+              Décret n° 2-01-2723 du 12 mars 2002, articles 3 et 6, BO n° 4988 du
+              21 mars 2002, pp. 159-160 — cotisation salariale long terme (3,96 %
+              à compter du 1er avril 2002)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2002/bo_4988_fr.pdf#page=11
     values:
-      2002-07-11:
+      2002-04-01:
         value: 0.0396
   employeur:
     description: Part patronale des cotisations long terme (7,93 %)
     unit: /1
     metadata:
       reference:
-        2002-07-11:
-          - title: Dahir portant loi n° 1-72-184, article 19 et Décret n° 2-01-2723 du 12 mars 2002 (BO n° 4988 du 21 mars 2002) — cotisation patronale long terme (7,93 %)
-            href: https://www.sgg.gov.ma/BO/bo_fr/2002/bo_4988_fr.pdf
+        2002-04-01:
+          - title: >-
+              Décret n° 2-01-2723 du 12 mars 2002, articles 3 et 6, BO n° 4988 du
+              21 mars 2002, pp. 159-160 — cotisation patronale long terme (7,93 %
+              à compter du 1er avril 2002)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2002/bo_4988_fr.pdf#page=11
     values:
-      2002-07-11:
+      2002-04-01:
         value: 0.0793
 
 indemnite_perte_emploi:
@@ -116,6 +132,12 @@ prestations_familiales:
     unit: /1
     metadata:
       reference:
+        2002-04-01:
+          - title: >-
+              Décret n° 2-01-2723 du 12 mars 2002, articles 1er et 6, BO n° 4988
+              du 21 mars 2002, pp. 159-160 — cotisation patronale allocations
+              familiales de 7,50 % à compter du 1er avril 2002
+            href: https://www.sgg.gov.ma/BO/bo_fr/2002/bo_4988_fr.pdf#page=11
         2009-01-01:
           - title: >-
               Décret n° 2-01-2723 du 12 mars 2002, article 1, tel que modifié par
@@ -124,6 +146,8 @@ prestations_familiales:
               1er janvier 2009
             href: https://www.sgg.gov.ma/BO/bo_ar/2008/BO_5649_Ar.pdf
     values:
+      2002-04-01:
+        value: 0.075
       2009-01-01:
         value: 0.064
 
