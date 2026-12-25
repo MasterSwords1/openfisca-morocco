@@ -1,3 +1,16 @@
+## 0.24.3 - [#205](https://github.com/MasterSwords1/openfisca-morocco/issues/205)
+
+* Patch release (reorganize `docs/` into structured subdirectories, fix duplicate `Project:` nav in `mkdocs.yml`, and remove legacy `.github/ISSUE_TEMPLATE.md`).
+* Impacted areas: `docs/`, `mkdocs.yml`, `scripts/`, `README.md`, `README.fr.md`,
+  `ROADMAP.md`, `explorer/README.md`, `.github/ISSUE_TEMPLATE.md`,
+  `openfisca_morocco/variables/retraite.py`, `openfisca_morocco/parameters/accises/tic.yaml`,
+  `openfisca_morocco/tests/test_api_surface.py`, `openfisca_morocco/tests/test_parameter_vintage.py`,
+  `pyproject.toml`, `uv.lock`, `CHANGELOG.md`
+* Details:
+  - Group documentation under `docs/{legislation,api,explorer,guides,project}/` (including `docs/guides/notebooks/`) and update all internal links, `scripts/build_notebooks.py`, and references.
+  - Merge duplicate `- Project:` sections in `mkdocs.yml` and add a `- Guides:` section.
+  - Delete legacy duplicate `.github/ISSUE_TEMPLATE.md`.
+
 ## 0.24.2 - [#204](https://github.com/MasterSwords1/openfisca-morocco/issues/204)
 
 * Patch release (replace remaining non-authoritative source URLs with official BO/DGI sources and delete obsolete scratchpad/vendor docs).
