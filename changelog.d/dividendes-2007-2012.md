@@ -1,0 +1,1 @@
+- **Impôt sur le revenu**: correct the historical dividend rate: 10 % from 2007 to 2012 (CGI art. 73-II-B-2°, BO 5487 bis p. 36), 15 % from 1 January 2013 (LF n° 115-12 art. 7-I and 7-II-10, BO 6113 bis pp. 3025 and 3035), instead of 15 % from 2007.
