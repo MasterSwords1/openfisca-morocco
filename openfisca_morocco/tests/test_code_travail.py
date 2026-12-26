@@ -280,12 +280,23 @@ def test_smig_textile_historical_series_and_convergence():
     assert TBS.parameters(
         "2008-07-01"
     ).code_travail.smig_textile.smig_textile_horaire == pytest.approx(9.90)
-    assert TBS.parameters(
-        "2011-07-01"
-    ).code_travail.smig_textile.smig_textile_horaire == pytest.approx(11.17)
-    assert TBS.parameters(
-        "2013-01-01"
-    ).code_travail.smig_textile.smig_textile_horaire == pytest.approx(12.24)
+    # Decree 2-08-292 art. 3: annual steps on 1 July; decree 2.11.247 art. 3:
+    # steps on 1 July and 1 December 2011-2013.
+    for date, rate in (
+        ("2009-06-30", 9.90),
+        ("2009-07-01", 10.14),
+        ("2010-07-01", 10.39),
+        ("2011-06-30", 10.39),
+        ("2011-07-01", 10.91),
+        ("2011-12-01", 11.17),
+        ("2012-07-01", 11.44),
+        ("2012-12-01", 11.70),
+        ("2013-07-01", 11.97),
+        ("2013-12-01", 12.24),
+    ):
+        assert TBS.parameters(
+            date
+        ).code_travail.smig_textile.smig_textile_horaire == pytest.approx(rate)
     assert (
         TBS.parameters(
             "2014-07-01"
