@@ -1,10 +1,13 @@
 # Déductions sur le revenu global et option foncière de l'IR.
 #
-# Sources : Code Général des Impôts (édition 2026), article 28 (déductions) et
-# articles 64-IV et 73-II-F-12° (option libératoire de 20 % sur les loyers).
+# Sources : Code Général des Impôts, article 28 (déductions — LF n° 43-06 pour
+# 2007, BO n° 5487 bis ; LF n° 100-14 pour 2015, BO n° 6320 bis) et articles
+# 64-IV et 73-II-F-12° (option libératoire de 20 % sur les loyers — LF n° 60-24
+# pour 2025, BO n° 7362).
 #
 # Note de modélisation (RFC §3.1) : la date d'ancrage 2026-01-01 des plafonds
-# de l'article 28 est un choix de modélisation correspondant à l'instantané 2026.
+# de l'article 28 est un choix de modélisation correspondant à l'instantané 2026 ;
+# les dates d'effet législatives sont précisées dans chaque référence BO.
 
 description: Déductions du revenu global imposable
 documentation: |-
@@ -20,8 +23,12 @@ taux_plafond_logement:
   metadata:
     reference:
       2026-01-01:
-        - title: Code Général des Impôts, article 28-II — limite de 10 %, p. 22
-          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+        - title: >-
+            Loi de finances n° 43-06 pour 2007, article 5 (CGI art. 28-II —
+            limite de 10 % à compter du 1er janvier 2007), BO n° 5487 bis du
+            1er janvier 2007, p. 22 (ancrage 2026-01-01 : choix de
+            modélisation)
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=22
   values:
     2026-01-01:
       value: 0.10
@@ -34,8 +41,12 @@ taux_plafond_retraite:
   metadata:
     reference:
       2026-01-01:
-        - title: Code Général des Impôts, article 28-III-A — limite de 10 %, p. 22
-          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+        - title: >-
+            Loi de finances n° 100-14 pour 2015, article 6 (CGI art. 28-III —
+            limite de 10 % du revenu global à compter du 1er janvier 2015),
+            BO n° 6320 bis du 25 décembre 2014, p. 4861 (ancrage 2026-01-01 :
+            choix de modélisation)
+          href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6320-bis_Fr.pdf#page=7
   values:
     2026-01-01:
       value: 0.10
@@ -48,8 +59,12 @@ taux_plafond_retraite_salaire:
   metadata:
     reference:
       2026-01-01:
-        - title: Code Général des Impôts, article 28-III-A — limite de 50 % du salaire net, p. 22
-          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+        - title: >-
+            Loi de finances n° 100-14 pour 2015, article 6 (CGI art. 28-III —
+            limite de 50 % du salaire net imposable à compter du 1er janvier
+            2015), BO n° 6320 bis du 25 décembre 2014, p. 4861 (ancrage
+            2026-01-01 : choix de modélisation)
+          href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6320-bis_Fr.pdf#page=7
   values:
     2026-01-01:
       value: 0.50
@@ -61,14 +76,20 @@ taux_foncier_liberatoire:
     reference:
       2025-01-01:
         - title: >-
-            Loi de finances n° 60-24 pour 2025, article 10 (entrée en vigueur au
-            1er janvier 2025 des articles 64-IV et 73-II-F-12°), BO n° 7362 du
-            19 décembre 2024, p. 2993
-          href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7362_fr.pdf
-        - title: Code Général des Impôts, article 64-IV — option libératoire, p. 33
-          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
-        - title: Code Général des Impôts, article 73-II-F-12° — taux de 20 %, p. 36
-          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+            Loi de finances n° 60-24 pour 2025, article 8 (CGI art.
+            73-II-F-12° — taux libératoire de 20 %), BO n° 7362 du
+            19 décembre 2024, p. 2982
+          href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7362_fr.pdf#page=32
+        - title: >-
+            Loi de finances n° 60-24 pour 2025, article 8 (CGI art. 64-IV —
+            option libératoire sur les loyers), BO n° 7362 du 19 décembre 2024,
+            p. 2981
+          href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7362_fr.pdf#page=31
+        - title: >-
+            Loi de finances n° 60-24 pour 2025, article 8-IV §10 (entrée en
+            vigueur au 1er janvier 2025 des articles 64-IV et 73-II-F-12°),
+            BO n° 7362 du 19 décembre 2024, p. 2993
+          href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7362_fr.pdf#page=43
   values:
     2025-01-01:
       value: 0.20

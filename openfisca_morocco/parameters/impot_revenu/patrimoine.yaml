@@ -1,10 +1,13 @@
 # Plus-values immobilières et revenus de source étrangère.
 #
-# Sources : Code Général des Impôts (édition 2026), articles 25, 61-II, 63, 65
-# et 73-II-C-2° / F-5° / F-6°.
+# Sources : Code Général des Impôts (articles 25, 61-II, 63, 65 et 73-II-C-2° /
+# F-5° / F-6°), tels qu'institués ou modifiés par les lois de finances n° 43-06
+# pour 2007 (BO n° 5487 bis), n° 38-07 pour 2008 (BO n° 5591 bis), n° 22-12
+# pour 2012 (BO n° 6048) et n° 50-22 pour 2023 (BO n° 7154 bis).
 #
 # Note de modélisation (RFC §3.1) : la date d'ancrage 2026-01-01 est un choix de
-# modélisation correspondant à l'instantané 2026 du modèle.
+# modélisation correspondant à l'instantané 2026 du modèle ; les dates d'effet
+# législatives sont précisées dans chaque référence BO.
 
 description: Patrimoine immobilier et revenus étrangers
 documentation: |-
@@ -20,8 +23,17 @@ taux_plus_value_immobiliere:
   metadata:
     reference:
       2026-01-01:
-        - title: Code Général des Impôts, article 73-II-F-6° — 20 %, p. 36
-          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+        - title: >-
+            Loi de finances n° 38-07 pour 2008, article 8 (CGI art. 73-II-F-6°,
+            taux de 20 % à compter du 1er janvier 2008), BO n° 5591 bis du
+            31 décembre 2007, p. 1754 (ancrage 2026-01-01 : choix de
+            modélisation)
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5591-bis_fr.pdf#page=10
+        - title: >-
+            Loi de finances n° 50-22 pour 2023, article 6 (CGI art. 73-II-F-6°,
+            maintien du taux de 20 %), BO n° 7154 bis du 23 décembre 2022,
+            p. 2157
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=31
   values:
     2026-01-01:
       value: 0.20
@@ -34,8 +46,12 @@ seuil_exoneration_cessions:
   metadata:
     reference:
       2026-01-01:
-        - title: Code Général des Impôts, article 63-II-A — 140 000 DH, p. 33
-          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+        - title: >-
+            Loi de finances n° 22-12 pour 2012, article 7 (CGI art. 63-II-A,
+            seuil de 140 000 DH ; entrée en vigueur au 17 mai 2012, art.
+            7-III-4° p. 1999), BO n° 6048 du 17 mai 2012, p. 1994 (ancrage
+            2026-01-01 : choix de modélisation)
+          href: https://www.sgg.gov.ma/BO/bo_fr/2012/bo_6048_fr.pdf#page=8
   values:
     2026-01-01:
       value: 140000.0
@@ -46,8 +62,12 @@ duree_habitation_principale:
   metadata:
     reference:
       2026-01-01:
-        - title: Code Général des Impôts, article 63-II-B — cinq ans, p. 33
-          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+        - title: >-
+            Loi de finances n° 50-22 pour 2023, article 6 (CGI art. 63-II-B,
+            durée de 5 ans ; entrée en vigueur au 1er janvier 2023, art. 6-I
+            p. 2150), BO n° 7154 bis du 23 décembre 2022, p. 2156 (ancrage
+            2026-01-01 : choix de modélisation)
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=30
   values:
     2026-01-01:
       value: 5
@@ -60,8 +80,12 @@ frais_acquisition_forfait:
   metadata:
     reference:
       2026-01-01:
-        - title: Code Général des Impôts, article 65-II — 15 % du prix d'acquisition, p. 33
-          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+        - title: >-
+            Loi de finances n° 43-06 pour 2007, article 5 (CGI art. 65-II,
+            forfait de 15 % du prix d'acquisition à compter du 1er janvier
+            2007), BO n° 5487 bis du 1er janvier 2007, p. 34 (ancrage
+            2026-01-01 : choix de modélisation)
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=34
   values:
     2026-01-01:
       value: 0.15
@@ -72,8 +96,14 @@ taux_revenus_capitaux_etrangers:
   metadata:
     reference:
       2026-01-01:
-        - title: Code Général des Impôts, article 73-II-C-2° — 15 %, p. 36
-          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+        - title: >-
+            Loi de finances n° 50-22 pour 2023, article 6 (CGI art. 73-II-C-2°,
+            taux de 15 % sur les revenus de capitaux de source étrangère,
+            institué par la LF n° 43-10 pour 2011 — BO n° 5904 bis non hébergé
+            en version française sur sgg.gov.ma — et maintenu au 1er janvier
+            2023), BO n° 7154 bis du 23 décembre 2022, p. 2157 (ancrage
+            2026-01-01 : choix de modélisation)
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=31
   values:
     2026-01-01:
       value: 0.15
@@ -84,8 +114,12 @@ taux_profits_capitaux_etrangers:
   metadata:
     reference:
       2026-01-01:
-        - title: Code Général des Impôts, article 73-II-F-5° — 20 %, p. 36
-          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+        - title: >-
+            Loi de finances n° 38-07 pour 2008, article 8 (CGI art. 73-II-F-5°,
+            taux de 20 % à compter du 1er janvier 2008), BO n° 5591 bis du
+            31 décembre 2007, p. 1754 (ancrage 2026-01-01 : choix de
+            modélisation)
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5591-bis_fr.pdf#page=10
   values:
     2026-01-01:
       value: 0.20

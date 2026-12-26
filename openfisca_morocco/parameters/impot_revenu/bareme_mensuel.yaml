@@ -1,7 +1,8 @@
 # Barème mensuel de la retenue à la source sur les salaires.
 # Article 73-I du Code Général des Impôts fixe le barème annuel ; la retenue
-# mensuelle opérée par l'employeur applique la table mensuelle de la DGI,
-# obtenue en divisant ce barème par douze, seuils et sommes à déduire compris.
+# mensuelle opérée par l'employeur applique la table mensuelle dérivée (choix de
+# modélisation : barème annuel de l'article 73-I divisé par douze, seuils et
+# sommes à déduire compris).
 #
 # Deux barèmes sont encodés :
 #   - du 2010-01-01 au 2024-12-31 (barème annuel de la Loi de finances n° 48-09
@@ -25,27 +26,25 @@ metadata:
   # openfisca-web-api exposes only metadata for scales (not documentation),
   # so the scale documentation lives here to be visible in the Explorer.
   documentation: |-
-    Barème mensuel de la retenue à la source (article 73-I), égal au barème annuel
-    divisé par douze avec les seuils en centimes publiés. C'est une estimation de
-    paie : la régularisation annuelle et le crédit des retenues mensuelles ne sont
-    pas modélisés. Avec un salaire constant, les douze retenues totalisent l'impôt
-    annuel ; avec un salaire variable, non.
+    Barème mensuel dérivé de la retenue à la source (choix de modélisation :
+    barème annuel de l'article 73-I divisé par douze avec seuils arrondis au
+    centime). C'est une estimation de paie : la régularisation annuelle et le
+    crédit des retenues mensuelles ne sont pas modélisés. Avec un salaire
+    constant, les douze retenues totalisent l'impôt annuel ; avec un salaire
+    variable, non.
   reference:
     2010-01-01:
       - title: >-
-          Loi de finances n° 48-09 pour l'année budgétaire 2010, BO n° 5800 bis
-          (barème annuel 2010–2024, divisé par douze pour la retenue mensuelle), p. 1742
-        href: https://www.sgg.gov.ma/BO/bo_fr/2009/bo_5800-bis_fr.pdf
-      - title: Code Général des Impôts, article 73-I (Direction Générale des Impôts), p. 36
-        href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+          Loi de finances n° 48-09 pour 2010, article 7 (CGI art. 73-I — table
+          mensuelle dérivée du barème annuel 2010–2024 divisé par douze : choix
+          de modélisation), BO n° 5800 bis du 31 décembre 2009, p. 1742
+        href: https://www.sgg.gov.ma/BO/bo_fr/2009/bo_5800-bis_fr.pdf#page=10
     2025-01-01:
       - title: >-
-          Loi de finances n° 60-24 pour l'année budgétaire 2025, BO n° 7362 bis
-          (barème annuel à partir de 2025, divisé par douze pour la retenue
-          mensuelle), p. 2982
-        href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7362_fr.pdf
-      - title: Code Général des Impôts, article 73-I (Direction Générale des Impôts), p. 36
-        href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+          Loi de finances n° 60-24 pour 2025, article 8 (CGI art. 73-I — table
+          mensuelle dérivée du barème annuel à partir de 2025 divisé par douze :
+          choix de modélisation), BO n° 7362 du 19 décembre 2024, p. 2982
+        href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7362_fr.pdf#page=32
   threshold_unit: currency-MAD
   rate_unit: /1
 brackets:
