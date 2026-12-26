@@ -1,0 +1,114 @@
+# SMIG transitoire historique du secteur du textile et de l'habillement
+# (2008–2013).
+#
+# Les décrets n° 2-08-292 (art. 3) et n° 2-11-247 (art. 3) ont prévu un
+# échelonnement transitoire spécifique pour le secteur du textile et de
+# l'habillement, avec convergence semestrielle vers le SMIG général. À compter
+# du décret n° 2-14-343 (1er juillet 2014), le régime dérogatoire textile a
+# disparu et le secteur relève du SMIG non agricole général.
+metadata:
+  verified: '2026-12-26'
+description: SMIG transitoire historique du secteur du textile et de l'habillement (2008–2013)
+documentation: |-
+  Taux horaires transitoires applicables au secteur du textile et de
+  l'habillement entre le 1er juillet 2008 et le 30 juin 2014 (Décrets
+  n° 2-08-292 art. 3 et n° 2-11-247 art. 3). Le régime dérogatoire est éteint à
+  compter du 1er juillet 2014 (Décret n° 2-14-343) : le secteur applique le
+  SMIG général (`code_travail.smig.smig_horaire`).
+
+regime_derogatoire_en_vigueur:
+  description: >-
+    Indicateur de vigueur du régime dérogatoire textile (1 du 1er juillet 2008
+    au 30 juin 2014, 0 à compter du 1er juillet 2014)
+  unit: /1
+  metadata:
+    reference:
+      2008-07-01:
+        - title: >-
+            Décret n° 2-08-292 du 9 juillet 2008, art. 3 (BO n° 5654 du 7 août
+            2008, p. 551) — échelonnement transitoire textile et habillement
+          href: https://www.sgg.gov.ma/BO/bo_fr/2008/bo_5654_fr.pdf#page=7
+      2014-07-01:
+        - title: >-
+            Décret n° 2-14-343 du 24 juin 2014 (BO n° 6292 du 18 septembre
+            2014, pp. 4119–4120) — fin du régime dérogatoire textile,
+            alignement permanent sur le SMIG général
+          href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6292_Fr.pdf#page=45
+  values:
+    2008-07-01:
+      value: 1
+    2014-07-01:
+      value: 0
+
+smig_textile_horaire:
+  description: >-
+    SMIG horaire transitoire du secteur du textile et de l'habillement
+    (2008–2013 ; nul après extinction du régime dérogatoire au 1er juillet 2014)
+  unit: currency-MAD
+  metadata:
+    reference:
+      2008-07-01:
+        - title: >-
+            Décret n° 2-08-292 du 9 juillet 2008, art. 3 (BO n° 5654 du 7 août
+            2008, p. 551) — 9,90 DH/heure
+          href: https://www.sgg.gov.ma/BO/bo_fr/2008/bo_5654_fr.pdf#page=7
+      2009-01-01:
+        - title: >-
+            Décret n° 2-08-292 du 9 juillet 2008, art. 3 (BO n° 5654 du 7 août
+            2008, p. 551) — 10,14 DH/heure
+          href: https://www.sgg.gov.ma/BO/bo_fr/2008/bo_5654_fr.pdf#page=7
+      2009-07-01:
+        - title: >-
+            Décret n° 2-08-292 du 9 juillet 2008, art. 3 (BO n° 5654 du 7 août
+            2008, p. 551) — 10,39 DH/heure
+          href: https://www.sgg.gov.ma/BO/bo_fr/2008/bo_5654_fr.pdf#page=7
+      2010-01-01:
+        - title: >-
+            Décret n° 2-08-292 du 9 juillet 2008, art. 3 (BO n° 5654 du 7 août
+            2008, p. 551) — 10,64 DH/heure (alignement sur le SMIG général)
+          href: https://www.sgg.gov.ma/BO/bo_fr/2008/bo_5654_fr.pdf#page=7
+      2011-07-01:
+        - title: >-
+            Décret n° 2.11.247 du 1er juillet 2011, art. 3 (BO ar n° 5959 du
+            11 juillet 2011, p. 3306) — 11,17 DH/heure
+          href: https://www.sgg.gov.ma/BO/bo_ar/2011/BO_5959_Ar.pdf#page=4
+      2012-01-01:
+        - title: >-
+            Décret n° 2.11.247 du 1er juillet 2011, art. 3 (BO ar n° 5959 du
+            11 juillet 2011, p. 3306) — 11,70 DH/heure
+          href: https://www.sgg.gov.ma/BO/bo_ar/2011/BO_5959_Ar.pdf#page=4
+      2012-07-01:
+        - title: >-
+            Décret n° 2.11.247 du 1er juillet 2011, art. 3 (BO ar n° 5959 du
+            11 juillet 2011, p. 3306) — 11,97 DH/heure
+          href: https://www.sgg.gov.ma/BO/bo_ar/2011/BO_5959_Ar.pdf#page=4
+      2013-01-01:
+        - title: >-
+            Décret n° 2.11.247 du 1er juillet 2011, art. 3 (BO ar n° 5959 du
+            11 juillet 2011, p. 3306) — 12,24 DH/heure (alignement sur le SMIG
+            général)
+          href: https://www.sgg.gov.ma/BO/bo_ar/2011/BO_5959_Ar.pdf#page=4
+      2014-07-01:
+        - title: >-
+            Décret n° 2-14-343 du 24 juin 2014 (BO n° 6292 du 18 septembre
+            2014, pp. 4119–4120) — fin du régime dérogatoire textile
+          href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6292_Fr.pdf#page=45
+  values:
+    2008-07-01:
+      value: 9.90
+    2009-01-01:
+      value: 10.14
+    2009-07-01:
+      value: 10.39
+    2010-01-01:
+      value: 10.64
+    2011-07-01:
+      value: 11.17
+    2012-01-01:
+      value: 11.70
+    2012-07-01:
+      value: 11.97
+    2013-01-01:
+      value: 12.24
+    2014-07-01:
+      value: 0.0

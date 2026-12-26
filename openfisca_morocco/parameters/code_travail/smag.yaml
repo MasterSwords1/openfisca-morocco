@@ -1,0 +1,260 @@
+# Salaire minimum agricole garanti (SMAG) — articles 356 à 358 du Code du
+# travail (Loi n° 65-99).
+#
+# Les décrets de revalorisation fixent le SMAG sous forme de salaire journalier
+# minimal servi en espèces (les avantages en nature ne sont pas pris en compte,
+# article 357 du Code du travail). À noter : les décrets de 2025 et 2026
+# décalent l'entrée en vigueur du SMAG au 1er avril (contre le 1er janvier
+# pour le SMIG non agricole).
+#
+# La référence mensuelle (`smag_mensuel = smag_journalier × 26`) repose sur la
+# convention de 26 jours ouvrables par mois (2 496 h/an ÷ 12 = 208 h/mois, soit
+# 26 jours × 8 h, article 184 du Code du travail ; 26 jours mentionnés à
+# l'article 347), utilisée notamment pour apprécier le seuil de 60 % du SMAG
+# des allocations familiales agricoles (Décret n° 2-08-358, art. 2).
+metadata:
+  verified: '2026-12-26'
+description: SMAG agricole - articles 356 à 358 du Code du travail
+documentation: |-
+  Salaire minimum agricole garanti (SMAG) de 2004 à 2026 : montant journalier
+  en espèces (`smag_journalier`, hors avantages en nature per art. 357) et
+  équivalent mensuel conventionnel sur 26 jours ouvrables (`smag_mensuel`).
+  À compter de 2025, les revalorisations du SMAG prennent effet au 1er avril
+  (93,00 DH/jour au 1er avril 2025, 97,44 DH/jour au 1er avril 2026).
+
+jours_mensuels:
+  description: >-
+    Nombre conventionnel de jours ouvrables par mois dans les activités
+    agricoles (26 jours : choix de modélisation fondé sur la durée légale de
+    2 496 h/an ÷ 12 = 208 h/mois à 8 h/jour et la pratique CNSS)
+  unit: day
+  metadata:
+    reference:
+      2004-06-07:
+        - title: >-
+            Code du travail (Loi n° 65-99), article 184 (2 496 heures par an en
+            agriculture, BO n° 5210 du 6 mai 2004, p. 621) — convention de
+            26 jours/mois (choix de modélisation)
+          href: https://www.sgg.gov.ma/BO/bo_fr/2004/bo_5210_fr.pdf#page=25
+        - title: >-
+            Décret n° 2-08-358 du 9 juillet 2008, article 2 (BO ar n° 5649 du
+            21 juillet 2008, p. 2235) — condition mensuelle de 60 % du salaire
+            minimum agricole pour les allocations familiales CNSS
+          href: https://www.sgg.gov.ma/BO/bo_ar/2008/BO_5649_ar.pdf#page=7
+  values:
+    2004-06-07:
+      value: 26
+
+smag_journalier:
+  description: SMAG journalier en espèces dans les activités agricoles (hors avantages en nature)
+  unit: currency-MAD
+  metadata:
+    reference:
+      2004-06-07:
+        - title: >-
+            Décret n° 2-04-421 du 18 rabii II 1425 (7 juin 2004), art. 1er (2°),
+            BO n° 5222 du 17 juin 2004, p. 914 — 47,77 DH/jour
+          href: https://www.sgg.gov.ma/BO/bo_fr/2004/bo_5222_fr.pdf#page=42
+      2004-07-01:
+        - title: >-
+            Décret n° 2-04-421 du 7 juin 2004, art. 2, BO n° 5222 du 17 juin
+            2004, p. 914 — 50,00 DH/jour
+          href: https://www.sgg.gov.ma/BO/bo_fr/2004/bo_5222_fr.pdf#page=42
+      2008-07-01:
+        - title: >-
+            Décret n° 2-08-292 du 5 rejeb 1429 (9 juillet 2008), art. 1er (2°),
+            BO n° 5654 du 7 août 2008, p. 551 — 52,50 DH/jour
+          href: https://www.sgg.gov.ma/BO/bo_fr/2008/bo_5654_fr.pdf#page=7
+      2009-07-01:
+        - title: >-
+            Décret n° 2-08-292 du 9 juillet 2008, art. 2 (2°), BO n° 5654 du
+            7 août 2008, p. 551 — 55,12 DH/jour
+          href: https://www.sgg.gov.ma/BO/bo_fr/2008/bo_5654_fr.pdf#page=7
+      2011-07-01:
+        - title: >-
+            Décret n° 2.11.247 du 28 rejeb 1432 (1er juillet 2011), art. 1er
+            (2°), BO ar n° 5959 du 11 juillet 2011, p. 3306 — 60,63 DH/jour
+          href: https://www.sgg.gov.ma/BO/bo_ar/2011/BO_5959_Ar.pdf#page=4
+      2012-07-01:
+        - title: >-
+            Décret n° 2.11.247 du 1er juillet 2011, art. 2 (2°), BO ar n° 5959
+            du 11 juillet 2011, p. 3306 — 63,39 DH/jour
+          href: https://www.sgg.gov.ma/BO/bo_ar/2011/BO_5959_Ar.pdf#page=4
+      2014-07-01:
+        - title: >-
+            Décret n° 2-14-343 du 26 chaabane 1435 (24 juin 2014), art. 1er
+            (2°), BO n° 6292 du 18 septembre 2014, p. 4120 — 66,56 DH/jour
+          href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6292_Fr.pdf#page=46
+      2015-07-01:
+        - title: >-
+            Décret n° 2-14-343 du 24 juin 2014, art. 2 (2°), BO n° 6292 du
+            18 septembre 2014, p. 4120 — 69,73 DH/jour
+          href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6292_Fr.pdf#page=46
+      2019-07-01:
+        - title: >-
+            Décret n° 2.19.424 du 22 chaoual 1440 (26 juin 2019), art. 1er (2°),
+            BO ar n° 6790 du 27 juin 2019, p. 4597 — 73,22 DH/jour
+          href: https://www.sgg.gov.ma/BO/bo_ar/2019/BO_6790_Ar.pdf#page=5
+      2020-07-01:
+        - title: >-
+            Décret n° 2.19.424 du 26 juin 2019, art. 2 (2°), BO ar n° 6790 du
+            27 juin 2019, p. 4597 — 76,70 DH/jour
+          href: https://www.sgg.gov.ma/BO/bo_ar/2019/BO_6790_Ar.pdf#page=5
+      2022-09-01:
+        - title: >-
+            Décret n° 2.22.606 du 10 safar 1444 (7 septembre 2022), art. 2,
+            BO ar n° 7125 du 12 septembre 2022, p. 6045 — 84,37 DH/jour
+          href: https://www.sgg.gov.ma/BO/AR/3111/2022/BO_7125_Ar.pdf#page=5
+      2023-09-01:
+        - title: >-
+            Décret n° 2.23.799 du 27 rabii I 1445 (13 octobre 2023), art. 1er,
+            BO ar n° 7240 du 19 octobre 2023, p. 8037 — 88,58 DH/jour
+          href: https://www.sgg.gov.ma/BO/AR/3111/2023/BO_7240_Ar.pdf#page=5
+      2025-04-01:
+        - title: >-
+            Décret n° 2.24.1122 du 2 rejeb 1446 (3 janvier 2025), art. 2 et 3,
+            BO ar n° 7367 du 6 janvier 2025, p. 62 — 93,00 DH/jour à compter du
+            1er avril 2025
+          href: https://www.sgg.gov.ma/BO/AR/3111/2025/BO_7367_Ar.pdf#page=6
+      2026-04-01:
+        - title: >-
+            Décret n° 2.25.983 du 8 rejeb 1447 (29 décembre 2025), art. 2 et 3,
+            BO ar n° 7469 du 29 décembre 2025, p. 10038 — 97,44 DH/jour à
+            compter du 1er avril 2026
+          href: https://www.sgg.gov.ma/BO/AR/3111/2025/BO_7469_Ar.pdf#page=4
+  values:
+    2004-06-07:
+      value: 47.77
+    2004-07-01:
+      value: 50.00
+    2008-07-01:
+      value: 52.50
+    2009-07-01:
+      value: 55.12
+    2011-07-01:
+      value: 60.63
+    2012-07-01:
+      value: 63.39
+    2014-07-01:
+      value: 66.56
+    2015-07-01:
+      value: 69.73
+    2019-07-01:
+      value: 73.22
+    2020-07-01:
+      value: 76.70
+    2022-09-01:
+      value: 84.37
+    2023-09-01:
+      value: 88.58
+    2025-04-01:
+      value: 93.00
+    2026-04-01:
+      value: 97.44
+
+smag_mensuel:
+  description: >-
+    SMAG mensuel de référence dans les activités agricoles (dérivé :
+    smag_journalier × 26 jours ouvrables)
+  unit: currency-MAD
+  metadata:
+    reference:
+      2004-06-07:
+        - title: >-
+            Dérivé de Décret n° 2-04-421, art. 1er (2°), BO n° 5222 p. 914
+            (47,77 × 26 jours)
+          href: https://www.sgg.gov.ma/BO/bo_fr/2004/bo_5222_fr.pdf#page=42
+      2004-07-01:
+        - title: >-
+            Dérivé de Décret n° 2-04-421, art. 2, BO n° 5222 p. 914
+            (50,00 × 26 jours)
+          href: https://www.sgg.gov.ma/BO/bo_fr/2004/bo_5222_fr.pdf#page=42
+      2008-07-01:
+        - title: >-
+            Dérivé de Décret n° 2-08-292, art. 1er (2°), BO n° 5654 p. 551
+            (52,50 × 26 jours)
+          href: https://www.sgg.gov.ma/BO/bo_fr/2008/bo_5654_fr.pdf#page=7
+      2009-07-01:
+        - title: >-
+            Dérivé de Décret n° 2-08-292, art. 2 (2°), BO n° 5654 p. 551
+            (55,12 × 26 jours)
+          href: https://www.sgg.gov.ma/BO/bo_fr/2008/bo_5654_fr.pdf#page=7
+      2011-07-01:
+        - title: >-
+            Dérivé de Décret n° 2.11.247, art. 1er (2°), BO ar n° 5959 p. 3306
+            (60,63 × 26 jours)
+          href: https://www.sgg.gov.ma/BO/bo_ar/2011/BO_5959_Ar.pdf#page=4
+      2012-07-01:
+        - title: >-
+            Dérivé de Décret n° 2.11.247, art. 2 (2°), BO ar n° 5959 p. 3306
+            (63,39 × 26 jours)
+          href: https://www.sgg.gov.ma/BO/bo_ar/2011/BO_5959_Ar.pdf#page=4
+      2014-07-01:
+        - title: >-
+            Dérivé de Décret n° 2-14-343, art. 1er (2°), BO n° 6292 p. 4120
+            (66,56 × 26 jours)
+          href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6292_Fr.pdf#page=46
+      2015-07-01:
+        - title: >-
+            Dérivé de Décret n° 2-14-343, art. 2 (2°), BO n° 6292 p. 4120
+            (69,73 × 26 jours)
+          href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6292_Fr.pdf#page=46
+      2019-07-01:
+        - title: >-
+            Dérivé de Décret n° 2.19.424, art. 1er (2°), BO ar n° 6790 p. 4597
+            (73,22 × 26 jours)
+          href: https://www.sgg.gov.ma/BO/bo_ar/2019/BO_6790_Ar.pdf#page=5
+      2020-07-01:
+        - title: >-
+            Dérivé de Décret n° 2.19.424, art. 2 (2°), BO ar n° 6790 p. 4597
+            (76,70 × 26 jours)
+          href: https://www.sgg.gov.ma/BO/bo_ar/2019/BO_6790_Ar.pdf#page=5
+      2022-09-01:
+        - title: >-
+            Dérivé de Décret n° 2.22.606, art. 2, BO ar n° 7125 p. 6045
+            (84,37 × 26 jours)
+          href: https://www.sgg.gov.ma/BO/AR/3111/2022/BO_7125_Ar.pdf#page=5
+      2023-09-01:
+        - title: >-
+            Dérivé de Décret n° 2.23.799, art. 1er, BO ar n° 7240 p. 8037
+            (88,58 × 26 jours)
+          href: https://www.sgg.gov.ma/BO/AR/3111/2023/BO_7240_Ar.pdf#page=5
+      2025-04-01:
+        - title: >-
+            Dérivé de Décret n° 2.24.1122, art. 2, BO ar n° 7367 p. 62
+            (93,00 × 26 jours à compter du 1er avril 2025)
+          href: https://www.sgg.gov.ma/BO/AR/3111/2025/BO_7367_Ar.pdf#page=6
+      2026-04-01:
+        - title: >-
+            Dérivé de Décret n° 2.25.983, art. 2, BO ar n° 7469 p. 10038
+            (97,44 × 26 jours à compter du 1er avril 2026)
+          href: https://www.sgg.gov.ma/BO/AR/3111/2025/BO_7469_Ar.pdf#page=4
+  values:
+    2004-06-07:
+      value: 1242.02
+    2004-07-01:
+      value: 1300.00
+    2008-07-01:
+      value: 1365.00
+    2009-07-01:
+      value: 1433.12
+    2011-07-01:
+      value: 1576.38
+    2012-07-01:
+      value: 1648.14
+    2014-07-01:
+      value: 1730.56
+    2015-07-01:
+      value: 1812.98
+    2019-07-01:
+      value: 1903.72
+    2020-07-01:
+      value: 1994.20
+    2022-09-01:
+      value: 2193.62
+    2023-09-01:
+      value: 2303.08
+    2025-04-01:
+      value: 2418.00
+    2026-04-01:
+      value: 2533.44
