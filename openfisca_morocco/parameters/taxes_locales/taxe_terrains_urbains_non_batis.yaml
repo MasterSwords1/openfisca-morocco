@@ -45,7 +45,7 @@ tarif_communal:
             - title: >-
                 Loi n° 47-06 relative à la fiscalité des collectivités
                 territoriales, BO n° 5584 du 6 décembre 2007, article 45, p. 1270
-              href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
+              href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf#page=16
       values:
         2008-01-01:
           value: 4.0
@@ -58,7 +58,7 @@ tarif_communal:
             - title: >-
                 Loi n° 47-06 relative à la fiscalité des collectivités
                 territoriales, BO n° 5584 du 6 décembre 2007, article 45, p. 1270
-              href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
+              href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf#page=16
       values:
         2008-01-01:
           value: 20.0
@@ -75,7 +75,7 @@ tarif_communal:
             - title: >-
                 Loi n° 47-06 relative à la fiscalité des collectivités
                 territoriales, BO n° 5584 du 6 décembre 2007, article 45, p. 1270
-              href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
+              href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf#page=16
       values:
         2008-01-01:
           value: 2.0
@@ -88,7 +88,7 @@ tarif_communal:
             - title: >-
                 Loi n° 47-06 relative à la fiscalité des collectivités
                 territoriales, BO n° 5584 du 6 décembre 2007, article 45, p. 1270
-              href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
+              href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf#page=16
       values:
         2008-01-01:
           value: 12.0
@@ -211,12 +211,12 @@ franchise:
         - title: >-
             Loi n° 47-06 relative à la fiscalité des collectivités territoriales,
             BO n° 5584 du 6 décembre 2007, article 45 (100 DH), p. 1270
-          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf#page=16
       2021-01-01:
         - title: >-
             Loi n° 07-20 modifiant et complétant la loi n° 47-06, BO n° 7014 du
-            19 août 2021, article 45 (200 DH), p. 1193
-          href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7014_fr.pdf
+            19 août 2021, article 45 (200 DH), p. 1192
+          href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7014_fr.pdf#page=10
   values:
     2008-01-01:
       value: 100.0

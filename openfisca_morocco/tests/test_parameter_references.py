@@ -22,7 +22,6 @@ ALLOWED_PARAMETER_HOSTS = {
 # encoded, but never a private corpus or a code host.
 ALLOWED_VARIABLE_HOSTS = ALLOWED_PARAMETER_HOSTS | {
     "www.tax.gov.ma",
-    "maloi.ma",
     "www.acaps.ma",
 }
 PRIVATE_MARKERS = ("github.com", "/corpus/")
@@ -123,6 +122,54 @@ def test_variable_references_are_public():
             assert not _is_private(str(href)), (name, href)
             checked += 1
     assert checked > 0
+
+
+# Files whose bare SGG BO PDF URLs are pinned in parallel open PRs
+# (#211, #219, #220). Remove each entry as those PRs merge so the entire
+# parameter tree enforces #page=N deep-links.
+PENDING_PAGE_ANCHOR_FILES = {
+    "code_travail/indemnite_licenciement.yaml",
+    "code_travail/prime_anciennete.yaml",
+    "code_travail/smig.yaml",
+    "enregistrement/droits.yaml",
+    "enregistrement/transmissions_gratuites.yaml",
+    "impot_revenu/bareme.yaml",
+    "impot_revenu/bareme_mensuel.yaml",
+    "impot_revenu/deduction_charges_famille.yaml",
+    "impot_revenu/deductions_globales.yaml",
+    "impot_revenu/frais_professionnels.yaml",
+    "impot_revenu/patrimoine.yaml",
+    "impot_revenu/regimes_professionnels.yaml",
+    "impot_revenu/revenus_categories.yaml",
+    "impot_societes/cotisation_minimale.yaml",
+    "impot_societes/taux.yaml",
+    "prestations_sociales/cotisations/cnss.yaml",
+    "prestations_sociales/indemnite_perte_emploi.yaml",
+    "prestations_sociales/prestations_court_terme.yaml",
+    "prestations_sociales/retraites/cnss.yaml",
+    "prestations_sociales/retraites/rcar.yaml",
+    "tva/taux.yaml",
+    "tva/transitoires.yaml",
+}
+
+
+def test_sgg_bo_pdfs_have_page_anchors():
+    bare = []
+    for path in sorted(PARAMETERS.rglob("*.yaml")):
+        rel = str(path.relative_to(PARAMETERS))
+        if rel in PENDING_PAGE_ANCHOR_FILES:
+            continue
+        document = yaml.safe_load(path.read_text(encoding="utf-8"))
+        for references in _reference_lists(document):
+            for href in _hrefs(references):
+                parsed = urlparse(href)
+                if (
+                    parsed.hostname == "www.sgg.gov.ma"
+                    and parsed.path.lower().endswith(".pdf")
+                    and not PAGE_FRAGMENT.search(href)
+                ):
+                    bare.append((rel, href))
+    assert not bare, f"Bare SGG BO PDF URLs missing #page=N: {bare}"
 
 
 def test_legimaroc_host_is_limited_to_legimaroc_paths():
