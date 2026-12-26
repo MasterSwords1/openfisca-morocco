@@ -544,6 +544,10 @@ def test_family_allowance_fixed_wage_condition_before_2008(tbs, period, seuil):
         )
         return float(simulation.calculate("allocations_familiales", period)[0])
 
-    montant = float(tbs.parameters(period).prestations_sociales.allocations_familiales.cnss.montant_enfants_1_a_3)
+    montant = float(
+        tbs.parameters(
+            period
+        ).prestations_sociales.allocations_familiales.cnss.montant_enfants_1_a_3
+    )
     assert allowance(seuil) == montant
     assert allowance(seuil - 0.01) == 0.0
