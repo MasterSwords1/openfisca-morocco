@@ -8,7 +8,7 @@ Usage:
 import re
 import subprocess
 import sys
-from datetime import date
+from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -38,7 +38,7 @@ def main() -> int:
         if text:
             bullets.append(text)
 
-    today = date.today().isoformat()
+    today = datetime.now(tz=UTC).date().isoformat()
     header = f"## {new_version} - {today}\n\n" + "\n".join(bullets) + "\n\n"
     CHANGELOG.write_text(
         header + CHANGELOG.read_text(encoding="utf-8"), encoding="utf-8"
