@@ -1,0 +1,160 @@
+# Cotisation minimale (CM) applicable aux revenus professionnels soumis à l'IR
+# (régimes du résultat net réel et du résultat net simplifié) — article 144 du
+# Code Général des Impôts.
+#
+# Champ (art. 144-I-A) : seuls les contribuables soumis à l'IR selon le régime
+# du résultat net réel (RNR) ou du résultat net simplifié (RNS) sont concernés.
+# La contribution professionnelle unique (CPU) et le régime de l'auto-entrepreneur
+# sont hors champ.
+#
+# Historique vérifié au Bulletin officiel (2007–2026) :
+#   - Taux normal : 0,50 % (2007–2018), 0,75 % (2019), 0,50 % (2020–2022 ;
+#     les modulations 0,60 % / 0,40 % liées aux résultats courants hors
+#     amortissement des exercices antérieurs ne sont pas modélisées faute
+#     d'historique comptable), 0,25 % depuis 2023 (LF n° 50-22).
+#   - Taux réduit (produits de première nécessité) : 0,25 % (2007–2022),
+#     0,15 % depuis 2023.
+#   - Professions libérales (CGI arts. 89-I-12° et 91-VI-1°) : 6 % (2007–2022),
+#     4 % depuis 2023.
+#   - Plancher IR (RNR / RNS) : aucun minimum fixe avant 2014 ; 1 500 DH depuis
+#     le 1er janvier 2014 (LF n° 110-13 pour 2014).
+metadata:
+  verified: '2026-12-26'
+description: Cotisation minimale IR (revenus professionnels RNR / RNS) - article 144 du CGI
+documentation: |-
+  Taux et plancher de la cotisation minimale applicable aux contribuables soumis
+  à l'IR au titre de leurs revenus professionnels (résultat net réel et résultat
+  net simplifié, CGI art. 144-I-A à E). Depuis le 1er janvier 2023 (LF n° 50-22),
+  les taux sont fixés à 0,25 % (taux normal), 0,15 % (produits listés) et 4 %
+  (professions libérales des articles 89-I-12° et 91-VI-1°), avec un minimum de
+  1 500 DH en vigueur depuis le 1er janvier 2014 (LF n° 110-13).
+
+taux_normal:
+  description: Taux normal de la cotisation minimale IR (RNR / RNS)
+  unit: /1
+  metadata:
+    reference:
+      2007-01-01:
+        - title: >-
+            Loi de finances n° 43-06 pour 2007 (CGI), art. 144-I-D, BO n° 5487
+            bis du 1er janvier 2007, p. 69 — taux normal de 0,50 %
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=69
+      2019-01-01:
+        - title: >-
+            Loi de finances n° 80-18 pour 2019, CGI art. 144-I-D, BO n° 6736 bis
+            du 20 décembre 2018, p. 1975 — taux normal porté à 0,75 %
+          href: https://www.sgg.gov.ma/BO/bo_fr/2018/BO_6736%20bis_fr.pdf#page=17
+      2020-01-01:
+        - title: >-
+            Loi de finances n° 70-19 pour 2020, art. 6-I et IV-18, CGI art.
+            144-I-D, BO n° 6838 bis du 19 décembre 2019, pp. 2411 et 2420 —
+            taux normal ramené à 0,50 %
+          href: https://www.sgg.gov.ma/BO/bo_fr/2019/BO_6838-bis_Fr.pdf#page=17
+      2023-01-01:
+        - title: >-
+            Loi de finances n° 50-22 pour 2023, art. 6-I et IV-23, CGI art.
+            144-I-D, BO n° 7154 bis du 23 décembre 2022, pp. 2158 et 2170 —
+            taux normal unifié à 0,25 %
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=32
+  values:
+    2007-01-01:
+      value: 0.005
+    2019-01-01:
+      value: 0.0075
+    2020-01-01:
+      value: 0.005
+    2023-01-01:
+      value: 0.0025
+
+taux_produits_reduits:
+  description: >-
+    Taux réduit de la cotisation minimale IR pour les ventes de produits
+    pétroliers, gaz, beurre, huile, sucre, farine, eau, électricité et
+    médicaments (médicaments ajoutés par LF 2019)
+  unit: /1
+  metadata:
+    reference:
+      2007-01-01:
+        - title: >-
+            Loi de finances n° 43-06 pour 2007 (CGI), art. 144-I-D, BO n° 5487
+            bis du 1er janvier 2007, p. 69 — taux réduit de 0,25 %
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=69
+      2023-01-01:
+        - title: >-
+            Loi de finances n° 50-22 pour 2023, art. 6-I et IV-23, CGI art.
+            144-I-D, BO n° 7154 bis du 23 décembre 2022, pp. 2158 et 2170 —
+            taux réduit ramené à 0,15 %
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=32
+  values:
+    2007-01-01:
+      value: 0.0025
+    2023-01-01:
+      value: 0.0015
+
+taux_professions_liberales:
+  description: >-
+    Taux spécifique de la cotisation minimale IR pour les professions libérales
+    visées aux articles 89-I-12° et 91-VI-1° du CGI
+  unit: /1
+  metadata:
+    reference:
+      2007-01-01:
+        - title: >-
+            Loi de finances n° 43-06 pour 2007 (CGI), art. 144-I-D, BO n° 5487
+            bis du 1er janvier 2007, p. 69 — taux de 6 % pour les professions
+            des articles 89-I-12° et 91-VI-1°
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=69
+      2023-01-01:
+        - title: >-
+            Loi de finances n° 50-22 pour 2023, art. 6-I et IV-23, CGI art.
+            144-I-D, BO n° 7154 bis du 23 décembre 2022, pp. 2158 et 2170 —
+            taux ramené à 4 %
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=32
+  values:
+    2007-01-01:
+      value: 0.06
+    2023-01-01:
+      value: 0.04
+
+minimum_ir:
+  description: >-
+    Montant minimum de la cotisation minimale pour les contribuables soumis à
+    l'IR au titre des revenus professionnels (RNR / RNS), même en l'absence de
+    chiffre d'affaires
+  unit: currency-MAD
+  metadata:
+    reference:
+      2007-01-01:
+        - title: >-
+            Loi de finances n° 43-06 pour 2007 (CGI), art. 144-I-D, BO n° 5487
+            bis du 1er janvier 2007, p. 69 — aucun plancher fixe IR avant la LF
+            2014 (seul l'IS comportait un minimum)
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=69
+      2014-01-01:
+        - title: >-
+            Loi de finances n° 110-13 pour 2014, art. 4-I, CGI art. 144-I-D,
+            BO n° 6217 bis du 31 décembre 2013, p. 2903 — minimum de 1 500 DH
+            pour les contribuables soumis à l'IR (RNR / RNS)
+          href: https://www.sgg.gov.ma/BO/bo_fr/2013/BO_6217-bis_Fr.pdf#page=11
+  values:
+    2007-01-01:
+      value: 0.0
+    2014-01-01:
+      value: 1500.0
+
+duree_exoneration_debut_activite:
+  description: >-
+    Nombre d'exercices comptables d'exonération de cotisation minimale IR
+    suivant la date de début de l'activité professionnelle (art. 144-I-C-2°)
+  unit: year
+  metadata:
+    reference:
+      2007-01-01:
+        - title: >-
+            Loi de finances n° 43-06 pour 2007 (CGI), art. 144-I-C-2°, BO
+            n° 5487 bis du 1er janvier 2007, p. 69 — trois (3) premiers
+            exercices comptables
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=69
+  values:
+    2007-01-01:
+      value: 3

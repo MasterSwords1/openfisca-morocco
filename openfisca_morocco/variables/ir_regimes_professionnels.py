@@ -1,15 +1,26 @@
 """Régimes professionnels de l'IR : net simplifié, CPU et auto-entrepreneur.
 
-Sources : Code Général des Impôts (édition 2026), articles 12, 32 à 44 et
-73-II-B-6° / 73-III. Les taux et coefficients sont paramétrés dans
-`parameters/impot_revenu/regimes_professionnels.yaml`.
+Sources : Code Général des Impôts (édition 2026), articles 12, 32 à 44,
+73-II-B-6° / 73-III et 144. Les taux et coefficients sont paramétrés dans
+`parameters/impot_revenu/regimes_professionnels.yaml` et
+`parameters/impot_revenu/cotisation_minimale.yaml`.
 
 Le régime du résultat net réel reste le régime par défaut : le revenu net est
 fourni par l'entrée `revenu_professionnel_net`. Le régime simplifié applique
-l'abattement de 15 % des adhérents des centres de gestion. La contribution
-professionnelle unique et le régime de l'auto-entrepreneur sont des impôts
-libératoires calculés sur le chiffre d'affaires ; ils ne s'ajoutent pas au
-revenu global imposable.
+l'abattement de 15 % des adhérents des centres de gestion. Les contribuables
+soumis au résultat net réel ou au résultat net simplifié relèvent de la
+cotisation minimale (article 144 : 0,25 % normal, 0,15 % produits de première
+nécessité, 4 % professions libérales des articles 89-I-12° et 91-VI-1°,
+plancher de 1 500 DH depuis 2014 ; exonération des trois premiers exercices
+comptables via `exonere_cotisation_minimale_ir`). La régularisation de
+l'article 144-I-E compare la cotisation minimale à la fraction de l'IR
+correspondant au revenu professionnel et ajoute l'excédent
+(`complement_cotisation_minimale_ir`) à `impot_sur_le_revenu`. L'ancien report
+triennal de l'excédent de CM antérieur à 2016 (abrogé par la LF 2016) n'est pas
+suivi entre exercices. La contribution professionnelle unique et le régime de
+l'auto-entrepreneur sont des impôts libératoires calculés sur le chiffre
+d'affaires ; ils ne s'ajoutent pas au revenu global imposable et sont hors
+champ de la cotisation minimale.
 
 Les cotisations sociales des indépendants (AMO et retraite, lois 98-15 et
 99-15) suivent deux schémas : sur revenu forfaitaire pour les régimes net réel
@@ -21,7 +32,7 @@ doivent pas être additionnées. `revenu_net_auto_entrepreneur` retranche du
 chiffre d'affaires l'impôt libératoire et les cotisations.
 """
 
-from numpy import maximum as max_, where
+from numpy import clip, divide, maximum as max_, where, zeros_like
 from openfisca_core.indexed_enums import Enum
 from openfisca_core.periods import YEAR
 from openfisca_core.variables import Variable
@@ -458,3 +469,161 @@ class impot_regimes_professionnels(Variable):
         return person("impot_contribution_professionnelle_unique", period) + person(
             "impot_auto_entrepreneur", period
         )
+
+
+# --- Cotisation minimale IR (CGI, article 144, RNR / RNS) -------------------
+
+
+class produits_accessoires_financiers_professionnels(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    unit = "currency-MAD"
+    label = (
+        "Autres produits d'exploitation, produits financiers et subventions "
+        "inclus dans la base de la cotisation minimale IR (CGI art. 144-I-B)"
+    )
+    reference = "https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=69"
+
+
+class chiffre_affaires_professionnel_taux_reduit(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    unit = "currency-MAD"
+    label = (
+        "Chiffre d'affaires professionnel portant sur les produits à taux "
+        "réduit de cotisation minimale (CGI art. 144-I-D)"
+    )
+    reference = "https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=32"
+
+
+class profession_liberale_cotisation_minimale(Variable):
+    value_type = bool
+    entity = Person
+    definition_period = YEAR
+    default_value = False
+    label = (
+        "Profession libérale visée aux articles 89-I-12° et 91-VI-1° du CGI, "
+        "soumise au taux spécifique de cotisation minimale (4 % depuis 2023)"
+    )
+    reference = "https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=32"
+
+
+class exonere_cotisation_minimale_ir(Variable):
+    value_type = bool
+    entity = Person
+    definition_period = YEAR
+    default_value = False
+    label = (
+        "Contribuable IR exonéré de cotisation minimale au titre des trois "
+        "premiers exercices comptables suivant le début d'activité (CGI art. 144-I-C-2°)"
+    )
+    reference = "https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=69"
+
+
+class soumis_cotisation_minimale_ir_sans_ca(Variable):
+    value_type = bool
+    entity = Person
+    definition_period = YEAR
+    default_value = False
+    label = (
+        "Contribuable actif en régime RNR ou RNS sans chiffre d'affaires "
+        "déclaré sur l'exercice, redevable du plancher de cotisation minimale "
+        "(1 500 DH depuis 2014, CGI art. 144-I-D)"
+    )
+    reference = "https://www.sgg.gov.ma/BO/bo_fr/2013/BO_6217-bis_Fr.pdf#page=11"
+
+
+class base_cotisation_minimale_ir(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    unit = "currency-MAD"
+    label = (
+        "Base de la cotisation minimale IR (chiffre d'affaires professionnel "
+        "et autres produits imposables, régimes RNR et RNS)"
+    )
+    reference = "https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=69"
+
+    def formula(person, period, parameters):
+        regime = person("regime_professionnel", period)
+        dans_champ = _regime_liberal(regime)
+        ca = max_(person("chiffre_affaires_professionnel", period), 0)
+        produits = max_(
+            person("produits_accessoires_financiers_professionnels", period), 0
+        )
+        return where(dans_champ, ca + produits, 0.0)
+
+
+class cotisation_minimale_ir(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    unit = "currency-MAD"
+    label = (
+        "Cotisation minimale due au titre des revenus professionnels IR "
+        "(régimes RNR et RNS, CGI art. 144-I-A à D)"
+    )
+    reference = "https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=32"
+
+    def formula(person, period, parameters):
+        params = parameters(period).impot_revenu.cotisation_minimale
+        regime = person("regime_professionnel", period)
+        dans_champ = _regime_liberal(regime)
+        ca = max_(person("chiffre_affaires_professionnel", period), 0)
+        produits = max_(
+            person("produits_accessoires_financiers_professionnels", period), 0
+        )
+        base = ca + produits
+        actif_cm = dans_champ & (
+            (base > 0) | person("soumis_cotisation_minimale_ir_sans_ca", period)
+        )
+        exonere = person("exonere_cotisation_minimale_ir", period)
+        reduit = clip(
+            person("chiffre_affaires_professionnel_taux_reduit", period), 0, ca
+        )
+        cm_standard = (
+            reduit * params.taux_produits_reduits + (base - reduit) * params.taux_normal
+        )
+        cm_liberale = base * params.taux_professions_liberales
+        cm_brute = where(
+            person("profession_liberale_cotisation_minimale", period),
+            cm_liberale,
+            cm_standard,
+        )
+        return where(actif_cm & (~exonere), max_(cm_brute, params.minimum_ir), 0.0)
+
+
+class complement_cotisation_minimale_ir(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    unit = "currency-MAD"
+    label = (
+        "Complément d'IR dû au titre de la cotisation minimale professionnelle "
+        "(excédent de la CM sur la fraction d'IR correspondant au revenu "
+        "professionnel, CGI art. 144-I-E)"
+    )
+    reference = "https://www.sgg.gov.ma/BO/bo_fr/2015/BO_6423-bis_Fr.pdf#page=13"
+
+    def formula(person, period, parameters):
+        cm = person("cotisation_minimale_ir", period)
+        ir_net_bareme = max_(
+            person("ir_brut", period) - person("deduction_charges_famille", period),
+            0.0,
+        )
+        r_pro = max_(person("revenu_professionnel_imposable", period), 0.0)
+        r_global = max_(person("revenu_global_imposable", period), 0.0)
+        part_pro = clip(
+            divide(
+                r_pro,
+                r_global,
+                out=zeros_like(r_pro, dtype=float),
+                where=r_global > 0,
+            ),
+            0.0,
+            1.0,
+        )
+        ir_part_pro = ir_net_bareme * part_pro
+        return max_(cm - ir_part_pro, 0.0)

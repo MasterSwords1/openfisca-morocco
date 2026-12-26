@@ -523,7 +523,11 @@ class impot_sur_le_revenu(Variable):
             0.0,
             person("retenue_fonciere", period),
         )
-        return max_(apres_deduction - retenue, 0)
+        # CGI art. 144-I-E : si la fraction d'IR correspondant au revenu
+        # professionnel (RNR/RNS) est inférieure à la cotisation minimale,
+        # l'excédent reste acquis au Trésor et s'ajoute à l'IR dû.
+        complement_cm = person("complement_cotisation_minimale_ir", period)
+        return max_(apres_deduction - retenue, 0) + complement_cm
 
 
 class salaire_brut_imposable_mensuel(Variable):
