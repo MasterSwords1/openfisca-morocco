@@ -26,6 +26,17 @@ def _simulate(year, gross, dependents=0, cotisations=0):
     return SimulationBuilder().build_from_dict(SYSTEM, situation)
 
 
+def test_2009_statutory_family_and_forfait_rate_effective_dates():
+    # LF n° 40-08 pour 2009 (BO n° 5695 bis, p. 1695) raised the family tax
+    # credit to 360 DH (cap 2 160 DH = 6 dependents) and the flat professional
+    # expense rate to 20 % effective 2009-01-01, while the 30 000 DH cap and
+    # progressive scale modelled in the IR pipeline start on 2010-01-01.
+    params = _params(2009)
+    assert params.deduction_charges_famille.montant_par_personne == 360
+    assert params.deduction_charges_famille.nombre_maximum_personnes == 6
+    assert params.frais_professionnels.taux_2010_2022 == pytest.approx(0.20)
+
+
 def test_2010_scale_and_deductions():
     params = _params(2010)
     assert params.bareme.thresholds == [0, 30_000, 50_000, 60_000, 80_000, 180_000]

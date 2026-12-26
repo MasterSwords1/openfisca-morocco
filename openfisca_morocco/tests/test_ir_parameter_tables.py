@@ -9,12 +9,15 @@ from pathlib import Path
 
 import yaml
 
+from openfisca_morocco import CountryTaxBenefitSystem
+
 PARAMETERS = (
     Path(__file__).resolve().parent.parent
     / "parameters"
     / "impot_revenu"
     / "regimes_professionnels.yaml"
 )
+SYSTEM = CountryTaxBenefitSystem()
 
 COEFFICIENTS = {
     "alimentation_generale": 0.06,
@@ -69,3 +72,45 @@ def test_duty_table_matches_article_73():
         assert _value(table[f"seuil_{index}"]) == expected
     for index, expected in enumerate(ANNUAL_DUTIES, start=1):
         assert _value(table[f"montant_{index}"]) == expected
+
+
+def test_regimes_professionnels_statutory_history():
+    # Auto-entrepreneur: LF 2014 (BO 6217 bis) 1 % / 2 % -> LF 2019 (BO 6736 bis) 0.5 % / 1 %.
+    ae_2014 = SYSTEM.parameters(
+        "2014-01-01"
+    ).impot_revenu.regimes_professionnels.auto_entrepreneur
+    assert ae_2014.taux_commercial == 0.01
+    assert ae_2014.taux_services == 0.02
+    assert ae_2014.seuil_commercial == 500_000.0
+    assert ae_2014.seuil_services == 200_000.0
+
+    ae_2018 = SYSTEM.parameters(
+        "2018-12-31"
+    ).impot_revenu.regimes_professionnels.auto_entrepreneur
+    assert ae_2018.taux_commercial == 0.01
+    assert ae_2018.taux_services == 0.02
+
+    ae_2019 = SYSTEM.parameters(
+        "2019-01-01"
+    ).impot_revenu.regimes_professionnels.auto_entrepreneur
+    assert ae_2019.taux_commercial == 0.005
+    assert ae_2019.taux_services == 0.01
+    assert ae_2019.seuil_commercial == 500_000.0
+    assert ae_2019.seuil_services == 200_000.0
+
+    # CPU rate/thresholds/duties enacted in LF 2021 (2021-01-01); 25-row
+    # coefficients table integrated into CGI art. 40-I by LF 2022 (2022-01-01).
+    cpu_2021 = SYSTEM.parameters("2021-01-01").impot_revenu.regimes_professionnels.cpu
+    assert cpu_2021.taux == 0.10
+    assert cpu_2021.seuil_commercial == 2_000_000.0
+    assert cpu_2021.seuil_services == 500_000.0
+    assert cpu_2021.droits_complementaires.montant_1 == 1_200.0
+
+    cpu_2022 = SYSTEM.parameters("2022-01-01").impot_revenu.regimes_professionnels.cpu
+    assert cpu_2022.coefficients.alimentation_generale == 0.06
+    assert cpu_2022.coefficients.courtiers == 0.45
+
+    ns_2007 = SYSTEM.parameters(
+        "2007-01-01"
+    ).impot_revenu.regimes_professionnels.net_simplifie
+    assert ns_2007.abattement_centre_gestion == 0.15

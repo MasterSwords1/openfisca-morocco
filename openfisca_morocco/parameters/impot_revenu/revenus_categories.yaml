@@ -1,18 +1,21 @@
 # Revenus professionnels, fonciers et du capital — IR.
 #
-# Sources : Code Général des Impôts (édition 2026), articles 25 à 41 (revenus
-# professionnels), 61 à 64 (revenus fonciers), 66 à 69 (capitaux mobiliers) et
-# 73-II (taux spécifiques). Les règles foncières et de capitaux mobiliers sont
-# encodées à partir de 2026 ; le revenu professionnel net est accepté dès 2025,
-# comme le barème. Une simulation antérieure à 2026 qui fournit un revenu
-# foncier ou du capital lève une erreur.
+# Sources : Code Général des Impôts (articles 25 à 41, 61 à 64, 66 à 69, 73-II,
+# 160 bis et 247-XXXVII-C), tels qu'institués ou modifiés par les lois de
+# finances n° 43-06 pour 2007 (BO n° 5487 bis), n° 48-09 pour 2010
+# (BO n° 5800 bis), n° 80-18 pour 2019 (BO n° 6736 bis) et n° 60-24 pour 2025
+# (BO n° 7362). Les règles foncières et de capitaux mobiliers sont encodées à
+# partir de 2026 ; le revenu professionnel net est accepté dès 2025, comme le
+# barème. Une simulation antérieure à 2026 qui fournit un revenu foncier ou du
+# capital lève une erreur.
 #
 # Les revenus du capital modélisés sont ceux soumis à un taux libératoire
 # (article 73-II-B-7°, G-3°, C-1° et F-2°) : ils ne s'ajoutent pas au barème.
 #
 # Note de modélisation (RFC §3.1) : la date d'ancrage 2026-01-01 est un choix de
 # modélisation correspondant à l'instantané 2026 du modèle pour les règles
-# foncières et de capitaux mobiliers.
+# foncières et de capitaux mobiliers ; les dates d'effet législatives sont
+# précisées dans chaque référence BO.
 
 description: Taux et seuils des catégories de revenus de l'impôt sur le revenu
 documentation: |-
@@ -32,8 +35,12 @@ revenus_fonciers:
     metadata:
       reference:
         2026-01-01:
-          - title: Code Général des Impôts, article 64-II — abattement de 40 %, p. 33
-            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+          - title: >-
+              Loi de finances n° 43-06 pour 2007, article 5 (CGI art. 64-II,
+              abattement de 40 % à compter du 1er janvier 2007), BO n° 5487 bis
+              du 1er janvier 2007, p. 33 (ancrage 2026-01-01 : choix de
+              modélisation)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=33
     values:
       2026-01-01:
         value: 0.40
@@ -48,10 +55,10 @@ revenus_fonciers:
       reference:
         2026-01-01:
           - title: >-
-              Loi de finances n° 80-18 pour 2019, CGI art. 73-II-B-5° et C-4°,
-              BO n° 6736 bis du 21 décembre 2018, p. 1971 (ancrage 2026-01-01 :
-              choix de modélisation)
-            href: https://www.sgg.gov.ma/BO/bo_fr/2018/BO_6736%20bis_fr.pdf#page=13
+              Loi de finances n° 80-18 pour 2019, article 7 (CGI art.
+              73-II-B-5° et C-4°), BO n° 6736 bis du 21 décembre 2018, p. 1971
+              (ancrage 2026-01-01 : choix de modélisation)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2018/BO_6736-bis_Fr.pdf#page=13
     values:
       2026-01-01:
         value: 120000.0
@@ -63,10 +70,10 @@ revenus_fonciers:
       reference:
         2026-01-01:
           - title: >-
-              Loi de finances n° 80-18 pour 2019, CGI art. 73-II-B-5°,
-              BO n° 6736 bis du 21 décembre 2018, p. 1971 (ancrage 2026-01-01 :
-              choix de modélisation)
-            href: https://www.sgg.gov.ma/BO/bo_fr/2018/BO_6736%20bis_fr.pdf#page=13
+              Loi de finances n° 80-18 pour 2019, article 7 (CGI art.
+              73-II-B-5°), BO n° 6736 bis du 21 décembre 2018, p. 1971
+              (ancrage 2026-01-01 : choix de modélisation)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2018/BO_6736-bis_Fr.pdf#page=13
     values:
       2026-01-01:
         value: 0.10
@@ -78,10 +85,10 @@ revenus_fonciers:
       reference:
         2026-01-01:
           - title: >-
-              Loi de finances n° 80-18 pour 2019, CGI art. 73-II-C-4°,
-              BO n° 6736 bis du 21 décembre 2018, p. 1971 (ancrage 2026-01-01 :
-              choix de modélisation)
-            href: https://www.sgg.gov.ma/BO/bo_fr/2018/BO_6736%20bis_fr.pdf#page=13
+              Loi de finances n° 80-18 pour 2019, article 7 (CGI art.
+              73-II-C-4°), BO n° 6736 bis du 21 décembre 2018, p. 1971
+              (ancrage 2026-01-01 : choix de modélisation)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2018/BO_6736-bis_Fr.pdf#page=13
     values:
       2026-01-01:
         value: 0.15
@@ -91,25 +98,6 @@ revenus_fonciers:
       Montant brut annuel de revenus fonciers en dessous duquel le débiteur
       n'opère pas la retenue à la source de l'article 160 bis
     unit: currency-MAD
-    metadata:
-      reference:
-        2025-01-01:
-          - title: Code Général des Impôts, article 160 bis, tel que modifié par la Loi de finances n° 60-24 pour 2025 (seuil de 40 000 DH), BO n° 7362 du 19 décembre 2024, p. 2986
-            href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7362_fr.pdf
-    values:
-      2025-01-01:
-        value: 40000.0
-
-capitaux_mobiliers:
-  description: Revenus et profits de capitaux mobiliers à taux libératoire
-
-  taux_dividendes:
-    description: >-
-      Taux libératoire des produits d'actions et parts sociales (15 % jusqu'en
-      2022 ; barème transitoire par exercice d'origine des bénéfices en
-      2023-2024 ; barème dégressif par date de distribution depuis 2025,
-      articles 73-II-B-7° et 247-XXXVII-C)
-    unit: /1
     metadata:
       reference:
         2007-01-01:
@@ -123,24 +111,41 @@ capitaux_mobiliers:
             href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=39
         2025-01-01:
           - title: >-
-              Loi de finances n° 60-24 pour 2025, CGI article 73-II-B-7° et
-              article 247-XXXVII-C — 12,5 % pour les montants distribués à
-              compter du 1er janvier 2025, BO n° 7362 du 19 décembre 2024,
-              p. 2989
+              Loi de finances n° 60-24 pour 2025, article 8 (CGI art. 160 bis,
+              seuil de 40 000 DH ; entrée en vigueur au 1er janvier 2025, art.
+              8-IV §10 p. 2993), BO n° 7362 du 19 décembre 2024, p. 2986
+            href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7362_fr.pdf#page=36
+    values:
+      2025-01-01:
+        value: 40000.0
+
+capitaux_mobiliers:
+  description: Revenus et profits de capitaux mobiliers à taux libératoire
+
+  taux_dividendes:
+    description: >-
+      Taux libératoire des produits d'actions et parts sociales, fixé par le
+      barème dégressif de l'article 247-XXXVII-C
+    unit: /1
+    metadata:
+      reference:
+        2025-01-01:
+          - title: >-
+              Loi de finances n° 60-24 pour 2025, article 8 (CGI art.
+              73-II-B-7° et art. 247-XXXVII-C — 12,5 % en 2025), BO n° 7362 du
+              19 décembre 2024, p. 2989
             href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7362_fr.pdf#page=39
         2026-01-01:
           - title: >-
-              Loi de finances n° 60-24 pour 2025, CGI article 73-II-B-7° et
-              article 247-XXXVII-C — 11,25 % pour les montants distribués à
-              compter du 1er janvier 2026, BO n° 7362 du 19 décembre 2024,
-              p. 2989
+              Loi de finances n° 60-24 pour 2025, article 8 (CGI art.
+              73-II-B-7° et art. 247-XXXVII-C — 11,25 % en 2026), BO n° 7362 du
+              19 décembre 2024, p. 2989
             href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7362_fr.pdf#page=39
         2027-01-01:
           - title: >-
-              Loi de finances n° 60-24 pour 2025, CGI article 73-II-B-7° et
-              article 247-XXXVII-C — 10 % pour les montants distribués à
-              compter du 1er janvier 2027, BO n° 7362 du 19 décembre 2024,
-              p. 2989
+              Loi de finances n° 60-24 pour 2025, article 8 (CGI art.
+              73-II-B-7° et art. 247-XXXVII-C — 10 % à compter de 2027),
+              BO n° 7362 du 19 décembre 2024, p. 2989
             href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7362_fr.pdf#page=39
     values:
       2007-01-01:
@@ -160,8 +165,12 @@ capitaux_mobiliers:
     metadata:
       reference:
         2026-01-01:
-          - title: Code Général des Impôts, article 73-II-G-3°, p. 36
-            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+          - title: >-
+              Loi de finances n° 43-06 pour 2007, article 5 (CGI art.
+              73-II-G-3° — 30 % à compter du 1er janvier 2007), BO n° 5487 bis
+              du 1er janvier 2007, p. 36 (ancrage 2026-01-01 : choix de
+              modélisation)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=36
     values:
       2026-01-01:
         value: 0.30
@@ -174,8 +183,12 @@ capitaux_mobiliers:
     metadata:
       reference:
         2026-01-01:
-          - title: Code Général des Impôts, article 73-II-C-1°, p. 36
-            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+          - title: >-
+              Loi de finances n° 48-09 pour 2010, article 7 (CGI art. 73-II-C —
+              15 % à compter du 1er janvier 2010), BO n° 5800 bis du
+              31 décembre 2009, p. 1742 (ancrage 2026-01-01 : choix de
+              modélisation)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2009/bo_5800-bis_fr.pdf#page=10
     values:
       2026-01-01:
         value: 0.15
@@ -188,8 +201,12 @@ capitaux_mobiliers:
     metadata:
       reference:
         2026-01-01:
-          - title: Code Général des Impôts, article 73-II-F-2°, p. 36
-            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+          - title: >-
+              Loi de finances n° 48-09 pour 2010, article 7 (CGI art.
+              73-II-F-2° — 20 % à compter du 1er janvier 2010), BO n° 5800 bis
+              du 31 décembre 2009, p. 1742 (ancrage 2026-01-01 : choix de
+              modélisation)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2009/bo_5800-bis_fr.pdf#page=10
     values:
       2026-01-01:
         value: 0.20
