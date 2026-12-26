@@ -1,0 +1,3 @@
+- **Tests**: add `tests/test_years.py` (socle template, Q62): every variable with a formula is computed for each survey and typical-case year (2007, 2014, 2022, 2024, 2025, 2026), with the known gaps listed by cause as a ratchet (pre-2016 AMO, pre-2023 IS scale and minimum contribution, pre-2016 monthly withholding, pre-2008 local taxes, pre-2008-07 AF wage condition).
+- **Cotisations**: the CNSS job-loss (IPE) contribution is 0 before 1 December 2014 (loi 03-14) instead of missing, so CNSS contributions and IR compute for 2007-2014 (blocked until now).
+- **Aide sociale directe**: the three ASD formulas are dated from 2023-12-01 and return 0 before the programme existed instead of failing.

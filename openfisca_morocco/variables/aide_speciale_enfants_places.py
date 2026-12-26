@@ -58,7 +58,7 @@ class aide_speciale_enfant_place(Variable):
     label = "Aide spéciale mensuelle de l'enfant placé en institution"
     reference = "https://www.sgg.gov.ma/BO/AR/3111/2025/BO_7468_Ar.pdf#page=4"  # Décret 2-25-1064, art. 11
 
-    def formula(person, period, parameters):
+    def formula_2023_12_01(person, period, parameters):
         params = parameters(
             period
         ).prestations_sociales.aide_sociale_directe.aide_speciale_enfant_place
