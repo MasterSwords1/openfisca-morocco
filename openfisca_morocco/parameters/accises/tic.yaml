@@ -18,7 +18,9 @@ documentation: |-
   postérieure applique la dernière valeur connue.
 
 tabacs:
+  description: Taxes intérieures de consommation sur les tabacs manufacturés
   cigarettes:
+    description: Cigarettes (tableau G)
     specifique:
       description: >-
         Cigarettes (tableau G) - quotité spécifique en dirhams par 1000
@@ -149,7 +151,9 @@ tabacs:
           value: 953
 
 boissons_alcools:
+  description: Taxes intérieures de consommation sur les boissons
   eaux_et_limonades:
+    description: Eaux et limonades
     sucre_5g_ou_moins_100ml:
       description: >-
         Eaux gazéifiées ou non, eaux minérales et de table, limonades
@@ -255,6 +259,7 @@ boissons_alcools:
         value: 25500
 
 produits_energetiques:
+  description: Taxes intérieures de consommation sur les produits énergétiques
   fuel_oil_lourd:
     description: >-
       Fuel oils lourds (FO n° 2) et fuel oils récupérés (tableau C) - dirhams

@@ -1,0 +1,1 @@
+- **Paramètres**: add a `description` to the 13 parameter nodes that had none (compensation butane/sucre/farine, TIC tabacs/cigarettes/boissons/eaux et limonades/produits énergétiques, taxe sur les assurances `taux`, timbre `documents`, CNSS vieillesse/invalidité/survivants), so the explorer shows a title for every folder (ppg-sanity `explorer`: 13/115 → 0).

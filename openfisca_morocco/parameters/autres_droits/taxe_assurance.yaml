@@ -24,6 +24,7 @@ metadata:
         href: https://www.sgg.gov.ma/BO/bo_fr/2019/BO_6838-bis_Fr.pdf#page=24
 
 taux:
+  description: Taux de la taxe par catégorie de contrat d'assurance
   corps_navires:
     description: Corps de navires et responsabilité civile des véhicules fluviaux et maritimes (art. 284-1°)
     unit: /1

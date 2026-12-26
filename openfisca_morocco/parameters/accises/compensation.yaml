@@ -21,6 +21,7 @@ documentation: |-
   déclarée pour les périodes antérieures au lieu d'être supprimée.
 
 butane:
+  description: Compensation du prix du gaz butane
   taux_subvention_prix_vente:
     description: >-
       Subvention moyenne du gaz butane rapportée au prix de vente public
@@ -163,6 +164,7 @@ butane:
         value: 15200000000
 
 sucre:
+  description: Compensation du prix du sucre
   subvention_unitaire:
     description: >-
       Subvention unitaire moyenne du sucre, en dirhams par kg
@@ -369,6 +371,7 @@ sucre:
         value: 3670
 
 farine:
+  description: Compensation du prix de la farine
   subvention_unitaire_fnbt:
     description: >-
       Subvention unitaire de la farine nationale de blé tendre (FNBT) hors

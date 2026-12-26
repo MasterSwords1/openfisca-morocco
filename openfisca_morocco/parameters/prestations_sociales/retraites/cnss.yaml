@@ -107,6 +107,7 @@ revalorisation_2020:
         value: 100
 
 vieillesse:
+  description: Pension de vieillesse
   age_legal:
     description: Âge légal d'ouverture du droit à la pension de vieillesse
     unit: year
@@ -265,6 +266,7 @@ vieillesse:
         value: 0.7
 
 invalidite:
+  description: Pension d'invalidité
   age_legal:
     description: Âge de fin de la pension d'invalidité, remplacée par la pension de vieillesse
     unit: year
@@ -372,6 +374,7 @@ invalidite:
         value: 0.1
 
 survivants:
+  description: Pension de survivants
   duree_minimum_jours:
     description: Durée d'assurance minimale du défunt ouvrant droit à la pension de survivants (3 240 jours, ramenée à 1 320 jours par la loi n° 02-24)
     unit: /1
