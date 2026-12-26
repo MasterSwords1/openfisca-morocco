@@ -3,7 +3,7 @@
 # Sources : dahir portant loi n° 1-72-184 du 27 juillet 1972 relatif au régime
 # de sécurité sociale, chapitre IV bis (articles 46 bis à 46 quinquies) ajouté
 # par la loi n° 03-14, BO n° 6292 du 18 septembre 2014, p. 4086 (texte vérifié
-# dans le PDF officiel) ; décret n° 2-14-540 pour les modalités d'application.
+# dans le PDF officiel), entrée en vigueur le 1er décembre 2014 (art. 4).
 #
 # Aucun délai de carence ni aucune dégressivité : l'indemnité est servie
 # pendant six mois à compter du lendemain de la perte d'emploi, au taux de
@@ -30,11 +30,7 @@ taux_remplacement:
             Loi n° 03-14, article 46 ter (70 % du salaire mensuel moyen déclaré
             sur 36 mois, sans excéder le salaire minimum légal), BO n° 6292 du
             18 septembre 2014, p. 4086
-          href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6292_fr.pdf
-        - title: >-
-            Décret n° 2-14-540 relatif aux modalités d'application de
-            l'indemnité pour perte d'emploi (BO n° 6292 du 18 septembre 2014)
-          href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6292_Fr.pdf
+          href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6292_Fr.pdf#page=12
   values:
     2014-12-01:
       value: 0.7
@@ -48,11 +44,7 @@ duree_indemnisation_mois:
         - title: >-
             Loi n° 03-14, article 46 ter (indemnité octroyée pendant 6 mois à
             compter du jour suivant la perte d'emploi), BO n° 6292, p. 4086
-          href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6292_fr.pdf
-        - title: >-
-            Décret n° 2-14-540 relatif aux modalités d'application de
-            l'indemnité pour perte d'emploi (BO n° 6292 du 18 septembre 2014)
-          href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6292_Fr.pdf
+          href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6292_Fr.pdf#page=12
   values:
     2014-12-01:
       value: 6
@@ -68,7 +60,7 @@ jours_assurance_requis_36_mois:
         - title: >-
             Loi n° 03-14, article 46 bis (au moins 780 jours sur les trois
             années précédentes), BO n° 6292, p. 4086
-          href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6292_fr.pdf
+          href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6292_Fr.pdf#page=12
   values:
     2014-12-01:
       value: 780
@@ -83,7 +75,7 @@ jours_assurance_requis_12_mois:
         - title: >-
             Loi n° 03-14, article 46 bis (dont 260 jours durant les douze
             derniers mois), BO n° 6292, p. 4086
-          href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6292_fr.pdf
+          href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6292_Fr.pdf#page=12
   values:
     2014-12-01:
       value: 260
@@ -99,7 +91,7 @@ delai_demande_jours:
         - title: >-
             Loi n° 03-14, article 46 quater (soixante jours), BO n° 6292,
             p. 4086
-          href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6292_fr.pdf
+          href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6292_Fr.pdf#page=12
   values:
     2014-12-01:
       value: 60

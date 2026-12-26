@@ -95,3 +95,13 @@ def test_cross_scheme_fallback_to_salaire_brut():
     cnss = sim.calculate("cotisation_cnss_salarie", "2025-01")[0]
     assert np.isclose(ijm, (200.0 * 2.0 / 3.0) * 10, atol=0.01)
     assert cnss > 0
+
+
+def test_court_terme_dahir_1972_effective_date_boundary():
+    import pytest
+    from openfisca_core.errors import ParameterNotFoundError
+
+    pct = TBS.parameters.prestations_sociales.prestations_court_terme
+    with pytest.raises(ParameterNotFoundError):
+        _ = pct("1972-09-30").maladie.jours_cotisation_requis
+    assert pct("1972-10-01").maladie.jours_cotisation_requis == 54

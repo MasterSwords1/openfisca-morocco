@@ -49,31 +49,48 @@ documentation: |-
 minimum_mensuel:
   description: Montant mensuel minimum des pensions d'invalidité ou de vieillesse
   documentation: |-
-    Fixé à 500 DH par le décret 2-96-318 (1996). Le décret 2-01-2847 ajoute
-    100 DH à toutes les pensions d'invalidité ou de vieillesse servies par la
-    CNSS, ce qui porte le minimum servi à 600 DH.
+    Fixé à 500 DH à compter du 1er janvier 1996 (loi n° 18-96 et décret
+    n° 2-96-318), porté à 600 DH à compter du 1er juillet 2008 (décret
+    n° 2-08-360), puis à 1 000 DH à compter du 1er juillet 2011 (décret
+    n° 2-11-342). Le décret n° 2-01-2847 du 12 mars 2002 (BO n° 4988,
+    pp. 158-159) a uniquement majoré de 100 DH les pensions déjà liquidées
+    avant le 1er avril 2002 (effet au 1er juillet 2001), sans modifier le
+    décret n° 2-96-318. Depuis le 1er janvier 2023 (décret n° 2-25-265
+    abrogeant le décret n° 2-96-318), le minimum d'invalidité est de
+    1 000 DH et le minimum de vieillesse est échelonné par tranches de jours.
   unit: currency-MAD
   metadata:
     reference:
-      1996-10-14:
+      1996-01-01:
         - title: >-
-            Loi n° 18-96 et décret n° 2-96-318 du 14 octobre 1996, BO n° 4432
-          href: https://www.sgg.gov.ma/BO/bo_fr/1996/bo_4432_fr.pdf
-      2002-03-12:
+            Loi n° 18-96 et décret n° 2-96-318 du 14 octobre 1996, arts. 1er et 2,
+            BO n° 4432 du 21 novembre 1996, p. 750 (effet au 1er janvier 1996)
+          href: https://www.sgg.gov.ma/BO/bo_fr/1996/bo_4432_fr.pdf#page=4
+      2008-07-01:
         - title: >-
-            Décret n° 2-01-2847 du 12 mars 2002 portant augmentation du montant
-            minimum, BO n° 4988
-          href: https://www.sgg.gov.ma/BO/bo_fr/2002/bo_4988_fr.pdf
+            Décret n° 2-08-360 du 9 juillet 2008 modifiant le décret n° 2-96-318,
+            arts. 1er et 2, BO n° 5649 (AR) du 21 juillet 2008, p. 2236
+            (effet au 1er juillet 2008)
+          href: https://www.sgg.gov.ma/BO/bo_ar/2008/BO_5649_Ar.pdf#page=8
+      2011-07-01:
+        - title: >-
+            Décret n° 2-11-342 du 29 juin 2011 modifiant le décret n° 2-96-318,
+            arts. 1er et 2, BO n° 5959 (AR) du 11 juillet 2011, p. 3306
+            (effet au 1er juillet 2011)
+          href: https://www.sgg.gov.ma/BO/bo_ar/2011/BO_5959_Ar.pdf#page=4
       2023-01-01:
         - title: >-
-            Décret n° 2-25-265 du 24 avril 2025, article 2, BO n° 7399 du 28 avril
-            2025, p. 2389 (minimum porté à 1 000 DH à compter du 1er janvier 2023)
+            Décret n° 2-25-265 du 24 avril 2025, arts. 2 et 3, BO n° 7399 (AR)
+            du 28 avril 2025, p. 2389 (abrogeant le décret n° 2-96-318 ; minimum
+            d'invalidité 1 000 DH et minimum vieillesse par tranches de jours)
           href: https://www.sgg.gov.ma/BO/AR/3111/2025/BO_7399_Ar.pdf#page=3
   values:
-    1996-10-14:
+    1996-01-01:
       value: 500
-    2002-03-12:
+    2008-07-01:
       value: 600
+    2011-07-01:
+      value: 1000
     2023-01-01:
       value: 1000
 
@@ -88,7 +105,7 @@ revalorisation_2020:
           - title: >-
               Décret n° 2-22-910 du 25 novembre 2022, article premier, BO n° 7344,
               p. 2501
-            href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7344_fr.pdf
+            href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7344_fr.pdf#page=7
     values:
       2020-01-01:
         value: 0.05
@@ -101,7 +118,7 @@ revalorisation_2020:
           - title: >-
               Décret n° 2-22-910 du 25 novembre 2022, article premier, BO n° 7344,
               p. 2501
-            href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7344_fr.pdf
+            href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7344_fr.pdf#page=7
     values:
       2020-01-01:
         value: 100
@@ -112,22 +129,22 @@ vieillesse:
     unit: year
     metadata:
       reference:
-        1972-07-27:
+        1972-10-01:
           - title: >-
               Dahir n° 1-72-184, article 53 - 60 ans (55 ans pour les mineurs ayant
               travaillé au fond pendant cinq ans)
-            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf#page=7
     values:
-      1972-07-27:
+      1972-10-01:
         value: 60
   duree_minimum_jours:
     description: Durée d'assurance minimale en jours (3 240 jours, ramenée à 1 320 jours à compter du 1er janvier 2023)
     unit: /1
     metadata:
       reference:
-        1972-07-27:
+        1972-10-01:
           - title: Dahir n° 1-72-184, article 53 - au moins 3 240 jours d'assurance
-            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf#page=7
         2023-01-01:
           - title: >-
               Loi n° 02-24 (dahir n° 1-25-02 du 20 février 2025), art. 53 et art. 7,
@@ -137,7 +154,7 @@ vieillesse:
               1er janvier 2023, art. 13)
             href: https://www.sgg.gov.ma/BO/AR/3111/2025/BO_7383_Ar.pdf#page=8
     values:
-      1972-07-27:
+      1972-10-01:
         value: 3240
       2023-01-01:
         value: 1320
@@ -213,55 +230,55 @@ vieillesse:
     unit: /1
     metadata:
       reference:
-        1972-07-27:
+        1972-10-01:
           - title: Dahir n° 1-72-184, article 56 - majoration au-delà de 3 240 jours
-            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf#page=7
     values:
-      1972-07-27:
+      1972-10-01:
         value: 3240
   taux_base:
     description: Taux de base de la pension (50 % du salaire moyen)
     unit: /1
     metadata:
       reference:
-        1972-07-27:
+        1972-10-01:
           - title: Dahir n° 1-72-184, article 55 - 50 % du salaire moyen
-            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf#page=7
     values:
-      1972-07-27:
+      1972-10-01:
         value: 0.5
   tranche_jours:
     description: Durée d'une tranche d'assurance donnant lieu à majoration (216 jours)
     unit: /1
     metadata:
       reference:
-        1972-07-27:
+        1972-10-01:
           - title: Dahir n° 1-72-184, article 56 - 1 % par période de 216 jours
-            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf#page=7
     values:
-      1972-07-27:
+      1972-10-01:
         value: 216
   majoration_par_tranche:
     description: Majoration du taux par tranche de 216 jours au-delà de 3 240 jours (1 %)
     unit: /1
     metadata:
       reference:
-        1972-07-27:
+        1972-10-01:
           - title: Dahir n° 1-72-184, article 56 - 1 % par période de 216 jours
-            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf#page=7
     values:
-      1972-07-27:
+      1972-10-01:
         value: 0.01
   taux_maximum:
     description: Taux maximal de la pension de vieillesse (70 %)
     unit: /1
     metadata:
       reference:
-        1972-07-27:
+        1972-10-01:
           - title: Dahir n° 1-72-184, article 56 - sans dépasser 70 %
-            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf#page=7
     values:
-      1972-07-27:
+      1972-10-01:
         value: 0.7
 
 invalidite:
@@ -270,105 +287,105 @@ invalidite:
     unit: year
     metadata:
       reference:
-        1972-07-27:
+        1972-10-01:
           - title: >-
               Dahir n° 1-72-184, articles 47 et 49 - invalidité ouverte avant l'âge
               de la retraite, remplacée à cet âge
-            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf#page=6
     values:
-      1972-07-27:
+      1972-10-01:
         value: 60
   duree_minimum_jours:
     description: Durée d'assurance minimale en jours (1 080 jours)
     unit: /1
     metadata:
       reference:
-        1972-07-27:
+        1972-10-01:
           - title: Dahir n° 1-72-184, article 47 - au moins 1 080 jours d'assurance
-            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf#page=6
     values:
-      1972-07-27:
+      1972-10-01:
         value: 1080
   duree_minimum_douze_mois:
     description: Jours d'assurance requis dans les douze mois précédant l'incapacité (108)
     unit: /1
     metadata:
       reference:
-        1972-07-27:
+        1972-10-01:
           - title: >-
               Dahir n° 1-72-184, article 47 - dont 108 pendant les douze mois
               civils qui précèdent
-            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf#page=6
     values:
-      1972-07-27:
+      1972-10-01:
         value: 108
   seuil_majoration_jours:
     description: Durée d'assurance au-delà de laquelle le taux est majoré (3 240 jours)
     unit: /1
     metadata:
       reference:
-        1972-07-27:
+        1972-10-01:
           - title: Dahir n° 1-72-184, article 51 - majoration au-delà de 3 240 jours
-            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf#page=6
     values:
-      1972-07-27:
+      1972-10-01:
         value: 3240
   taux_base:
     description: Taux de base de la pension d'invalidité (50 %)
     unit: /1
     metadata:
       reference:
-        1972-07-27:
+        1972-10-01:
           - title: Dahir n° 1-72-184, article 50 - 50 % du salaire mensuel moyen
-            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf#page=6
     values:
-      1972-07-27:
+      1972-10-01:
         value: 0.5
   tranche_jours:
     description: Durée d'une tranche d'assurance donnant lieu à majoration (216 jours)
     unit: /1
     metadata:
       reference:
-        1972-07-27:
+        1972-10-01:
           - title: Dahir n° 1-72-184, article 51 - 1 % par période de 216 jours
-            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf#page=6
     values:
-      1972-07-27:
+      1972-10-01:
         value: 216
   majoration_par_tranche:
     description: Majoration du taux par tranche de 216 jours au-delà de 3 240 jours (1 %)
     unit: /1
     metadata:
       reference:
-        1972-07-27:
+        1972-10-01:
           - title: Dahir n° 1-72-184, article 51 - 1 % par période de 216 jours
-            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf#page=6
     values:
-      1972-07-27:
+      1972-10-01:
         value: 0.01
   taux_maximum:
     description: Taux maximal de la pension d'invalidité (70 %)
     unit: /1
     metadata:
       reference:
-        1972-07-27:
+        1972-10-01:
           - title: Dahir n° 1-72-184, article 51 - sans dépasser 70 %
-            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf#page=6
     values:
-      1972-07-27:
+      1972-10-01:
         value: 0.7
   majoration_tierce_personne:
     description: Majoration du taux en cas d'assistance d'une tierce personne (10 % du salaire moyen)
     unit: /1
     metadata:
       reference:
-        1972-07-27:
+        1972-10-01:
           - title: >-
               Dahir n° 1-72-184, article 52 - majoration de 10 % du salaire mensuel
               moyen
-            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf#page=6
     values:
-      1972-07-27:
+      1972-10-01:
         value: 0.1
 
 survivants:
@@ -377,8 +394,8 @@ survivants:
     unit: /1
     metadata:
       reference:
-        1972-07-27:
-          - title: Dahir n° 1-72-184, article 57 - au moins 3 240 jours d'assurance
+        1972-10-01:
+          - title: Dahir n° 1-72-184, article 57 - au moins 3 240 jours d'assurance (entrée en vigueur le 1er octobre 1972, art. 87)
             href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
         2023-01-01:
           - title: >-
@@ -389,7 +406,7 @@ survivants:
               compter du 1er janvier 2023, art. 11 ; exclusion pré-2023, art. 13)
             href: https://www.sgg.gov.ma/BO/AR/3111/2025/BO_7383_Ar.pdf#page=9
     values:
-      1972-07-27:
+      1972-10-01:
         value: 3240
       2023-01-01:
         value: 1320
@@ -398,31 +415,31 @@ survivants:
     unit: /1
     metadata:
       reference:
-        1972-07-27:
+        1972-10-01:
           - title: Dahir n° 1-72-184, article 60 - 50 % pour le conjoint ou l'ensemble des épouses
-            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf#page=7
     values:
-      1972-07-27:
+      1972-10-01:
         value: 0.5
   part_orphelin_pere_et_mere:
     description: Part par orphelin de père et de mère (50 %)
     unit: /1
     metadata:
       reference:
-        1972-07-27:
+        1972-10-01:
           - title: Dahir n° 1-72-184, article 60 - 50 % pour l'orphelin de père et de mère
-            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf#page=7
     values:
-      1972-07-27:
+      1972-10-01:
         value: 0.5
   part_orphelin_pere_ou_mere:
     description: Part par orphelin de père ou de mère (25 %)
     unit: /1
     metadata:
       reference:
-        1972-07-27:
+        1972-10-01:
           - title: Dahir n° 1-72-184, article 60 - 25 % pour l'orphelin de père ou de mère
-            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf#page=7
     values:
-      1972-07-27:
+      1972-10-01:
         value: 0.25

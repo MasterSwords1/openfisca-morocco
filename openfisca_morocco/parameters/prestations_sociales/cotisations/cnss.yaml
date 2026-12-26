@@ -6,7 +6,9 @@
 # - Décret n° 2-01-2723 du 12 mars 2002 (BO n° 4988 du 21 mars 2002, pp. 159-160),
 #   entré en vigueur le 1er avril 2002 (art. 6) : taux des cotisations (art. 1 à 3)
 #   et plafond mensuel de 6 000 DH (art. 4)
-# - Loi n° 03-14 et Décret n° 2-14-540 instituant l'indemnité pour perte d'emploi (IPE)
+# - Loi n° 03-14 (BO n° 6292 du 18 septembre 2014, p. 4086) et Décret n° 2-14-14
+#   du 10 décembre 2014 (BO ar n° 6317 du 15 décembre 2014, p. 8410) instituant
+#   l'indemnité pour perte d'emploi (IPE)
 # - Décret n° 2-08-359 du 9 juillet 2008 (BO n° 5649 du 21 juillet 2008) modifiant
 #   l'article 1er du décret n° 2-01-2723 — cotisation patronale allocations familiales
 #   ramenée de 7,50 % à 6,40 % à compter du 1er janvier 2009
@@ -108,8 +110,10 @@ indemnite_perte_emploi:
     metadata:
       reference:
         2014-12-01:
-          - title: Loi n° 03-14 complétant le Dahir 1-72-184 (articles 46 bis à 46 sexies) et Décret n° 2-14-540 (BO n° 6292 du 18 septembre 2014) — cotisation salariale IPE (0,19 %)
-            href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6292_Fr.pdf
+          - title: Loi n° 03-14 complétant le Dahir 1-72-184 (articles 46 bis à 46 sexies), BO n° 6292 du 18 septembre 2014, p. 4086 (effet au 2014-12-01) — cotisation salariale IPE (0,19 %)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6292_Fr.pdf#page=12
+          - title: Décret n° 2-14-14 du 10 décembre 2014 modifiant l'article 2 du décret n° 2-01-2723, art. 2 (entrant en vigueur à la date d'effet de la loi n° 03-14), BO ar n° 6317 du 15 décembre 2014, p. 8410
+            href: https://www.sgg.gov.ma/BO/bo_ar/2014/BO_6317_Ar.pdf#page=4
     values:
       2014-12-01:
         value: 0.0019
@@ -119,8 +123,10 @@ indemnite_perte_emploi:
     metadata:
       reference:
         2014-12-01:
-          - title: Loi n° 03-14 complétant le Dahir 1-72-184 (articles 46 bis à 46 sexies) et Décret n° 2-14-540 (BO n° 6292 du 18 septembre 2014) — cotisation patronale IPE (0,38 %)
-            href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6292_Fr.pdf
+          - title: Loi n° 03-14 complétant le Dahir 1-72-184 (articles 46 bis à 46 sexies), BO n° 6292 du 18 septembre 2014, p. 4086 (effet au 2014-12-01) — cotisation patronale IPE (0,38 %)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6292_Fr.pdf#page=12
+          - title: Décret n° 2-14-14 du 10 décembre 2014 modifiant l'article 2 du décret n° 2-01-2723, art. 2 (entrant en vigueur à la date d'effet de la loi n° 03-14), BO ar n° 6317 du 15 décembre 2014, p. 8410
+            href: https://www.sgg.gov.ma/BO/bo_ar/2014/BO_6317_Ar.pdf#page=4
     values:
       2014-12-01:
         value: 0.0038

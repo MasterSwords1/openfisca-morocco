@@ -368,9 +368,9 @@ def test_pre_2023_boundary_and_invalidite_minimum():
     assert pre_short.calculate("pension_vieillesse_cnss", "2022-12")[0] == 0
     assert pre_full_low.calculate("pension_vieillesse_cnss", "2022-12")[
         0
-    ] == pytest.approx(600)
+    ] == pytest.approx(1000)
     assert inv_2022.calculate("pension_invalidite_cnss", "2022-12")[0] == pytest.approx(
-        600
+        1000
     )
     assert _value(inv_2026, "pension_invalidite_cnss") == pytest.approx(1000)
 
@@ -393,7 +393,7 @@ def test_vieillesse_adversarial_negative_inputs():
 @pytest.mark.parametrize(
     ("period", "expected_annuel", "expected_mensuel"),
     [
-        ("1978-01-01", 36_000, 3_000),
+        ("1978-01-13", 36_000, 3_000),
         ("1982-01-01", 42_000, 3_500),
         ("2000-01-01", 118_800, 9_900),
         ("2010-01-01", 165_600, 13_800),
@@ -423,14 +423,36 @@ def test_rcar_pension_caps_samcr_at_salaire_plafond():
     assert _value(sim_2025, "pension_retraite_rcar", period="2025-01") == pytest.approx(
         12_866.40
     )
-    # In 1978, salaire_plafond_annuel = 36 000 DH -> 36 000 * 60 % / 12 = 1 800 DH.
+    # In 1978 (first full month after 1978-01-13), salaire_plafond_annuel = 36 000 DH -> 1 800 DH.
     sim_1978 = _person(
-        period="1978-01",
+        period="1978-02",
         type_liquidation_rcar=("year", "normale"),
         salaire_annuel_moyen_carriere_rcar=("year", 100_000),
         annees_services_valables_rcar=("year", 30),
         age_liquidation_rcar=("year", 60),
     )
-    assert _value(sim_1978, "pension_retraite_rcar", period="1978-01") == pytest.approx(
+    assert _value(sim_1978, "pension_retraite_rcar", period="1978-02") == pytest.approx(
         1_800.0
     )
+
+
+def test_cnss_and_rcar_effective_date_boundaries():
+    cnss = SYSTEM.parameters.prestations_sociales.retraites.cnss
+    with pytest.raises(ParameterNotFoundError):
+        _ = cnss("1972-09-30").vieillesse.age_legal
+    assert cnss("1972-10-01").vieillesse.age_legal == 60
+    assert cnss("1996-01-01").minimum_mensuel == 500
+    assert cnss("2008-07-01").minimum_mensuel == 600
+    assert cnss("2011-07-01").minimum_mensuel == 1000
+
+    rcar = SYSTEM.parameters.prestations_sociales.retraites.rcar
+    with pytest.raises(ParameterNotFoundError):
+        _ = rcar("1978-01-12").age_legal
+    assert rcar("1978-01-13").age_legal == 60
+    assert rcar("1978-01-13").reduction_anticipation_par_mois == pytest.approx(0.004)
+    assert rcar("1978-01-13").reduction_anticipation_maximum == pytest.approx(0.24)
+    assert rcar("2021-08-19").reduction_anticipation_par_mois == pytest.approx(0.005)
+    assert rcar("2021-08-19").reduction_anticipation_maximum == pytest.approx(0.3)
+    with pytest.raises(ParameterNotFoundError):
+        _ = rcar("1978-05-16").taux_capitalisation_pecule
+    assert rcar("1978-05-17").taux_capitalisation_pecule == pytest.approx(0.0475)
