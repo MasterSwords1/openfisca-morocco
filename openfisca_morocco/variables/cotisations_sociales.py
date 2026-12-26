@@ -6,7 +6,7 @@ et des textes législatifs et réglementaires suivants :
   (prestations familiales, court terme, long terme)
 - Décret n° 2-01-2723 du 12 mars 2002 (BO n° 4988) fixant le plafond des rémunérations soumises
   à cotisation CNSS à 6 000 DH par mois
-- Loi n° 03-14 et Décret n° 2-14-540 relatifs à l'indemnité pour perte d'emploi (IPE)
+- Loi n° 03-14 et Décret n° 2-14-14 relatifs à l'indemnité pour perte d'emploi (IPE)
 - Loi n° 30-97 relative à la taxe de formation professionnelle (TFP, 1,60 % patronale)
 - Loi n° 65-00 portant Code de la Couverture Médicale de Base (articles 114 et suivants)
 - Décret n° 2-05-734 modifié par Décret n° 2-14-707 (AMO 4,52 % répartie à parts égales,

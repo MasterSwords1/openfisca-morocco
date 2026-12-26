@@ -6,11 +6,13 @@ the caller must supply, and what is out of scope.
 ## Two schemes, one package
 
 - **CNSS** covers private-sector employees: dahir portant loi n° 1-72-184 of
-  27 July 1972 (BO n° 3121), articles 47 to 61, as amended by loi n° 02-24
-  (BO n° 7383) and décret n° 2-25-265 (BO n° 7399).
+  27 July 1972 (BO n° 3121, effective `1972-10-01` per art. 87), articles 47
+  to 61, as amended by loi n° 02-24 (BO n° 7383) and décret n° 2-25-265
+  (BO n° 7399).
 - **RCAR** covers public-sector contract staff: dahir portant loi n° 1-77-216
-  and its application decree n° 2-77-551 (BO n° 3389 bis), modified by decree
-  n° 2-20-935 (BO n° 7036).
+  and its application decree n° 2-77-551 (BO n° 3389 bis, effective `1978-01-13`
+  per arts. 63 / 68), modified by decree n° 2-20-935 (BO n° 7036, effective
+  `2021-08-19` per art. 4 and BO ar n° 7014).
 
 The two schemes stay in the core package rather than an extension. They are two
 statutory base regimes of the same country, like the IR and the IS already
@@ -31,7 +33,7 @@ model later grows a career reconstruction engine, it can move to
 | Invalidity duration | 1 080 days, of which 108 in the twelve months before the incapacity; waived for an accident | art. 47 |
 | Invalidity rate | 50 % + 1 % per 216-day period beyond 3 240 days, capped at 70 %; + 10 % of the average salary for permanent third-person assistance | arts. 50-52 |
 | Survivors | 1 320 days minimum since 1 January 2023 (3 240 days before; loi 02-24 art. 57 / arts. 11 & 13); 50 % for all spouses together, 50 % per double orphan, 25 % per single orphan; total capped at the deceased's pension, reduced proportionally above it | arts. 57, 60-61, loi 02-24 |
-| Minimum pension | 600 DH (2002–2022); from 1 January 2023: 1 000 DH for invalidity, and tiered 600 / 700 / 800 / 900 / 1 000 DH for old age | art. 68, décret 2-25-265 art. 2 |
+| Minimum pension | 500 DH (`1996-01-01`, décret 2-96-318); 600 DH (`2008-07-01`, décret 2-08-360); 1 000 DH (`2011-07-01`, décret 2-11-342); from 1 January 2023: 1 000 DH for invalidity, and tiered 600 / 700 / 800 / 900 / 1 000 DH for old age | art. 68, décret 2-25-265 art. 2 |
 | 2020 revalorisation | + 5 % on pensions in force before 1 January 2020, with a 100 DH monthly floor | décret 2-22-910 |
 
 The reference salary is the average of the salaries subject to contribution
@@ -56,8 +58,8 @@ The RCAR rules implemented here are the ones published on its official
 - proportional pension (dahir n° 1-77-216, art. 21): 2 % per valid year at
   age 60 with no flat abatement;
 - early pension (décret n° 2-77-551, art. 33): 0.4 % reduction per month before
-  60 (max 24 %) before 19 August 2021, raised by décret n° 2-20-935 to 0.5 %
-  per month capped at 30 % of the normal or proportional allocation;
+  60 (max 24 %) from `1978-01-13`, raised by décret n° 2-20-935 (`2021-08-19`)
+  to 0.5 % per month capped at 30 % of the normal or proportional allocation;
 - invalidity: the years left until 60 are added free, capped at a 60 % rate;
 - death: 50 % to the spouses together, 50 % to the orphans;
 - below 3 years, a lump-sum *pécule* replaces the pension.

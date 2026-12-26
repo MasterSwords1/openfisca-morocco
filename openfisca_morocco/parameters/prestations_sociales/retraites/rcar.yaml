@@ -2,11 +2,19 @@
 #
 # Sources :
 # - Dahir portant loi n° 1-77-216 du 20 chaoual 1397 (4 octobre 1977)
-#   instituant le RCAR.
+#   instituant le RCAR, BO n° 3389 bis du 13 octobre 1977, pp. 1245-1251
+#   (entrée en vigueur 3 mois après publication : art. 63, p. 1251 -> 1978-01-13).
 # - Décret n° 2-77-551 du 20 chaoual 1397 (4 octobre 1977) fixant les
-#   modalités d'application du régime général, BO n° 3389 bis.
+#   modalités d'application du régime général, BO n° 3389 bis du 13 octobre 1977,
+#   pp. 1251-1257 (entrée en vigueur 3 mois après publication : art. 68, p. 1257
+#   -> 1978-01-13).
+# - Arrêté du ministre des finances n° 168-78 du 10 avril 1978, BO n° 3420 du
+#   17 mai 1978, p. 537 (taux de capitalisation du pécule : 4,75 %).
+# - Décret n° 2-92-926 modifiant le décret n° 2-77-551, art. 3, BO n° 4225, p. 584.
 # - Décret n° 2-20-935 du 16 hija 1442 (27 juillet 2021) modifiant et
-#   complétant le décret n° 2-77-551, BO n° 7036, p. 2169-2171.
+#   complétant le décret n° 2-77-551, BO n° 7036 du 4 novembre 2021, pp. 2169-2171
+#   (en vigueur à la publication de l'édition générale arabe BO n° 7014 du
+#   19 août 2021, art. 4 -> 2021-08-19).
 # - RCAR, page officielle « Régime général » (mise à jour du 1er avril 2023),
 #   https://www.rcar.ma/fr/regime-general : règles de liquidation en vigueur.
 
@@ -19,25 +27,26 @@ documentation: |-
   lorsque le taux dépasse 60 %. L'allocation de retraite proportionnelle à
   l'âge normal (60 ans) est calculée au même taux de 2 % par année sans
   abattement (dahir n° 1-77-216, art. 21). La retraite anticipée subit une
-  réduction de 0,4 % par mois (plafonnée à 24 % sur 5 ans) sous le décret
-  n° 2-77-551 art. 33, portée à 0,5 % par mois plafonnée à 30 % par le décret
-  n° 2-20-935 art. 33 (BO n° 7014 AR / BO n° 7036 FR). La pension d'invalidité
-  ajoute au taux les années restant à courir jusqu'à 60 ans, sans dépasser
-  60 %. Les pensions de décès sont réparties à parts égales entre les
-  conjoints (50 %) et les orphelins (50 %).
+  réduction de 0,4 % par mois (plafonnée à 24 % sur 5 ans) depuis le 13 janvier
+  1978 (décret n° 2-77-551 art. 33), portée à 0,5 % par mois plafonnée à 30 %
+  à compter du 19 août 2021 (décret n° 2-20-935 art. 33, BO n° 7014 AR / BO
+  n° 7036 FR). La pension d'invalidité ajoute au taux les années restant à
+  courir jusqu'à 60 ans, sans dépasser 60 %. Les pensions de décès sont
+  réparties à parts égales entre les conjoints (50 %) et les orphelins (50 %).
 
 age_legal:
   description: Âge normal de jouissance de l'allocation de retraite RCAR
   unit: year
   metadata:
     reference:
-      1977-10-04:
+      1978-01-13:
         - title: >-
-            Dahir portant loi n° 1-77-216, article 19 et décret n° 2-77-551,
-            article 19, BO n° 3389 bis
-          href: https://www.sgg.gov.ma/BO/bo_fr/1977/bo_3389-bis_fr.pdf
+            Dahir portant loi n° 1-77-216, article 19 (60 ans), BO n° 3389 bis
+            du 13 octobre 1977, p. 1247 (entrée en vigueur le 13 janvier 1978,
+            art. 63, p. 1251)
+          href: https://www.sgg.gov.ma/BO/bo_fr/1977/bo_3389-bis_fr.pdf#page=27
   values:
-    1977-10-04:
+    1978-01-13:
       value: 60
 
 age_anticipe:
@@ -45,14 +54,14 @@ age_anticipe:
   unit: year
   metadata:
     reference:
-      1977-10-04:
+      1978-01-13:
         - title: >-
-            Dahir portant loi n° 1-77-216 et Décret n° 2-77-551 du 4 octobre
-            1977, BO n° 3389 bis du 13 octobre 1977 - retraite anticipée à
-            compter de 55 ans
-          href: https://www.sgg.gov.ma/BO/bo_fr/1977/bo_3389-bis_fr.pdf
+            Dahir portant loi n° 1-77-216, article 19 (retraite anticipée à
+            compter de 55 ans), BO n° 3389 bis du 13 octobre 1977, p. 1247
+            (entrée en vigueur le 13 janvier 1978, art. 63, p. 1251)
+          href: https://www.sgg.gov.ma/BO/bo_fr/1977/bo_3389-bis_fr.pdf#page=27
   values:
-    1977-10-04:
+    1978-01-13:
       value: 55
 
 duree_minimum_annees:
@@ -60,13 +69,14 @@ duree_minimum_annees:
   unit: year
   metadata:
     reference:
-      1977-10-04:
+      1978-01-13:
         - title: >-
-            Décret n° 2-77-551, article 21 (3 années au moins de services
-            valables), BO n° 3389 bis
-          href: https://www.sgg.gov.ma/BO/bo_fr/1977/bo_3389-bis_fr.pdf
+            Dahir portant loi n° 1-77-216, article 21 (3 années au moins de
+            services valables), BO n° 3389 bis du 13 octobre 1977, p. 1248
+            (entrée en vigueur le 13 janvier 1978, art. 63, p. 1251)
+          href: https://www.sgg.gov.ma/BO/bo_fr/1977/bo_3389-bis_fr.pdf#page=28
   values:
-    1977-10-04:
+    1978-01-13:
       value: 3
 
 taux_par_annee:
@@ -74,14 +84,14 @@ taux_par_annee:
   unit: /1
   metadata:
     reference:
-      1977-10-04:
+      1978-01-13:
         - title: >-
-            Dahir portant loi n° 1-77-216 et Décret n° 2-77-551 du 4 octobre
-            1977, BO n° 3389 bis du 13 octobre 1977 - 2 % par année de service
-            valable
-          href: https://www.sgg.gov.ma/BO/bo_fr/1977/bo_3389-bis_fr.pdf
+            Dahir portant loi n° 1-77-216, articles 20 et 21 (2 % par année de
+            service valable), BO n° 3389 bis du 13 octobre 1977, pp. 1247-1248
+            (entrée en vigueur le 13 janvier 1978, art. 63, p. 1251)
+          href: https://www.sgg.gov.ma/BO/bo_fr/1977/bo_3389-bis_fr.pdf#page=27
   values:
-    1977-10-04:
+    1978-01-13:
       value: 0.02
 
 seuil_taux_validation:
@@ -89,14 +99,14 @@ seuil_taux_validation:
   unit: /1
   metadata:
     reference:
-      1977-10-04:
+      1978-01-13:
         - title: >-
-            Dahir portant loi n° 1-77-216 et Décret n° 2-77-551 du 4 octobre
-            1977, BO n° 3389 bis du 13 octobre 1977 - 1 % par année de
-            validation lorsque le taux dépasse 60 %
-          href: https://www.sgg.gov.ma/BO/bo_fr/1977/bo_3389-bis_fr.pdf
+            Décret n° 2-77-551, article 15 (1 % par année de validation lorsque
+            le taux dépasse 60 %), BO n° 3389 bis du 13 octobre 1977, p. 1253
+            (entrée en vigueur le 13 janvier 1978, art. 68, p. 1257)
+          href: https://www.sgg.gov.ma/BO/bo_fr/1977/bo_3389-bis_fr.pdf#page=33
   values:
-    1977-10-04:
+    1978-01-13:
       value: 0.6
 
 taux_par_annee_validation:
@@ -104,14 +114,14 @@ taux_par_annee_validation:
   unit: /1
   metadata:
     reference:
-      1977-10-04:
+      1978-01-13:
         - title: >-
-            Dahir portant loi n° 1-77-216 et Décret n° 2-77-551 du 4 octobre
-            1977, BO n° 3389 bis du 13 octobre 1977 - 1 % par année de
-            validation lorsque le taux dépasse 60 %
-          href: https://www.sgg.gov.ma/BO/bo_fr/1977/bo_3389-bis_fr.pdf
+            Décret n° 2-77-551, article 15 (1 % par année de validation lorsque
+            le taux dépasse 60 %), BO n° 3389 bis du 13 octobre 1977, p. 1253
+            (entrée en vigueur le 13 janvier 1978, art. 68, p. 1257)
+          href: https://www.sgg.gov.ma/BO/bo_fr/1977/bo_3389-bis_fr.pdf#page=33
   values:
-    1977-10-04:
+    1978-01-13:
       value: 0.01
 
 taux_maximum_invalidite:
@@ -119,12 +129,14 @@ taux_maximum_invalidite:
   unit: /1
   metadata:
     reference:
-      1977-10-04:
+      1978-01-13:
         - title: >-
-            Décret n° 2-77-551, article 31, BO n° 3389 bis - plafond de 60 %
-          href: https://www.sgg.gov.ma/BO/bo_fr/1977/bo_3389-bis_fr.pdf
+            Dahir portant loi n° 1-77-216, article 31 (plafond de 60 %),
+            BO n° 3389 bis du 13 octobre 1977, p. 1248 (entrée en vigueur le
+            13 janvier 1978, art. 63, p. 1251)
+          href: https://www.sgg.gov.ma/BO/bo_fr/1977/bo_3389-bis_fr.pdf#page=28
   values:
-    1977-10-04:
+    1978-01-13:
       value: 0.6
 
 abattement_proportionnelle:
@@ -135,16 +147,17 @@ abattement_proportionnelle:
   unit: /1
   metadata:
     reference:
-      1977-10-04:
+      1978-01-13:
         - title: >-
             Dahir portant loi n° 1-77-216 du 4 octobre 1977, article 21,
-            BO n° 3389 bis du 13 octobre 1977, p. 1248 (allocation de retraite
+            BO n° 3389 bis du 13 octobre 1977, p. 1248 (entrée en vigueur le
+            13 janvier 1978, art. 63, p. 1251 ; allocation de retraite
             proportionnelle globale fixée à 2 % du salaire moyen par année de
             services sédentaires à 60 ans, sans abattement ; le plafond de 30 %
             du décret n° 2-20-935 art. 33 ne concerne que l'anticipation)
           href: https://www.sgg.gov.ma/BO/bo_fr/1977/bo_3389-bis_fr.pdf#page=28
   values:
-    1977-10-04:
+    1978-01-13:
       value: 0.0
 
 reduction_anticipation_par_mois:
@@ -152,20 +165,21 @@ reduction_anticipation_par_mois:
   unit: /1
   metadata:
     reference:
-      1977-10-04:
+      1978-01-13:
         - title: >-
-            Décret n° 2-77-551 du 4 octobre 1977, article 33, BO n° 3389 bis
-            du 13 octobre 1977, p. 1254 (réduction de 0,4 % par mois anticipé)
+            Décret n° 2-77-551, article 33, BO n° 3389 bis du 13 octobre 1977,
+            p. 1254 (0,4 % par mois d'anticipation ; reconduit par décret
+            n° 2-92-926, art. 3, BO n° 4225, p. 584)
           href: https://www.sgg.gov.ma/BO/bo_fr/1977/bo_3389-bis_fr.pdf#page=34
       2021-08-19:
         - title: >-
-            Décret n° 2-20-935 du 27 juillet 2021 modifiant l'article 33 du
-            décret n° 2-77-551, BO n° 7014 AR du 19 août 2021 et BO n° 7036 FR
-            du 4 novembre 2021, p. 2169 (réduction portée à 0,5 % par mois
-            d'anticipation)
+            Décret n° 2-20-935 du 27 juillet 2021, articles 1er et 4 (0,5 % par
+            mois d'anticipation), BO n° 7036 du 4 novembre 2021, pp. 2169-2170
+            (en vigueur à la publication de l'édition générale arabe BO n° 7014
+            du 19 août 2021)
           href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7036_fr.pdf#page=59
   values:
-    1977-10-04:
+    1978-01-13:
       value: 0.004
     2021-08-19:
       value: 0.005
@@ -175,21 +189,21 @@ reduction_anticipation_maximum:
   unit: /1
   metadata:
     reference:
-      1977-10-04:
+      1978-01-13:
         - title: >-
-            Décret n° 2-77-551 du 4 octobre 1977, article 33, BO n° 3389 bis
-            du 13 octobre 1977, p. 1254 (0,4 % par mois sur 5 ans maximum,
-            soit 24 %)
+            Décret n° 2-77-551, article 33, BO n° 3389 bis du 13 octobre 1977,
+            p. 1254 (60 mois × 0,4 % = 24 % ; reconduit par décret n° 2-92-926,
+            art. 3, BO n° 4225, p. 584)
           href: https://www.sgg.gov.ma/BO/bo_fr/1977/bo_3389-bis_fr.pdf#page=34
       2021-08-19:
         - title: >-
-            Décret n° 2-20-935 du 27 juillet 2021 modifiant l'article 33 du
-            décret n° 2-77-551, BO n° 7014 AR du 19 août 2021 et BO n° 7036 FR
-            du 4 novembre 2021, p. 2169 (réduction plafonnée à 30 % de
-            l'allocation de retraite normale ou proportionnelle globale)
+            Décret n° 2-20-935 du 27 juillet 2021, articles 1er et 4 (plafond
+            de 30 % de l'allocation normale ou proportionnelle), BO n° 7036 du
+            4 novembre 2021, p. 2169 (en vigueur à la publication de l'édition
+            générale arabe BO n° 7014 du 19 août 2021)
           href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7036_fr.pdf#page=59
   values:
-    1977-10-04:
+    1978-01-13:
       value: 0.24
     2021-08-19:
       value: 0.30
@@ -199,14 +213,14 @@ part_conjoint:
   unit: /1
   metadata:
     reference:
-      1977-10-04:
+      1978-01-13:
         - title: >-
-            Dahir portant loi n° 1-77-216 et Décret n° 2-77-551 du 4 octobre
-            1977, BO n° 3389 bis du 13 octobre 1977 - 50 % aux conjoints, 50 %
-            aux orphelins
-          href: https://www.sgg.gov.ma/BO/bo_fr/1977/bo_3389-bis_fr.pdf
+            Décret n° 2-77-551, articles 39 et 41 (50 % aux conjoints),
+            BO n° 3389 bis du 13 octobre 1977, p. 1255 (entrée en vigueur le
+            13 janvier 1978, art. 68, p. 1257)
+          href: https://www.sgg.gov.ma/BO/bo_fr/1977/bo_3389-bis_fr.pdf#page=35
   values:
-    1977-10-04:
+    1978-01-13:
       value: 0.5
 
 part_orphelins:
@@ -214,14 +228,14 @@ part_orphelins:
   unit: /1
   metadata:
     reference:
-      1977-10-04:
+      1978-01-13:
         - title: >-
-            Dahir portant loi n° 1-77-216 et Décret n° 2-77-551 du 4 octobre
-            1977, BO n° 3389 bis du 13 octobre 1977 - 50 % aux conjoints, 50 %
-            aux orphelins
-          href: https://www.sgg.gov.ma/BO/bo_fr/1977/bo_3389-bis_fr.pdf
+            Décret n° 2-77-551, articles 39 et 41 (50 % aux orphelins),
+            BO n° 3389 bis du 13 octobre 1977, p. 1255 (entrée en vigueur le
+            13 janvier 1978, art. 68, p. 1257)
+          href: https://www.sgg.gov.ma/BO/bo_fr/1977/bo_3389-bis_fr.pdf#page=35
   values:
-    1977-10-04:
+    1978-01-13:
       value: 0.5
 
 taux_capitalisation_pecule:
@@ -229,14 +243,14 @@ taux_capitalisation_pecule:
   unit: /1
   metadata:
     reference:
-      1977-10-04:
+      1978-05-17:
         - title: >-
-            Dahir portant loi n° 1-77-216 et Décret n° 2-77-551 du 4 octobre
-            1977, BO n° 3389 bis du 13 octobre 1977 - pécule capitalisé à
-            4,75 % par an
-          href: https://www.sgg.gov.ma/BO/bo_fr/1977/bo_3389-bis_fr.pdf
+            Arrêté du ministre des finances n° 168-78 du 10 avril 1978,
+            articles 1er et 2 (pécule capitalisé à 4,75 % par an),
+            BO n° 3420 du 17 mai 1978, p. 537
+          href: https://www.sgg.gov.ma/BO/bo_fr/1978/bo_3420_fr.pdf#page=21
   values:
-    1977-10-04:
+    1978-05-17:
       value: 0.0475
 
 salaire_annuel_moyen_regime_initial:
@@ -244,13 +258,14 @@ salaire_annuel_moyen_regime_initial:
   unit: currency-MAD
   metadata:
     reference:
-      1977-10-04:
+      1978-01-13:
         - title: >-
-            Décret n° 2-20-935, article 2, BO n° 7036 - salaire annuel moyen fixé
-            à 9 000 DH la première année
-          href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7036_fr.pdf
+            Décret n° 2-77-551, article 35 alinéa 2, BO n° 3389 bis du
+            13 octobre 1977, p. 1254 (salaire annuel moyen fixé à 9 000 DH la
+            première année ; repris par décret n° 2-20-935, art. 2)
+          href: https://www.sgg.gov.ma/BO/bo_fr/1977/bo_3389-bis_fr.pdf#page=34
   values:
-    1977-10-04:
+    1978-01-13:
       value: 9000
 
 revalorisation:
@@ -267,22 +282,28 @@ revalorisation:
     unit: /1
     metadata:
       reference:
-        2021-07-27:
-          - title: Décret n° 2-20-935, article 35, BO n° 7036
-            href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7036_fr.pdf
+        2021-08-19:
+          - title: >-
+              Décret n° 2-20-935 du 27 juillet 2021, articles 2 et 4,
+              BO n° 7036 du 4 novembre 2021, p. 2170 (en vigueur à la
+              publication de l'édition générale arabe BO n° 7014 du 19 août 2021)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7036_fr.pdf#page=60
     values:
-      2021-07-27:
+      2021-08-19:
         value: 0.6666666667
   plancher:
     description: Taux plancher de revalorisation (0)
     unit: /1
     metadata:
       reference:
-        2021-07-27:
-          - title: Décret n° 2-20-935, article 35, BO n° 7036
-            href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7036_fr.pdf
+        2021-08-19:
+          - title: >-
+              Décret n° 2-20-935 du 27 juillet 2021, articles 2 et 4,
+              BO n° 7036 du 4 novembre 2021, p. 2170 (en vigueur à la
+              publication de l'édition générale arabe BO n° 7014 du 19 août 2021)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7036_fr.pdf#page=60
     values:
-      2021-07-27:
+      2021-08-19:
         value: 0
 
 multiplicateur_plafond:
@@ -290,14 +311,15 @@ multiplicateur_plafond:
   unit: /1
   metadata:
     reference:
-      1977-10-04:
+      1978-01-13:
         - title: >-
             Dahir portant loi n° 1-77-216 du 4 octobre 1977, article 17,
-            BO n° 3389 bis du 13 octobre 1977, p. 1247 (assiette des cotisations
+            BO n° 3389 bis du 13 octobre 1977, p. 1247 (entrée en vigueur le
+            13 janvier 1978, art. 63, p. 1251 ; assiette des cotisations
             limitée à quatre fois le salaire moyen du régime)
           href: https://www.sgg.gov.ma/BO/bo_fr/1977/bo_3389-bis_fr.pdf#page=27
   values:
-    1977-10-04:
+    1978-01-13:
       value: 4
 
 salaire_plafond_annuel:

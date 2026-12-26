@@ -6,9 +6,8 @@ CNSS, modelled on the `Person` entity for **monthly** periods from
 
 The rules are encoded from the dahir portant loi n° 1-72-184 relatif au régime
 de sécurité sociale, chapter IV bis (articles 46 bis to 46 quinquies) added by
-loi n° 03-14 (BO n° 6292 du 18 septembre 2014, p. 4086). The implementing decree
-is décret n° 2-14-540; its exact BO folio is not recorded here, so the corpus
-cites it by number with the SGG landing page. The contribution that finances
+loi n° 03-14 (BO n° 6292 du 18 septembre 2014, p. 4086, effective 1 December 2014). The implementing decree
+for the IPE contribution rate is décret n° 2-14-14 (BO ar n° 6317 du 15 décembre 2014, p. 8410). The contribution that finances
 the benefit is separately modelled in `cotisations_sociales.py`.
 
 ## Eligibility

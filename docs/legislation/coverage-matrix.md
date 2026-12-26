@@ -52,7 +52,7 @@ Statuses:
 | Bounded AMO reimbursement (CNSS, TNR, ALD/ALC) | `modeled` | `remboursement_amo`, `reste_a_charge_amo`, `taux_remboursement_amo` | Loi 65-00 (art. 7–9, 12), Décret 2-05-737, Décret 2-05-733 | — |
 | Family allowances (CNSS) | `modeled` | `allocations_familiales`, `remplit_condition_salaire_af`, `remplit_condition_108_jours_af` | Dahir 1-72-184 arts. 38–41 (art. 40 as amended by Loi 17-02), Décrets 2-08-358 arts. 1–3, 2-19-750, 2-23-715 | 2008-07+ |
 | Direct social assistance (ASD) and school allowance | `modeled` | `aide_sociale_directe`, `aide_rentree_scolaire`, `prime_exceptionnelle_asd` | Loi 58-23, Décrets 2-23-1067/1068 | 2023-12+ |
-| Unemployment benefit (IPE) | `modeled` | `eligible_ipe`, `salaire_reference_ipe`, `indemnite_perte_emploi_mensuelle`, `mois_restants_ipe` | Loi 03-14 arts. 46 bis–sexies, Décret 2-14-540 | — |
+| Unemployment benefit (IPE) | `modeled` | `eligible_ipe`, `salaire_reference_ipe`, `indemnite_perte_emploi_mensuelle`, `mois_restants_ipe` | Loi 03-14 arts. 46 bis–sexies, Décret 2-14-14 | — |
 | Self-employed social contributions (AMO/CNSS, Loi 98-15) | `modeled` | `amo_independant`, `retraite_independant`, `cotisations_independant` | Loi 98-15 | — |
 | CNSS short-term benefits (sickness, maternity, death grant) | `modeled` | `indemnite_journaliere_maladie`, `indemnite_journaliere_maternite`, `allocation_deces` | Dahir 1-72-184 arts. 32–38 & 43–46; Loi 2-91; Loi 17-02; Décret 2-91-52 | — |
 
