@@ -58,10 +58,15 @@ DEBUT_PATRIMOINE = 2026
 """First year of the property gains and foreign capital income rules
 (``impot_revenu.patrimoine``)."""
 
-DEBUT_IMPOSITION_PENSIONS = 2026
-"""First year of pension taxation. The pension parameters start in 2010
-and 2016, but the 2025 half-reduction and the earlier rules are not
-encoded: only the 2026 CGI edition is modelled."""
+DEBUT_IMPOSITION_PENSIONS = 2007
+"""First year of pension taxation (``impot_revenu.pensions``): art. 60-I
+abatement from 2007, 50 % IR reduction on base schemes in 2025 (LF 60-24
+art. 8-IV-8), and art. 57-27° exemption from 2026."""
+
+DEBUT_ABATTEMENT_PENSIONS_SEUIL = 2014
+"""First year of the 168 000 DH split threshold in CGI art. 60-I
+(``impot_revenu.pensions.seuil_premiere_tranche``); 2007-2013 used a flat
+rate across the full taxable pension."""
 
 # --- Régimes professionnels et indépendants ---------------------------------
 

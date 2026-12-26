@@ -11,7 +11,7 @@ historical scales in [coverage](coverage.md)).
 | Professional | `revenu_professionnel_net` | Net profit under the *résultat net réel* or *simplifié*, supplied as an input (CGI arts. 30–39) |
 | Rental | `revenus_fonciers_bruts` | Gross rents; 40 % abatement gives `revenu_foncier_net` (art. 64-II) |
 | Rental withholding | `retenue_fonciere` | 10 % below 120,000 DH gross, 15 % at or above; none at or below 40,000 DH (arts. 73-II-B-5°, C-4°, 160 bis) |
-| Pensions | `pension_nette_imposable_annuelle` | Base-scheme (CNSS, RCAR) and CIMR group-contract pensions exempt; other schemes taxed after the 70 %/40 % abatement (arts. 57-27°, 60-I, 73-I) |
+| Pensions | `pension_nette_imposable_annuelle` | Historical art. 60-I abatements from 2007; 50 % IR reduction on base schemes in 2025 (LF 60-24 art. 8-IV-8); base-scheme and CIMR group-contract pensions exempt from 2026 (arts. 57-27°, 60-I, 73-I) |
 | Dividends | `dividendes_bruts` | 12.5 % from 2025, 11.25 % in 2026, 10 % from 2027 (art. 73-II-B-7° and the art. 247-XXXVII-C schedule; capital income is computed from 2026) |
 | Fixed-income interest | `interets_bruts` | 30 % liberatory (art. 73-II-G-3°) |
 | Listed shares | `plus_values_actions_cotees` | 15 % (art. 73-II-C-1°) |
@@ -145,28 +145,33 @@ imputed. The request procedure is not modelled.
 
 ## Pensions and life annuities
 
-Pensions and life annuities are salaried income (art. 56). The 2026 edition of
-article 57-27° exempts the pensions paid by the base schemes listed in
-article 59-II-A (CNSS, RCAR, civil and military pensions) and, for the private
-sector, the group contracts of the CIMR that meet the conditions of article
-28-III. Other complementary schemes and foreign pensions remain taxable.
+Pensions and life annuities are salaried income (art. 56). Pension taxation is
+modelled from **2007** across three regimes:
+
+- **2007–2024:** all pensions (base schemes, CIMR and other schemes) are
+  taxable after the CGI art. 60-I abatement (40 % flat in 2007–2012, 55 % flat
+  in 2013, 55 %/40 % split at 168,000 DH in 2014–2019, 60 %/40 % in 2020–2022,
+  and 70 %/40 % from 2023).
+- **2025 (transitional rule, LF n° 60-24 art. 8-IV-8):** all pensions remain
+  in the art. 60-I taxable base, and a **50 % reduction of the IR due**
+  (`reduction_ir_pensions_regimes_base`) applies to the share of tax
+  attributable to base-scheme pensions (art. 59-II-A: CNSS, RCAR, civil and
+  military). CIMR and other complementary schemes are excluded from this 2025
+  reduction.
+- **From 1 January 2026 (art. 57-27°, LF n° 60-24 and LF n° 50-25):** pensions
+  paid by the base schemes listed in article 59-II-A and private-sector CIMR
+  group contracts meeting article 28-III are fully exempt; other complementary
+  schemes and foreign pensions remain taxable after the 70 %/40 % abatement.
 
 `pension_regimes_base_annuelle` sums twelve months of the CNSS old-age and
 RCAR pensions computed in the retirement model; `pension_complementaire_cimr_annuelle`
 and `pension_autre_regime_annuelle` are caller inputs, as are
-`cotisations_pensions` (art. 59-III/IV). The taxable amount gets a 70 %
-abatement up to 168,000 DH a year and 40 % above (art. 60-I), then the barème
-(art. 73-I) less the family deduction (art. 74), which gives
-`retenue_pension_annuelle`; `pension_nette_annuelle` is the pension after
+`cotisations_pensions` (art. 59-III/IV). Applying the barème (art. 73-I), the
+family deduction (art. 74) and, in 2025, the 50 % base-scheme IR reduction
+gives `retenue_pension_annuelle`; `pension_nette_annuelle` is the pension after
 that withholding (art. 156). `pension_nette_imposable_annuelle` enters the
 global base, so the annual `impot_sur_le_revenu` regularises the withholding
-when the household also has other income.
-
-The 2026 version applies to pensions acquired from 1 January 2026 (Loi de
-finances n° 50-25, transitional provision; in 2025 a 50 % reduction applied to
-the IR on base-scheme pensions). Pension income before 2026 raises instead of
-being taxed with the 2026 rules, because the earlier abatement and exemption
-history is not encoded.
+when the household also has other income. Pension income before 2007 raises.
 
 ## Property gains and foreign income
 
@@ -199,8 +204,9 @@ marginal rate for the household.
   whole forfait to 25 %) and the family deduction (180 DH in 2007–2008, 360 DH
   from 2009 to 2024, 500 DH in 2025, 600 DH from 2026). IR before 2007 is not
   modelled.
-- Rental, capital, foreign-income and pension rules are encoded **from 2026
-  only**.
+- Rental, capital and foreign-income rules are encoded **from 2026 only**
+  (pension taxation runs from 2007, including the 2025 50 % IR reduction on
+  base schemes).
   A simulation before 2026 that supplies rental, capital or foreign income
   **raises an error** instead of applying a 2026 rate to an earlier year.
 - Professional net income under the *résultat net réel* regime is accepted

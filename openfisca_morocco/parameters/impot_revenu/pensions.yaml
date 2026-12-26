@@ -1,4 +1,6 @@
-# Abattement forfaitaire sur les pensions et rentes viagères imposables.
+# Abattement forfaitaire, exonération et réduction transitoire sur les pensions
+# et rentes viagères imposables.
+#
 # Article 60-I du Code Général des Impôts :
 #   - 2007-2012 : 40 % sur l'ensemble (LF n° 43-06 pour 2007, art. 5) ;
 #   - 2013      : 55 % sur l'ensemble (LF n° 115-12 pour 2013, art. 9) ;
@@ -9,18 +11,103 @@
 #                 (LF n° 70-19 pour 2020, art. 6) ;
 #   - 2023+     : 70 % jusqu'à 168 000 DH, 40 % pour le surplus
 #                 (LF n° 50-22 pour 2023, art. 6-I).
+# Article 57-27° et LF n° 60-24 art. 8-IV-8 / LF n° 50-25 art. 7-I & 7-IV-8 :
+#   - 2007-2024 : toutes les pensions (régimes de base, CIMR et autres) sont
+#                 imposables après abattement de l'article 60-I ;
+#   - 2025      : réduction de 50 % de l'IR dû sur les pensions servies par les
+#                 régimes de retraite de base (art. 59-II-A) uniquement ;
+#                 la CIMR et les autres régimes restent pleinement imposables ;
+#   - 2026+     : exonération totale des régimes de retraite de base et des
+#                 contrats de groupe de la CIMR (art. 57-27°).
 # L'abattement s'applique au montant brut imposable, après déduction des
 # cotisations et primes visées à l'article 59 (III et IV).
-description: Abattement forfaitaire sur les pensions et rentes viagères - article 60-I du CGI
+description: Imposition des pensions et rentes viagères - articles 57-27° et 60-I du CGI
 documentation: |-
   L'abattement de l'article 60-I s'applique au montant brut imposable des
   pensions et rentes viagères, après déduction des cotisations et primes
-  visées à l'article 59 (III et IV) : 70 % sur la fraction annuelle qui ne
-  dépasse pas 168 000 DH, 40 % pour le surplus depuis 2023 (auparavant 40 %
-  en 2007-2012, 55 % en 2013, 55 % / 40 % en 2014-2019 et 60 % / 40 % en
-  2020-2022). Les pensions exonérées par l'article 57-27° (régimes de
-  retraite de base et contrats de groupe de la CIMR) n'entrent pas dans
-  cette base.
+  visées à l'article 59 (III et IV) : 40 % en 2007-2012, 55 % en 2013,
+  55 % / 40 % au-delà de 168 000 DH en 2014-2019, 60 % / 40 % en 2020-2022 et
+  70 % / 40 % depuis 2023. En 2025, l'article 8-IV-8 de la loi de finances
+  n° 60-24 accorde une réduction de 50 % de l'impôt dû au titre des pensions
+  des régimes de retraite de base (art. 59-II-A). À compter du 1er janvier
+  2026, l'article 57-27° exonère les régimes de retraite de base (LF n° 60-24)
+  et les contrats de groupe de la CIMR (LF n° 50-25).
+exoneration_regimes_base_en_vigueur:
+  description: Exonération d'IR des pensions servies par les régimes de retraite de base (art. 57-27° ; 1 si en vigueur, 0 sinon)
+  unit: /1
+  metadata:
+    reference:
+      2007-01-01:
+        - title: >-
+            Loi de finances n° 43-06 pour l'année budgétaire 2007, art. 5
+            (CGI arts. 56 et 60-I), BO n° 5487 bis du 1er janvier 2007, p. 32
+            (pensions des régimes de base imposables)
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=32
+      2026-01-01:
+        - title: >-
+            Loi de finances n° 60-24 pour l'année budgétaire 2025, art. 8-I et
+            8-IV-8 (CGI art. 57-27°), BO n° 7362 du 19 décembre 2024, pp. 2981
+            et 2993 (exonération applicable à compter du 1er janvier 2026)
+          href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7362_fr.pdf#page=31
+  values:
+    2007-01-01:
+      value: 0
+    2026-01-01:
+      value: 1
+exoneration_cimr_en_vigueur:
+  description: Exonération d'IR des pensions des contrats de groupe de la CIMR (art. 57-27° ; 1 si en vigueur, 0 sinon)
+  unit: /1
+  metadata:
+    reference:
+      2007-01-01:
+        - title: >-
+            Loi de finances n° 43-06 pour l'année budgétaire 2007, art. 5
+            (CGI arts. 56 et 60-I), BO n° 5487 bis du 1er janvier 2007, p. 32
+            (pensions complémentaires imposables)
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=32
+      2026-01-01:
+        - title: >-
+            Loi de finances n° 50-25 pour l'année budgétaire 2026, art. 7-I et
+            7-IV-8 (CGI art. 57-27°), BO n° 7465 bis du 16 décembre 2025,
+            pp. 3833 et 3841 (extension aux contrats de groupe CIMR à compter
+            du 1er janvier 2026)
+          href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_Fr.pdf#page=25
+  values:
+    2007-01-01:
+      value: 0
+    2026-01-01:
+      value: 1
+reduction_ir_regimes_base:
+  description: Taux de réduction transitoire de l'IR dû sur les pensions des régimes de retraite de base (50 % en 2025)
+  unit: /1
+  metadata:
+    reference:
+      2007-01-01:
+        - title: >-
+            Loi de finances n° 43-06 pour l'année budgétaire 2007, art. 5
+            (CGI art. 60-I), BO n° 5487 bis du 1er janvier 2007, p. 32
+            (aucune réduction transitoire d'IR)
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=32
+      2025-01-01:
+        - title: >-
+            Loi de finances n° 60-24 pour l'année budgétaire 2025, art. 8-IV-8,
+            BO n° 7362 du 19 décembre 2024, p. 2993 (réduction de 50 % du
+            montant de l'impôt dû au titre des pensions des régimes de retraite
+            de base visés à l'art. 59-II-A acquises en 2025)
+          href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7362_fr.pdf#page=43
+      2026-01-01:
+        - title: >-
+            Loi de finances n° 60-24 pour l'année budgétaire 2025, art. 8-IV-8,
+            BO n° 7362 du 19 décembre 2024, p. 2993 (remplacée par l'exonération
+            totale de l'art. 57-27° au 1er janvier 2026)
+          href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7362_fr.pdf#page=43
+  values:
+    2007-01-01:
+      value: 0.0
+    2025-01-01:
+      value: 0.50
+    2026-01-01:
+      value: 0.0
 seuil_premiere_tranche:
   description: Montant brut annuel supportant le taux de la première tranche, en dirhams
   unit: currency-MAD
