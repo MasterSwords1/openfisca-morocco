@@ -233,10 +233,15 @@ def test_employee_amo_chain_starts_in_2016_01():
 def test_ipe_employee_chain_starts_in_2014_12():
     # Before the IPE (loi 03-14, 1 December 2014) the CNSS contribution exists without its IPE share.
     simulation = simuler_salarie(10_000, "2014-11")
-    cnss = simulation.tax_benefit_system.parameters("2014-11").prestations_sociales.cotisations.cnss
+    cnss = simulation.tax_benefit_system.parameters(
+        "2014-11"
+    ).prestations_sociales.cotisations.cnss
     assert cnss.indemnite_perte_emploi.salarie == 0
-    assert simulation.calculate("cotisation_cnss_salarie", "2014-11")[0] == pytest.approx(
-        min(10_000, cnss.plafond_mensuel) * (cnss.court_terme.salarie + cnss.long_terme.salarie)
+    assert simulation.calculate("cotisation_cnss_salarie", "2014-11")[
+        0
+    ] == pytest.approx(
+        min(10_000, cnss.plafond_mensuel)
+        * (cnss.court_terme.salarie + cnss.long_terme.salarie)
     )
     simulation = simuler_salarie(10_000, "2014-12")
     assert simulation.calculate("cotisation_cnss_salarie", "2014-12")[
