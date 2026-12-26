@@ -37,23 +37,26 @@ taux_normal_tranche_1:
         - title: >-
             Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
             2022, CGI art. 247-XXXVII-A, pp. 2164–2165 — taux transitoire de 12,5 %
-          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=38
       2024-01-01:
         - title: >-
             Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
             2022, CGI art. 247-XXXVII-A, pp. 2164–2165 — taux transitoire de 15 %
-          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=38
       2025-01-01:
         - title: >-
             Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
             2022, CGI art. 247-XXXVII-A, pp. 2164–2165 — taux transitoire de 17,5 %
-          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=38
       2026-01-01:
         - title: >-
             Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
-            2022, CGI art. 19-I-A et art. 247-XXXVII-A, pp. 2153, 2164–2165 —
-            taux cible de 20 %
-          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
+            2022, CGI art. 19-I-A, p. 2153 — taux cible de 20 %
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=27
+        - title: >-
+            Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
+            2022, CGI art. 247-XXXVII-A, pp. 2164–2165 — convergence au 1er janvier 2026
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=38
   values:
     2023-01-01:
       value: 0.125
@@ -72,9 +75,12 @@ taux_normal:
       2023-01-01:
         - title: >-
             Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
-            2022, CGI art. 19-I-A et art. 247-XXXVII-A, pp. 2153, 2164–2165 —
-            taux de 20 %
-          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
+            2022, CGI art. 19-I-A, p. 2153 — taux normal de 20 %
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=27
+        - title: >-
+            Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
+            2022, CGI art. 247-XXXVII-A, pp. 2164–2165 — tranche 300 001 – 1 000 000 DH à 20 %
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=38
   values:
     2023-01-01:
       value: 0.20
@@ -88,23 +94,26 @@ taux_normal_tranche_3:
         - title: >-
             Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
             2022, CGI art. 247-XXXVII-A, pp. 2164–2165 — taux transitoire de 28,25 %
-          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=38
       2024-01-01:
         - title: >-
             Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
             2022, CGI art. 247-XXXVII-A, pp. 2164–2165 — taux transitoire de 25,5 %
-          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=38
       2025-01-01:
         - title: >-
             Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
             2022, CGI art. 247-XXXVII-A, pp. 2164–2165 — taux transitoire de 22,75 %
-          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=38
       2026-01-01:
         - title: >-
             Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
-            2022, CGI art. 19-I-A et art. 247-XXXVII-A, pp. 2153, 2164–2165 —
-            taux cible de 20 %
-          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
+            2022, CGI art. 19-I-A, p. 2153 — taux cible de 20 %
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=27
+        - title: >-
+            Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
+            2022, CGI art. 247-XXXVII-A, pp. 2164–2165 — convergence au 1er janvier 2026
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=38
   values:
     2023-01-01:
       value: 0.2825
@@ -124,7 +133,7 @@ seuil_tranche_1:
         - title: >-
             Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
             2022, CGI art. 247-XXXVII-A, pp. 2164–2165 — seuil de 300 000 DH
-          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=38
   values:
     2023-01-01:
       value: 300000.0
@@ -138,7 +147,7 @@ seuil_tranche_2:
         - title: >-
             Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
             2022, CGI art. 247-XXXVII-A, pp. 2164–2165 — seuil de 1 000 000 DH
-          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=38
   values:
     2023-01-01:
       value: 1000000.0
@@ -152,23 +161,26 @@ taux_eleve:
         - title: >-
             Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
             2022, CGI art. 247-XXXVII-A, pp. 2164–2165 — taux transitoire de 32 %
-          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=38
       2024-01-01:
         - title: >-
             Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
             2022, CGI art. 247-XXXVII-A, pp. 2164–2165 — taux transitoire de 33 %
-          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=38
       2025-01-01:
         - title: >-
             Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
             2022, CGI art. 247-XXXVII-A, pp. 2164–2165 — taux transitoire de 34 %
-          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=38
       2026-01-01:
         - title: >-
             Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
-            2022, CGI art. 19-I-B et art. 247-XXXVII-A, pp. 2153, 2164–2165 —
-            taux cible de 35 %
-          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
+            2022, CGI art. 19-I-B, p. 2153 — taux cible de 35 %
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=27
+        - title: >-
+            Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
+            2022, CGI art. 247-XXXVII-A, pp. 2164–2165 — convergence au 1er janvier 2026
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=38
   values:
     2023-01-01:
       value: 0.32
@@ -190,23 +202,26 @@ taux_financier:
         - title: >-
             Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
             2022, CGI art. 247-XXXVII-A, pp. 2164–2165 — taux transitoire de 37,75 %
-          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=38
       2024-01-01:
         - title: >-
             Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
             2022, CGI art. 247-XXXVII-A, pp. 2164–2165 — taux transitoire de 38,5 %
-          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=38
       2025-01-01:
         - title: >-
             Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
             2022, CGI art. 247-XXXVII-A, pp. 2164–2165 — taux transitoire de 39,25 %
-          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=38
       2026-01-01:
         - title: >-
             Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
-            2022, CGI art. 19-I-C et art. 247-XXXVII-A, pp. 2153, 2164–2165 —
-            taux cible de 40 %
-          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
+            2022, CGI art. 19-I-C, p. 2153 — taux cible de 40 %
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=27
+        - title: >-
+            Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
+            2022, CGI art. 247-XXXVII-A, pp. 2164–2165 — convergence au 1er janvier 2026
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=38
   values:
     2023-01-01:
       value: 0.3775
@@ -225,9 +240,12 @@ seuil_taux_eleve:
       2023-01-01:
         - title: >-
             Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
-            2022, CGI art. 19-I-B et art. 247-XXXVII-A, pp. 2153, 2164–2165 —
-            seuil de 100 000 000 DH
-          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
+            2022, CGI art. 19-I-B, p. 2153 — seuil de 100 000 000 DH
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=27
+        - title: >-
+            Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
+            2022, CGI art. 247-XXXVII-A, pp. 2164–2165 — seuil de 100 000 000 DH
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=38
   values:
     2023-01-01:
       value: 100000000.0

@@ -14,8 +14,9 @@
 # effectuées après consultation des délégués des salariés, sans dépasser
 # 100 heures par an.
 #
-# Les éditions numérisées du BO n° 5167 n'ont pas de couche texte : les
-# références au Code du travail n'indiquent donc pas de folio.
+# Entrée en vigueur statutaire de la Loi n° 65-99 le 8 juin 2004 (article 589,
+# BO n° 5167 du 8 décembre 2003, p. 4135) ; la date 2004-07-01 est un choix de
+# modélisation correspondant au premier mois complet (voir `debuts_modelisation.py`).
 description: Heures supplémentaires - majorations, heures mensuelles et plafond annuel
 documentation: |-
   Majorations des heures supplémentaires de l'article 201 du Code du travail
