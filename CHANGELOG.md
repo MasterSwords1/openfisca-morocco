@@ -1,3 +1,16 @@
+## 0.26.0 - 2026-12-26
+
+- **Impôt sur le revenu**: encode BO-verified 2007–2008 (LF n° 43-06) and 2009 (LF n° 40-08) IR progressive scales, family-charge deductions (180 DH / 360 DH), and professional-expense rates/caps (17 % / 24 000 DH and 20 % / 28 000 DH), unlocking annual IR simulations back to 2007 (#212).
+- Unlock pre-2026 IR pension taxation (2007–2025), including historical CGI art. 60-I abatements (40 % in 2007–2012, flat 55 % in 2013, 55 %/40 % in 2014–2019, 60 %/40 % in 2020–2022, 70 %/40 % from 2023) and the 2025 transitional 50 % IR reduction on base-scheme pensions only (`reduction_ir_pensions_regimes_base`, LF 60-24 art. 8-IV-8) (#213).
+- Fix RCAR proportional retirement bug (`abattement_proportionnelle` set to `0.0` per Dahir 1-77-216 art. 21; 30 % cap in Décret 2-20-935 art. 33 applies only to early retirement), encode 1977 vs 2021 RCAR early-retirement reduction schedule (`0.4 %`/mo max `24 %` → `0.5 %`/mo max `30 %`), and encode CNSS Loi 02-24 art. 57 survivor-pension 1,320-day minimum threshold (`survivants.duree_minimum_jours`) (#214).
+- Back-date registration duties to 2021 (`DEBUT_ENREGISTREMENT = 2021`, with BO-verified historical rates from 2007/2008/2012/2016/2017 including `terrain_nu` 4 % from 2012-05-17 → 5 % from 2017-06-12), professional regimes to 2022 (`DEBUT_REGIMES_PROFESSIONNELS = 2022`, with historical net simplifié 2007, auto-entrepreneur 2014/2019, and CPU 2021/2022 BO dates), and historical dividend rate (15 % 2007–2022); add candidate-domain evaluation note (`docs/project/candidate-domains.md`) (#215).
+- **Code du travail & Allocations familiales**: model SMAG (2004–2026, incl. April 1 split dates in 2025/2026), historical textile SMIG (2008–2013), `salaire_conforme_smag` (art. 357), and agricultural 60 % SMAG floor in CNSS family allowances (#222).
+- **Enregistrement**: apply CGI art. 133-III 2 % surcharge only to the cash portion on mixed payments (`montant_paye_en_especes`) and add explicit omitted-references flag (`references_paiement_omises`) for households and companies (#223).
+- **Impôt sur les sociétés**: model LF n° 50-25 pour 2026 CGI art. 19-I-C five-year microfinance SA exclusion from the 40 % rate (#224).
+- **Impôt sur le revenu**: model CGI art. 144 cotisation minimale for IR professional income (RNR/RNS: 2007–2026 rates, 1 500 DH floor, 4 % liberal professions, 3-year startup exemption, and art. 144-I-E proportional regularisation) (#225).
+- Encode the RCAR statutory salary ceiling (`multiplicateur_plafond`, `salaire_plafond_annuel`, `salaire_plafond_mensuel`, 1978–2025, from 36 000 DH/year to 257 328 DH/year per Dahir 1-77-216 art. 17, Décret 2-77-551 arts. 28 & 35, Décret 2-20-935 arts. 35–36, and CNRA `data.gov.ma`) and cap SAMCR in `pension_retraite_rcar` (#227).
+- **Tooling**: eliminate parallel-PR merge conflicts by supporting `changelog.d/` fragments for batched releases (`scripts/cut_release.py`), generating Explorer variable categories from module names (`explorer/module_categories.json`, `explorer/generate_variable_categories.js`), and accepting per-file `metadata.verified` dates in `test_parameter_vintage.py`.
+
 ## 0.25.0
 
 * Minor change (historical values of CNSS family allowance amounts, 1979-2008).
