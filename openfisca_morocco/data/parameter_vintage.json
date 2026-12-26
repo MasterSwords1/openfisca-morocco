@@ -41,6 +41,9 @@
   "taxes_locales/taxe_services_communaux.yaml": "2026-12-15",
   "taxes_locales/taxe_terrains_urbains_non_batis.yaml": "2026-12-23",
   "tva/taux.yaml": "2026-12-13",
-  "tva/transitoires.yaml": "2026-12-13"
+  "tva/transitoires.yaml": "2026-12-13",
+  "code_travail/smag.yaml": "2026-12-26",
+  "code_travail/smig_textile.yaml": "2026-12-26",
+  "impot_revenu/cotisation_minimale.yaml": "2026-12-26"
  }
 }

@@ -2,8 +2,8 @@
 
 Verification dates may live either in the central manifest
 ``openfisca_morocco/data/parameter_vintage.json`` or directly in a parameter
-file's top-level ``metadata.verified`` key (which avoids merge conflicts when
-parallel PRs add new parameter files).
+file's top-level ``metadata.verified`` key. Prefer the manifest: openfisca-json-model,
+which builds the parameter explorer, rejects ``metadata.verified`` ("Unexpected entry").
 
 The procedure to refresh a file is in ``docs/guides/annual-update.md``.
 """

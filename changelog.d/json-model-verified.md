@@ -1,0 +1,1 @@
+- **Paramètres**: move the verification date of `code_travail/smag.yaml`, `code_travail/smig_textile.yaml` and `impot_revenu/cotisation_minimale.yaml` from `metadata.verified` (rejected by openfisca-json-model: the parameter explorer would not build) to `data/parameter_vintage.json`; the vintage test docstring now recommends the manifest.
