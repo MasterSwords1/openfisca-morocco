@@ -231,3 +231,57 @@ seuil_taux_eleve:
   values:
     2023-01-01:
       value: 100000000.0
+
+exclusion_microfinance_en_vigueur:
+  description: >-
+    Indicateur d'entrée en vigueur de l'exclusion quinquennale du taux de 40 %
+    pour les institutions de microfinance constituées en société anonyme
+    (1 à compter des exercices ouverts au 1er janvier 2026)
+  unit: /1
+  metadata:
+    reference:
+      2023-01-01:
+        - title: >-
+            Loi de finances n° 50-22 pour 2023, BO n° 7154 bis du 23 décembre
+            2022, CGI art. 19-I-C, p. 2153 — aucune exclusion microfinance avant
+            la LF 2026
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=27
+      2026-01-01:
+        - title: >-
+            Loi de finances n° 50-25 pour 2026 (Dahir n° 1-25-67 du 10 décembre
+            2025), art. 7-I, CGI art. 19-I-C al. 2, BO n° 7465 bis du 16 décembre
+            2025, p. 3832 — exclusion du taux de 40 % pendant 5 exercices
+          href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf#page=24
+        - title: >-
+            Loi de finances n° 50-25 pour 2026, art. 7-IV-4, BO n° 7465 bis du
+            16 décembre 2025, p. 3841 — applicable aux exercices ouverts à compter
+            du 1er janvier 2026
+          href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf#page=33
+  values:
+    2023-01-01:
+      value: 0
+    2026-01-01:
+      value: 1
+
+duree_exclusion_microfinance:
+  description: >-
+    Nombre d'exercices consécutifs d'exclusion du taux de 40 % pour les
+    institutions de microfinance constituées en société anonyme (à compter du
+    premier exercice d'exploitation)
+  unit: year
+  metadata:
+    reference:
+      2026-01-01:
+        - title: >-
+            Loi de finances n° 50-25 pour 2026 (Dahir n° 1-25-67 du 10 décembre
+            2025), art. 7-I, CGI art. 19-I-C al. 2, BO n° 7465 bis du 16 décembre
+            2025, p. 3832 — cinq (5) exercices consécutifs
+          href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf#page=24
+        - title: >-
+            Loi de finances n° 50-25 pour 2026, art. 7-IV-4, BO n° 7465 bis du
+            16 décembre 2025, p. 3841 — applicable aux exercices ouverts à compter
+            du 1er janvier 2026
+          href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf#page=33
+  values:
+    2026-01-01:
+      value: 5
