@@ -71,7 +71,7 @@ LIES_A_UN_PARAMETRE = [
         "enregistrement.droits.enregistrement.constitution_societe",
     ),
     ("DEBUT_TRANSMISSIONS_GRATUITES", "enregistrement.transmissions_gratuites"),
-    ("DEBUT_CODE_TRAVAIL", "code_travail.smig"),
+    ("DEBUT_CODE_TRAVAIL", "code_travail.smig.smig_mensuel"),
     ("DEBUT_TAUX_TRANSITOIRES_TVA", "tva.transitoires"),
 ]
 
