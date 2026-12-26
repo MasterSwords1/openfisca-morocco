@@ -21,13 +21,18 @@ operation, not the post-increase share capital (DGI circular 721); cash apports
 count toward it but are excluded from the taxable base.
 
 Proportional duties have a **100 DH minimum** (art. 133-II), raised to **1,000 DH for company formations**. A **2 % additional
-duty** applies from **1 July 2026** when the price is not paid by a traceable
-means (art. 133-III). For immovable property it applies to the **whole price**
-above **300,000 DH**; a *fonds de commerce* has no threshold. Mixed
-cash/traceable payments are not modelled, and the model assumes traceable
-payment unless `paiement_par_moyen_tracable` is set to false. The act date is
-`date_acte_enregistrement`, which defaults to 2026-07-01; set an earlier date
-for an act concluded before July 2026.
+duty** applies to acts executed from **1 July 2026** (LF n° 50-25 pour 2026,
+art. 7-I and IV-15, BO n° 7465 bis pp. 3836 & 3842) when the deed omits the
+payment modalities/references (`references_paiement_omises`) or when payment is
+not made via a traceable method under art. 11-II (`paiement_par_moyen_tracable`).
+For immovable property the surcharge applies when the **total price exceeds
+300,000 DH**; a *fonds de commerce* has no threshold. On a mixed payment (part
+cash, part traceable), supplying `montant_paye_en_especes` applies the 2 %
+surcharge only to the cash portion (art. 133-III, final paragraph), whereas
+omitted references or `paiement_par_moyen_tracable = False` with zero cash
+portion apply 2 % to the full price. The act date is `date_acte_enregistrement`,
+which defaults to 2026-07-01; set an earlier date for an act concluded before
+July 2026.
 
 The land-conservation fee is **1.5 % ad valorem + 100 DH fixed**, with a
 **500 DH minimum** on the inscription. The **100 DH certificate of ownership**
@@ -76,7 +81,8 @@ Household:
 
 - `valeur_bien_acquis`, `type_acquisition_immobiliere` (built / vacant land /
   *fonds de commerce*; **no default**, an unset type yields 0);
-- `paiement_par_moyen_tracable`, `demande_certificat_propriete`;
+- `paiement_par_moyen_tracable`, `montant_paye_en_especes`,
+  `references_paiement_omises`, `demande_certificat_propriete`;
 - `droits_enregistrement`, `frais_conservation_fonciere`,
   `frais_acquisition_immobiliere_totaux`;
 - for transmissions: `type_acte_transmission`, `valeur_biens_transmis`,
@@ -93,9 +99,9 @@ Company: the same inputs and amounts with the `_societe` suffix, plus
 ## What is not modelled
 
 - notary fees, mortgage registration and other professional costs;
-- the first 2 % trigger (a deed that does not state the payment modalities or
-  references) and the bank-credit and similar traceable-payment carve-outs:
-  the model only reads `paiement_par_moyen_tracable`;
+- bank-credit and similar specific traceable-payment carve-outs under CGI
+  art. 11-II (the caller asserts `paiement_par_moyen_tracable`,
+  `montant_paye_en_especes`, and `references_paiement_omises`);
 - the share premium (*prime d'émission*), which is excluded from the 500,000 DH
   threshold but included in the 0.5 % base under circular 721; no input is
   provided;
@@ -135,9 +141,11 @@ Company: the same inputs and amounts with the `_societe` suffix, plus
   (1,000 DH fixed duty and 500,000 DH threshold)
 - [Loi de finances n° 65-20, BO n° 6944 bis](https://www.sgg.gov.ma/Portals/0/BO/2020/BO_6944-bis_Fr.pdf)
   (0.5 % capital rate)
-- [Loi de finances n° 50-25, BO n° 7465 bis](https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf)
-  (2 % surcharge for acts from 1 July 2026; 300,000 DH threshold for immovable
-  property, no threshold for a *fonds de commerce*)
+- [Loi de finances n° 50-25, BO n° 7465 bis](https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf#page=28)
+  (art. 7-I p. 3836 & art. 7-IV-15 [p. 3842](https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf#page=34) —
+  2 % surcharge for acts from 1 July 2026; 300,000 DH threshold for immovable
+  property, no threshold for a *fonds de commerce*, cash-only base on mixed
+  payments)
 - [CGI, BO 5487-bis](https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf)
   (100 DH proportional minimum)
 - [Décret n° 2-16-375, BO n° 6484](https://www.sgg.gov.ma/BO/bo_fr/2016/BO_6484_Fr.pdf)

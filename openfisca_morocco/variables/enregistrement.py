@@ -21,10 +21,15 @@ Taux d'enregistrement :
   (art. 129-IV-23°).
 
 Les droits proportionnels ont un minimum de perception de 100 DH
-(art. 133-II), et un supplément de 2 % s'applique, pour les actes à compter du
-1er juillet 2026, au prix non acquitté par un moyen traçable (art. 133-III).
-Pour les immeubles, seul le prix supérieur à 300 000 DH est concerné ; le fonds
-de commerce n'a pas de seuil.
+(art. 133-II), et un supplément de 2 % s'applique, pour les actes établis à
+compter du 1er juillet 2026 (LF n° 50-25 pour 2026, art. 7-I et IV-15, BO
+n° 7465 bis pp. 3836 et 3842), lorsque l'acte ne mentionne pas les modalités et
+références de règlement (`references_paiement_omises`), ou lorsque le prix n'est
+pas acquitté par un moyen traçable prévu à l'article 11-II (`paiement_par_moyen_tracable`).
+En cas de paiement mixte, le supplément ne s'applique qu'à la partie payée en
+espèces (`montant_paye_en_especes`, art. 133-III, dernier alinéa). Pour les
+immeubles, seul un prix total supérieur à 300 000 DH est concerné ; le fonds de
+commerce n'a pas de seuil.
 
 Conservation foncière (Décret n° 2-16-375, chapitre II-A) : 1,5 % ad valorem
 + 100 DH de droit fixe, avec un minimum de perception de 500 DH. Le certificat
@@ -39,7 +44,7 @@ pour l'acquisition ; apport pour la constitution) lève une erreur.
 
 from datetime import date
 
-from numpy import datetime64, maximum as max_, where
+from numpy import clip, datetime64, maximum as max_, where
 from openfisca_core.indexed_enums import Enum
 from openfisca_core.periods import ETERNITY, YEAR
 from openfisca_core.variables import Variable
@@ -48,7 +53,7 @@ from openfisca_morocco.debuts_modelisation import DEBUT_ENREGISTREMENT
 from openfisca_morocco.entities import Company, Household
 
 BO_CGI = "https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf"
-BO_50_25 = "https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf"
+BO_50_25 = "https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf#page=28"
 BO_6484 = "https://www.sgg.gov.ma/BO/bo_fr/2016/BO_6484_Fr.pdf"
 
 
@@ -75,22 +80,42 @@ def _taux(nature, params):
     )
 
 
-def _droits_enregistrement(nature, valeur, tracable, date_acte, params):
+def _droits_enregistrement(
+    nature,
+    valeur,
+    tracable,
+    montant_especes,
+    references_omises,
+    date_acte,
+    params,
+):
     taux = _taux(nature, params)
     droits = where(
         (nature == TypeAcquisition.non_renseigne) | (valeur <= 0),
         0.0,
         max_(valeur * taux, params.minimum_proportionnel),
     )
-    # The 2 % surcharge applies to acts from 1 July 2026. The 300,000 DH
-    # threshold concerns immovable property; a fonds de commerce is liable
-    # from the first dirham.
+    # CGI art. 133-III (LF n° 50-25, art. 7-I & IV-15, BO n° 7465 bis pp. 3836
+    # & 3842) : supplément de 2 % pour les actes établis à compter du 1er
+    # juillet 2026. Le seuil de 300 000 DH s'apprécie sur le prix total de
+    # l'immeuble ; le fonds de commerce est visé sans seuil.
+    # - Si l'acte omet les modalités/références de règlement, ou si le prix
+    #   n'est pas traçable sans fraction espèces isolée, les 2 % portent sur
+    #   tout le prix.
+    # - En cas de paiement mixte (espèces + moyen traçable art. 11-II), les 2 %
+    #   ne portent que sur la partie payée en espèces (dernier alinéa).
     seuil_applicable = (nature == TypeAcquisition.fonds_commerce) | (
         valeur > params.seuil_non_tracable
     )
+    especes = clip(montant_especes, 0, valeur)
+    base_supplement = where(
+        references_omises | ((~tracable) & (especes <= 0)),
+        valeur,
+        especes,
+    )
     supplement = where(
-        (~tracable) & (date_acte >= datetime64("2026-07-01")) & seuil_applicable,
-        valeur * params.supplement_non_tracable,
+        (date_acte >= datetime64("2026-07-01")) & seuil_applicable,
+        base_supplement * params.supplement_non_tracable,
         0.0,
     )
     return droits + where(droits > 0, supplement, 0.0)
@@ -141,7 +166,31 @@ class paiement_par_moyen_tracable(Variable):
     definition_period = YEAR
     default_value = True
     label = "Prix acquitté par un moyen de paiement traçable"
-    reference = BO_CGI
+    reference = BO_50_25
+
+
+class montant_paye_en_especes(Variable):
+    value_type = float
+    entity = Household
+    definition_period = YEAR
+    unit = "currency-MAD"
+    label = (
+        "Partie du prix acquittée en espèces lors d'un règlement mixte "
+        "(base du droit supplémentaire de 2 %, CGI art. 133-III dernier alinéa)"
+    )
+    reference = BO_50_25
+
+
+class references_paiement_omises(Variable):
+    value_type = bool
+    entity = Household
+    definition_period = YEAR
+    default_value = False
+    label = (
+        "Acte ne mentionnant pas les modalités et références de règlement "
+        "(entraîne le droit supplémentaire de 2 % sur tout le prix, CGI art. 133-III)"
+    )
+    reference = BO_50_25
 
 
 class demande_certificat_propriete(Variable):
@@ -170,6 +219,8 @@ class droits_enregistrement(Variable):
                     != TypeAcquisition.non_renseigne
                 )
                 | ~household("paiement_par_moyen_tracable", period)
+                | (household("montant_paye_en_especes", period) != 0)
+                | household("references_paiement_omises", period)
                 | household("demande_certificat_propriete", period)
             )
             if provided.any():
@@ -180,6 +231,8 @@ class droits_enregistrement(Variable):
             household("type_acquisition_immobiliere", period),
             max_(household("valeur_bien_acquis", period), 0),
             household("paiement_par_moyen_tracable", period),
+            household("montant_paye_en_especes", period),
+            household("references_paiement_omises", period),
             household("date_acte_enregistrement", period),
             params,
         )
@@ -202,6 +255,8 @@ class frais_conservation_fonciere(Variable):
                     != TypeAcquisition.non_renseigne
                 )
                 | ~household("paiement_par_moyen_tracable", period)
+                | (household("montant_paye_en_especes", period) != 0)
+                | household("references_paiement_omises", period)
                 | household("demande_certificat_propriete", period)
             )
             if provided.any():
@@ -264,7 +319,31 @@ class paiement_par_moyen_tracable_societe(Variable):
     definition_period = YEAR
     default_value = True
     label = "Prix acquitté par la société au moyen d'un paiement traçable"
-    reference = BO_CGI
+    reference = BO_50_25
+
+
+class montant_paye_en_especes_societe(Variable):
+    value_type = float
+    entity = Company
+    definition_period = YEAR
+    unit = "currency-MAD"
+    label = (
+        "Partie du prix acquittée en espèces par la société lors d'un "
+        "règlement mixte (CGI art. 133-III dernier alinéa)"
+    )
+    reference = BO_50_25
+
+
+class references_paiement_omises_societe(Variable):
+    value_type = bool
+    entity = Company
+    definition_period = YEAR
+    default_value = False
+    label = (
+        "Acte de la société ne mentionnant pas les modalités et références de "
+        "règlement (CGI art. 133-III)"
+    )
+    reference = BO_50_25
 
 
 class demande_certificat_propriete_societe(Variable):
@@ -293,6 +372,8 @@ class droits_enregistrement_societe(Variable):
                     != TypeAcquisition.non_renseigne
                 )
                 | ~company("paiement_par_moyen_tracable_societe", period)
+                | (company("montant_paye_en_especes_societe", period) != 0)
+                | company("references_paiement_omises_societe", period)
                 | company("demande_certificat_propriete_societe", period)
             )
             if provided.any():
@@ -303,6 +384,8 @@ class droits_enregistrement_societe(Variable):
             company("type_acquisition_immobiliere_societe", period),
             max_(company("valeur_bien_acquis_societe", period), 0),
             company("paiement_par_moyen_tracable_societe", period),
+            company("montant_paye_en_especes_societe", period),
+            company("references_paiement_omises_societe", period),
             company("date_acte_enregistrement_societe", period),
             params,
         )
@@ -325,6 +408,8 @@ class frais_conservation_fonciere_societe(Variable):
                     != TypeAcquisition.non_renseigne
                 )
                 | ~company("paiement_par_moyen_tracable_societe", period)
+                | (company("montant_paye_en_especes_societe", period) != 0)
+                | company("references_paiement_omises_societe", period)
                 | company("demande_certificat_propriete_societe", period)
             )
             if provided.any():

@@ -550,3 +550,150 @@ def test_transmission_without_input_before_2026_is_zero():
     simulation = _household_at(2025)
     assert float(simulation.calculate("droits_transmission_gratuite", "2025")[0]) == 0
     assert float(simulation.calculate("droits_mutation_par_deces", "2025")[0]) == 0
+
+
+def test_mixed_payment_applies_2_percent_only_to_cash_portion_household_and_company():
+    # Built property 1M DH with 200k cash -> 4% * 1M + 2% * 200k = 44,000 DH.
+    hh_default_tracable = _household(
+        type_acquisition_immobiliere="immeuble_bati",
+        valeur_bien_acquis=1_000_000,
+        montant_paye_en_especes=200_000,
+    )
+    hh_false_tracable = _household(
+        type_acquisition_immobiliere="immeuble_bati",
+        valeur_bien_acquis=1_000_000,
+        paiement_par_moyen_tracable=False,
+        montant_paye_en_especes=200_000,
+    )
+    assert float(
+        hh_default_tracable.calculate("droits_enregistrement", "2026")[0]
+    ) == pytest.approx(44_000)
+    assert float(
+        hh_false_tracable.calculate("droits_enregistrement", "2026")[0]
+    ) == pytest.approx(44_000)
+
+    comp = _company(
+        type_acquisition_immobiliere_societe="terrain_nu",
+        valeur_bien_acquis_societe=1_000_000,
+        montant_paye_en_especes_societe=300_000,
+    )
+    # 5% * 1M + 2% * 300k = 56,000 DH.
+    assert float(
+        comp.calculate("droits_enregistrement_societe", "2026")[0]
+    ) == pytest.approx(56_000)
+
+
+def test_omitted_references_charges_2_percent_on_full_price():
+    # Even if a partial cash amount is supplied, omitted references on the deed
+    # trigger 2% on the entire transaction price (CGI art. 133-III, 1st dash).
+    hh = _household(
+        type_acquisition_immobiliere="immeuble_bati",
+        valeur_bien_acquis=1_000_000,
+        montant_paye_en_especes=100_000,
+        references_paiement_omises=True,
+    )
+    assert float(hh.calculate("droits_enregistrement", "2026")[0]) == pytest.approx(
+        60_000
+    )
+
+    comp = _company(
+        type_acquisition_immobiliere_societe="fonds_commerce",
+        valeur_bien_acquis_societe=200_000,
+        references_paiement_omises_societe=True,
+    )
+    # 6% * 200k + 2% * 200k = 16,000 DH (no 300k threshold on fonds_commerce).
+    assert float(
+        comp.calculate("droits_enregistrement_societe", "2026")[0]
+    ) == pytest.approx(16_000)
+
+
+def test_mixed_payment_respects_300k_total_price_threshold_and_july_2026_date():
+    # Real estate at exactly 300,000 DH -> 0 surcharge despite cash portion.
+    at_300k = _household(
+        type_acquisition_immobiliere="immeuble_bati",
+        valeur_bien_acquis=300_000,
+        montant_paye_en_especes=100_000,
+    )
+    assert float(
+        at_300k.calculate("droits_enregistrement", "2026")[0]
+    ) == pytest.approx(12_000)
+
+    # Real estate at 300,001 DH -> total price > 300k, so 2% on 50k cash = 1,000 DH.
+    above_300k = _household(
+        type_acquisition_immobiliere="immeuble_bati",
+        valeur_bien_acquis=300_001,
+        montant_paye_en_especes=50_000,
+    )
+    assert float(
+        above_300k.calculate("droits_enregistrement", "2026")[0]
+    ) == pytest.approx(13_000.04)
+
+    # Act concluded on 2026-06-30 (before 2026-07-01 entry into force) -> 0 surcharge.
+    before_july = SimulationBuilder().build_from_dict(
+        SYSTEM,
+        {
+            "persons": {"Parent": {}},
+            "households": {
+                "Menage": {
+                    "adults": ["Parent"],
+                    "type_acquisition_immobiliere": {"2026": "immeuble_bati"},
+                    "valeur_bien_acquis": {"2026": 1_000_000},
+                    "montant_paye_en_especes": {"2026": 200_000},
+                    "references_paiement_omises": {"2026": True},
+                    "date_acte_enregistrement": {"ETERNITY": "2026-06-30"},
+                }
+            },
+        },
+    )
+    assert float(
+        before_july.calculate("droits_enregistrement", "2026")[0]
+    ) == pytest.approx(40_000)
+
+
+def test_mixed_payment_clipping_and_negative_inputs():
+    # Cash > total value is clipped to total value.
+    clipped = _household(
+        type_acquisition_immobiliere="immeuble_bati",
+        valeur_bien_acquis=500_000,
+        montant_paye_en_especes=900_000,
+    )
+    assert float(
+        clipped.calculate("droits_enregistrement", "2026")[0]
+    ) == pytest.approx(30_000)
+
+    # Negative cash is clamped to 0.
+    neg = _household(
+        type_acquisition_immobiliere="immeuble_bati",
+        valeur_bien_acquis=500_000,
+        montant_paye_en_especes=-100_000,
+    )
+    assert float(neg.calculate("droits_enregistrement", "2026")[0]) == pytest.approx(
+        20_000
+    )
+
+
+@pytest.mark.parametrize(
+    ("entity_fn", "var_out", "input_name", "value"),
+    [
+        (_household_at, "droits_enregistrement", "montant_paye_en_especes", 50_000),
+        (_household_at, "droits_enregistrement", "references_paiement_omises", True),
+        (
+            _company_at,
+            "droits_enregistrement_societe",
+            "montant_paye_en_especes_societe",
+            50_000,
+        ),
+        (
+            _company_at,
+            "droits_enregistrement_societe",
+            "references_paiement_omises_societe",
+            True,
+        ),
+    ],
+)
+def test_art_133_III_new_inputs_before_2026_raise(
+    entity_fn, var_out, input_name, value
+):
+    simulation = entity_fn(2025, **{input_name: value})
+    with pytest.raises(ValueError, match="Registration duties"):
+        simulation.calculate(var_out, "2025")
