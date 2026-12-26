@@ -123,6 +123,58 @@
         frais_conservation_fonciere: 15100
         frais_acquisition_immobiliere_totaux: 75100
 
+- name: Paiement mixte (art. 133-III) — 2 % uniquement sur la partie payée en espèces
+  period: 2026
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        type_acquisition_immobiliere: immeuble_bati
+        valeur_bien_acquis: {2026: 1000000}
+        montant_paye_en_especes: {2026: 200000}
+  output:
+    households:
+      Menage:
+        droits_enregistrement: 44000
+        frais_conservation_fonciere: 15100
+        frais_acquisition_immobiliere_totaux: 59100
+
+- name: Fonds de commerce <= 300 000 DH en paiement mixte — 2 % sur les espèces sans seuil
+  period: 2026
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        type_acquisition_immobiliere: fonds_commerce
+        valeur_bien_acquis: {2026: 200000}
+        montant_paye_en_especes: {2026: 50000}
+  output:
+    households:
+      Menage:
+        droits_enregistrement: 13000
+        frais_conservation_fonciere: 0
+        frais_acquisition_immobiliere_totaux: 13000
+
+- name: Références de paiement omises dans l'acte — 2 % sur la totalité du prix
+  period: 2026
+  input:
+    persons:
+      Parent: {}
+    households:
+      Menage:
+        adults: [Parent]
+        type_acquisition_immobiliere: immeuble_bati
+        valeur_bien_acquis: {2026: 1000000}
+        references_paiement_omises: {2026: true}
+  output:
+    households:
+      Menage:
+        droits_enregistrement: 60000
+
 - name: Type d'acquisition non renseigné — aucun droit
   period: 2026
   input:
