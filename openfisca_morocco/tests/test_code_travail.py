@@ -220,3 +220,79 @@ def test_monthly_smig_is_the_hourly_rate_times_191(period):
     assert params.smig_mensuel == pytest.approx(
         round(params.smig_horaire * params.heures_mensuelles, 2), abs=0.01
     )
+
+
+@pytest.mark.parametrize(
+    ("period", "expected_daily"),
+    [
+        ("2004-06-07", 47.77),
+        ("2004-07-01", 50.00),
+        ("2008-07-01", 52.50),
+        ("2009-07-01", 55.12),
+        ("2011-07-01", 60.63),
+        ("2012-07-01", 63.39),
+        ("2014-07-01", 66.56),
+        ("2015-07-01", 69.73),
+        ("2019-07-01", 73.22),
+        ("2020-07-01", 76.70),
+        ("2022-09-01", 84.37),
+        ("2023-09-01", 88.58),
+        ("2025-03-01", 88.58),
+        ("2025-04-01", 93.00),
+        ("2026-03-01", 93.00),
+        ("2026-04-01", 97.44),
+    ],
+)
+def test_smag_schedule_and_26_day_monthly_equivalent(period, expected_daily):
+    params = TBS.parameters(period).code_travail.smag
+    assert params.jours_mensuels == 26
+    assert params.smag_journalier == pytest.approx(expected_daily, abs=0.001)
+    assert params.smag_mensuel == pytest.approx(round(expected_daily * 26, 2), abs=0.01)
+
+
+def test_salaire_conforme_smag_excludes_benefits_in_kind_art_357():
+    # April 2026 SMAG mensuel = 97.44 * 26 = 2,533.44 DH.
+    # Cash wage 2,400 + benefits in kind 300 = 2,700 gross, but art. 357
+    # excludes benefits in kind from agricultural minimum-wage compliance.
+    non_compliant = simulate(
+        {
+            "salaire_de_base": {"2026-04": 2400},
+            "avantages_en_nature": {"2026-04": 300},
+            "secteur_agricole": {"2026-04": True},
+        }
+    )
+    assert not bool(non_compliant.calculate("salaire_conforme_smag", "2026-04")[0])
+
+    # Exact cash compliance in March 2026 (93.00 * 26 = 2,418.00) vs April 2026 (2,533.44).
+    march = simulate({"salaire_brut_global": {"2026-03": 2418.00}})
+    april = simulate({"salaire_brut_global": {"2026-04": 2418.00}})
+    assert bool(march.calculate("salaire_conforme_smag", "2026-03")[0])
+    assert not bool(april.calculate("salaire_conforme_smag", "2026-04")[0])
+
+
+def test_smig_textile_historical_series_and_convergence():
+    assert (
+        TBS.parameters(
+            "2008-07-01"
+        ).code_travail.smig_textile.regime_derogatoire_en_vigueur
+        == 1
+    )
+    assert TBS.parameters(
+        "2008-07-01"
+    ).code_travail.smig_textile.smig_textile_horaire == pytest.approx(9.90)
+    assert TBS.parameters(
+        "2011-07-01"
+    ).code_travail.smig_textile.smig_textile_horaire == pytest.approx(11.17)
+    assert TBS.parameters(
+        "2013-01-01"
+    ).code_travail.smig_textile.smig_textile_horaire == pytest.approx(12.24)
+    assert (
+        TBS.parameters(
+            "2014-07-01"
+        ).code_travail.smig_textile.regime_derogatoire_en_vigueur
+        == 0
+    )
+    assert (
+        TBS.parameters("2014-07-01").code_travail.smig_textile.smig_textile_horaire
+        == 0.0
+    )

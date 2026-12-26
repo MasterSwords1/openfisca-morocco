@@ -106,7 +106,7 @@ The right is conditioned on `licenciement_sans_faute`: a dismissal for grave
 misconduct (art. 61) produces no statutory indemnity. Article 56 floors the
 reference salary at the SMIG.
 
-## SMIG
+## SMIG, SMAG and historical textile SMIG
 
 `smig_horaire` and `smig_mensuel` are dated from July 2004. The monthly amount
 is the hourly rate × 191 hours. At the time of writing:
@@ -122,6 +122,22 @@ with `smig_mensuel`. At the exact centime the check allows a half-centime
 numerical tolerance: an annual amount divided by twelve can be stored a
 fraction below the published monthly SMIG in float32. The tolerance cannot
 flip a verdict at a whole centime.
+
+`code_travail.smag` encodes the agricultural minimum daily cash wage
+(`smag_journalier`, 2004–2026, excluding benefits in kind per art. 357) and its
+26-day monthly reference (`smag_mensuel = smag_journalier × 26`, modelling
+convention aligned with art. 184's 2 496 h/year and CNSS practice). Note that
+the 2025 and 2026 decrees stagger SMAG increases to **1 April** (`93.00 DH/day`
+on `2025-04-01`, `97.44 DH/day` on `2026-04-01`). `salaire_conforme_smag`
+checks `salaire_brut_global − max(avantages_en_nature, 0)` against
+`smag_mensuel`, and setting `secteur_agricole = True` switches the CNSS family
+allowance 60 % floor (`remplit_condition_salaire_af`) to `smag_mensuel`
+(Décret n° 2-08-358, art. 2).
+
+`code_travail.smig_textile` preserves the historical 2008–2013 transitional
+textile and clothing sector hourly rates (Décrets n° 2-08-292 art. 3 and
+n° 2-11-247 art. 3), deactivated from `2014-07-01` upon permanent convergence
+with the general SMIG (Décret n° 2-14-343).
 
 ## Overtime
 
@@ -215,9 +231,10 @@ inputs.
   seniority. The model always applies the statutory steps, so a caller in that
   case should supply `salaire_brut_global` directly instead of
   `salaire_de_base`; the direct input overrides the bonus formula.
-- **Non-agricultural activities only.** The SMIG series and the overtime bands
-  are those of non-agricultural activities; SMAG, the agricultural overtime
-  hours and part-time prorating are not modelled.
+- **Non-agricultural overtime bands and full-time schedule.** SMAG and the
+  agricultural CNSS family-allowance floor are modelled, but agricultural
+  overtime night bands (20 h–5 h), seasonal 6-month averaging for family
+  allowances (Décret 2-08-358 art. 2 al. 2), and part-time prorating are not.
 - **Overtime cap is reported, not enforced.** `heures_supplementaires_conformes`
   is a boolean; the model does not refuse or reprice hours beyond the cap.
 - **Paid leave is accrual only.** `conges_jours_acquis` assumes a full year of

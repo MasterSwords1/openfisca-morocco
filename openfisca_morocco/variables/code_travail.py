@@ -196,6 +196,40 @@ class salaire_conforme_smig(Variable):
         )
 
 
+class secteur_agricole(Variable):
+    value_type = bool
+    entity = Person
+    definition_period = MONTH
+    default_value = False
+    label = (
+        "Salarié relevant du secteur agricole (SMAG applicable au lieu du SMIG, "
+        "Code du travail art. 356–358 et Décret n° 2-08-358 art. 2)"
+    )
+    reference = "https://www.sgg.gov.ma/BO/bo_fr/2004/bo_5210_fr.pdf#page=40"
+
+
+class salaire_conforme_smag(Variable):
+    value_type = bool
+    entity = Person
+    definition_period = MONTH
+    label = (
+        "Le salaire en espèces atteint-il le SMAG mensuel (26 jours, hors "
+        "avantages en nature) ? (articles 356 à 358)"
+    )
+    reference = "https://www.sgg.gov.ma/BO/bo_fr/2004/bo_5210_fr.pdf#page=40"
+
+    def formula(person, period, parameters):
+        _check_labor_period(period)
+        smag = parameters(period).code_travail.smag
+        # Art. 357 du Code du travail : dans les activités agricoles, les
+        # avantages en nature ne sont pas pris en compte pour le calcul du
+        # salaire minimum légal.
+        salaire_especes = person("salaire_brut_global", period) - max_(
+            person("avantages_en_nature", period), 0
+        )
+        return salaire_especes >= (smag.smag_mensuel - _CENTIME_TOLERANCE)
+
+
 # --- Heures supplémentaires (articles 196 à 202, décret n° 2-04-570) ---------
 
 _DECRET_HEURES_SUPPLEMENTAIRES = "https://www.sgg.gov.ma/BO/bo_fr/2005/BO_5280_fr.pdf"

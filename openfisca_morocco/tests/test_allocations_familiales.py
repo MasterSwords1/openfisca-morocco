@@ -453,3 +453,66 @@ def test_family_allowance_amounts_history(tbs, period, rangs_1_a_3, rangs_4_a_6)
     params = tbs.parameters(period).prestations_sociales.allocations_familiales.cnss
     assert params.montant_enfants_1_a_3 == rangs_1_a_3
     assert params.montant_enfants_4_a_6 == rangs_4_a_6
+
+
+def test_agricultural_wage_condition_uses_60_percent_smag(tbs):
+    """Décret n° 2-08-358 art. 2: agricultural workers use 60 % of monthly SMAG."""
+    # April 2026: SMAG = 97.44 * 26 = 2,533.44 -> 60% = 1,520.064 DH
+    # (vs non-agricultural SMIG = 3,422.72 -> 60% = 2,053.632 DH).
+    smag_threshold_apr = float(
+        0.6 * tbs.parameters("2026-04").code_travail.smag.smag_mensuel
+    )
+    # March 2026 still uses April 2025 SMAG (93.00 * 26 = 2,418.00 -> 60% = 1,450.80 DH).
+    smag_threshold_mar = float(
+        0.6 * tbs.parameters("2026-03").code_travail.smag.smag_mensuel
+    )
+    assert smag_threshold_mar == pytest.approx(1450.80, abs=0.01)
+    assert smag_threshold_apr == pytest.approx(1520.064, abs=0.01)
+
+    sim = SimulationBuilder().build_from_dict(
+        tbs,
+        {
+            "persons": {
+                "agri_ok": {
+                    "salaire_brut": {"2026-04": 1600.0},
+                    "secteur_agricole": {"2026-04": True},
+                },
+                "agri_low": {
+                    "salaire_brut": {"2026-04": 1500.0},
+                    "secteur_agricole": {"2026-04": True},
+                },
+                "non_agri_same_wage": {
+                    "salaire_brut": {"2026-04": 1600.0},
+                    "secteur_agricole": {"2026-04": False},
+                },
+                "c1": dict(CHILD),
+                "c2": dict(CHILD),
+                "c3": dict(CHILD),
+            },
+            "households": {
+                "h_agri_ok": {"adults": ["agri_ok"], "children": ["c1"]},
+                "h_agri_low": {"adults": ["agri_low"], "children": ["c2"]},
+                "h_non_agri": {"adults": ["non_agri_same_wage"], "children": ["c3"]},
+            },
+        },
+    )
+    assert list(sim.calculate("allocations_familiales", "2026-04")) == pytest.approx(
+        [300.0, 0.0, 0.0]
+    )
+
+    # March 2026 boundary: 1,500 DH passes 60% SMAG in March (1,450.80) but fails in April (1,520.06).
+    sim_mar = SimulationBuilder().build_from_dict(
+        tbs,
+        {
+            "persons": {
+                "agri": {
+                    "salaire_brut": {"2026-03": 1500.0, "2026-04": 1500.0},
+                    "secteur_agricole": {"2026-03": True, "2026-04": True},
+                },
+                "c": dict(CHILD),
+            },
+            "households": {"h": {"adults": ["agri"], "children": ["c"]}},
+        },
+    )
+    assert float(sim_mar.calculate("allocations_familiales", "2026-03")[0]) == 300.0
+    assert float(sim_mar.calculate("allocations_familiales", "2026-04")[0]) == 0.0

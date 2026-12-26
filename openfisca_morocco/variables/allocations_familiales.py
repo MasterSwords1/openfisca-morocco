@@ -34,11 +34,12 @@ l'assuré. L'âge limite dépend de la situation :
 
 Conditions d'ouverture du droit modélisées :
 - rémunération : l'assuré doit percevoir un salaire mensuel au moins égal à
-  60 % du SMIG (Décret 2-08-358, art. 2), modélisé par
-  `remplit_condition_salaire_af` à partir de `salaire_brut` et du SMIG non
-  agricole (`code_travail.smig.smig_mensuel`). Le SMAG agricole et les
-  secteurs à régime particulier ne sont pas modélisés : la condition utilise
-  le SMIG non agricole ;
+  60 % du SMIG non agricole ou du SMAG agricole (Décret 2-08-358, art. 2),
+  modélisé par `remplit_condition_salaire_af` à partir de `salaire_brut`,
+  `secteur_agricole` (`False` par défaut), `code_travail.smig.smig_mensuel`
+  et `code_travail.smag.smag_mensuel` (convention de 26 jours/mois). Les
+  travailleurs saisonniers (moyenne sur six mois, art. 2 al. 2) ne sont pas
+  modélisés ;
 - affiliation : 108 jours de cotisations pendant six mois civils
   d'immatriculation (dahir 1-72-184, art. 40) ; le modèle ne peut pas la
   déduire de ses données, elle est exposée par l'input
@@ -62,7 +63,7 @@ Le rang est la position parmi les enfants éligibles, et non l'ordre de
 naissance : des enfants devenus inéligibles ne consomment pas de rang.
 
 Entités :
-- `remplit_condition_salaire_af` : Salaire mensuel au moins égal à 60 % du SMIG (Person, bool, MONTH)
+- `remplit_condition_salaire_af` : Salaire mensuel au moins égal à 60 % du SMIG (ou du SMAG en secteur agricole) (Person, bool, MONTH)
 - `remplit_condition_108_jours_af` : Affiliation de 108 jours déclarée par l'appelant (Person, bool, MONTH, défaut vrai)
 - `nombre_enfants` : Nombre d'enfants à charge ouvrant droit (Household, entier, MONTH)
 - `allocations_familiales` : Montant mensuel servi au ménage (Household, float, MONTH)
@@ -139,16 +140,26 @@ class remplit_condition_salaire_af(Variable):
     definition_period = MONTH
     label = (
         "Assuré percevant un salaire mensuel au moins égal à 60 % du SMIG "
-        "(condition d'ouverture des allocations familiales CNSS)"
+        "(ou du SMAG en secteur agricole) — condition d'ouverture des "
+        "allocations familiales CNSS"
     )
     reference = (
-        "https://www.sgg.gov.ma/BO/bo_ar/2008/BO_5649_ar.pdf"  # Décret 2-08-358, art. 2
+        "https://www.sgg.gov.ma/BO/bo_ar/2008/BO_5649_ar.pdf#page=7"
+        # Décret 2-08-358, art. 2
     )
 
     def formula(person, period, parameters):
         cnss = parameters(period).prestations_sociales.allocations_familiales.cnss
         smig_mensuel = parameters(period).code_travail.smig.smig_mensuel
-        return person("salaire_brut", period) >= cnss.part_smig_minimale * smig_mensuel
+        smag_mensuel = parameters(period).code_travail.smag.smag_mensuel
+        salaire_minimum = where(
+            person("secteur_agricole", period),
+            smag_mensuel,
+            smig_mensuel,
+        )
+        return (
+            person("salaire_brut", period) >= cnss.part_smig_minimale * salaire_minimum
+        )
 
 
 class remplit_condition_108_jours_af(Variable):
