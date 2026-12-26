@@ -98,6 +98,11 @@ reduit_14:
     unit: /1
     metadata:
       reference:
+        2004-01-01:
+          - title: >-
+              Loi de finances n° 48-03 pour 2004, article 12, BO n° 5174 — taux
+              réduits de 7 % (art. 15-1°) et 14 % (art. 15-3°), p. 18
+            href: https://www.sgg.gov.ma/BO/bo_fr/2004/BO_5174_fr.pdf
         2024-01-01:
           - title: Loi de finances n° 55-23 pour 2024, article 99 réécrit en A) 20 % / B) 10 % et article 98 abrogé à compter du 1er janvier 2024; BO n° 7259 bis du 25 décembre 2023
             href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
@@ -138,6 +143,11 @@ reduit_7:
     unit: /1
     metadata:
       reference:
+        2004-01-01:
+          - title: >-
+              Loi de finances n° 48-03 pour 2004, article 12, BO n° 5174 — taux
+              réduits de 7 % (art. 15-1°) et 14 % (art. 15-3°), p. 18
+            href: https://www.sgg.gov.ma/BO/bo_fr/2004/BO_5174_fr.pdf
         2024-01-01:
           - title: Loi de finances n° 55-23 pour 2024, article 99 réécrit en A) 20 % / B) 10 % à compter du 1er janvier 2024; BO n° 7259 bis du 25 décembre 2023, p. 2931
             href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
