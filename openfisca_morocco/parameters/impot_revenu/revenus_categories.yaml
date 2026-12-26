@@ -105,8 +105,8 @@ capitaux_mobiliers:
 
   taux_dividendes:
     description: >-
-      Taux libératoire des produits d'actions et parts sociales (15 % jusqu'en
-      2022 ; barème transitoire par exercice d'origine des bénéfices en
+      Taux libératoire des produits d'actions et parts sociales (10 % de 2007
+      à 2012, article 73-II-B-2° ; 15 % de 2013 à 2022 ; barème transitoire par exercice d'origine des bénéfices en
       2023-2024 ; barème dégressif par date de distribution depuis 2025,
       articles 73-II-B-7° et 247-XXXVII-C)
     unit: /1
@@ -114,13 +114,25 @@ capitaux_mobiliers:
       reference:
         2007-01-01:
           - title: >-
-              Loi de finances n° 43-06 pour 2007, CGI article 73-II-C-3° (taux
-              de 15 % maintenu jusqu'au 31 décembre 2022, confirmé par la LF
-              n° 50-22 art. 247-XXXVII-C ; en 2023-2024 le taux dépendait de
-              l'exercice d'origine des bénéfices : 15 % FIFO pré-2023 ou
-              13,75 % / 12,50 %), BO n° 5487 bis du 1er janvier 2007, p. 36 et
-              BO n° 7154 bis du 23 décembre 2022, pp. 2165-2166
-            href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=39
+              Loi de finances n° 43-06 pour 2007, Code général des impôts,
+              article 73-II-B-2° : taux de 10 % pour les produits énumérés à
+              l'article 66-I-A (produits des actions, parts sociales et
+              revenus assimilés), BO n° 5487 bis du 1er janvier 2007, p. 36
+            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=36
+        2013-01-01:
+          - title: >-
+              Loi de finances n° 115-12 pour 2013, article 7-I (abrogation de
+              l'article 73-II-B-2° et inscription des produits de l'article
+              66-I-A au taux de 15 % de l'article 73-II-C-3°) et article 7-II-10
+              (applicable aux produits versés, mis à la disposition ou inscrits
+              en compte des personnes physiques à compter du 1er janvier 2013),
+              BO n° 6113 bis du 31 décembre 2012, pp. 3025 et 3035 ; taux
+              maintenu jusqu'au 31 décembre 2022 (LF n° 50-22, article
+              247-XXXVII-C ; en 2023-2024 le taux dépendait de l'exercice
+              d'origine des bénéfices : 15 % pour les bénéfices antérieurs à
+              2023 ou 13,75 % / 12,50 %), BO n° 7154 bis du 23 décembre 2022,
+              pp. 2165-2166
+            href: https://www.sgg.gov.ma/BO/bo_fr/2012/bo_6113-bis_fr.pdf#page=63
         2025-01-01:
           - title: >-
               Loi de finances n° 60-24 pour 2025, CGI article 73-II-B-7° et
@@ -144,6 +156,8 @@ capitaux_mobiliers:
             href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7362_fr.pdf#page=39
     values:
       2007-01-01:
+        value: 0.10
+      2013-01-01:
         value: 0.15
       2025-01-01:
         value: 0.125

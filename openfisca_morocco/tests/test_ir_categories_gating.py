@@ -390,7 +390,7 @@ def test_professional_regimes_backdated_from_2022_and_historical_parameters():
         0
     ] == pytest.approx(3_480)
 
-    # Historical parameter checks: auto-entrepreneur 2014 (1 %/2 %) vs 2019 (0.5 %/1 %), dividends 2007-2022 (15 %).
+    # Historical parameter checks: auto-entrepreneur 2014 (1 %/2 %) vs 2019 (0.5 %/1 %), dividends 2007-2012 (10 %), 2013-2022 (15 %).
     ae_2014 = SYSTEM.parameters(
         "2014-01-01"
     ).impot_revenu.regimes_professionnels.auto_entrepreneur
@@ -401,9 +401,15 @@ def test_professional_regimes_backdated_from_2022_and_historical_parameters():
     assert ae_2014.taux_services == pytest.approx(0.02)
     assert ae_2019.taux_commercial == pytest.approx(0.005)
     assert ae_2019.taux_services == pytest.approx(0.01)
-    assert (
-        SYSTEM.parameters(
-            "2022-01-01"
-        ).impot_revenu.revenus_categories.capitaux_mobiliers.taux_dividendes
-        == pytest.approx(0.15)
-    )
+    for date, rate in (
+        ("2007-01-01", 0.10),
+        ("2012-12-31", 0.10),
+        ("2013-01-01", 0.15),
+        ("2022-01-01", 0.15),
+    ):
+        assert (
+            SYSTEM.parameters(
+                date
+            ).impot_revenu.revenus_categories.capitaux_mobiliers.taux_dividendes
+            == pytest.approx(rate)
+        )
