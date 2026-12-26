@@ -514,7 +514,8 @@ class impot_sur_le_revenu(Variable):
     def formula(person, period, parameters):
         brut = person("ir_brut", period)
         deduction = person("deduction_charges_famille", period)
-        apres_deduction = max_(brut - deduction, 0)
+        reduction_pensions = person("reduction_ir_pensions_regimes_base", period)
+        apres_deduction = max_(brut - deduction - reduction_pensions, 0)
         # La retenue foncière est imputée sur l'impôt dû, sans restitution de
         # l'excédent : le plancher à zéro borne déjà le crédit. Avec l'option
         # libératoire, les loyers sont hors du barème et la retenue ne s'impute

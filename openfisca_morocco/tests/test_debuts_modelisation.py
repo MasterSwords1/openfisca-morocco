@@ -49,6 +49,11 @@ LIES_A_UN_PARAMETRE = [
         "impot_revenu.deductions_globales.taux_plafond_logement",
     ),
     ("DEBUT_PATRIMOINE", "impot_revenu.patrimoine"),
+    ("DEBUT_IMPOSITION_PENSIONS", "impot_revenu.pensions"),
+    (
+        "DEBUT_ABATTEMENT_PENSIONS_SEUIL",
+        "impot_revenu.pensions.seuil_premiere_tranche",
+    ),
     ("DEBUT_REGIMES_PROFESSIONNELS", "impot_revenu.regimes_professionnels"),
     (
         "DEBUT_COTISATIONS_INDEPENDANTS",
@@ -69,7 +74,6 @@ LIES_A_UN_PARAMETRE = [
 # constant listed here really has no parameter.
 SANS_PARAMETRE = {
     "DEBUT_REVENUS_ETRANGERS",
-    "DEBUT_IMPOSITION_PENSIONS",
 }
 
 # A period start compared with a number is a start guard that bypasses

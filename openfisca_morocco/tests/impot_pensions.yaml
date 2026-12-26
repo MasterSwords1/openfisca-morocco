@@ -148,3 +148,40 @@
     households:
       Menage:
         impot_sur_le_revenu_menage: 18480
+
+# --- Régime transitoire 2025 (LF n° 60-24 art. 8-IV-8) -----------------------
+
+- name: Pension de base RCAR en 2025, réduction transitoire de 50 % d'IR
+  period: 2025
+  absolute_error_margin: 0.05
+  input:
+    type_liquidation_rcar:
+      2025: normale
+    salaire_annuel_moyen_carriere_rcar:
+      2025: 240000
+    annees_services_valables_rcar:
+      2025: 40
+    age_liquidation_rcar:
+      2025: 60
+  output:
+    pension_regimes_base_annuelle: 192000
+    pension_exoneree_annuelle: 0
+    abattement_pension_annuel: 127200  # 168 000 × 70 % + 24 000 × 40 %
+    pension_nette_imposable_annuelle: 64800
+    ir_brut: 2960  # 20 % × 64 800 − 10 000
+    reduction_ir_pensions_regimes_base: 1480  # 50 % × 2 960
+    retenue_pension_annuelle: 1480
+    impot_sur_le_revenu: 1480
+    pension_nette_annuelle: 190520
+
+- name: Pension de groupe CIMR en 2025, pleinement imposable (hors réduction 50 %)
+  period: 2025
+  absolute_error_margin: 0.01
+  input:
+    pension_complementaire_cimr_annuelle: 240000
+  output:
+    pension_exoneree_annuelle: 0
+    pension_nette_imposable_annuelle: 93600
+    reduction_ir_pensions_regimes_base: 0
+    retenue_pension_annuelle: 10080
+    impot_sur_le_revenu: 10080
