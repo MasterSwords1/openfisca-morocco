@@ -2,10 +2,14 @@ FROM node:26-bullseye AS build
 WORKDIR /app
 ARG API_URL=http://localhost:5000
 COPY explorer/patches/legislation-explorer.patch /tmp/legislation-explorer.patch
+COPY explorer/module_categories.json /tmp/module_categories.json
+COPY explorer/generate_variable_categories.js /tmp/generate_variable_categories.js
+COPY openfisca_morocco/variables /tmp/variables
 RUN git clone https://github.com/openfisca/legislation-explorer.git . \
     && git checkout 8a93870bd055e3bec2a7dbbe826730b43ec96a4a \
     && git apply /tmp/legislation-explorer.patch \
-    && rm -rf .git
+    && node /tmp/generate_variable_categories.js /tmp/variables /tmp/module_categories.json /app/src/components/pages/variable-categories.json \
+    && rm -rf .git /tmp/variables /tmp/module_categories.json /tmp/generate_variable_categories.js
 ENV API_URL=${API_URL}
 # webpack 4 hashes with MD4, which OpenSSL 3 (Node 17+) no longer provides by
 # default. The legacy provider keeps the build working on current Node.
