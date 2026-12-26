@@ -283,3 +283,120 @@ def test_credit_can_reduce_the_cm_floor_to_zero():
     )
     assert simulation.calculate("is_du_brut", "2026")[0] == 3_000
     assert simulation.calculate("is_net_a_payer", "2026")[0] == 0
+
+
+def test_microfinance_sa_exclusion_2026_falls_back_to_general_schedule():
+    below = _company(
+        year=2026,
+        benefice_fiscal=50_000_000,
+        chiffre_affaires_annuel=100_000_000,
+        est_etablissement_financier=True,
+        exclusion_taux_financier_microfinance=True,
+    )
+    assert below.calculate("taux_is_applique", "2026")[0] == pytest.approx(0.20)
+    assert below.calculate("is_theorique", "2026")[0] == pytest.approx(10_000_000)
+
+    at_100m = _company(
+        year=2026,
+        benefice_fiscal=100_000_000,
+        chiffre_affaires_annuel=200_000_000,
+        est_etablissement_financier=True,
+        exclusion_taux_financier_microfinance=True,
+    )
+    assert at_100m.calculate("taux_is_applique", "2026")[0] == pytest.approx(0.35)
+    assert at_100m.calculate("is_theorique", "2026")[0] == pytest.approx(35_000_000)
+
+    also_excluded_35 = _company(
+        year=2026,
+        benefice_fiscal=100_000_000,
+        chiffre_affaires_annuel=200_000_000,
+        est_etablissement_financier=True,
+        exclusion_taux_financier_microfinance=True,
+        exclusion_taux_35=True,
+    )
+    assert also_excluded_35.calculate("taux_is_applique", "2026")[0] == pytest.approx(
+        0.20
+    )
+
+    crossed_prior_year = _company(
+        year=2026,
+        benefice_fiscal=50_000_000,
+        chiffre_affaires_annuel=100_000_000,
+        est_etablissement_financier=True,
+        exclusion_taux_financier_microfinance=True,
+        benefice_sous_seuil_trois_ans=False,
+    )
+    assert crossed_prior_year.calculate("taux_is_applique", "2026")[0] == pytest.approx(
+        0.35
+    )
+
+
+@pytest.mark.parametrize(
+    ("year", "expected_rate"),
+    [
+        (2023, 0.3775),
+        (2024, 0.385),
+        (2025, 0.3925),
+    ],
+)
+def test_microfinance_exclusion_not_retroactive_before_2026(year, expected_rate):
+    simulation = _company(
+        year=year,
+        benefice_fiscal=50_000_000,
+        chiffre_affaires_annuel=100_000_000,
+        est_etablissement_financier=True,
+        exclusion_taux_financier_microfinance=True,
+    )
+    assert simulation.calculate("taux_is_applique", str(year))[0] == pytest.approx(
+        expected_rate
+    )
+
+
+def test_microfinance_exclusion_flag_has_no_effect_on_non_financial_company():
+    simulation = _company(
+        year=2026,
+        benefice_fiscal=150_000_000,
+        chiffre_affaires_annuel=500_000_000,
+        est_etablissement_financier=False,
+        exclusion_taux_financier_microfinance=True,
+    )
+    assert simulation.calculate("taux_is_applique", "2026")[0] == pytest.approx(0.35)
+
+
+def test_microfinance_exclusion_vectorized_and_parameters():
+    params_2025 = SYSTEM.parameters("2025-01-01").impot_societes.taux
+    params_2026 = SYSTEM.parameters("2026-01-01").impot_societes.taux
+    assert params_2025.exclusion_microfinance_en_vigueur == 0
+    assert params_2026.exclusion_microfinance_en_vigueur == 1
+    assert params_2026.duree_exclusion_microfinance == 5
+
+    situation = {
+        "persons": {"G1": {}, "G2": {}, "G3": {}, "G4": {}},
+        "companies": {
+            "Banque": {
+                "membres": ["G1"],
+                "benefice_fiscal": {2026: 50_000_000},
+                "est_etablissement_financier": {2026: True},
+            },
+            "MicrofinancePme": {
+                "membres": ["G2"],
+                "benefice_fiscal": {2026: 50_000_000},
+                "est_etablissement_financier": {2026: True},
+                "exclusion_taux_financier_microfinance": {2026: True},
+            },
+            "MicrofinanceGrande": {
+                "membres": ["G3"],
+                "benefice_fiscal": {2026: 120_000_000},
+                "est_etablissement_financier": {2026: True},
+                "exclusion_taux_financier_microfinance": {2026: True},
+            },
+            "Pme": {
+                "membres": ["G4"],
+                "benefice_fiscal": {2026: 500_000},
+            },
+        },
+    }
+    sim = SimulationBuilder().build_from_dict(SYSTEM, situation)
+    assert list(sim.calculate("taux_is_applique", "2026")) == pytest.approx(
+        [0.40, 0.20, 0.35, 0.20]
+    )

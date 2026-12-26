@@ -10,7 +10,12 @@ IS (article 19) :
   convention d'investissement d'au moins 1,5 milliard de DH) ;
 - 40 % pour les établissements de crédit et organismes assimilés, Bank
   Al-Maghrib, la Caisse de dépôt et de gestion et les entreprises d'assurances
-  et de réassurance.
+  et de réassurance (article 19-I-C), à l'exclusion, à compter des exercices
+  ouverts au 1er janvier 2026 et pendant cinq exercices consécutifs à compter
+  du premier exercice d'exploitation, des institutions de microfinance
+  constituées sous forme de société anonyme ayant bénéficié de l'apport des
+  éléments d'actif et du passif des associations de microfinance (LF n° 50-25
+  pour 2026, art. 7-I et IV-4, BO n° 7465 bis pp. 3832 et 3841).
 
 CM (article 144) : assise sur le chiffre d'affaires hors taxes et les autres
 produits d'exploitation et financiers, au taux de 0,25 %, ramené à 0,15 % pour
@@ -85,6 +90,23 @@ class est_etablissement_financier(Variable):
         "ou entreprise d'assurances et de réassurance"
     )
     reference = "https://www.tax.gov.ma"  # CGI, article 19-I-C
+
+
+class exclusion_taux_financier_microfinance(Variable):
+    value_type = bool
+    entity = Company
+    definition_period = YEAR
+    default_value = False
+    label = (
+        "Institution de microfinance constituée en société anonyme ayant "
+        "bénéficié de l'apport d'actif et de passif d'une association de "
+        "microfinance, dans ses cinq premiers exercices consécutifs "
+        "d'exploitation (exclue du taux de 40 % à compter de 2026)"
+    )
+    reference = (
+        "https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf#page=24"
+        # LF n° 50-25 pour 2026, art. 7-I (CGI art. 19-I-C al. 2) et art. 7-IV-4
+    )
 
 
 class benefice_sous_seuil_trois_ans(Variable):
@@ -173,8 +195,11 @@ class taux_is_applique(Variable):
                 params.taux_normal_tranche_3,
             ),
         )
+        exclu_financier = company(
+            "exclusion_taux_financier_microfinance", period
+        ) & bool(params.exclusion_microfinance_en_vigueur)
         return where(
-            company("est_etablissement_financier", period),
+            company("est_etablissement_financier", period) & (~exclu_financier),
             params.taux_financier,
             where(taux_eleve, params.taux_eleve, taux_normal_applique),
         )

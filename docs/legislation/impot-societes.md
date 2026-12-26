@@ -17,6 +17,16 @@ City service companies, industrial acceleration zones, and companies bound by
 an investment convention of at least 1.5 billion DH. The model exposes
 `exclusion_taux_35`; the caller asserts the exclusion.
 
+From fiscal years opening on or after **2026-01-01** (LF n° 50-25 pour 2026,
+art. 7-I and IV-4, BO n° 7465 bis pp. 3832 & 3841), microfinance institutions
+incorporated as *sociétés anonymes* benefiting from the transfer of assets and
+liabilities of microfinance associations are excluded from the 40 % financial
+rate for their first five consecutive operating fiscal years (falling back to
+the general 20 % / 35 % schedule). The model exposes
+`exclusion_taux_financier_microfinance`; it is gated by
+`impot_societes.taux.exclusion_microfinance_en_vigueur` so it has no effect
+before 2026.
+
 The three-year condition is exposed as `benefice_sous_seuil_trois_ans`
 (default `True`). The model does not inspect prior years: the years **after** a
 crossing must set it to `False` for three consecutive exercises, which applies
@@ -68,8 +78,9 @@ against the CM.
 
 Inputs: `benefice_fiscal`, `chiffre_affaires_annuel`,
 `produits_accessoires_financiers`, `chiffre_affaires_produits_taux_reduit`,
-`est_etablissement_financier`, `benefice_sous_seuil_trois_ans`,
-`exclusion_taux_35`, `exonere_cotisation_minimale`, `credit_impot`.
+`est_etablissement_financier`, `exclusion_taux_financier_microfinance`,
+`benefice_sous_seuil_trois_ans`, `exclusion_taux_35`,
+`exonere_cotisation_minimale`, `credit_impot`.
 
 Outputs: `taux_is_applique`, `is_theorique`, `base_cotisation_minimale`,
 `cotisation_minimale`, `is_du_brut`, `is_net_a_payer`; `benefice_atteint_100m`
@@ -79,8 +90,9 @@ is derived and overridable.
 
 - reconstruction of the fiscal profit from accounting (depreciation, provisions,
   loss carry-forwards, tax credits' eligibility);
-- the microfinance five-year exclusion from the 40 % rate (a caller can set
-  `est_etablissement_financier=False` for the first five exercises);
+- the five-year operating-period clock for the microfinance SA exclusion
+  (`exclusion_taux_financier_microfinance` is asserted by the caller because
+  the first operating fiscal year is not an input);
 - the art. 19-I-B final-paragraph carve-out for a threshold crossing caused by
   non-current asset-disposal gains (the `benefice_sous_seuil_trois_ans` flag can
   express it, but the prior-year rule is not computed);
@@ -107,6 +119,9 @@ is derived and overridable.
 - [Loi de finances n° 50-22, BO 7154 bis](https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf)
   (20 % / 35 % / 40 %, 100,000,000 DH threshold and the 0.25 % / 0.15 % CM
   rates)
+- [Loi de finances n° 50-25 pour 2026, BO 7465 bis](https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf#page=24)
+  (art. 7-I & IV-4, pp. 3832 & 3841 — five-year microfinance SA exclusion from
+  the 40 % rate from 2026-01-01)
 - [Loi de finances n° 110-13, BO 6217 bis](https://www.sgg.gov.ma/BO/bo_fr/2013/BO_6217-bis_fr.pdf)
   (3,000 DH CM floor)
 

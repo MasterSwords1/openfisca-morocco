@@ -260,3 +260,57 @@
       Societe:
         taux_is_applique: 0.3925
         is_theorique: 19625000
+
+- name: LF 2026 — microfinance SA exclue du taux de 40 % (bénéfice < 100 M DH -> 20 %)
+  period: 2026
+  input:
+    persons:
+      Gerant: {}
+    companies:
+      Societe:
+        membres: [Gerant]
+        benefice_fiscal: {2026: 50000000}
+        chiffre_affaires_annuel: {2026: 100000000}
+        est_etablissement_financier: true
+        exclusion_taux_financier_microfinance: true
+  output:
+    companies:
+      Societe:
+        taux_is_applique: 0.20
+        is_theorique: 10000000
+
+- name: LF 2026 — microfinance SA exclue du taux de 40 % mais bénéfice >= 100 M DH -> 35 %
+  period: 2026
+  input:
+    persons:
+      Gerant: {}
+    companies:
+      Societe:
+        membres: [Gerant]
+        benefice_fiscal: {2026: 120000000}
+        chiffre_affaires_annuel: {2026: 300000000}
+        est_etablissement_financier: true
+        exclusion_taux_financier_microfinance: true
+  output:
+    companies:
+      Societe:
+        taux_is_applique: 0.35
+        is_theorique: 42000000
+
+- name: Non-rétroactivité 2025 — exclusion microfinance sans effet avant le 1er janvier 2026
+  period: 2025
+  input:
+    persons:
+      Gerant: {}
+    companies:
+      Societe:
+        membres: [Gerant]
+        benefice_fiscal: {2025: 50000000}
+        chiffre_affaires_annuel: {2025: 100000000}
+        est_etablissement_financier: true
+        exclusion_taux_financier_microfinance: true
+  output:
+    companies:
+      Societe:
+        taux_is_applique: 0.3925
+        is_theorique: 19625000
