@@ -18,6 +18,7 @@ metadata:
         href: https://www.sgg.gov.ma/BO/bo_fr/2017/BO_6633-bis_fr.pdf
 
 documents:
+  description: Droits de timbre par document
   passeport:
     description: Passeport et chacune de ses prorogations (art. 252-II-B-3°)
     unit: currency-MAD
