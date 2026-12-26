@@ -10,11 +10,11 @@ limitations. See the [README](../../README.md) for a short overview and
 project started from the [OpenFisca Country Template](https://github.com/openfisca/country-template).
 
 The package models the **impôt sur le revenu (IR)** on salarial income for
-**annual** periods from **1 January 2010**, with the historical scales and
-deductions of 2010–2024 and the 2025 reform (before 2016, pass
+**annual** periods from **1 January 2007**, with the historical scales and
+deductions of 2007–2008, 2009, 2010–2024 and the 2025 reform (before 2016, pass
 `cotisations_sociales_obligatoires` explicitly), and the **monthly payroll
 withholding** (*retenue à la source*) from **January 2016**. Professional income under the
-net-réel regime is modelled from 2010, and the simplified/CPU/auto-entrepreneur
+net-réel regime is modelled from 2007, and the simplified/CPU/auto-entrepreneur
 regimes, rental, capital, property and foreign income from 2026 (see
 [`impot-revenu-categories.md`](impot-revenu-categories.md)).
 
@@ -39,7 +39,7 @@ ASD eligibility inputs and registry limitations are documented in
 | Currency | dirham (MAD), `currency-MAD` |
 | Entities | `Person`, `Household`, `Company` |
 | Periods | `YEAR` (IR assessment, IS/CM, registration duties, local taxes), `MONTH` (IR withholding, TVA, social contributions, family allowances, direct social assistance, Code du travail) |
-| First modelled period | 2004-01-01 (TVA), 2004-07-01 (Code du travail), 2008-01-01 (local taxes), 2008-07-01 (family-allowance amounts), 2010-01-01 (IR with supplied contributions), 2016-01-01 (CNSS/AMO employee and employer, monthly IR withholding), 2023-12-01 (direct social assistance), 2026-01-01 (IS/CM, registration duties) |
+| First modelled period | 2004-01-01 (TVA), 2004-07-01 (Code du travail), 2007-01-01 (IR with supplied contributions), 2008-01-01 (local taxes), 2008-07-01 (family-allowance amounts), 2016-01-01 (CNSS/AMO employee and employer, monthly IR withholding), 2023-12-01 (direct social assistance), 2026-01-01 (IS/CM, registration duties) |
 | Licence | AGPL-3.0-or-later |
 
 ## What is modelled
@@ -102,15 +102,15 @@ linearly; with variable pay they do not.
 
 | CGI article | Provision | Variables | Parameters | From |
 |---|---|---|---|---|
-| 56 | Salaries, wages, benefits in cash or in kind | `salaire_brut_global` (input, or `salaire_de_base` + seniority bonus + overtime + `avantages_en_nature` + expense allowance) | `code_travail.prime_anciennete`, `code_travail.heures_supplementaires` | 2010-01-01 |
-| 57 | Exempt elements of pay | `elements_exoneres` and `indemnite_frais_professionnels` (inputs) | — | 2010-01-01 |
-| 58 | Compulsory social contributions borne by the employee | `cotisations_sociales_obligatoires` (input) | — | 2010-01-01 |
-| 56–58 | Gross taxable pay | `salaire_brut_imposable` | — | 2010-01-01 |
-| 59 | Forfaitary professional-expense deduction | `frais_professionnels` | `impot_revenu.frais_professionnels` | 2010-01-01 |
-| 58–59 | Net taxable pay (the scale's base) | `salaire_net_imposable` | — | 2010-01-01 |
-| 73-I | Progressive annual scale | `ir_brut` | `impot_revenu.bareme` | 2010-01-01 |
-| 74 | Family-charge deduction | `deduction_charges_famille` | `impot_revenu.deduction_charges_famille` | 2010-01-01 |
-| 74 | Net income tax payable | `impot_sur_le_revenu` | — | 2010-01-01 |
+| 56 | Salaries, wages, benefits in cash or in kind | `salaire_brut_global` (input, or `salaire_de_base` + seniority bonus + overtime + `avantages_en_nature` + expense allowance) | `code_travail.prime_anciennete`, `code_travail.heures_supplementaires` | 2007-01-01 |
+| 57 | Exempt elements of pay | `elements_exoneres` and `indemnite_frais_professionnels` (inputs) | — | 2007-01-01 |
+| 58 | Compulsory social contributions borne by the employee | `cotisations_sociales_obligatoires` (input) | — | 2007-01-01 |
+| 56–58 | Gross taxable pay | `salaire_brut_imposable` | — | 2007-01-01 |
+| 59 | Forfaitary professional-expense deduction | `frais_professionnels` | `impot_revenu.frais_professionnels` | 2007-01-01 |
+| 58–59 | Net taxable pay (the scale's base) | `salaire_net_imposable` | — | 2007-01-01 |
+| 73-I | Progressive annual scale | `ir_brut` | `impot_revenu.bareme` | 2007-01-01 |
+| 74 | Family-charge deduction | `deduction_charges_famille` | `impot_revenu.deduction_charges_famille` | 2007-01-01 |
+| 74 | Net income tax payable | `impot_sur_le_revenu` | — | 2007-01-01 |
 | 56–58 | Monthly gross taxable pay | `salaire_brut_imposable_mensuel` | — | 2016-01-01 |
 | 59 | Monthly professional-expense deduction | `frais_professionnels_mensuel` | `impot_revenu.frais_professionnels` | 2016-01-01 |
 | 58–59 | Monthly net taxable pay | `salaire_net_imposable_mensuel` | — | 2016-01-01 |
@@ -121,19 +121,27 @@ linearly; with variable pay they do not.
 
 The figures, for reference:
 
+- **Scale, 2007–2008 (art. 73-I, LF 2007):** 0 % up to 24 000 DH, then 15 %
+  (24 001–30 000), 25 % (30 001–45 000), 35 % (45 001–60 000), 40 %
+  (60 001–120 000), 42 % above.
+- **Scale, 2009 (art. 73-I, LF 2009):** 0 % up to 28 000 DH, then 12 %
+  (28 001–40 000), 24 % (40 001–50 000), 34 % (50 001–60 000), 38 %
+  (60 001–150 000), 40 % above.
 - **Scale, 2010–2024 (art. 73-I, LF 2010):** 0 % up to 30 000 DH, then 10 %
   (30 001–50 000), 20 % (50 001–60 000), 30 % (60 001–80 000), 34 %
   (80 001–180 000), 38 % above.
 - **Scale, from 2025 (art. 73-I, LF 2025):** 0 % up to 40 000 DH, then 10 %
   (40 001–60 000), 20 % (60 001–80 000), 30 % (80 001–100 000), 34 %
   (100 001–180 000), 37 % above.
-- **Professional expenses (art. 59):** 20 % of gross taxable pay before social
+- **Professional expenses (art. 59):** 17 % capped at 24 000 DH in 2007–2008;
+  20 % capped at 28 000 DH in 2009; 20 % of gross taxable pay before social
   contributions, capped at 30 000 DH, from 2010 to 2022; 35 % up to 78 000 DH
   and 25 % above, capped at 35 000 DH, from 2023. The 78 000 DH threshold is a
   switch, not a progressive band: 78 001 DH moves the whole forfait to 25 %.
-- **Family charges (art. 74):** 360 DH per dependent from 2010 to 2024, 500 DH
-  in 2025 and 600 DH from 2026, at most 6 dependents (2 160 DH maximum to 2024,
-  3 000 DH in 2025, 3 600 DH from 2026).
+- **Family charges (art. 74):** 180 DH per dependent in 2007–2008 (1 080 DH
+  maximum), 360 DH from 2009 to 2024, 500 DH in 2025 and 600 DH from 2026, at
+  most 6 dependents (2 160 DH maximum to 2024, 3 000 DH in 2025, 3 600 DH from
+  2026).
 
 `birth` and `age` are also available: they are factual demographics, not
 legislation, and carry no legal reference. Moroccan age-based provisions will
@@ -592,7 +600,7 @@ names the article it comes from.
 | Local taxes (TH, TSC, TP, TUB) | Loi n° 47-06 relative à la fiscalité des collectivités territoriales, BO n° 5584 du 6 décembre 2007, arts. 5–10 (TP), 19–32 (TH), 33–38 (TSC) and 39–49 (TUB), pp. 1264–1271; amended by loi n° 07-20, BO n° 7014 du 19 août 2021, p. 1191–1193, and loi n° 14-25, BO n° 7418 du 3 juillet 2025, p. 2233; TH abatement and scale also in the DGI brochure « Taxe d'habitation et taxe de services communaux ». The valeur locative is set by the commune's recensement commission and the TUB tariff by a commune deliberation: both are caller inputs |
 | Monthly IR withholding | CGI art. 73-I (annual barème divided by twelve) and art. 74, with the LF 2010 and LF 2025 scales; monthly professional expenses and family deduction are the annual amounts divided by twelve |
 | Code du travail benefits | Loi n° 65-99, arts. 52–53 and 350–356 (BO n° 5167 (8 décembre 2003)); SMIG décrets 2.04.421, 2.08.292, 2.11.247, 2.14.343, 2.19.424, 2.22.606, 2.23.799, 2.24.1122 (2025) and 2.25.983 (2026, BO n° 7469) |
-| IR categories | CGI 2026 arts. 12, 25, 28, 30–44, 61–65, 66–69, 73 and 160 bis, read in the 2026 consolidated edition; category parameters start in 2026, professional net-réel income whenever the barème exists (2010 onward) |
+| IR categories | CGI 2026 arts. 12, 25, 28, 30–44, 61–65, 66–69, 73 and 160 bis, read in the 2026 consolidated edition; category parameters start in 2026, professional net-réel income whenever the barème exists (2007 onward) |
 | IS and cotisation minimale | CGI 2026 arts. 19 and 144; 20 % / 35 % at 100,000,000 DH / 40 % financial, CM 0.25 % / 0.15 % with a 3,000 DH floor; see [`impot-societes.md`](impot-societes.md) |
 | Aide sociale directe (ASD) | Loi n° 58-23 (BO n° 7253), Décrets n° 2-23-1067 / 2-23-1068, 2-24-706 (BO n° 7321), 2-25-1064 (BO n° 7468), Loi n° 41-26 (BO n° 7523) and Décret n° 2-26-434 (BO n° 7530), with the ANSS published schedules; parameter references carry the BO number and date |
 | Stamp duties and insurance contract tax | CGI 2026 arts. 249–253 and 283–284, read in the 2026 consolidated edition (BO n° 7465 bis); parameter references point to the CGI edition and the DGI pages |
@@ -600,7 +608,7 @@ names the article it comes from.
 
 The corpus is the source of truth for this package: figures are taken from
 the consolidated legal corpus, not from memory or from unversioned web pages. Where a
-controlling text has not been captured (for example IR before 2010, or the
+controlling text has not been captured (for example IR before 2007, or the
 pre-2025 amendments to other IR categories), the limitation is stated below
 rather than guessed.
 
@@ -627,12 +635,13 @@ Stated plainly, because they determine what you may conclude from a simulation:
   SMIG prorating are not modelled either. See
   [`code-travail.md`](code-travail.md).
 - **Historical IR covers salarial income, plus any professional net-réel
-  income you supply.** The 2010–2024 scale, professional-expense deduction and
-  family-charge deduction are encoded. The historical professional-regime
-  deductions and ceilings are not, and rental, capital, property and foreign
-  income start in 2026; those categories raise before 2026.
+  income you supply.** The 2007–2008, 2009 and 2010–2024 scales,
+  professional-expense deduction and family-charge deduction are encoded. The
+  historical professional-regime deductions and ceilings are not, and rental,
+  capital, property and foreign income start in 2026; those categories raise
+  before 2026.
 - **Historical payroll contributions start in 2016.** The employee and
-  employer CNSS/AMO chains need parameters from 2016-01-01. For 2010–2015,
+  employer CNSS/AMO chains need parameters from 2016-01-01. For 2007–2015,
   supply `cotisations_sociales_obligatoires` explicitly; otherwise the
   contribution layer raises before the IR is calculated. The family-allowance
   benefit amounts start in 2008-07 (Décret 2-08-358); the 6.40 % employer
@@ -677,8 +686,8 @@ Stated plainly, because they determine what you may conclude from a simulation:
   casino staff, journalists, sales representatives, merchant navy and similar
   categories are absent. Benefits in cash or in kind are excluded from the
   forfait base (art. 59-I-A).
-- **IR before 2010 is not modelled.** Earlier scales, rates and thresholds are
-  not encoded; an IR simulation for 2009 or before raises an error.
+- **IR before 2007 is not modelled.** Earlier IGR scales, rates and thresholds
+  are not encoded; an IR simulation for 2006 or before raises an error.
 - **IS/CM inputs and caller assertions.** `benefice_fiscal` is supplied, not
   reconstructed; the three-year condition, the 35 % exclusions, the CM start-up
   exemption, the microfinance five-year exclusion and the 4 % IR-profession CM

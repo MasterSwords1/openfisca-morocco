@@ -1,7 +1,7 @@
 # IR: professional, rental and capital income
 
 This page documents the categories added to the `impot_revenu` pipeline for the
-2026 rules. The salarial pipeline is unchanged and runs from 2010 (see the
+2026 rules. The salarial pipeline is unchanged and runs from 2007 (see the
 historical scales in [coverage](coverage.md)).
 
 ## Scope
@@ -191,11 +191,14 @@ marginal rate for the household.
 
 ## Before 2026
 
-- The salarial pipeline uses the historical 2010–2024 scale, a 20 %
-  professional-expense deduction on gross taxable pay before contributions
-  capped at 30 000 DH (35 %/25 %, capped at 35 000 DH, from 2023; the
-  78 000 DH threshold switches the whole forfait to 25 %) and a 360 DH family
-  deduction, then the 2025 values. IR before 2010 is not modelled.
+- The salarial pipeline uses the historical scales from 2007 (2007–2008, 2009,
+  2010–2024), the corresponding professional-expense deduction on gross taxable
+  pay before contributions (17 % capped at 24 000 DH in 2007–2008; 20 % capped
+  at 28 000 DH in 2009; 20 % capped at 30 000 DH from 2010 to 2022; 35 %/25 %
+  capped at 35 000 DH from 2023, where the 78 000 DH threshold switches the
+  whole forfait to 25 %) and the family deduction (180 DH in 2007–2008, 360 DH
+  from 2009 to 2024, 500 DH in 2025, 600 DH from 2026). IR before 2007 is not
+  modelled.
 - Rental, capital, foreign-income and pension rules are encoded **from 2026
   only**.
   A simulation before 2026 that supplies rental, capital or foreign income
@@ -206,7 +209,7 @@ marginal rate for the household.
 - The AMO and pension contributions on forfait income are modelled from 2019
   (décrets 2.18.623 and 2.18.625); the CPU and auto-entrepreneur contributions
   follow the 2026 regimes.
-- The default CNSS/AMO chain starts in 2016. For 2010–2015, supply
+- The default CNSS/AMO chain starts in 2016. For 2007–2015, supply
   `cotisations_sociales_obligatoires` explicitly; otherwise the contribution
   layer raises before the IR is calculated.
 - From 2026, foreign income is taken at its gross positive amount: a negative
@@ -217,8 +220,8 @@ marginal rate for the household.
   variable raises when any person in the simulation has a nonzero foreign,
   rental or capital input, even if another household is the one being
   inspected.
-- The family deduction is 360 DH per dependent from 2010 to 2024, 500 DH in
-  2025 and 600 DH from 2026.
+- The family deduction is 180 DH per dependent in 2007–2008, 360 DH from 2009
+  to 2024, 500 DH in 2025 and 600 DH from 2026.
 
 ## Rental withholding
 

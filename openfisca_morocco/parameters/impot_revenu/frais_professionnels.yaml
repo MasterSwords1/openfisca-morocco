@@ -6,38 +6,42 @@
 # le revenu après cotisations sociales : celles-ci sont déduites séparément
 # (article 59-II).
 #
-# Deux régimes sont encodés :
-#   - du 2010-01-01 au 2022-12-31 : taux uniforme de 20 %, plafonné à
-#     30 000 DH par an. Le taux de 20 % résulte de la Loi de finances n° 40-08
-#     pour 2009 ; le plafond de 30 000 DH a été fixé par la Loi de finances
-#     n° 48-09 pour 2010.
-#   - à partir du 2023-01-01 (Loi de finances n° 50-22 pour 2023) : 35 % pour
-#     une rémunération brute annuelle imposable n'excédant pas 78 000 DH, 25 %
-#     au-delà, avec un plafond de 35 000 DH dans les deux cas. Le passage de
-#     78 000 à 78 001 DH fait basculer tout le forfait de 35 % à 25 % : le
-#     législateur a prévu un seuil, pas un taux progressif. La Loi de finances
-#     2025 n'a pas modifié l'article 59.
+# Régimes encodés :
+#   - 2007–2008 (LF n° 43-06 pour 2007, CGI art. 59-I-A) : 17 %, plafond 24 000 DH ;
+#   - 2009 (LF n° 40-08 pour 2009, art. 7-I) : 20 %, plafond 28 000 DH ;
+#   - 2010–2022 (LF n° 48-09 pour 2010) : 20 %, plafond 30 000 DH ;
+#   - à partir du 2023-01-01 (LF n° 50-22 pour 2023) : 35 % pour une
+#     rémunération brute annuelle imposable n'excédant pas 78 000 DH, 25 %
+#     au-delà, avec un plafond de 35 000 DH dans les deux cas.
 description: Déduction forfaitaire pour frais professionnels - article 59 du CGI
 documentation: |-
-  Frais professionnels forfaitaires (article 59). Taux uniforme de 20 % de 2010
-  à 2022, puis 35 % jusqu'à 78 000 DH et 25 % au-delà depuis 2023, avec plafond
-  annuel. L'assiette est le salaire brut imposable (article 59-I), avant les
-  cotisations sociales, qui se déduisent séparément (article 59-II). Les dépenses
-  réelles justifiées ne sont pas modélisées.
+  Frais professionnels forfaitaires (article 59-I-A). Taux général uniforme de
+  17 % en 2007–2008 (plafond 24 000 DH), 20 % en 2009 (plafond 28 000 DH),
+  20 % de 2010 à 2022 (plafond 30 000 DH), puis 35 % jusqu'à 78 000 DH et 25 %
+  au-delà depuis 2023 (plafond 35 000 DH). L'assiette est le salaire brut
+  imposable (article 59-I), avant les cotisations sociales, qui se déduisent
+  séparément (article 59-II). Les dépenses réelles justifiées ne sont pas
+  modélisées.
 taux_2010_2022:
-  description: Taux uniforme applicable du 2010-01-01 au 2022-12-31
+  description: Taux uniforme général applicable avant 2023 (17 % en 2007–2008, 20 % de 2009 à 2022)
   unit: /1
   metadata:
     reference:
-      2010-01-01:
+      2007-01-01:
         - title: >-
-            Loi de finances n° 40-08 pour l'année budgétaire 2009, BO n° 5695 bis
-            (taux de 20 %), p. 1695
-          href: https://www.sgg.gov.ma/BO/bo_fr/2008/bo_5695-bis_fr.pdf
-        - title: Code Général des Impôts, article 59 (Direction Générale des Impôts), p. 31
-          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+            Loi de finances n° 43-06 pour l'année budgétaire 2007 (CGI art.
+            59-I-A), BO n° 5487 bis du 1er janvier 2007, p. 31 — taux de 17 %
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=31
+      2009-01-01:
+        - title: >-
+            Loi de finances n° 40-08 pour l'année budgétaire 2009, art. 7-I
+            (CGI art. 59-I-A), BO n° 5695 bis du 31 décembre 2008, p. 1695 —
+            taux porté à 20 %
+          href: https://www.sgg.gov.ma/BO/bo_fr/2008/bo_5695-bis_fr.pdf#page=7
   values:
-    2010-01-01:
+    2007-01-01:
+      value: 0.17
+    2009-01-01:
       value: 0.20
 taux_basse_remuneration:
   description: >-
@@ -50,9 +54,7 @@ taux_basse_remuneration:
         - title: >-
             Loi de finances n° 50-22 pour l'année budgétaire 2023, BO n° 7154 bis
             (taux de 35 % et seuil de 78 000 DH), p. 2155
-          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
-        - title: Code Général des Impôts, article 59 (Direction Générale des Impôts), p. 31
-          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=29
   values:
     2023-01-01:
       value: 0.35
@@ -66,9 +68,7 @@ taux_haute_remuneration:
         - title: >-
             Loi de finances n° 50-22 pour l'année budgétaire 2023, BO n° 7154 bis
             (taux de 25 % au-delà de 78 000 DH), p. 2155
-          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
-        - title: Code Général des Impôts, article 59 (Direction Générale des Impôts), p. 31
-          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=29
   values:
     2023-01-01:
       value: 0.25
@@ -82,9 +82,7 @@ seuil_taux_basse_remuneration:
         - title: >-
             Loi de finances n° 50-22 pour l'année budgétaire 2023, BO n° 7154 bis
             (seuil de 78 000 DH), p. 2155
-          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
-        - title: Code Général des Impôts, article 59 (Direction Générale des Impôts), p. 31
-          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=29
   values:
     2023-01-01:
       value: 78000.0
@@ -93,21 +91,33 @@ plafond:
   unit: currency-MAD
   metadata:
     reference:
+      2007-01-01:
+        - title: >-
+            Loi de finances n° 43-06 pour l'année budgétaire 2007 (CGI art.
+            59-I-A), BO n° 5487 bis du 1er janvier 2007, p. 31 — plafond de
+            24 000 DH
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=31
+      2009-01-01:
+        - title: >-
+            Loi de finances n° 40-08 pour l'année budgétaire 2009, art. 7-I
+            (CGI art. 59-I-A), BO n° 5695 bis du 31 décembre 2008, p. 1695 —
+            plafond porté à 28 000 DH
+          href: https://www.sgg.gov.ma/BO/bo_fr/2008/bo_5695-bis_fr.pdf#page=7
       2010-01-01:
         - title: >-
             Loi de finances n° 48-09 pour l'année budgétaire 2010, BO n° 5800 bis
             (plafond de 30 000 DH), p. 1741
-          href: https://www.sgg.gov.ma/BO/bo_fr/2009/bo_5800-bis_fr.pdf
-        - title: Code Général des Impôts, article 59 (Direction Générale des Impôts), p. 31
-          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+          href: https://www.sgg.gov.ma/BO/bo_fr/2009/bo_5800-bis_fr.pdf#page=9
       2023-01-01:
         - title: >-
             Loi de finances n° 50-22 pour l'année budgétaire 2023, BO n° 7154 bis
             (plafond de 35 000 DH), p. 2155
-          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
-        - title: Code Général des Impôts, article 59 (Direction Générale des Impôts), p. 31
-          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=29
   values:
+    2007-01-01:
+      value: 24000.0
+    2009-01-01:
+      value: 28000.0
     2010-01-01:
       value: 30000.0
     2023-01-01:
