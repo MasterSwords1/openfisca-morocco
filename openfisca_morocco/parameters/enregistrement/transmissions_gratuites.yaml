@@ -1,10 +1,14 @@
 # Droits d'enregistrement sur les transmissions à titre gratuit et les actes
 # de succession.
 #
-# Sources : Code Général des Impôts (édition 2026), articles 127, 129, 132,
-# 133 et 135 ; texte de base au BO n° 5487 bis du 1er janvier 2007
-# (loi de finances n° 43-06), taux révisés par la loi de finances n° 38-07
-# pour 2008 (BO n° 5591 bis). Les taux ci-dessous sont ceux de 2026.
+# Sources : Code Général des Impôts, articles 127, 129, 132, 133 et 135, tels
+# qu'institués ou modifiés par les lois de finances n° 43-06 pour 2007
+# (BO n° 5487 bis), n° 38-07 pour 2008 (BO n° 5591 bis), n° 22-12 pour 2012
+# (BO n° 6048) et n° 73-16 pour 2017 (BO n° 6577 bis).
+#
+# Note de modélisation (RFC §3.1) : la date d'ancrage 2026-01-01 est un choix de
+# modélisation correspondant à l'instantané 2026 du modèle ; les textes
+# institutifs et leurs folios BO sont précisés sur chaque feuille.
 #
 # Il n'existe pas de droit de mutation par décès au Maroc : le CGI 2026 ne
 # comporte aucun tarif de succession, et la dévolution héréditaire n'est pas
@@ -37,7 +41,8 @@ taux:
         2026-01-01:
           - title: >-
               Loi de finances n° 38-07 pour 2008, BO n° 5591 bis du 31 décembre
-              2007 — donation familiale à 1,5 % (CGI, article 133-I-C-4°), p. 1757
+              2007 — donation familiale à 1,5 % (CGI, art. 133-I-C-4°), p. 1757
+              (ancrage 2026-01-01 : choix de modélisation)
             href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5591-bis_fr.pdf#page=13
     values:
       2026-01-01:
@@ -54,7 +59,8 @@ taux:
         2026-01-01:
           - title: >-
               Loi de finances n° 38-07 pour 2008, BO n° 5591 bis du 31 décembre
-              2007 — partage successoral à 1,5 % (CGI, article 133-I-C-6°), p. 1758
+              2007 — partage successoral à 1,5 % (CGI, art. 133-I-C-6°),
+              p. 1758 (ancrage 2026-01-01 : choix de modélisation)
             href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5591-bis_fr.pdf#page=14
     values:
       2026-01-01:
@@ -69,9 +75,10 @@ taux:
       reference:
         2026-01-01:
           - title: >-
-              Code Général des Impôts (édition 2026), article 133-I-D-9° ;
-              taux de 1 %, p. 63
-            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+              Loi de finances n° 38-07 pour 2008, BO n° 5591 bis du 31 décembre
+              2007 — inventaire après décès à 1 % (CGI, art. 133-I-D-9°),
+              p. 1758 (ancrage 2026-01-01 : choix de modélisation)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5591-bis_fr.pdf#page=14
     values:
       2026-01-01:
         value: 0.01
@@ -84,9 +91,10 @@ taux:
       reference:
         2026-01-01:
           - title: >-
-              Code Général des Impôts (édition 2026), article 133-I-D-4° ;
-              taux de 1 %, p. 63
-            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+              Loi de finances n° 38-07 pour 2008, BO n° 5591 bis du 31 décembre
+              2007 — délivrance de legs à 1 % (CGI, art. 133-I-D-4°), p. 1758
+              (ancrage 2026-01-01 : choix de modélisation)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5591-bis_fr.pdf#page=14
     values:
       2026-01-01:
         value: 0.01
@@ -103,9 +111,10 @@ taux:
         reference:
           2026-01-01:
             - title: >-
-                Code Général des Impôts (édition 2026), article 133-I-F-1° ;
-                taux de 4 % depuis la loi de finances n° 22-12 pour 2012
-              href: https://www.sgg.gov.ma/BO/bo_fr/2012/bo_6048_fr.pdf
+                Loi de finances n° 22-12 pour 2012, BO n° 6048 du 17 mai 2012 —
+                immeuble bâti à 4 % (CGI, art. 133-I-F-1°), p. 1996 (ancrage
+                2026-01-01 : choix de modélisation)
+              href: https://www.sgg.gov.ma/BO/bo_fr/2012/bo_6048_fr.pdf#page=10
       values:
         2026-01-01:
           value: 0.04
@@ -119,9 +128,10 @@ taux:
         reference:
           2026-01-01:
             - title: >-
-                Code Général des Impôts (édition 2026), article 133-I-G-1° ;
-                taux de 5 %
-              href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+                Loi de finances n° 73-16 pour 2017, BO n° 6577 bis du 12 juin
+                2017 — terrain nu à 5 % (CGI, art. 133-I-G-1°), p. 693 (ancrage
+                2026-01-01 : choix de modélisation)
+              href: https://www.sgg.gov.ma/BO/bo_fr/2017/BO_6577-bis_Fr.pdf#page=21
       values:
         2026-01-01:
           value: 0.05
@@ -133,9 +143,10 @@ taux:
         reference:
           2026-01-01:
             - title: >-
-                Code Général des Impôts (édition 2026), article 133-I-A-1° ;
-                taux de 6 %
-              href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+                Loi de finances n° 38-07 pour 2008, BO n° 5591 bis du
+                31 décembre 2007 — fonds de commerce à 6 % (CGI, art. 133-I-A),
+                p. 1757 (ancrage 2026-01-01 : choix de modélisation)
+              href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5591-bis_fr.pdf#page=13
       values:
         2026-01-01:
           value: 0.06
@@ -147,9 +158,10 @@ taux:
         reference:
           2026-01-01:
             - title: >-
-                Code Général des Impôts (édition 2026), article 133-I-B-5° ;
-                taux de 3 %
-              href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+                Loi de finances n° 38-07 pour 2008, BO n° 5591 bis du
+                31 décembre 2007 — biens meubles à 3 % (CGI, art. 133-I-B-5°),
+                p. 1757 (ancrage 2026-01-01 : choix de modélisation)
+              href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5591-bis_fr.pdf#page=13
       values:
         2026-01-01:
           value: 0.03
@@ -167,9 +179,10 @@ droit_fixe:
       reference:
         2026-01-01:
           - title: >-
-              Loi de finances n° 38-07 pour 2008, BO n° 5591 bis ; droit fixe de
-              200 DH (CGI, article 135-II-2°)
-            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5591-bis_fr.pdf
+              Loi de finances n° 38-07 pour 2008, BO n° 5591 bis du 31 décembre
+              2007 — droit fixe de 200 DH (CGI, art. 135-II-2°), p. 1758
+              (ancrage 2026-01-01 : choix de modélisation)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5591-bis_fr.pdf#page=14
     values:
       2026-01-01:
         value: 200.0
@@ -182,8 +195,11 @@ minimum_perception:
   metadata:
     reference:
       2026-01-01:
-        - title: Code Général des Impôts (édition 2026), article 133-II, p. 63
-          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+        - title: >-
+            Loi de finances n° 43-06 pour 2007 (CGI), article 133-II — minimum
+            de 100 DH, BO n° 5487 bis du 1er janvier 2007, p. 65 (ancrage
+            2026-01-01 : choix de modélisation)
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=65
   values:
     2026-01-01:
       value: 100.0

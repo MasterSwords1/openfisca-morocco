@@ -1,11 +1,12 @@
 # Cotisation minimale (CM) sur le chiffre d'affaires.
 #
 # Article 144 du Code Général des Impôts (édition 2026) :
-#   - taux normal de 0,25 % (144-I-D) ;
+#   - taux normal de 0,25 % (144-I-D, LF n° 50-22 pour 2023, effet 1er janvier
+#     2023, art. 6-IV-23 p. 2170) ;
 #   - 0,15 % pour les ventes de produits pétroliers, gaz, beurre, huile, sucre,
 #     farine, eau, électricité et médicaments ;
 #   - minimum de 3 000 DH pour les contribuables soumis à l'IS, même en
-#     l'absence de chiffre d'affaires.
+#     l'absence de chiffre d'affaires (LF n° 110-13 pour 2014).
 #
 # Le taux de 4 % de l'article 144-I-D vise les professions des articles
 # 89-I-12° et 91-VI-1° soumises à l'IR : il ne s'applique pas à l'entité
@@ -24,9 +25,11 @@ taux_normal:
     reference:
       2023-01-01:
         - title: >-
-            Loi de finances n° 50-22 pour 2023, CGI art. 144-I-D, BO n° 7154 bis
-            du 23 décembre 2022 — taux de 0,25 %, p. 2158
-          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
+            Loi de finances n° 50-22 pour 2023, CGI art. 144-I-D (effet
+            exercices ouverts à compter du 1er janvier 2023, art. 6-IV-23
+            p. 2170), BO n° 7154 bis du 23 décembre 2022 — taux de 0,25 %,
+            p. 2158
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=32
   values:
     2023-01-01:
       value: 0.0025
@@ -40,9 +43,11 @@ taux_produits_reduits:
     reference:
       2023-01-01:
         - title: >-
-            Loi de finances n° 50-22 pour 2023, CGI art. 144-I-D, BO n° 7154 bis
-            du 23 décembre 2022 — taux de 0,15 %, p. 2158
-          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf
+            Loi de finances n° 50-22 pour 2023, CGI art. 144-I-D (effet
+            exercices ouverts à compter du 1er janvier 2023, art. 6-IV-23
+            p. 2170), BO n° 7154 bis du 23 décembre 2022 — taux de 0,15 %,
+            p. 2158
+          href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=32
   values:
     2023-01-01:
       value: 0.0015

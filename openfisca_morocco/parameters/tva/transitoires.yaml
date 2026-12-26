@@ -1,14 +1,11 @@
 # Taux transitoires de la TVA, 2024-2026.
 #
-# La loi de finances n° 55-23 pour 2024 ramène l'essentiel des opérations aux
-# deux taux généraux de 20 % et 10 %, mais l'article 247-XXXXI organise des
-# trajectoires pluriannuelles pour sept catégories d'opérations. Ces taux ne
-# sont pas des taux généraux: ils s'appliquent à l'opération déclarée, et une
-# entreprise peut n'être concernée par aucun d'entre eux.
-#
-# Source: Lois de finances 2024-2026 et Code général des impôts (DGI)
-# `laws/ma_tax_law/data/tva_rate_history.json` (champ `transitional_schedules`),
-# lui-même gardé par `tests/test_tva_rate_history.py`.
+# La loi de finances n° 55-23 pour 2024 (BO n° 7259 bis du 25 décembre 2023,
+# pp. 2938–2939) ramène l'essentiel des opérations aux deux taux généraux de
+# 20 % et 10 %, mais l'article 247-XXXXI organise des trajectoires
+# pluriannuelles pour sept catégories d'opérations. Ces taux ne sont pas des
+# taux généraux : ils s'appliquent à l'opération déclarée, et une entreprise
+# peut n'être concernée par aucun d'entre eux.
 description: Taux transitoires de la TVA (article 247-XXXXI du CGI, loi n° 55-23)
 documentation: |-
   Taux transitoires de la loi de finances 55-23 pour 2024 (article 247-XXXXI)
@@ -23,14 +20,14 @@ electricite:
     metadata:
       reference:
         2024-01-01:
-          - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-B — énergie électrique 16 % / 18 % / 20 %; BO n° 7259 bis du 25 décembre 2023, p. 2938-2939
-            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
+          - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-B — énergie électrique 16 % / 18 % / 20 %; BO n° 7259 bis du 25 décembre 2023, p. 2938
+            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf#page=28
         2025-01-01:
-          - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-B — énergie électrique 16 % / 18 % / 20 %; BO n° 7259 bis du 25 décembre 2023, p. 2938-2939
-            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
+          - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-B — énergie électrique 16 % / 18 % / 20 %; BO n° 7259 bis du 25 décembre 2023, p. 2938
+            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf#page=28
         2026-01-01:
-          - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-B — énergie électrique 16 % / 18 % / 20 %; BO n° 7259 bis du 25 décembre 2023, p. 2938-2939
-            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
+          - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-B — énergie électrique 16 % / 18 % / 20 %; BO n° 7259 bis du 25 décembre 2023, p. 2938
+            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf#page=28
     values:
       2024-01-01:
         value: 0.16
@@ -46,14 +43,14 @@ compteur_electricite:
     metadata:
       reference:
         2024-01-01:
-          - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-C — location du compteur d'électricité 11 % / 15 % / 20 %; BO n° 7259 bis du 25 décembre 2023, p. 2938-2939
-            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
+          - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-C — location du compteur d'électricité 11 % / 15 % / 20 %; BO n° 7259 bis du 25 décembre 2023, p. 2938
+            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf#page=28
         2025-01-01:
-          - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-C — location du compteur d'électricité 11 % / 15 % / 20 %; BO n° 7259 bis du 25 décembre 2023, p. 2938-2939
-            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
+          - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-C — location du compteur d'électricité 11 % / 15 % / 20 %; BO n° 7259 bis du 25 décembre 2023, p. 2938
+            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf#page=28
         2026-01-01:
-          - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-C — location du compteur d'électricité 11 % / 15 % / 20 %; BO n° 7259 bis du 25 décembre 2023, p. 2938-2939
-            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
+          - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-C — location du compteur d'électricité 11 % / 15 % / 20 %; BO n° 7259 bis du 25 décembre 2023, p. 2938
+            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf#page=28
     values:
       2024-01-01:
         value: 0.11
@@ -69,11 +66,11 @@ electricite_renouvelable:
     metadata:
       reference:
         2024-01-01:
-          - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-D — électricité renouvelable 12 % / 10 %; BO n° 7259 bis du 25 décembre 2023, p. 2938-2939
-            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
+          - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-D — électricité renouvelable 12 % / 10 %; BO n° 7259 bis du 25 décembre 2023, p. 2938
+            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf#page=28
         2025-01-01:
-          - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-D — électricité renouvelable 12 % / 10 %; BO n° 7259 bis du 25 décembre 2023, p. 2938-2939
-            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
+          - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-D — électricité renouvelable 12 % / 10 %; BO n° 7259 bis du 25 décembre 2023, p. 2938
+            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf#page=28
     values:
       2024-01-01:
         value: 0.12
@@ -87,14 +84,14 @@ sucre:
     metadata:
       reference:
         2024-01-01:
-          - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-E — sucre 8 % / 9 % / 10 %; BO n° 7259 bis du 25 décembre 2023, p. 2938-2939
-            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
+          - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-E — sucre 8 % / 9 % / 10 %; BO n° 7259 bis du 25 décembre 2023, p. 2938
+            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf#page=28
         2025-01-01:
-          - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-E — sucre 8 % / 9 % / 10 %; BO n° 7259 bis du 25 décembre 2023, p. 2938-2939
-            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
+          - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-E — sucre 8 % / 9 % / 10 %; BO n° 7259 bis du 25 décembre 2023, p. 2938
+            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf#page=28
         2026-01-01:
-          - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-E — sucre 8 % / 9 % / 10 %; BO n° 7259 bis du 25 décembre 2023, p. 2938-2939
-            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
+          - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-E — sucre 8 % / 9 % / 10 %; BO n° 7259 bis du 25 décembre 2023, p. 2938
+            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf#page=28
     values:
       2024-01-01:
         value: 0.08
@@ -110,14 +107,14 @@ transport_hors_urbain_et_routier:
     metadata:
       reference:
         2024-01-01:
-          - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-F — transport (hors urbain et routier) 16 % / 18 % / 20 %; BO n° 7259 bis du 25 décembre 2023, p. 2938-2939
-            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
+          - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-F — transport (hors urbain et routier) 16 % / 18 % / 20 %; BO n° 7259 bis du 25 décembre 2023, p. 2939
+            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf#page=29
         2025-01-01:
-          - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-F — transport (hors urbain et routier) 16 % / 18 % / 20 %; BO n° 7259 bis du 25 décembre 2023, p. 2938-2939
-            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
+          - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-F — transport (hors urbain et routier) 16 % / 18 % / 20 %; BO n° 7259 bis du 25 décembre 2023, p. 2939
+            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf#page=29
         2026-01-01:
-          - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-F — transport (hors urbain et routier) 16 % / 18 % / 20 %; BO n° 7259 bis du 25 décembre 2023, p. 2938-2939
-            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
+          - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-F — transport (hors urbain et routier) 16 % / 18 % / 20 %; BO n° 7259 bis du 25 décembre 2023, p. 2939
+            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf#page=29
     values:
       2024-01-01:
         value: 0.16
@@ -133,14 +130,14 @@ transport_urbain_et_routier:
     metadata:
       reference:
         2024-01-01:
-          - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-G — transport urbain et routier 13 % / 12 % / 10 %; BO n° 7259 bis du 25 décembre 2023, p. 2938-2939
-            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
+          - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-G — transport urbain et routier 13 % / 12 % / 10 %; BO n° 7259 bis du 25 décembre 2023, p. 2939
+            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf#page=29
         2025-01-01:
-          - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-G — transport urbain et routier 13 % / 12 % / 10 %; BO n° 7259 bis du 25 décembre 2023, p. 2938-2939
-            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
+          - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-G — transport urbain et routier 13 % / 12 % / 10 %; BO n° 7259 bis du 25 décembre 2023, p. 2939
+            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf#page=29
         2026-01-01:
-          - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-G — transport urbain et routier 13 % / 12 % / 10 %; BO n° 7259 bis du 25 décembre 2023, p. 2938-2939
-            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
+          - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-G — transport urbain et routier 13 % / 12 % / 10 %; BO n° 7259 bis du 25 décembre 2023, p. 2939
+            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf#page=29
     values:
       2024-01-01:
         value: 0.13
@@ -156,11 +153,11 @@ courtier_assurances:
     metadata:
       reference:
         2024-01-01:
-          - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-H — courtiers d'assurances 12 % / 10 %; BO n° 7259 bis du 25 décembre 2023, p. 2938-2939
-            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
+          - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-H — courtiers d'assurances 12 % / 10 %; BO n° 7259 bis du 25 décembre 2023, p. 2939
+            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf#page=29
         2025-01-01:
-          - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-H — courtiers d'assurances 12 % / 10 %; BO n° 7259 bis du 25 décembre 2023, p. 2938-2939
-            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
+          - title: Loi de finances n° 55-23 pour 2024, article 247-XXXXI-H — courtiers d'assurances 12 % / 10 %; BO n° 7259 bis du 25 décembre 2023, p. 2939
+            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf#page=29
     values:
       2024-01-01:
         value: 0.12

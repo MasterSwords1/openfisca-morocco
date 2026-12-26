@@ -1,4 +1,7 @@
-# Prime d'ancienneté — article 350 du Code du travail (Loi n° 65-99).
+# Prime d'ancienneté — article 350 du Code du travail (Loi n° 65-99, BO n° 5167
+# du 8 décembre 2003, p. 4069). Entrée en vigueur statutaire le 8 juin 2004
+# (article 589, p. 4135) ; la date 2004-07-01 est un choix de modélisation
+# correspondant au premier mois complet (voir `debuts_modelisation.py`).
 #
 # Tout salarié bénéficie d'une prime d'ancienneté calculée sur le salaire versé,
 # sauf si le salaire est déjà basé sur l'ancienneté par le contrat, le règlement
@@ -24,8 +27,11 @@ seuil_2_ans:
   metadata:
     reference:
       2004-07-01:
-        - title: Code du travail, article 350 (Loi n° 65-99), p. 4069
-          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+        - title: >-
+            Code du travail, article 350 (Loi n° 65-99), BO n° 5167 du
+            8 décembre 2003, p. 4069 (entrée en vigueur le 8 juin 2004,
+            art. 589 p. 4135 ; date 2004-07-01 : choix de modélisation)
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=103
   values:
     2004-07-01:
       value: 2.0
@@ -35,8 +41,11 @@ taux_2_ans:
   metadata:
     reference:
       2004-07-01:
-        - title: Code du travail, article 350 (Loi n° 65-99), p. 4069
-          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+        - title: >-
+            Code du travail, article 350 (Loi n° 65-99), BO n° 5167 du
+            8 décembre 2003, p. 4069 (entrée en vigueur le 8 juin 2004,
+            art. 589 p. 4135 ; date 2004-07-01 : choix de modélisation)
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=103
   values:
     2004-07-01:
       value: 0.05
@@ -46,8 +55,11 @@ seuil_5_ans:
   metadata:
     reference:
       2004-07-01:
-        - title: Code du travail, article 350 (Loi n° 65-99), p. 4069
-          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+        - title: >-
+            Code du travail, article 350 (Loi n° 65-99), BO n° 5167 du
+            8 décembre 2003, p. 4069 (entrée en vigueur le 8 juin 2004,
+            art. 589 p. 4135 ; date 2004-07-01 : choix de modélisation)
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=103
   values:
     2004-07-01:
       value: 5.0
@@ -57,8 +69,11 @@ taux_5_ans:
   metadata:
     reference:
       2004-07-01:
-        - title: Code du travail, article 350 (Loi n° 65-99), p. 4069
-          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+        - title: >-
+            Code du travail, article 350 (Loi n° 65-99), BO n° 5167 du
+            8 décembre 2003, p. 4069 (entrée en vigueur le 8 juin 2004,
+            art. 589 p. 4135 ; date 2004-07-01 : choix de modélisation)
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=103
   values:
     2004-07-01:
       value: 0.10
@@ -68,8 +83,11 @@ seuil_12_ans:
   metadata:
     reference:
       2004-07-01:
-        - title: Code du travail, article 350 (Loi n° 65-99), p. 4069
-          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+        - title: >-
+            Code du travail, article 350 (Loi n° 65-99), BO n° 5167 du
+            8 décembre 2003, p. 4069 (entrée en vigueur le 8 juin 2004,
+            art. 589 p. 4135 ; date 2004-07-01 : choix de modélisation)
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=103
   values:
     2004-07-01:
       value: 12.0
@@ -79,8 +97,11 @@ taux_12_ans:
   metadata:
     reference:
       2004-07-01:
-        - title: Code du travail, article 350 (Loi n° 65-99), p. 4069
-          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+        - title: >-
+            Code du travail, article 350 (Loi n° 65-99), BO n° 5167 du
+            8 décembre 2003, p. 4069 (entrée en vigueur le 8 juin 2004,
+            art. 589 p. 4135 ; date 2004-07-01 : choix de modélisation)
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=103
   values:
     2004-07-01:
       value: 0.15
@@ -90,8 +111,11 @@ seuil_20_ans:
   metadata:
     reference:
       2004-07-01:
-        - title: Code du travail, article 350 (Loi n° 65-99), p. 4069
-          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+        - title: >-
+            Code du travail, article 350 (Loi n° 65-99), BO n° 5167 du
+            8 décembre 2003, p. 4069 (entrée en vigueur le 8 juin 2004,
+            art. 589 p. 4135 ; date 2004-07-01 : choix de modélisation)
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=103
   values:
     2004-07-01:
       value: 20.0
@@ -101,8 +125,11 @@ taux_20_ans:
   metadata:
     reference:
       2004-07-01:
-        - title: Code du travail, article 350 (Loi n° 65-99), p. 4069
-          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+        - title: >-
+            Code du travail, article 350 (Loi n° 65-99), BO n° 5167 du
+            8 décembre 2003, p. 4069 (entrée en vigueur le 8 juin 2004,
+            art. 589 p. 4135 ; date 2004-07-01 : choix de modélisation)
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=103
   values:
     2004-07-01:
       value: 0.20
@@ -112,8 +139,11 @@ seuil_25_ans:
   metadata:
     reference:
       2004-07-01:
-        - title: Code du travail, article 350 (Loi n° 65-99), p. 4069
-          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+        - title: >-
+            Code du travail, article 350 (Loi n° 65-99), BO n° 5167 du
+            8 décembre 2003, p. 4069 (entrée en vigueur le 8 juin 2004,
+            art. 589 p. 4135 ; date 2004-07-01 : choix de modélisation)
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=103
   values:
     2004-07-01:
       value: 25.0
@@ -123,8 +153,11 @@ taux_25_ans:
   metadata:
     reference:
       2004-07-01:
-        - title: Code du travail, article 350 (Loi n° 65-99), p. 4069
-          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+        - title: >-
+            Code du travail, article 350 (Loi n° 65-99), BO n° 5167 du
+            8 décembre 2003, p. 4069 (entrée en vigueur le 8 juin 2004,
+            art. 589 p. 4135 ; date 2004-07-01 : choix de modélisation)
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=103
   values:
     2004-07-01:
       value: 0.25

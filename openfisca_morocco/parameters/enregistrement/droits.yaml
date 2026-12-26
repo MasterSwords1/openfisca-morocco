@@ -79,7 +79,7 @@ enregistrement:
           - title: >-
               Loi de finances n° 38-07 pour 2008, BO n° 5591 bis — article 133-I-A
               (taux de 6 %), p. 1757
-            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5591-bis_fr.pdf
+            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5591-bis_fr.pdf#page=13
     values:
       2008-01-01:
         value: 0.06
@@ -96,7 +96,7 @@ enregistrement:
               Loi de finances n° 65-20 pour 2021, BO n° 6944 bis du 18 décembre
               2020 — article 133-I-H (taux de 0,5 %, sous réserve de l'article
               129-IV-23°), p. 2051
-            href: https://www.sgg.gov.ma/Portals/0/BO/2020/BO_6944-bis_Fr.pdf
+            href: https://www.sgg.gov.ma/BO/bo_fr/2020/BO_6944-bis_Fr.pdf#page=27
     values:
       2021-01-01:
         value: 0.005
@@ -114,7 +114,7 @@ enregistrement:
               Loi de finances n° 115-12 pour 2013, BO n° 6113 bis — droit fixe de
               1 000 DH pour un capital souscrit total ≤ 500 000 DH (CGI, article
               135-I-1°), p. 3028
-            href: https://www.sgg.gov.ma/BO/bo_fr/2012/BO_6113-bis_Fr.pdf
+            href: https://www.sgg.gov.ma/BO/bo_fr/2012/BO_6113-bis_Fr.pdf#page=66
     values:
       2013-01-01:
         value: 1000.0
@@ -128,7 +128,7 @@ enregistrement:
           - title: >-
               Loi de finances n° 115-12 pour 2013, BO n° 6113 bis — seuil de
               500 000 DH de capital souscrit total (CGI, article 135-I-1°), p. 3028
-            href: https://www.sgg.gov.ma/BO/bo_fr/2012/BO_6113-bis_Fr.pdf
+            href: https://www.sgg.gov.ma/BO/bo_fr/2012/BO_6113-bis_Fr.pdf#page=66
     values:
       2013-01-01:
         value: 500000.0
@@ -142,7 +142,7 @@ enregistrement:
       reference:
         2007-01-01:
           - title: Code Général des Impôts, article 133-II — minimum de 1 000 DH pour les actes de constitution, BO n° 5487 bis du 1er janvier 2007, p. 63
-            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=63
+            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=65
     values:
       2007-01-01:
         value: 1000.0
@@ -156,7 +156,7 @@ enregistrement:
       reference:
         2007-01-01:
           - title: Code Général des Impôts, article 133-II — minimum de 100 DH, BO n° 5487 bis du 1er janvier 2007, p. 63
-            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=63
+            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=65
     values:
       2007-01-01:
         value: 100.0
@@ -175,7 +175,7 @@ enregistrement:
               Loi de finances n° 50-25 pour 2026, BO n° 7465 bis — supplément de
               2 % applicable aux actes à compter du 1er juillet 2026 (CGI, article
               133-III), p. 3836
-            href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
+            href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf#page=28
     values:
       # The rate is stored from the 2026 annual anchor; the act-date gate in
       # `_droits_enregistrement` applies it only to acts from 2026-07-01.
@@ -191,7 +191,7 @@ enregistrement:
           - title: >-
               Loi de finances n° 50-25 pour 2026, BO n° 7465 bis — seuil de
               300 000 DH pour les immeubles (CGI, article 133-III), p. 3836
-            href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
+            href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf#page=28
     values:
       2026-01-01:
         value: 300000.0
@@ -206,7 +206,7 @@ conservation_fonciere:
       reference:
         2016-07-21:
           - title: Décret n° 2-16-375, chapitre II-A — droit ad valorem de 1,5 %, BO n° 6484 du 21 juillet 2016, p. 1223
-            href: https://www.sgg.gov.ma/BO/bo_fr/2016/BO_6484_Fr.pdf
+            href: https://www.sgg.gov.ma/BO/bo_fr/2016/BO_6484_Fr.pdf#page=45
     values:
       2016-07-21:
         value: 0.015
@@ -218,7 +218,7 @@ conservation_fonciere:
       reference:
         2016-07-21:
           - title: Décret n° 2-16-375, chapitre II-A — droit fixe de 100 DH, BO n° 6484 du 21 juillet 2016, p. 1223
-            href: https://www.sgg.gov.ma/BO/bo_fr/2016/BO_6484_Fr.pdf
+            href: https://www.sgg.gov.ma/BO/bo_fr/2016/BO_6484_Fr.pdf#page=45
     values:
       2016-07-21:
         value: 100.0
@@ -230,7 +230,7 @@ conservation_fonciere:
       reference:
         2016-07-21:
           - title: Décret n° 2-16-375, chapitre II-A — minimum de 500 DH, BO n° 6484 du 21 juillet 2016, p. 1223
-            href: https://www.sgg.gov.ma/BO/bo_fr/2016/BO_6484_Fr.pdf
+            href: https://www.sgg.gov.ma/BO/bo_fr/2016/BO_6484_Fr.pdf#page=45
     values:
       2016-07-21:
         value: 500.0
@@ -244,7 +244,7 @@ conservation_fonciere:
       reference:
         2016-07-21:
           - title: Décret n° 2-16-375, chapitre IV-H-1 — certificat de 100 DH, BO n° 6484 du 21 juillet 2016, p. 1225
-            href: https://www.sgg.gov.ma/BO/bo_fr/2016/BO_6484_Fr.pdf
+            href: https://www.sgg.gov.ma/BO/bo_fr/2016/BO_6484_Fr.pdf#page=47
     values:
       2016-07-21:
         value: 100.0

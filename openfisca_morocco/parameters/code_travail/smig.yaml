@@ -23,10 +23,21 @@ heures_mensuelles:
     reference:
       2004-07-01:
         - title: >-
-            Code du travail (Loi n° 65-99), article 356 pour le SMIG, p. 4071, et
-            article 184 pour la durée du travail (2 288 heures par an, 44 heures par
-            semaine)
-          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+            Code du travail (Loi n° 65-99), article 184 (durée normale du
+            travail : 2 288 heures par an ou 44 heures par semaine), BO n° 5167
+            du 8 décembre 2003, p. 4027 (entrée en vigueur le 8 juin 2004, art.
+            589 p. 4135 ; date 2004-07-01 retenue par choix de modélisation
+            comme premier mois complet)
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=61
+        - title: >-
+            Code du travail (Loi n° 65-99), article 238 (équivalence légale de
+            191 heures pour un mois de travail dans les activités non
+            agricoles), BO n° 5167 du 8 décembre 2003, p. 4041
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=75
+        - title: >-
+            Code du travail (Loi n° 65-99), article 356 (SMIG fixé par voie
+            réglementaire), BO n° 5167 du 8 décembre 2003, p. 4071
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=105
   values:
     2004-07-01:
       value: 191
@@ -41,91 +52,91 @@ smig_horaire:
             n° 5222 du 17 juin 2004, p. 914)
           href: https://www.sgg.gov.ma/BO/bo_fr/2004/bo_5222_fr.pdf#page=42
         - title: Code du travail, article 356 (Loi n° 65-99), p. 4071
-          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=105
       2008-07-01:
         - title: >-
             Décret n° 2-08-292 du 5 rejeb 1429 (9 juillet 2008), art. 1 (BO
             n° 5654 du 7 août 2008, p. 551)
           href: https://www.sgg.gov.ma/BO/bo_fr/2008/bo_5654_fr.pdf#page=7
         - title: Code du travail, article 356 (Loi n° 65-99), p. 4071
-          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=105
       2009-07-01:
         - title: >-
             Décret n° 2-08-292 du 5 rejeb 1429 (9 juillet 2008), art. 2 (BO
             n° 5654 du 7 août 2008, p. 551)
           href: https://www.sgg.gov.ma/BO/bo_fr/2008/bo_5654_fr.pdf#page=7
         - title: Code du travail, article 356 (Loi n° 65-99), p. 4071
-          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=105
       2011-07-01:
         - title: >-
             Décret n° 2.11.247 du 28 rejeb 1432 (1er juillet 2011), art. 1 (BO
             n° 5959 du 11 juillet 2011, p. 3306)
           href: https://www.sgg.gov.ma/BO/bo_ar/2011/BO_5959_Ar.pdf#page=4
         - title: Code du travail, article 356 (Loi n° 65-99), p. 4071
-          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=105
       2012-07-01:
         - title: >-
             Décret n° 2.11.247 du 28 rejeb 1432 (1er juillet 2011), art. 2 (BO
             n° 5959 du 11 juillet 2011, p. 3306)
           href: https://www.sgg.gov.ma/BO/bo_ar/2011/BO_5959_Ar.pdf#page=4
         - title: Code du travail, article 356 (Loi n° 65-99), p. 4071
-          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=105
       2014-07-01:
         - title: >-
             Décret n° 2-14-343 du 26 chaabane 1435 (24 juin 2014), art. 1 (BO
             n° 6292 du 18 septembre 2014, p. 4119)
           href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6292_Fr.pdf#page=45
         - title: Code du travail, article 356 (Loi n° 65-99), p. 4071
-          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=105
       2015-07-01:
         - title: >-
             Décret n° 2-14-343 du 26 chaabane 1435 (24 juin 2014), art. 2 (BO
             n° 6292 du 18 septembre 2014, p. 4120)
           href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6292_Fr.pdf#page=46
         - title: Code du travail, article 356 (Loi n° 65-99), p. 4071
-          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=105
       2019-07-01:
         - title: >-
             Décret n° 2.19.424 du 22 chaoual 1440 (26 juin 2019), art. 1 (BO
             n° 6790 du 27 juin 2019, p. 4597)
           href: https://www.sgg.gov.ma/BO/bo_ar/2019/BO_6790_Ar.pdf#page=5
         - title: Code du travail, article 356 (Loi n° 65-99), p. 4071
-          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=105
       2020-07-01:
         - title: >-
             Décret n° 2.19.424 du 22 chaoual 1440 (26 juin 2019), art. 2 (BO
             n° 6790 du 27 juin 2019, p. 4597)
           href: https://www.sgg.gov.ma/BO/bo_ar/2019/BO_6790_Ar.pdf#page=5
         - title: Code du travail, article 356 (Loi n° 65-99), p. 4071
-          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=105
       2022-09-01:
         - title: >-
             Décret n° 2.22.606 du 10 safar 1444 (7 septembre 2022), art. 1 (BO
             n° 7125 du 12 septembre 2022, p. 6045)
           href: https://www.sgg.gov.ma/BO/AR/3111/2022/BO_7125_Ar.pdf#page=5
         - title: Code du travail, article 356 (Loi n° 65-99), p. 4071
-          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=105
       2023-09-01:
         - title: >-
             Décret n° 2.23.799 du 27 rabii I 1445 (13 octobre 2023), art. 1 (BO
             n° 7240 du 19 octobre 2023, p. 8037)
           href: https://www.sgg.gov.ma/BO/AR/3111/2023/BO_7240_Ar.pdf#page=5
         - title: Code du travail, article 356 (Loi n° 65-99), p. 4071
-          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=105
       2025-01-01:
         - title: >-
             Décret n° 2.24.1122 (SMIG à 17,10 DH/heure à compter du 1er janvier
             2025, BO n° 7367, p. 62)
-          href: https://www.sgg.gov.ma/BO/AR/3111/2025/BO_7367_Ar.pdf
+          href: https://www.sgg.gov.ma/BO/AR/3111/2025/BO_7367_Ar.pdf#page=6
         - title: Code du travail, article 356 (Loi n° 65-99), p. 4071
-          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=105
       2026-01-01:
         - title: >-
             Décret n° 2.25.983 (SMIG à 17,92 DH/heure à compter du 1er janvier
             2026, BO n° 7469), p. 10038
-          href: https://www.sgg.gov.ma/BO/AR/3111/2025/BO_7469_Ar.pdf
+          href: https://www.sgg.gov.ma/BO/AR/3111/2025/BO_7469_Ar.pdf#page=4
         - title: Code du travail, article 356 (Loi n° 65-99), p. 4071
-          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=105
   values:
     2004-07-01:
       value: 9.66
@@ -164,91 +175,91 @@ smig_mensuel:
             n° 5222 du 17 juin 2004, p. 914)
           href: https://www.sgg.gov.ma/BO/bo_fr/2004/bo_5222_fr.pdf#page=42
         - title: Code du travail, article 356 (Loi n° 65-99), p. 4071
-          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=105
       2008-07-01:
         - title: >-
             Décret n° 2-08-292 du 5 rejeb 1429 (9 juillet 2008), art. 1 (BO
             n° 5654 du 7 août 2008, p. 551)
           href: https://www.sgg.gov.ma/BO/bo_fr/2008/bo_5654_fr.pdf#page=7
         - title: Code du travail, article 356 (Loi n° 65-99), p. 4071
-          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=105
       2009-07-01:
         - title: >-
             Décret n° 2-08-292 du 5 rejeb 1429 (9 juillet 2008), art. 2 (BO
             n° 5654 du 7 août 2008, p. 551)
           href: https://www.sgg.gov.ma/BO/bo_fr/2008/bo_5654_fr.pdf#page=7
         - title: Code du travail, article 356 (Loi n° 65-99), p. 4071
-          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=105
       2011-07-01:
         - title: >-
             Décret n° 2.11.247 du 28 rejeb 1432 (1er juillet 2011), art. 1 (BO
             n° 5959 du 11 juillet 2011, p. 3306)
           href: https://www.sgg.gov.ma/BO/bo_ar/2011/BO_5959_Ar.pdf#page=4
         - title: Code du travail, article 356 (Loi n° 65-99), p. 4071
-          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=105
       2012-07-01:
         - title: >-
             Décret n° 2.11.247 du 28 rejeb 1432 (1er juillet 2011), art. 2 (BO
             n° 5959 du 11 juillet 2011, p. 3306)
           href: https://www.sgg.gov.ma/BO/bo_ar/2011/BO_5959_Ar.pdf#page=4
         - title: Code du travail, article 356 (Loi n° 65-99), p. 4071
-          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=105
       2014-07-01:
         - title: >-
             Décret n° 2-14-343 du 26 chaabane 1435 (24 juin 2014), art. 1 (BO
             n° 6292 du 18 septembre 2014, p. 4119)
           href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6292_Fr.pdf#page=45
         - title: Code du travail, article 356 (Loi n° 65-99), p. 4071
-          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=105
       2015-07-01:
         - title: >-
             Décret n° 2-14-343 du 26 chaabane 1435 (24 juin 2014), art. 2 (BO
             n° 6292 du 18 septembre 2014, p. 4120)
           href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6292_Fr.pdf#page=46
         - title: Code du travail, article 356 (Loi n° 65-99), p. 4071
-          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=105
       2019-07-01:
         - title: >-
             Décret n° 2.19.424 du 22 chaoual 1440 (26 juin 2019), art. 1 (BO
             n° 6790 du 27 juin 2019, p. 4597)
           href: https://www.sgg.gov.ma/BO/bo_ar/2019/BO_6790_Ar.pdf#page=5
         - title: Code du travail, article 356 (Loi n° 65-99), p. 4071
-          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=105
       2020-07-01:
         - title: >-
             Décret n° 2.19.424 du 22 chaoual 1440 (26 juin 2019), art. 2 (BO
             n° 6790 du 27 juin 2019, p. 4597)
           href: https://www.sgg.gov.ma/BO/bo_ar/2019/BO_6790_Ar.pdf#page=5
         - title: Code du travail, article 356 (Loi n° 65-99), p. 4071
-          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=105
       2022-09-01:
         - title: >-
             Décret n° 2.22.606 du 10 safar 1444 (7 septembre 2022), art. 1 (BO
             n° 7125 du 12 septembre 2022, p. 6045)
           href: https://www.sgg.gov.ma/BO/AR/3111/2022/BO_7125_Ar.pdf#page=5
         - title: Code du travail, article 356 (Loi n° 65-99), p. 4071
-          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=105
       2023-09-01:
         - title: >-
             Décret n° 2.23.799 du 27 rabii I 1445 (13 octobre 2023), art. 1 (BO
             n° 7240 du 19 octobre 2023, p. 8037)
           href: https://www.sgg.gov.ma/BO/AR/3111/2023/BO_7240_Ar.pdf#page=5
         - title: Code du travail, article 356 (Loi n° 65-99), p. 4071
-          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=105
       2025-01-01:
         - title: >-
             Décret n° 2.24.1122 (SMIG mensuel à 3 266,10 DH à compter du
             1er janvier 2025, BO n° 7367, p. 62)
-          href: https://www.sgg.gov.ma/BO/AR/3111/2025/BO_7367_Ar.pdf
+          href: https://www.sgg.gov.ma/BO/AR/3111/2025/BO_7367_Ar.pdf#page=6
         - title: Code du travail, article 356 (Loi n° 65-99), p. 4071
-          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=105
       2026-01-01:
         - title: >-
             Décret n° 2.25.983 (SMIG mensuel à 3 422,72 DH à compter du
             1er janvier 2026, BO n° 7469), p. 10038
-          href: https://www.sgg.gov.ma/BO/AR/3111/2025/BO_7469_Ar.pdf
+          href: https://www.sgg.gov.ma/BO/AR/3111/2025/BO_7469_Ar.pdf#page=4
         - title: Code du travail, article 356 (Loi n° 65-99), p. 4071
-          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf
+          href: https://www.sgg.gov.ma/BO/bo_ar/2003/BO_5167_ar.pdf#page=105
   values:
     2004-07-01:
       value: 1845.06

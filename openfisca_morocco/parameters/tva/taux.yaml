@@ -1,14 +1,13 @@
 # Taux généraux de la taxe sur la valeur ajoutée (TVA).
 #
-# Source: Lois de finances 2004-2026 et Code général des impôts (DGI)
-# `laws/ma_tax_law/data/tva_rate_history.json`, gardé par
-# `tests/test_tva_rate_history.py`. Chaque taux ci-dessous reprend une des
-# quatre périodes de ce dataset et cite le texte qui le porte.
+# Sources : Lois de finances n° 48-03 pour 2004 (BO n° 5174), n° 26-04 pour
+# 2005 (BO n° 5278 bis), n° 43-06 pour 2007 (CGI, BO n° 5487 bis) et n° 55-23
+# pour 2024 (BO n° 7259 bis).
 #
-# Quatre taux généraux ont coexisté du 1er janvier 2004 au 31 décembre 2023:
+# Quatre taux généraux ont coexisté du 1er janvier 2004 au 31 décembre 2023 :
 #   20 % (taux normal), 14 %, 10 % et 7 %.
 # Le 1er janvier 2024, la loi de finances n° 55-23 réécrit l'article 99 en
-# « A) 20 % ; B) 10 % » et abroge l'article 98: les taux de 14 % et de 7 %
+# « A) 20 % ; B) 10 % » et abroge l'article 98 : les taux de 14 % et de 7 %
 # cessent d'exister. Ils restent déclarés ici parce que le simulateur doit
 # pouvoir traiter une déclaration de 2004 à 2023, mais leur paramètre
 # `en_vigueur` vaut 0 à partir de 2024-01-01, de sorte qu'aucune formule ne
@@ -35,11 +34,11 @@ normal:
       reference:
         2004-01-01:
           - title: Loi de finances n° 55-23 pour 2024, article 99-A — taux normal de 20 %; BO n° 7259 bis du 25 décembre 2023, p. 2931
-            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
+            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf#page=21
           - title: >-
               Code Général des Impôts, article 98 — taux normal de 20 % (loi
-              n° 43-06), p. 49
-            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+              n° 43-06), BO n° 5487 bis du 1er janvier 2007, p. 49
+            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=49
     values:
       2004-01-01:
         value: 0.2
@@ -54,15 +53,15 @@ reduit_10:
       reference:
         2004-01-01:
           - title: Loi de finances n° 55-23 pour 2024, article 99-B — taux réduit de 10 %; BO n° 7259 bis du 25 décembre 2023, p. 2931
-            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
+            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf#page=21
           - title: >-
-              Loi de finances n° 26-04 pour 2005, article 15-2°, BO n° 5278 bis —
-              taux réduit de 10 %, p. 2127
-            href: https://www.sgg.gov.ma/BO/bo_fr/2004/bo_5278-bis_fr.pdf
+              Loi de finances n° 26-04 pour 2005, article 15-2°, BO n° 5278 bis
+              du 30 décembre 2004 — taux réduit de 10 %, p. 2127
+            href: https://www.sgg.gov.ma/BO/bo_fr/2004/bo_5278-bis_fr.pdf#page=13
           - title: >-
               Code Général des Impôts, article 99-2° — taux réduit de 10 % (loi
-              n° 43-06), p. 49
-            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+              n° 43-06), BO n° 5487 bis du 1er janvier 2007, p. 50
+            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=50
     values:
       2004-01-01:
         value: 0.1
@@ -77,17 +76,18 @@ reduit_14:
       reference:
         2004-01-01:
           - title: >-
-              Loi de finances n° 26-04 pour 2005, article 15, BO n° 5278 bis —
-              taux réduits de 7 %, 10 % et 14 %, p. 2127
-            href: https://www.sgg.gov.ma/BO/bo_fr/2004/bo_5278-bis_fr.pdf
+              Loi de finances n° 26-04 pour 2005, article 15, BO n° 5278 bis du
+              30 décembre 2004 — taux réduits de 7 %, 10 % et 14 %, p. 2127
+            href: https://www.sgg.gov.ma/BO/bo_fr/2004/bo_5278-bis_fr.pdf#page=13
           - title: >-
-              Loi de finances n° 48-03 pour 2004, article 12, BO n° 5174 — taux
-              réduits de 7 % (art. 15-1°) et 14 % (art. 15-3°), p. 18
-            href: https://www.sgg.gov.ma/BO/bo_fr/2004/BO_5174_fr.pdf
+              Loi de finances n° 48-03 pour 2004, article 12, BO n° 5174 du
+              1er janvier 2004 — taux réduits de 7 % (art. 15-1°) et 14 %
+              (art. 15-3°), p. 18
+            href: https://www.sgg.gov.ma/BO/bo_fr/2004/BO_5174_fr.pdf#page=18
           - title: >-
               Code Général des Impôts, article 99-3° — taux réduit de 14 % (loi
-              n° 43-06), p. 49
-            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+              n° 43-06), BO n° 5487 bis du 1er janvier 2007, p. 50
+            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=50
     values:
       2004-01-01:
         value: 0.14
@@ -99,8 +99,17 @@ reduit_14:
     metadata:
       reference:
         2024-01-01:
-          - title: Loi de finances n° 55-23 pour 2024, article 99 réécrit en A) 20 % / B) 10 % et article 98 abrogé à compter du 1er janvier 2024; BO n° 7259 bis du 25 décembre 2023
-            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
+          - title: >-
+              Loi de finances n° 55-23 pour 2024, article 99 réécrit en A) 20 %
+              / B) 10 % (p. 2931) et article 6-III abrogeant l'article 98 à
+              compter du 1er janvier 2024 (p. 2939) ; BO n° 7259 bis du
+              25 décembre 2023
+            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf#page=21
+          - title: >-
+              Loi de finances n° 55-23 pour 2024, article 6-III (abrogation de
+              l'article 98 à compter du 1er janvier 2024), BO n° 7259 bis du
+              25 décembre 2023, p. 2939
+            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf#page=29
     values:
       2004-01-01:
         value: 1
@@ -117,17 +126,18 @@ reduit_7:
       reference:
         2004-01-01:
           - title: >-
-              Loi de finances n° 26-04 pour 2005, article 15, BO n° 5278 bis —
-              taux réduits de 7 %, 10 % et 14 %, p. 2127
-            href: https://www.sgg.gov.ma/BO/bo_fr/2004/bo_5278-bis_fr.pdf
+              Loi de finances n° 26-04 pour 2005, article 15, BO n° 5278 bis du
+              30 décembre 2004 — taux réduits de 7 %, 10 % et 14 %, p. 2127
+            href: https://www.sgg.gov.ma/BO/bo_fr/2004/bo_5278-bis_fr.pdf#page=13
           - title: >-
-              Loi de finances n° 48-03 pour 2004, article 12, BO n° 5174 — taux
-              réduits de 7 % (art. 15-1°) et 14 % (art. 15-3°), p. 18
-            href: https://www.sgg.gov.ma/BO/bo_fr/2004/BO_5174_fr.pdf
+              Loi de finances n° 48-03 pour 2004, article 12, BO n° 5174 du
+              1er janvier 2004 — taux réduits de 7 % (art. 15-1°) et 14 %
+              (art. 15-3°), p. 18
+            href: https://www.sgg.gov.ma/BO/bo_fr/2004/BO_5174_fr.pdf#page=18
           - title: >-
               Code Général des Impôts, article 99-1° — taux réduit de 7 % (loi
-              n° 43-06), p. 49
-            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+              n° 43-06), BO n° 5487 bis du 1er janvier 2007, p. 49
+            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=49
     values:
       2004-01-01:
         value: 0.07
@@ -139,8 +149,11 @@ reduit_7:
     metadata:
       reference:
         2024-01-01:
-          - title: Loi de finances n° 55-23 pour 2024, article 99 réécrit en A) 20 % / B) 10 % à compter du 1er janvier 2024; BO n° 7259 bis du 25 décembre 2023, p. 2931
-            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf
+          - title: >-
+              Loi de finances n° 55-23 pour 2024, article 99 réécrit en A) 20 %
+              / B) 10 % à compter du 1er janvier 2024 ; BO n° 7259 bis du
+              25 décembre 2023, p. 2931
+            href: https://www.sgg.gov.ma/BO/FR/2873/2023/BO_7259-bis_fr.pdf#page=21
     values:
       2004-01-01:
         value: 1

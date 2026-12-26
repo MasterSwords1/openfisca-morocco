@@ -9,8 +9,9 @@
 # salarié aurait perçue s'il était en service ; l'article 250 y inclut le
 # salaire et ses accessoires, matériels ou en nature.
 #
-# Les éditions numérisées du BO n° 5167 n'ont pas de couche texte : les
-# références au Code du travail n'indiquent donc pas de folio.
+# Entrée en vigueur statutaire le 8 juin 2004 (article 589, BO n° 5167 du
+# 8 décembre 2003, p. 4135) ; la date 2004-07-01 est un choix de modélisation
+# correspondant au premier mois complet (voir `debuts_modelisation.py`).
 description: Congé annuel payé - acquisition et indemnité
 documentation: |-
   Droits acquis de l'article 231 (1,5 jour par mois, 2 jours pour un mineur,
