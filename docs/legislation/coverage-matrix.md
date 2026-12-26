@@ -19,7 +19,7 @@ Statuses:
 
 | Instrument | Status | Modeled as | Source | Issue |
 |---|---|---|---|---|
-| Salaries and assimilated income, progressive scale, family deduction | `partial` | `salaire_brut_imposable` → `impot_sur_le_revenu` (2010+), including overtime, allowances and benefits in kind | CGI arts. 56–74 | Art. 59 B/C forfait categories not modelled |
+| Salaries and assimilated income, progressive scale, family deduction | `partial` | `salaire_brut_imposable` → `impot_sur_le_revenu` (2007+), including overtime, allowances and benefits in kind | CGI arts. 56–74 | Art. 59 B/C forfait categories not modelled |
 | Monthly payroll withholding | `modeled` | `ir_prelevement_source_mensuel` (2016+) | CGI arts. 73-I, 74 | — |
 | Professional expenses (forfait) | `modeled` | `frais_professionnels`, `frais_professionnels_mensuel` | CGI art. 59 | — |
 | Rental income and withholding | `modeled` | `revenus_fonciers_bruts`, `retenue_fonciere` | CGI arts. 64-II, 160 bis | — |

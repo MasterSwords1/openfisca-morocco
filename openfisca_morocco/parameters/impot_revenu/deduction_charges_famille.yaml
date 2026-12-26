@@ -4,45 +4,49 @@
 # légalement recueillis), dans la limite de 6 personnes.
 #
 # Montant par personne :
-#   - 360 DH du 2010-01-01 au 2024-12-31, plafond de 2 160 DH (Loi de finances
-#     n° 40-08 pour 2009, reprise par le CGI 2010) ;
-#   - 500 DH en 2025 (Loi de finances n° 60-24 pour 2025, article 8) ;
-#   - 600 DH à partir de 2026, plafond de 3 600 DH (Loi de finances n° 50-25
-#     pour 2026, article 7).
+#   - 180 DH du 2007-01-01 au 2008-12-31, plafond de 1 080 DH (LF n° 43-06
+#     pour 2007, CGI art. 74-I, BO n° 5487 bis p. 37) ;
+#   - 360 DH du 2009-01-01 au 2024-12-31, plafond de 2 160 DH (Loi de finances
+#     n° 40-08 pour 2009, art. 7-I, BO n° 5695 bis p. 1695) ;
+#   - 500 DH en 2025, plafond de 3 000 DH (LF n° 60-24 pour 2025, art. 8) ;
+#   - 600 DH à partir de 2026, plafond de 3 600 DH (LF n° 50-25 pour 2026, art. 7).
 description: Déduction pour charges de famille - article 74 du CGI
 documentation: |-
   Déduction pour charges de famille de l'article 74 : 600 DH par personne à
-  charge depuis 2026 (500 DH en 2025, 360 DH auparavant), dans la limite de six
-  personnes. La déduction s'impute sur l'IR brut, après le barème ; ce n'est pas
-  un quotient familial.
+  charge depuis 2026 (500 DH en 2025, 360 DH de 2009 à 2024, 180 DH en
+  2007–2008), dans la limite de six personnes. La déduction s'impute sur l'IR
+  brut, après le barème ; ce n'est pas un quotient familial.
 montant_par_personne:
   description: Montant annuel déduit par personne à charge
   unit: currency-MAD
   metadata:
     reference:
-      2010-01-01:
+      2007-01-01:
         - title: >-
-            Loi de finances n° 40-08 pour l'année budgétaire 2009, BO n° 5695 bis
-            (360 DH, plafond de 2 160 DH), p. 1695
-          href: https://www.sgg.gov.ma/BO/bo_fr/2008/bo_5695-bis_fr.pdf
-        - title: Code Général des Impôts, article 74 (Direction Générale des Impôts), p. 37
-          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+            Loi de finances n° 43-06 pour l'année budgétaire 2007 (CGI art.
+            74-I), BO n° 5487 bis du 1er janvier 2007, p. 37 — 180 DH par
+            personne à charge, plafond de 1 080 DH
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=37
+      2009-01-01:
+        - title: >-
+            Loi de finances n° 40-08 pour l'année budgétaire 2009, art. 7-I
+            (CGI art. 74-I), BO n° 5695 bis du 31 décembre 2008, p. 1695 —
+            360 DH, plafond de 2 160 DH
+          href: https://www.sgg.gov.ma/BO/bo_fr/2008/bo_5695-bis_fr.pdf#page=7
       2025-01-01:
         - title: >-
-            Loi de finances n° 60-24 pour l'année budgétaire 2025, BO n° 7362 bis
-            (500 DH), p. 2982
-          href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7362_fr.pdf
-        - title: Code Général des Impôts, article 74 (Direction Générale des Impôts), p. 37
-          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+            Loi de finances n° 60-24 pour l'année budgétaire 2025, BO n° 7362
+            (500 DH, plafond de 3 000 DH), p. 2982
+          href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7362_fr.pdf#page=32
       2026-01-01:
         - title: >-
             Loi de finances n° 50-25 pour l'année budgétaire 2026, BO n° 7465 bis
             (600 DH, plafond de 3 600 DH), p. 3833
-          href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
-        - title: Code Général des Impôts, article 74 (Direction Générale des Impôts), p. 37
-          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+          href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf#page=25
   values:
-    2010-01-01:
+    2007-01-01:
+      value: 180.0
+    2009-01-01:
       value: 360.0
     2025-01-01:
       value: 500.0
@@ -53,29 +57,32 @@ nombre_maximum_personnes:
   unit: /1
   metadata:
     reference:
-      2010-01-01:
+      2007-01-01:
         - title: >-
-            Loi de finances n° 40-08 pour l'année budgétaire 2009, BO n° 5695 bis
-            (plafond de 2 160 DH, soit 6 personnes à 360 DH), p. 1695
-          href: https://www.sgg.gov.ma/BO/bo_fr/2008/bo_5695-bis_fr.pdf
-        - title: Code Général des Impôts, article 74 (Direction Générale des Impôts), p. 37
-          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+            Loi de finances n° 43-06 pour l'année budgétaire 2007 (CGI art.
+            74-I), BO n° 5487 bis du 1er janvier 2007, p. 37 — plafond de
+            1 080 DH, soit 6 personnes à 180 DH
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=37
+      2009-01-01:
+        - title: >-
+            Loi de finances n° 40-08 pour l'année budgétaire 2009, art. 7-I
+            (CGI art. 74-I), BO n° 5695 bis du 31 décembre 2008, p. 1695 —
+            plafond de 2 160 DH, soit 6 personnes à 360 DH
+          href: https://www.sgg.gov.ma/BO/bo_fr/2008/bo_5695-bis_fr.pdf#page=7
       2025-01-01:
         - title: >-
-            Loi de finances n° 60-24 pour l'année budgétaire 2025, BO n° 7362 bis
+            Loi de finances n° 60-24 pour l'année budgétaire 2025, BO n° 7362
             (plafond de 3 000 DH, soit 6 personnes à 500 DH), p. 2982
-          href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7362_fr.pdf
-        - title: Code Général des Impôts, article 74 (Direction Générale des Impôts), p. 37
-          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+          href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7362_fr.pdf#page=32
       2026-01-01:
         - title: >-
             Loi de finances n° 50-25 pour l'année budgétaire 2026, BO n° 7465 bis
             (plafond de 3 600 DH, soit 6 personnes à 600 DH), p. 3833
-          href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf
-        - title: Code Général des Impôts, article 74 (Direction Générale des Impôts), p. 37
-          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+          href: https://www.sgg.gov.ma/BO/FR/2873/2025/BO_7465-bis_fr.pdf#page=25
   values:
-    2010-01-01:
+    2007-01-01:
+      value: 6
+    2009-01-01:
       value: 6
     2025-01-01:
       value: 6

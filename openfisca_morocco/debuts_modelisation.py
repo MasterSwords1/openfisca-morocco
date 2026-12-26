@@ -17,10 +17,10 @@ not encoded, and the docstring says why.
 
 # --- Impôt sur le revenu ----------------------------------------------------
 
-DEBUT_BAREME_IR = 2010
+DEBUT_BAREME_IR = 2007
 """First year of the progressive IR scale (``impot_revenu.bareme``)."""
 
-DEBUT_FRAIS_PROFESSIONNELS = 2010
+DEBUT_FRAIS_PROFESSIONNELS = 2007
 """First year of the article 59 forfait
 (``impot_revenu.frais_professionnels.taux_2010_2022``)."""
 
