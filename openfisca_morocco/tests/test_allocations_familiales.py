@@ -516,3 +516,38 @@ def test_agricultural_wage_condition_uses_60_percent_smag(tbs):
     )
     assert float(sim_mar.calculate("allocations_familiales", "2026-03")[0]) == 300.0
     assert float(sim_mar.calculate("allocations_familiales", "2026-04")[0]) == 0.0
+
+
+@pytest.mark.parametrize(
+    ("period", "seuil"),
+    [
+        ("1979-01", 80.0),  # décret 2-78-622, art. 2, BO 3469 p. 258
+        ("2002-02", 80.0),
+        ("2002-04", 500.0),  # décret 2-01-2722, BO 4988 p. 159 (21 mars 2002)
+        ("2008-06", 500.0),
+    ],
+)
+def test_family_allowance_fixed_wage_condition_before_2008(tbs, period, seuil):
+    """Avant 2008-07 : salaire minimum fixe ; allocation simulable depuis 1979."""
+    from openfisca_core.simulation_builder import SimulationBuilder
+
+    def allowance(salaire):
+        simulation = SimulationBuilder().build_from_entities(
+            tbs,
+            {
+                "persons": {
+                    "adult": {"salaire_brut": {period: salaire}},
+                    "child": {"birth": {"ETERNITY": f"{int(period[:4]) - 3}-01-01"}},
+                },
+                "households": {"family": {"adults": ["adult"], "children": ["child"]}},
+            },
+        )
+        return float(simulation.calculate("allocations_familiales", period)[0])
+
+    montant = float(
+        tbs.parameters(
+            period
+        ).prestations_sociales.allocations_familiales.cnss.montant_enfants_1_a_3
+    )
+    assert allowance(seuil) == montant
+    assert allowance(seuil - 0.01) == 0.0

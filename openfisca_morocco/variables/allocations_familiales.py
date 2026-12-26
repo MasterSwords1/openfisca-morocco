@@ -13,11 +13,15 @@ Cadre législatif et réglementaire :
   par le décret n° 2-23-715 du 29 octobre 2025 (BO n° 7453) :
   * 200 DH par mois pour chacun des 3 premiers enfants (rangs 1 à 3) de
     2008-07 à 2019-06, 300 DH depuis 2019-07-01 (décret 2-19-750) ;
-  * 36 DH par mois pour les rangs 4 à 6 de 2008-07 à 2022-12 (le régime
-    antérieur à 2008-07, décret 2-79-691, n'est pas encodé) ;
+  * 36 DH par mois pour les rangs 4 à 6 de 2008-07 à 2022-12 ;
   * 100 DH par mois pour les rangs 4 à 6 depuis 2023-01-01 (effet rétroactif
     du décret 2-23-715) ;
   * plafond légal de 6 enfants par assuré social.
+- Régime antérieur (décrets 2-78-622 puis 2-79-691 modifié) : montants
+  historisés depuis 1979 (`montant_enfants_*`), condition de salaire en montant
+  fixe (`salaire_minimum_mensuel` : 80 DH, puis 500 DH au 21 mars 2002),
+  plafond de 6 enfants appliqué depuis 1979 (les 4 enfants non déclarés du
+  régime antérieur ne sont pas modélisés).
 
 Conditions d'ouverture du droit (Décret 2-72-541, art. 6 ; Dahir 1-72-184,
 art. 40 et 41) : l'enfant doit résider au Maroc et être à la charge de
@@ -33,7 +37,9 @@ l'assuré. L'âge limite dépend de la situation :
   cas.
 
 Conditions d'ouverture du droit modélisées :
-- rémunération : l'assuré doit percevoir un salaire mensuel au moins égal à
+- rémunération : avant le 1er juillet 2008, un salaire d'au moins 80 DH dans
+  le mois (décret 2-78-622, art. 2), 500 DH au 21 mars 2002 (décret 2-01-2722),
+  sans distinction de secteur ; depuis, un salaire mensuel au moins égal à
   60 % du SMIG non agricole ou du SMAG agricole (Décret 2-08-358, art. 2),
   modélisé par `remplit_condition_salaire_af` à partir de `salaire_brut`,
   `secteur_agricole` (`False` par défaut), `code_travail.smig.smig_mensuel`
@@ -148,7 +154,17 @@ class remplit_condition_salaire_af(Variable):
         # Décret 2-08-358, art. 2
     )
 
-    def formula(person, period, parameters):
+    def formula_1979_01_01(person, period, parameters):
+        """Avant le 1er juillet 2008 : montant fixe, sans distinction de secteur.
+
+        80 DH dans le mois (décret 2-78-622, art. 2), 500 DH au 21 mars 2002
+        (décret 2-01-2722). La réserve des allocataires de 1961 et le salaire
+        moyen des saisonniers ne sont pas modélisés.
+        """
+        cnss = parameters(period).prestations_sociales.allocations_familiales.cnss
+        return person("salaire_brut", period) >= cnss.salaire_minimum_mensuel
+
+    def formula_2008_07_01(person, period, parameters):
         cnss = parameters(period).prestations_sociales.allocations_familiales.cnss
         smig_mensuel = parameters(period).code_travail.smig.smig_mensuel
         smag_mensuel = parameters(period).code_travail.smag.smag_mensuel

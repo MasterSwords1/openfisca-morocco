@@ -28,15 +28,18 @@
 #   1er juillet 1996 (n° 2-96-808). Avant 1988, le montant ne dépend pas du
 #   rang : les deux paramètres portent alors la même valeur.
 # - Avant le 1er juillet 2008, la condition de salaire est un montant fixe et
-#   non une part du SMIG : 80 DH dans le mois (décret n° 2-78-622, 1979), puis
-#   500 DH (décret n° 2-01-2722, BO n° 4988, au 21 mars 2002). Elle n'est pas
-#   modélisée ici : `part_smig_minimale` et `plafond_enfants` commencent au
-#   2008-07-01, si bien qu'une simulation de `allocations_familiales` avant
-#   cette date échoue (ParameterNotFoundError) ; seuls les montants sont
-#   historisés. Le plafond antérieur (six enfants déclarés à l'état civil et
-#   quatre non déclarés, dahir n° 1-59-148 et dahir portant loi n° 1-72-184 ;
-#   texte qui retire les quatre enfants non déclarés non identifié avec
-#   certitude) n'est pas non plus modélisé.
+#   non une part du SMIG (`salaire_minimum_mensuel`) : 80 DH dans le mois au
+#   1er janvier 1979 (décret n° 2-78-622, art. 2, BO n° 3469 p. 258), puis
+#   500 DH au 21 mars 2002 (décret n° 2-01-2722, nouvel art. 5 du décret
+#   n° 2-79-691, BO n° 4988 p. 159, en vigueur à sa publication) ; lus sur
+#   l'image. Non modélisés : la réserve des allocataires de 1961 (2-78-622,
+#   art. 2, al. 2) et le salaire mensuel moyen des saisonniers (2-01-2722).
+#   Le plafond de six enfants est appliqué depuis 1979 ; le plafond antérieur
+#   (six enfants déclarés à l'état civil et quatre non déclarés, dahir
+#   n° 1-59-148 et dahir portant loi n° 1-72-184 ; texte qui retire les
+#   quatre enfants non déclarés non identifié avec certitude) n'est pas
+#   modélisé : avant le texte qui l'a supprimé, le modèle sous-estime les
+#   droits des familles de plus de six enfants.
 #
 # Les paramètres sont vérifiés par rapport aux textes officiels publiés au Bulletin officiel.
 # `family_allowances_grid.json`) résume les conditions d'âge ; le décret
@@ -70,11 +73,50 @@ part_smig_minimale:
     2008-07-01:
       value: 0.60
 
+salaire_minimum_mensuel:
+  description: >-
+    Salaire minimum que l'assuré doit percevoir dans le mois pour ouvrir droit
+    aux allocations familiales (montant fixe, jusqu'au 30 juin 2008)
+  unit: currency-MAD
+  metadata:
+    reference:
+      1979-01-01:
+        - title: >-
+            Décret n° 2-78-622 du 23 avril 1979, art. 2 (BO n° 3469 du 25 avril
+            1979, p. 258) — salaire au moins égal à quatre-vingts dirhams dans
+            le mois ; art. 4 : effet au 1er janvier 1979
+          href: https://www.sgg.gov.ma/BO/bo_fr/1979/bo_3469_fr.pdf#page=10
+      2002-03-21:
+        - title: >-
+            Décret n° 2-01-2722 du 12 mars 2002, art. 1, nouvel art. 5 du décret
+            n° 2-79-691 (BO n° 4988 du 21 mars 2002, p. 159) — cinq cents
+            dirhams, en vigueur à la publication
+          href: https://www.sgg.gov.ma/BO/bo_fr/2002/bo_4988_fr.pdf#page=11
+      2008-07-01:
+        - title: >-
+            Décret n° 2-08-358 du 9 juillet 2008, art. 2 (BO n° 5649, p. 2235) —
+            remplacé par 60 % du SMIG/SMAG (`part_smig_minimale`)
+          href: https://www.sgg.gov.ma/BO/bo_ar/2008/BO_5649_ar.pdf#page=7
+  values:
+    1979-01-01:
+      value: 80.0
+    2002-03-21:
+      value: 500.0
+    2008-07-01:
+      value: null
+
 plafond_enfants:
   description: Nombre maximum d'enfants à charge ouvrant droit aux allocations familiales
   unit: /1
   metadata:
     reference:
+      1979-01-01:
+        - title: >-
+            Dahir portant loi n° 1-72-184 du 27 juillet 1972, art. 40 (BO n° 3121
+            du 23 août 1972) — plafond de six enfants, appliqué depuis le début
+            de la série (1979) ; les quatre enfants non déclarés à l'état civil
+            du régime antérieur ne sont pas modélisés
+          href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
       2008-07-01:
         - title: >-
             Loi n° 17-02 (dahir n° 1-04-127 du 4 novembre 2004, BO n° 5266 du
@@ -85,7 +127,7 @@ plafond_enfants:
             appliqué au 2008-07-01, début de la série modélisée
           href: https://www.sgg.gov.ma/BO/bo_fr/2004/bo_5266_fr.pdf#page=7
   values:
-    2008-07-01:
+    1979-01-01:
       value: 6
 
 montant_enfants_1_a_3:

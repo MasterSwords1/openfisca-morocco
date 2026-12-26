@@ -410,9 +410,9 @@ def test_large_vector_override_population():
 
 
 def test_temporal_boundary_prior_to_decree():
-    """Amounts are historised from 1979 (Décret 2-78-622); the wage condition
-    (part_smig_minimale) starts with Décret 2-08-358 (2008-07-01), so a
-    simulation before that date raises ParameterNotFoundError."""
+    """Amounts, fixed wage condition and cap start in 1979 (Décret 2-78-622);
+    the 60 % of SMIG rule starts with Décret 2-08-358 (2008-07-01). Before 1979
+    the simulation raises ParameterNotFoundError; in 2008-06 it uses 500 DH."""
     with pytest.raises(ParameterNotFoundError):
         _ = TBS.parameters(
             "1978-12"
@@ -422,20 +422,23 @@ def test_temporal_boundary_prior_to_decree():
             "2008-06"
         ).prestations_sociales.allocations_familiales.cnss.part_smig_minimale
 
-    sim = SimulationBuilder().build_from_dict(
-        TBS,
-        {
-            "persons": {"p1": {"salaire_brut": {"2008-06": 3000}}},
-            "households": {
-                "h1": {
-                    "adults": ["p1"],
-                    "nombre_enfants": {"2008-06": 2},
-                }
+    def build(period):
+        return SimulationBuilder().build_from_dict(
+            TBS,
+            {
+                "persons": {"p1": {"salaire_brut": {period: 3000}}},
+                "households": {
+                    "h1": {
+                        "adults": ["p1"],
+                        "nombre_enfants": {period: 2},
+                    }
+                },
             },
-        },
-    )
+        )
+
+    assert build("2008-06").calculate("allocations_familiales", "2008-06")[0] == 300.0
     with pytest.raises(ParameterNotFoundError):
-        sim.calculate("allocations_familiales", "2008-06")
+        build("1978-12").calculate("allocations_familiales", "1978-12")
 
 
 def test_temporal_boundary_exact_inception_and_future():
