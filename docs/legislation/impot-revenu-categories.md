@@ -74,6 +74,30 @@ Above its art. 41-II ceiling the CPU regime does not apply and the tax is zero,
 as for the auto-entrepreneur. Both taxes are liberatory: they are reported
 separately and added to the household total, not to the global base.
 
+### Cotisation minimale for IR professional income (CGI art. 144)
+
+Taxpayers under **net réel** or **net simplifié** are subject to the
+*cotisation minimale* (`cotisation_minimale_ir`, parameters in
+`impot_revenu/cotisation_minimale.yaml`, dated from 2007 to 2026); CPU and
+auto-entrepreneur taxpayers are excluded (art. 144-I-A).
+
+- **Base** (`base_cotisation_minimale_ir`): `chiffre_affaires_professionnel` +
+  `produits_accessoires_financiers_professionnels` (art. 144-I-B).
+- **Rates (from 2023-01-01, LF n° 50-22):** `0.25 %` normal, `0.15 %` on
+  essential-goods turnover (`chiffre_affaires_professionnel_taux_reduit`), and
+  `4 %` for liberal professions listed in arts. 89-I-12° and 91-VI-1°
+  (`profession_liberale_cotisation_minimale`; `6 %` before 2023).
+- **Floor:** `1,500 DH` from `2014-01-01` (LF n° 110-13 pour 2014), even with
+  zero turnover (`soumis_cotisation_minimale_ir_sans_ca = True`). First three
+  accounting years of activity are exempt (`exonere_cotisation_minimale_ir = True`,
+  art. 144-I-C-2°).
+- **Regularisation (art. 144-I-E):** `complement_cotisation_minimale_ir`
+  compares `cotisation_minimale_ir` against the share of net barème IR
+  attributable to `revenu_professionnel_imposable` (`IR × R_pro / R_global`)
+  and adds any positive excess to `impot_sur_le_revenu`. Pre-2016 three-year
+  excess-CM carryforward and 2020–2022 multi-year RCA rate modulations
+  (`0.60 %` / `0.40 %`) are not modelled.
+
 ## Social contributions of the self-employed
 
 The AMO and pension contributions of the self-employed (lois 98-15 and 99-15)
