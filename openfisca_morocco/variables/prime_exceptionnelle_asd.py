@@ -68,7 +68,7 @@ class prime_exceptionnelle_asd(Variable):
     label = "Prime exceptionnelle ASD du mois"
     reference = "https://www.sgg.gov.ma/BO/AR/3111/2023/BO_7253_Ar.pdf#page=3"  # Loi 58-23, art. 16 bis
 
-    def formula(household, period, parameters):
+    def formula_2023_12_01(household, period, parameters):
         params = parameters(
             period
         ).prestations_sociales.aide_sociale_directe.prime_exceptionnelle
