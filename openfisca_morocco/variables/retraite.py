@@ -288,9 +288,9 @@ class pension_survivants_cnss(Variable):
 
     def formula(person, period, parameters):
         parametres = parameters(period).prestations_sociales.retraites.cnss.survivants
-        conjoints = person("nombre_conjoints_survivants", period)
-        doubles = person("nombre_orphelins_pere_et_mere", period)
-        simples = person("nombre_orphelins_pere_ou_mere", period)
+        conjoints = max_(person("nombre_conjoints_survivants", period), 0)
+        doubles = max_(person("nombre_orphelins_pere_et_mere", period), 0)
+        simples = max_(person("nombre_orphelins_pere_ou_mere", period), 0)
         parts = (
             where(conjoints > 0, parametres.part_conjoint, 0.0)
             + doubles * parametres.part_orphelin_pere_et_mere
@@ -299,7 +299,11 @@ class pension_survivants_cnss(Variable):
         # Article 61: the total may not exceed the deceased's pension; each
         # category is reduced proportionally when the shares exceed 100 %.
         reduction = where(parts > 1, 1 / max_(parts, 1), 1.0)
-        return person("pension_reference_survivants", period) * parts * reduction
+        return (
+            max_(person("pension_reference_survivants", period), 0.0)
+            * parts
+            * reduction
+        )
 
 
 # ---------------------------------------------------------------------------
@@ -368,10 +372,13 @@ class pension_retraite_rcar(Variable):
 
     def formula(person, period, parameters):
         parametres = parameters(period).prestations_sociales.retraites.rcar
-        samcr = person("salaire_annuel_moyen_carriere_rcar", period.start.year)
-        annees = person("annees_services_valables_rcar", period.start.year)
-        validation = person(
-            "annees_validation_services_anterieurs_rcar", period.start.year
+        samcr = max_(
+            person("salaire_annuel_moyen_carriere_rcar", period.start.year), 0.0
+        )
+        annees = max_(person("annees_services_valables_rcar", period.start.year), 0.0)
+        validation = max_(
+            person("annees_validation_services_anterieurs_rcar", period.start.year),
+            0.0,
         )
         age = person("age_liquidation_rcar", period.start.year)
         type_liquidation = person("type_liquidation_rcar", period.start.year)
@@ -398,6 +405,9 @@ class pension_retraite_rcar(Variable):
         )
 
         pension_normale = samcr * taux / MOIS_PAR_AN
+        # Dahir 1-77-216 art. 21: proportional retirement at age 60 is fixed at
+        # 2 % per valid year with no flat abatement (abattement_proportionnelle = 0).
+        # Early retirement before 60 uses type_liquidation = anticipee.
         pension_proportionnelle = (
             samcr * taux * (1 - parametres.abattement_proportionnelle) / MOIS_PAR_AN
         )

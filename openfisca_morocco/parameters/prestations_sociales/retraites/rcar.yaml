@@ -16,12 +16,15 @@ documentation: |-
   annuelle brute est le produit du salaire annuel moyen de carrière
   revalorisé (SAMCR) par le taux de pension : 2 % par année de service
   valable, majoré de 1 % par année de validation de services antérieurs
-  lorsque le taux dépasse 60 %. La retraite proportionnelle subit un
-  abattement de 30 % et la retraite anticipée une réduction de 0,5 % par mois
-  d'anticipation, plafonnée à 30 %. La pension d'invalidité ajoute au taux les
-  années restant à courir jusqu'à 60 ans, sans dépasser 60 %. Les pensions de
-  décès sont réparties à parts égales entre les conjoints (50 %) et les
-  orphelins (50 %).
+  lorsque le taux dépasse 60 %. L'allocation de retraite proportionnelle à
+  l'âge normal (60 ans) est calculée au même taux de 2 % par année sans
+  abattement (dahir n° 1-77-216, art. 21). La retraite anticipée subit une
+  réduction de 0,4 % par mois (plafonnée à 24 % sur 5 ans) sous le décret
+  n° 2-77-551 art. 33, portée à 0,5 % par mois plafonnée à 30 % par le décret
+  n° 2-20-935 art. 33 (BO n° 7014 AR / BO n° 7036 FR). La pension d'invalidité
+  ajoute au taux les années restant à courir jusqu'à 60 ans, sans dépasser
+  60 %. Les pensions de décès sont réparties à parts égales entre les
+  conjoints (50 %) et les orphelins (50 %).
 
 age_legal:
   description: Âge normal de jouissance de l'allocation de retraite RCAR
@@ -125,49 +128,71 @@ taux_maximum_invalidite:
       value: 0.6
 
 abattement_proportionnelle:
-  description: Abattement appliqué à la retraite proportionnelle (30 %)
+  description: >-
+    Abattement forfaitaire sur la retraite proportionnelle à l'âge normal
+    (0 % — aucun abattement légal selon le dahir n° 1-77-216, art. 21 ;
+    conservé pour compatibilité d'API)
   unit: /1
   metadata:
     reference:
       1977-10-04:
         - title: >-
-            Dahir portant loi n° 1-77-216 et Décret n° 2-77-551 du 4 octobre
-            1977, BO n° 3389 bis du 13 octobre 1977 - retraite proportionnelle
-            calculée à 70 % de la pension normale
-          href: https://www.sgg.gov.ma/BO/bo_fr/1977/bo_3389-bis_fr.pdf
+            Dahir portant loi n° 1-77-216 du 4 octobre 1977, article 21,
+            BO n° 3389 bis du 13 octobre 1977, p. 1248 (allocation de retraite
+            proportionnelle globale fixée à 2 % du salaire moyen par année de
+            services sédentaires à 60 ans, sans abattement ; le plafond de 30 %
+            du décret n° 2-20-935 art. 33 ne concerne que l'anticipation)
+          href: https://www.sgg.gov.ma/BO/bo_fr/1977/bo_3389-bis_fr.pdf#page=28
   values:
     1977-10-04:
-      value: 0.3
+      value: 0.0
 
 reduction_anticipation_par_mois:
-  description: Réduction de la pension par mois d'anticipation (0,5 %)
+  description: Réduction de la pension par mois d'anticipation (0,4 % puis 0,5 % depuis 2021)
   unit: /1
   metadata:
     reference:
       1977-10-04:
         - title: >-
-            Dahir portant loi n° 1-77-216 et Décret n° 2-77-551 du 4 octobre
-            1977, BO n° 3389 bis du 13 octobre 1977 - 0,5 % par mois anticipé
-            avant 60 ans
-          href: https://www.sgg.gov.ma/BO/bo_fr/1977/bo_3389-bis_fr.pdf
+            Décret n° 2-77-551 du 4 octobre 1977, article 33, BO n° 3389 bis
+            du 13 octobre 1977, p. 1254 (réduction de 0,4 % par mois anticipé)
+          href: https://www.sgg.gov.ma/BO/bo_fr/1977/bo_3389-bis_fr.pdf#page=34
+      2021-08-19:
+        - title: >-
+            Décret n° 2-20-935 du 27 juillet 2021 modifiant l'article 33 du
+            décret n° 2-77-551, BO n° 7014 AR du 19 août 2021 et BO n° 7036 FR
+            du 4 novembre 2021, p. 2169 (réduction portée à 0,5 % par mois
+            d'anticipation)
+          href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7036_fr.pdf#page=59
   values:
     1977-10-04:
+      value: 0.004
+    2021-08-19:
       value: 0.005
 
 reduction_anticipation_maximum:
-  description: Réduction maximale pour anticipation (30 %)
+  description: Réduction maximale pour anticipation (24 % sur 5 ans puis 30 % depuis 2021)
   unit: /1
   metadata:
     reference:
       1977-10-04:
         - title: >-
-            Dahir portant loi n° 1-77-216 et Décret n° 2-77-551 du 4 octobre
-            1977, BO n° 3389 bis du 13 octobre 1977 - réduction maximale de
-            30 %
-          href: https://www.sgg.gov.ma/BO/bo_fr/1977/bo_3389-bis_fr.pdf
+            Décret n° 2-77-551 du 4 octobre 1977, article 33, BO n° 3389 bis
+            du 13 octobre 1977, p. 1254 (0,4 % par mois sur 5 ans maximum,
+            soit 24 %)
+          href: https://www.sgg.gov.ma/BO/bo_fr/1977/bo_3389-bis_fr.pdf#page=34
+      2021-08-19:
+        - title: >-
+            Décret n° 2-20-935 du 27 juillet 2021 modifiant l'article 33 du
+            décret n° 2-77-551, BO n° 7014 AR du 19 août 2021 et BO n° 7036 FR
+            du 4 novembre 2021, p. 2169 (réduction plafonnée à 30 % de
+            l'allocation de retraite normale ou proportionnelle globale)
+          href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7036_fr.pdf#page=59
   values:
     1977-10-04:
-      value: 0.3
+      value: 0.24
+    2021-08-19:
+      value: 0.30
 
 part_conjoint:
   description: Part de la pension de décès attribuée à l'ensemble des conjoints (50 %)

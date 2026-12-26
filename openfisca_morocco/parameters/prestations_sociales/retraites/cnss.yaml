@@ -15,10 +15,10 @@
 #   minimum de 100 DH par mois), BO n° 7344, p. 2501.
 # - Loi n° 02-24 (dahir n° 1-25-02 du 20 février 2025) modifiant et complétant
 #   le dahir n° 1-72-184, BO n° 7383 du 3 mars 2025, pp. 1524-1529 : abaissement
-#   de la durée minimale de vieillesse à 1 320 jours (entrée en vigueur le
-#   1er avril 2025 avec effet rétroactif au 1er janvier 2023, art. 7 et 14 ;
-#   exclusion des assurés ayant atteint l'âge légal avant le 1er janvier 2023,
-#   art. 13).
+#   de la durée minimale de vieillesse (art. 53, p. 1524) et de survivants
+#   (art. 57, p. 1525) à 1 320 jours (entrée en vigueur le 1er avril 2025,
+#   art. 14, p. 1529, avec effet rétroactif au 1er janvier 2023, arts. 7 et 11 ;
+#   exclusion pré-2023, art. 13).
 # - Décret n° 2-25-265 du 24 avril 2025 pris pour l'application de la loi
 #   n° 02-24, BO n° 7399 du 28 avril 2025, p. 2389 : taux proportionnel entre
 #   1 320 et 3 239 jours (art. 1) et barème échelonné du minimum mensuel de
@@ -372,6 +372,27 @@ invalidite:
         value: 0.1
 
 survivants:
+  duree_minimum_jours:
+    description: Durée d'assurance minimale du défunt ouvrant droit à la pension de survivants (3 240 jours, ramenée à 1 320 jours par la loi n° 02-24)
+    unit: /1
+    metadata:
+      reference:
+        1972-07-27:
+          - title: Dahir n° 1-72-184, article 57 - au moins 3 240 jours d'assurance
+            href: https://www.sgg.gov.ma/BO/bo_fr/1972/bo_3121_fr.pdf
+        2023-01-01:
+          - title: >-
+              Loi n° 02-24 (dahir n° 1-25-02 du 20 février 2025), art. 1
+              modifiant l'art. 57 du dahir n° 1-72-184, BO n° 7383 du 3 mars
+              2025, pp. 1525 et 1529 (entrée en vigueur le 1er avril 2025,
+              art. 14, avec éligibilité rétroactive pour les décès survenus à
+              compter du 1er janvier 2023, art. 11 ; exclusion pré-2023, art. 13)
+            href: https://www.sgg.gov.ma/BO/AR/3111/2025/BO_7383_Ar.pdf#page=9
+    values:
+      1972-07-27:
+        value: 3240
+      2023-01-01:
+        value: 1320
   part_conjoint:
     description: Part de la pension attribuée à l'ensemble des conjoints survivants (50 %)
     unit: /1
