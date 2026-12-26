@@ -10,9 +10,10 @@
 #   six enfants lui est antérieur dans le dahir portant loi n° 1-72-184
 #   (BO n° 3121 du 23 août 1972). Le plafond est appliqué au 2008-07-01, début
 #   de la série modélisée.
-# - Décret n° 2-72-541, article 6 (modifié par le décret n° 2-96-319) : âges
-#   limites (12 ans, 18 ans pour l'apprentissage, 21 ans pour les études,
-#   sans limite pour l'enfant handicapé).
+# - Décret n° 2-72-541, article 6 (modifié par le décret n° 2-96-319 du
+#   9 septembre 1996, BO n° 4418 du 3 octobre 1996, p. 635, effet 1er janvier
+#   1996) : âges limites (12 ans, 18 ans pour l'apprentissage, 21 ans pour les
+#   études, sans limite pour l'enfant handicapé).
 # - Décret n° 2-08-358 du 9 juillet 2008 (BO n° 5649) : art. 2, salaire
 #   mensuel au moins égal à 60 % du SMIG/SMAG ; 200 DH pour chacun des trois
 #   premiers enfants et 36 DH pour les suivants, au 1er juillet 2008 ; modifié
@@ -38,10 +39,9 @@
 #   texte qui retire les quatre enfants non déclarés non identifié avec
 #   certitude) n'est pas non plus modélisé.
 #
-# Les paramètres sont vérifiés par rapport aux textes officiels publiés au Bulletin officiel.
-# `family_allowances_grid.json`) résume les conditions d'âge ; le décret
-# 2-72-541 reste la source primaire et distingue l'apprentissage (18 ans) des
-# études (21 ans).
+# Les paramètres sont vérifiés par rapport aux textes officiels publiés au
+# Bulletin officiel ; le décret n° 2-72-541 modifié distingue l'apprentissage
+# (18 ans) des études (21 ans).
 
 description: Barème des allocations familiales servies par la CNSS aux assurés sociaux
 documentation: |-
@@ -124,12 +124,12 @@ montant_enfants_1_a_3:
         - title: >-
             Décret n° 2-08-358 du 9 juillet 2008, art. 1 à 3 (BO n° 5649,
             p. 2235)
-          href: https://www.sgg.gov.ma/BO/bo_ar/2008/BO_5649_ar.pdf
+          href: https://www.sgg.gov.ma/BO/bo_ar/2008/BO_5649_ar.pdf#page=7
       2019-07-01:
         - title: >-
             Décret n° 2-19-750 du 29 août 2019, art. 1 et 2 (BO n° 6808,
             p. 5929)
-          href: https://www.sgg.gov.ma/BO/bo_ar/2019/BO_6808_Ar.pdf
+          href: https://www.sgg.gov.ma/BO/bo_ar/2019/BO_6808_Ar.pdf#page=3
   values:
     1979-01-01:
       value: 36.0
@@ -167,11 +167,11 @@ montant_enfants_4_a_6:
         - title: >-
             Décret n° 2-08-358 du 9 juillet 2008, art. 1 à 3 (BO n° 5649,
             p. 2235)
-          href: https://www.sgg.gov.ma/BO/bo_ar/2008/BO_5649_ar.pdf
+          href: https://www.sgg.gov.ma/BO/bo_ar/2008/BO_5649_ar.pdf#page=7
       2023-01-01:
         - title: >-
             Décret n° 2-23-715 du 29 octobre 2025, art. 1 (BO n° 7453, p. 8357)
-          href: https://www.sgg.gov.ma/BO/AR/3111/2025/BO_7453_Ar.pdf
+          href: https://www.sgg.gov.ma/BO/AR/3111/2025/BO_7453_Ar.pdf#page=5
   values:
     1979-01-01:
       value: 36.0

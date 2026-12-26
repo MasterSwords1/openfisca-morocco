@@ -41,7 +41,7 @@ amo:
       reference:
         2019-01-01:
           - title: Décret n° 2.18.623 du 17 janvier 2019, article 1er (6,37 % du revenu forfaitaire), BO n° 6745, p. 151
-            href: https://www.sgg.gov.ma/BO/bo_ar/2019/BO_6745_Ar.pdf
+            href: https://www.sgg.gov.ma/BO/bo_ar/2019/BO_6745_Ar.pdf#page=15
     values:
       2019-01-01:
         value: 0.0637
@@ -59,7 +59,7 @@ retraite:
       reference:
         2019-01-01:
           - title: Décret n° 2.18.625 du 17 janvier 2019, article 2 (10 % du revenu forfaitaire), BO n° 6745, p. 153
-            href: https://www.sgg.gov.ma/BO/bo_ar/2019/BO_6745_Ar.pdf
+            href: https://www.sgg.gov.ma/BO/bo_ar/2019/BO_6745_Ar.pdf#page=17
     values:
       2019-01-01:
         value: 0.10

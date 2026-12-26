@@ -141,10 +141,10 @@ prestations_familiales:
         2009-01-01:
           - title: >-
               Décret n° 2-01-2723 du 12 mars 2002, article 1, tel que modifié par
-              le décret n° 2-08-359 du 9 juillet 2008 (BO n° 5649 du 21 juillet 2008)
-              — cotisation patronale allocations familiales de 6,40 % à compter du
-              1er janvier 2009
-            href: https://www.sgg.gov.ma/BO/bo_ar/2008/BO_5649_Ar.pdf
+              le décret n° 2-08-359 du 9 juillet 2008 (BO n° 5649 du 21 juillet 2008,
+              p. 2236) — cotisation patronale allocations familiales de 6,40 % à
+              compter du 1er janvier 2009
+            href: https://www.sgg.gov.ma/BO/bo_ar/2008/BO_5649_Ar.pdf#page=8
     values:
       2002-04-01:
         value: 0.075

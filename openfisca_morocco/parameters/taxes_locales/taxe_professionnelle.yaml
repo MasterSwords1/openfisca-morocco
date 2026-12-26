@@ -39,7 +39,7 @@ taux_classe_3:
         - title: >-
             Loi n° 47-06 relative à la fiscalité des collectivités territoriales,
             BO n° 5584 du 6 décembre 2007, article 9-I, p. 1264
-          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf#page=10
   values:
     2008-01-01:
       value: 0.10
@@ -53,7 +53,7 @@ taux_classe_2:
         - title: >-
             Loi n° 47-06 relative à la fiscalité des collectivités territoriales,
             BO n° 5584 du 6 décembre 2007, article 9-I, p. 1264
-          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf#page=10
   values:
     2008-01-01:
       value: 0.20
@@ -67,7 +67,7 @@ taux_classe_1:
         - title: >-
             Loi n° 47-06 relative à la fiscalité des collectivités territoriales,
             BO n° 5584 du 6 décembre 2007, article 9-I, p. 1264
-          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf#page=10
   values:
     2008-01-01:
       value: 0.30
@@ -81,7 +81,7 @@ minimum_classe_3_commune_avec_perimetre_urbain:
         - title: >-
             Loi n° 47-06 relative à la fiscalité des collectivités territoriales,
             BO n° 5584 du 6 décembre 2007, article 9-II, p. 1264
-          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf#page=10
   values:
     2008-01-01:
       value: 300.0
@@ -94,12 +94,12 @@ minimum_classe_3_commune_sans_perimetre_urbain:
       2008-01-01:
         - title: >-
             Loi n° 47-06, BO n° 5584 du 6 décembre 2007, article 9-II (100 DH), p. 1264
-          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf#page=10
       2021-01-01:
         - title: >-
             Loi n° 07-20 modifiant la loi n° 47-06, BO n° 7014 du 19 août 2021,
             article 9-II (200 DH), p. 1190
-          href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7014_fr.pdf
+          href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7014_fr.pdf#page=8
   values:
     2008-01-01:
       value: 100.0
@@ -115,7 +115,7 @@ minimum_classe_2_commune_avec_perimetre_urbain:
         - title: >-
             Loi n° 47-06 relative à la fiscalité des collectivités territoriales,
             BO n° 5584 du 6 décembre 2007, article 9-II, p. 1264
-          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf#page=10
   values:
     2008-01-01:
       value: 600.0
@@ -128,12 +128,12 @@ minimum_classe_2_commune_sans_perimetre_urbain:
       2008-01-01:
         - title: >-
             Loi n° 47-06, BO n° 5584 du 6 décembre 2007, article 9-II (200 DH), p. 1264
-          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf#page=10
       2021-01-01:
         - title: >-
             Loi n° 07-20 modifiant la loi n° 47-06, BO n° 7014 du 19 août 2021,
             article 9-II (300 DH), p. 1190
-          href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7014_fr.pdf
+          href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7014_fr.pdf#page=8
   values:
     2008-01-01:
       value: 200.0
@@ -149,7 +149,7 @@ minimum_classe_1_commune_avec_perimetre_urbain:
         - title: >-
             Loi n° 47-06 relative à la fiscalité des collectivités territoriales,
             BO n° 5584 du 6 décembre 2007, article 9-II, p. 1264
-          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf#page=10
   values:
     2008-01-01:
       value: 1200.0
@@ -163,7 +163,7 @@ minimum_classe_1_commune_sans_perimetre_urbain:
         - title: >-
             Loi n° 47-06 relative à la fiscalité des collectivités territoriales,
             BO n° 5584 du 6 décembre 2007, article 9-II, p. 1264
-          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf#page=10
   values:
     2008-01-01:
       value: 400.0
@@ -176,12 +176,12 @@ franchise:
       2008-01-01:
         - title: >-
             Loi n° 47-06, BO n° 5584 du 6 décembre 2007, article 10-II (100 DH), p. 1265
-          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf
+          href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5584_fr.pdf#page=11
       2021-01-01:
         - title: >-
             Loi n° 07-20 modifiant la loi n° 47-06, BO n° 7014 du 19 août 2021,
             article 10-II (200 DH), p. 1190
-          href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7014_fr.pdf
+          href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7014_fr.pdf#page=8
   values:
     2008-01-01:
       value: 100.0

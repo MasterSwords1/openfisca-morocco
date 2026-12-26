@@ -30,8 +30,8 @@ taux:
     metadata:
       reference:
         2026-01-01:
-          - title: CGI, article 284-1° — LF 2019 n° 80-18, BO n° 6736 bis du 21 décembre 2018 (date 2026-01-01, choix de modélisation)
-            href: https://www.sgg.gov.ma/BO/bo_fr/2018/BO_6736%20bis_fr.pdf
+          - title: CGI, article 284-1° — LF 2019 n° 80-18, BO n° 6736 bis du 21 décembre 2018, p. 1984 (date 2026-01-01, choix de modélisation)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2018/BO_6736-bis_Fr.pdf#page=26
     values:
       2026-01-01:
         value: 0.07
@@ -41,8 +41,8 @@ taux:
     metadata:
       reference:
         2026-01-01:
-          - title: CGI, article 284-2° — LF 2019 n° 80-18, BO n° 6736 bis du 21 décembre 2018 (date 2026-01-01, choix de modélisation)
-            href: https://www.sgg.gov.ma/BO/bo_fr/2018/BO_6736%20bis_fr.pdf
+          - title: CGI, article 284-2° — LF 2019 n° 80-18, BO n° 6736 bis du 21 décembre 2018, p. 1984 (date 2026-01-01, choix de modélisation)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2018/BO_6736-bis_Fr.pdf#page=26
     values:
       2026-01-01:
         value: 0.10

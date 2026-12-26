@@ -14,8 +14,8 @@ documentation: |-
 metadata:
   reference:
     2026-01-01:
-      - title: CGI, articles 249 à 253 — LF 2009 n° 40-08, BO n° 5695 bis du 31 décembre 2008 ; LF 2018 n° 68-17, BO n° 6633 bis du 25 décembre 2017 (date 2026-01-01, choix de modélisation)
-        href: https://www.sgg.gov.ma/BO/bo_fr/2017/BO_6633-bis_fr.pdf
+      - title: CGI, articles 249 à 253 — LF 2009 n° 40-08, BO n° 5695 bis du 31 décembre 2008, pp. 1703–1704 ; LF 2018 n° 68-17, BO n° 6633 bis du 25 décembre 2017, pp. 1481–1482 (date 2026-01-01, choix de modélisation)
+        href: https://www.sgg.gov.ma/BO/bo_fr/2017/BO_6633-bis_fr.pdf#page=29
 
 documents:
   passeport:
@@ -24,8 +24,8 @@ documents:
     metadata:
       reference:
         2026-01-01:
-          - title: CGI, article 252-II-B-3° — LF 2018 n° 68-17, BO n° 6633 bis du 25 décembre 2017 (date 2026-01-01, choix de modélisation)
-            href: https://www.sgg.gov.ma/BO/bo_fr/2017/BO_6633-bis_fr.pdf
+          - title: CGI, article 252-II-B-3° — LF 2018 n° 68-17, BO n° 6633 bis du 25 décembre 2017, p. 1481 (date 2026-01-01, choix de modélisation)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2017/BO_6633-bis_fr.pdf#page=29
     values:
       2026-01-01:
         value: 500
@@ -35,8 +35,8 @@ documents:
     metadata:
       reference:
         2026-01-01:
-          - title: CGI, article 252-II-C-3° — LF 2009 n° 40-08, BO n° 5695 bis du 31 décembre 2008 (date 2026-01-01, choix de modélisation)
-            href: https://www.sgg.gov.ma/BO/bo_fr/2008/bo_5695-bis_fr.pdf
+          - title: CGI, article 252-II-C-3° — LF 2009 n° 40-08, BO n° 5695 bis du 31 décembre 2008, p. 1703 (date 2026-01-01, choix de modélisation)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2008/bo_5695-bis_fr.pdf#page=15
     values:
       2026-01-01:
         value: 300
@@ -46,8 +46,8 @@ documents:
     metadata:
       reference:
         2026-01-01:
-          - title: CGI, article 252-II-C-2° — LF 2009 n° 40-08, BO n° 5695 bis du 31 décembre 2008 (date 2026-01-01, choix de modélisation)
-            href: https://www.sgg.gov.ma/BO/bo_fr/2008/bo_5695-bis_fr.pdf
+          - title: CGI, article 252-II-C-2° — LF 2009 n° 40-08, BO n° 5695 bis du 31 décembre 2008, p. 1703 (date 2026-01-01, choix de modélisation)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2008/bo_5695-bis_fr.pdf#page=15
     values:
       2026-01-01:
         value: 300
@@ -57,8 +57,8 @@ documents:
     metadata:
       reference:
         2026-01-01:
-          - title: CGI, article 252-II-F-1° — LF 2009 n° 40-08, BO n° 5695 bis du 31 décembre 2008 (date 2026-01-01, choix de modélisation)
-            href: https://www.sgg.gov.ma/BO/bo_fr/2008/bo_5695-bis_fr.pdf
+          - title: CGI, article 252-II-F-1° — LF 2009 n° 40-08, BO n° 5695 bis du 31 décembre 2008, p. 1704 (date 2026-01-01, choix de modélisation)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2008/bo_5695-bis_fr.pdf#page=16
     values:
       2026-01-01:
         value: 75
@@ -68,8 +68,8 @@ documents:
     metadata:
       reference:
         2026-01-01:
-          - title: CGI, article 252-II-G-5° — LF 2018 n° 68-17, BO n° 6633 bis du 25 décembre 2017 (date 2026-01-01, choix de modélisation)
-            href: https://www.sgg.gov.ma/BO/bo_fr/2017/BO_6633-bis_fr.pdf
+          - title: CGI, article 252-II-G-5° — LF 2018 n° 68-17, BO n° 6633 bis du 25 décembre 2017, p. 1482 (date 2026-01-01, choix de modélisation)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2017/BO_6633-bis_fr.pdf#page=30
     values:
       2026-01-01:
         value: 50
@@ -79,8 +79,8 @@ documents:
     metadata:
       reference:
         2026-01-01:
-          - title: CGI, article 252-II-G-1° — LF 2009 n° 40-08, BO n° 5695 bis du 31 décembre 2008 (date 2026-01-01, choix de modélisation)
-            href: https://www.sgg.gov.ma/BO/bo_fr/2008/bo_5695-bis_fr.pdf
+          - title: CGI, article 252-II-G-1° — LF 2009 n° 40-08, BO n° 5695 bis du 31 décembre 2008, p. 1704 (date 2026-01-01, choix de modélisation)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2008/bo_5695-bis_fr.pdf#page=16
     values:
       2026-01-01:
         value: 50
@@ -90,8 +90,8 @@ documents:
     metadata:
       reference:
         2026-01-01:
-          - title: CGI, article 252-II-G-3°-1 — LF 2009 n° 40-08, BO n° 5695 bis du 31 décembre 2008 (date 2026-01-01, choix de modélisation)
-            href: https://www.sgg.gov.ma/BO/bo_fr/2008/bo_5695-bis_fr.pdf
+          - title: CGI, article 252-II-G-3°-1 — LF 2009 n° 40-08, BO n° 5695 bis du 31 décembre 2008, p. 1704 (date 2026-01-01, choix de modélisation)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2008/bo_5695-bis_fr.pdf#page=16
     values:
       2026-01-01:
         value: 50
@@ -101,8 +101,8 @@ documents:
     metadata:
       reference:
         2026-01-01:
-          - title: CGI, article 252-II-J-1° — LF 2009 n° 40-08, BO n° 5695 bis du 31 décembre 2008 (date 2026-01-01, choix de modélisation)
-            href: https://www.sgg.gov.ma/BO/bo_fr/2008/bo_5695-bis_fr.pdf
+          - title: CGI, article 252-II-J-1° — LF 2009 n° 40-08, BO n° 5695 bis du 31 décembre 2008, p. 1704 (date 2026-01-01, choix de modélisation)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2008/bo_5695-bis_fr.pdf#page=16
     values:
       2026-01-01:
         value: 5
@@ -112,8 +112,8 @@ documents:
     metadata:
       reference:
         2026-01-01:
-          - title: CGI, article 252-II-K-2° — LF 2009 n° 40-08, BO n° 5695 bis du 31 décembre 2008 (date 2026-01-01, choix de modélisation)
-            href: https://www.sgg.gov.ma/BO/bo_fr/2008/bo_5695-bis_fr.pdf
+          - title: CGI, article 252-II-K-2° — LF 2009 n° 40-08, BO n° 5695 bis du 31 décembre 2008, p. 1704 (date 2026-01-01, choix de modélisation)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2008/bo_5695-bis_fr.pdf#page=16
     values:
       2026-01-01:
         value: 1
@@ -123,8 +123,8 @@ documents:
     metadata:
       reference:
         2026-01-01:
-          - title: CGI, article 252-I-B — LF 2009 n° 40-08, BO n° 5695 bis du 31 décembre 2008 (date 2026-01-01, choix de modélisation)
-            href: https://www.sgg.gov.ma/BO/bo_fr/2008/bo_5695-bis_fr.pdf
+          - title: CGI, article 252-I-B — LF 2009 n° 40-08, BO n° 5695 bis du 31 décembre 2008, p. 1703 (date 2026-01-01, choix de modélisation)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2008/bo_5695-bis_fr.pdf#page=15
     values:
       2026-01-01:
         value: 0.0025
@@ -134,8 +134,8 @@ documents:
     metadata:
       reference:
         2026-01-01:
-          - title: CGI, article 252-I-A-1° — LF 2009 n° 40-08, BO n° 5695 bis du 31 décembre 2008 (date 2026-01-01, choix de modélisation)
-            href: https://www.sgg.gov.ma/BO/bo_fr/2008/bo_5695-bis_fr.pdf
+          - title: CGI, article 252-I-A-1° — LF 2009 n° 40-08, BO n° 5695 bis du 31 décembre 2008, p. 1703 (date 2026-01-01, choix de modélisation)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2008/bo_5695-bis_fr.pdf#page=15
     values:
       2026-01-01:
         value: 0.05

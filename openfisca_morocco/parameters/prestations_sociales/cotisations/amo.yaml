@@ -1,13 +1,12 @@
 # Assurance Maladie Obligatoire (AMO) et participation patronale de solidarité.
 #
-# Source: textes officiels publiés au Bulletin officiel (Loi n° 65-00 et décrets d'application).
-# dataset `laws/ma_social_protection/data/social_security_rates.json`.
+# Source : textes officiels publiés au Bulletin officiel (Loi n° 65-00 et
+# décrets d'application).
 # Textes légaux de référence :
 # - Loi n° 65-00 portant Code de la Couverture Médicale de Base (articles 114 et suivants)
-# - Décret n° 2-05-734 tel que modifié par Décret n° 2-14-707 (taux de cotisation et solidarité AMO)
-#
-# La date 2016-01-01 ci-dessous est le début des paramètres du corpus, pas la
-# date d'entrée en vigueur de l'AMO (les textes de 2005 et 2014 la fondent).
+# - Décret n° 2-05-734 tel que modifié par Décret n° 2-14-707 (BO n° 6314 du
+#   4 décembre 2014, p. 4771, art. 1er et 2 — taux de cotisation et solidarité
+#   AMO à compter du 1er janvier 2016)
 
 description: Assurance Maladie Obligatoire (AMO) et participation patronale de solidarité
 documentation: |-
@@ -25,8 +24,12 @@ base:
     metadata:
       reference:
         2016-01-01:
-          - title: Loi n° 65-00, article 114 et Décret n° 2-05-734 tel que modifié par Décret n° 2-14-707 (BO n° 6314 du 4 décembre 2014) — part salariale AMO (2,26 %) ; 2016-01-01 est un choix de modélisation (début de série retenu)
-            href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6314_Fr.pdf
+          - title: >-
+              Loi n° 65-00, article 114 et Décret n° 2-05-734 tel que modifié
+              par le Décret n° 2-14-707, art. 1er et 2 (effet au 1er janvier
+              2016), BO n° 6314 du 4 décembre 2014, p. 4771 — part salariale
+              AMO (2,26 %)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6314_Fr.pdf#page=19
     values:
       2016-01-01:
         value: 0.0226
@@ -36,8 +39,12 @@ base:
     metadata:
       reference:
         2016-01-01:
-          - title: Loi n° 65-00, article 114 et Décret n° 2-05-734 tel que modifié par Décret n° 2-14-707 (BO n° 6314 du 4 décembre 2014) — part patronale AMO (2,26 %) ; 2016-01-01 est un choix de modélisation (début de série retenu)
-            href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6314_Fr.pdf
+          - title: >-
+              Loi n° 65-00, article 114 et Décret n° 2-05-734 tel que modifié
+              par le Décret n° 2-14-707, art. 1er et 2 (effet au 1er janvier
+              2016), BO n° 6314 du 4 décembre 2014, p. 4771 — part patronale
+              AMO (2,26 %)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6314_Fr.pdf#page=19
     values:
       2016-01-01:
         value: 0.0226
@@ -50,8 +57,12 @@ solidarite:
     metadata:
       reference:
         2016-01-01:
-          - title: Décret n° 2-05-734 tel que modifié par Décret n° 2-14-707 (BO n° 6314 du 4 décembre 2014) — participation patronale de solidarité AMO (1,85 %) ; 2016-01-01 est un choix de modélisation (début de série retenu)
-            href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6314_Fr.pdf
+          - title: >-
+              Décret n° 2-05-734 tel que modifié par le Décret n° 2-14-707,
+              art. 1er et 2 (effet au 1er janvier 2016), BO n° 6314 du
+              4 décembre 2014, p. 4771 — participation patronale de solidarité
+              AMO (1,85 %)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2014/BO_6314_Fr.pdf#page=19
     values:
       2016-01-01:
         value: 0.0185
