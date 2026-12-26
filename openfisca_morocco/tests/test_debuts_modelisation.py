@@ -54,7 +54,10 @@ LIES_A_UN_PARAMETRE = [
         "DEBUT_ABATTEMENT_PENSIONS_SEUIL",
         "impot_revenu.pensions.seuil_premiere_tranche",
     ),
-    ("DEBUT_REGIMES_PROFESSIONNELS", "impot_revenu.regimes_professionnels"),
+    (
+        "DEBUT_REGIMES_PROFESSIONNELS",
+        "impot_revenu.regimes_professionnels.cpu.coefficients",
+    ),
     (
         "DEBUT_COTISATIONS_INDEPENDANTS",
         "prestations_sociales.cotisations.independants.amo.taux_forfaitaire",
@@ -63,7 +66,10 @@ LIES_A_UN_PARAMETRE = [
         "DEBUT_RETRAITE_DROITS_INDEPENDANTS",
         "prestations_sociales.cotisations.independants.retraite.coefficient_droits",
     ),
-    ("DEBUT_ENREGISTREMENT", "enregistrement.droits"),
+    (
+        "DEBUT_ENREGISTREMENT",
+        "enregistrement.droits.enregistrement.constitution_societe",
+    ),
     ("DEBUT_TRANSMISSIONS_GRATUITES", "enregistrement.transmissions_gratuites"),
     ("DEBUT_CODE_TRAVAIL", "code_travail.smig"),
     ("DEBUT_TAUX_TRANSITOIRES_TVA", "tva.transitoires"),

@@ -71,19 +71,19 @@ def test_non_exempt_contribution_above_500k_pays_half_percent():
     ) == pytest.approx(5_000)
 
 
-def test_conservation_before_2026_raises():
+def test_conservation_before_2021_raises():
     situation = {
         "persons": {"Gerant": {}},
         "companies": {
             "Societe": {
                 "membres": ["Gerant"],
-                "valeur_bien_acquis_societe": {2025: 1_000_000},
+                "valeur_bien_acquis_societe": {2020: 1_000_000},
             }
         },
     }
     simulation = SimulationBuilder().build_from_dict(SYSTEM, situation)
     with pytest.raises(ValueError, match="Conservation fees"):
-        simulation.calculate("frais_conservation_fonciere_societe", "2025")
+        simulation.calculate("frais_conservation_fonciere_societe", "2020")
 
 
 def test_fixed_duty_boundary_at_500_000():
@@ -179,10 +179,10 @@ def _company_at(year, **inputs):
         ("frais_conservation_fonciere", "demande_certificat_propriete", True),
     ],
 )
-def test_household_single_input_before_2026_raises(output, input_name, value):
-    simulation = _household_at(2025, **{input_name: value})
+def test_household_single_input_before_2021_raises(output, input_name, value):
+    simulation = _household_at(2020, **{input_name: value})
     with pytest.raises(ValueError, match="Registration duties|Conservation fees"):
-        simulation.calculate(output, "2025")
+        simulation.calculate(output, "2020")
 
 
 @pytest.mark.parametrize(
@@ -236,26 +236,26 @@ def test_household_single_input_before_2026_raises(output, input_name, value):
         ),
     ],
 )
-def test_company_single_input_before_2026_raises(output, input_name, value):
-    simulation = _company_at(2025, **{input_name: value})
+def test_company_single_input_before_2021_raises(output, input_name, value):
+    simulation = _company_at(2020, **{input_name: value})
     with pytest.raises(ValueError, match="Registration duties|Conservation fees"):
-        simulation.calculate(output, "2025")
+        simulation.calculate(output, "2020")
 
 
-def test_household_default_before_2026_returns_zero():
-    simulation = _household_at(2025)
-    assert float(simulation.calculate("droits_enregistrement", "2025")[0]) == 0
-    assert float(simulation.calculate("frais_conservation_fonciere", "2025")[0]) == 0
+def test_household_default_before_2021_returns_zero():
+    simulation = _household_at(2020)
+    assert float(simulation.calculate("droits_enregistrement", "2020")[0]) == 0
+    assert float(simulation.calculate("frais_conservation_fonciere", "2020")[0]) == 0
 
 
-def test_company_default_before_2026_returns_zero():
-    simulation = _company_at(2025)
+def test_company_default_before_2021_returns_zero():
+    simulation = _company_at(2020)
     for variable in (
         "droits_enregistrement_societe",
         "frais_conservation_fonciere_societe",
         "droits_enregistrement_constitution_societe",
     ):
-        assert float(simulation.calculate(variable, "2025")[0]) == 0
+        assert float(simulation.calculate(variable, "2020")[0]) == 0
 
 
 def test_household_registration_guard_is_vectorized_over_entities():
@@ -265,13 +265,13 @@ def test_household_registration_guard_is_vectorized_over_entities():
             "clean": {"adults": ["Clean"]},
             "dirty": {
                 "adults": ["Dirty"],
-                "valeur_bien_acquis": {2025: 1_000_000},
+                "valeur_bien_acquis": {2020: 1_000_000},
             },
         },
     }
     simulation = SimulationBuilder().build_from_dict(SYSTEM, situation)
     with pytest.raises(ValueError, match="Registration duties"):
-        simulation.calculate("droits_enregistrement", "2025")
+        simulation.calculate("droits_enregistrement", "2020")
 
 
 def test_company_registration_and_capital_guards_are_vectorized():
@@ -281,13 +281,13 @@ def test_company_registration_and_capital_guards_are_vectorized():
             "clean": {"membres": ["Gerant1"]},
             "dirty": {
                 "membres": ["Gerant2"],
-                "type_acquisition_immobiliere_societe": {2025: "immeuble_bati"},
+                "type_acquisition_immobiliere_societe": {2020: "immeuble_bati"},
             },
         },
     }
     simulation = SimulationBuilder().build_from_dict(SYSTEM, situation)
     with pytest.raises(ValueError, match="Registration duties"):
-        simulation.calculate("droits_enregistrement_societe", "2025")
+        simulation.calculate("droits_enregistrement_societe", "2020")
 
     situation = {
         "persons": {"Gerant1": {}, "Gerant2": {}},
@@ -295,13 +295,13 @@ def test_company_registration_and_capital_guards_are_vectorized():
             "clean": {"membres": ["Gerant1"]},
             "cash": {
                 "membres": ["Gerant2"],
-                "apport_capital_numeraires": {2025: 1_000_000},
+                "apport_capital_numeraires": {2020: 1_000_000},
             },
         },
     }
     simulation = SimulationBuilder().build_from_dict(SYSTEM, situation)
     with pytest.raises(ValueError, match="Registration duties"):
-        simulation.calculate("droits_enregistrement_constitution_societe", "2025")
+        simulation.calculate("droits_enregistrement_constitution_societe", "2020")
 
 
 def test_conservation_guards_are_vectorized_over_entities():
@@ -311,13 +311,13 @@ def test_conservation_guards_are_vectorized_over_entities():
             "clean": {"adults": ["Clean"]},
             "dirty": {
                 "adults": ["Dirty"],
-                "valeur_bien_acquis": {2025: 1_000_000},
+                "valeur_bien_acquis": {2020: 1_000_000},
             },
         },
     }
     simulation = SimulationBuilder().build_from_dict(SYSTEM, situation)
     with pytest.raises(ValueError, match="Conservation fees"):
-        simulation.calculate("frais_conservation_fonciere", "2025")
+        simulation.calculate("frais_conservation_fonciere", "2020")
 
     situation = {
         "persons": {"Gerant1": {}, "Gerant2": {}},
@@ -325,13 +325,13 @@ def test_conservation_guards_are_vectorized_over_entities():
             "clean": {"membres": ["Gerant1"]},
             "dirty": {
                 "membres": ["Gerant2"],
-                "type_acquisition_immobiliere_societe": {2025: "immeuble_bati"},
+                "type_acquisition_immobiliere_societe": {2020: "immeuble_bati"},
             },
         },
     }
     simulation = SimulationBuilder().build_from_dict(SYSTEM, situation)
     with pytest.raises(ValueError, match="Conservation fees"):
-        simulation.calculate("frais_conservation_fonciere_societe", "2025")
+        simulation.calculate("frais_conservation_fonciere_societe", "2020")
 
 
 @pytest.mark.parametrize(
@@ -353,13 +353,13 @@ def test_conservation_guards_are_vectorized_over_entities():
         ),
     ],
 )
-def test_negative_pre_2026_inputs_raise(output, input_name, value):
+def test_negative_pre_2021_inputs_raise(output, input_name, value):
     if output.endswith("_societe"):
-        simulation = _company_at(2025, **{input_name: value})
+        simulation = _company_at(2020, **{input_name: value})
     else:
-        simulation = _household_at(2025, **{input_name: value})
+        simulation = _household_at(2020, **{input_name: value})
     with pytest.raises(ValueError, match="Registration duties|Conservation fees"):
-        simulation.calculate(output, "2025")
+        simulation.calculate(output, "2020")
 
 
 def _household_with_date(date_str, **inputs):
@@ -691,9 +691,45 @@ def test_mixed_payment_clipping_and_negative_inputs():
         ),
     ],
 )
-def test_art_133_III_new_inputs_before_2026_raise(
+def test_art_133_III_new_inputs_before_2021_raise(
     entity_fn, var_out, input_name, value
 ):
-    simulation = entity_fn(2025, **{input_name: value})
+    simulation = entity_fn(2020, **{input_name: value})
     with pytest.raises(ValueError, match="Registration duties"):
-        simulation.calculate(var_out, "2025")
+        simulation.calculate(var_out, "2020")
+
+
+def test_registration_duties_backdated_2021_2025_without_2026_surcharge():
+    # Even with non-traceable / cash inputs, the LF 50-25 2 % surcharge does not exist in 2021-2025.
+    hh = _household_at(
+        2021,
+        type_acquisition_immobiliere="terrain_nu",
+        valeur_bien_acquis=1_000_000,
+        paiement_par_moyen_tracable=False,
+        montant_paye_en_especes=500_000,
+        references_paiement_omises=True,
+    )
+    assert float(hh.calculate("droits_enregistrement", "2021")[0]) == pytest.approx(
+        50_000
+    )
+    assert float(
+        hh.calculate("frais_conservation_fonciere", "2021")[0]
+    ) == pytest.approx(15_100)
+
+    comp = _company_at(2021, apport_capital_non_exonere=1_000_000)
+    assert float(
+        comp.calculate("droits_enregistrement_constitution_societe", "2021")[0]
+    ) == pytest.approx(5_000)
+
+
+def test_terrain_nu_historical_2012_to_2017_bo_dates():
+    enr_2012 = SYSTEM.parameters("2012-05-17").enregistrement.droits.enregistrement
+    enr_2017_before = SYSTEM.parameters(
+        "2017-06-11"
+    ).enregistrement.droits.enregistrement
+    enr_2017_after = SYSTEM.parameters(
+        "2017-06-12"
+    ).enregistrement.droits.enregistrement
+    assert enr_2012.terrain_nu == pytest.approx(0.04)
+    assert enr_2017_before.terrain_nu == pytest.approx(0.04)
+    assert enr_2017_after.terrain_nu == pytest.approx(0.05)

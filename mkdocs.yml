@@ -64,6 +64,7 @@ nav:
       - Contribuer (français): project/contributing-fr.md
       - Licence: project/licensing.md
       - Microsimulation assessment: project/microsimulation-assessment.md
+      - Candidate domains evaluation: project/candidate-domains.md
       - ENCDM prototype: project/encdm-prototype.md
       - Changelog: https://github.com/MasterSwords1/openfisca-morocco/blob/main/CHANGELOG.md
       - Code of conduct: https://github.com/MasterSwords1/openfisca-morocco/blob/main/CODE_OF_CONDUCT.md

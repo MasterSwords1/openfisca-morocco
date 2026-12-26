@@ -12,7 +12,7 @@ historical scales in [coverage](coverage.md)).
 | Rental | `revenus_fonciers_bruts` | Gross rents; 40 % abatement gives `revenu_foncier_net` (art. 64-II) |
 | Rental withholding | `retenue_fonciere` | 10 % below 120,000 DH gross, 15 % at or above; none at or below 40,000 DH (arts. 73-II-B-5°, C-4°, 160 bis) |
 | Pensions | `pension_nette_imposable_annuelle` | Historical art. 60-I abatements from 2007; 50 % IR reduction on base schemes in 2025 (LF 60-24 art. 8-IV-8); base-scheme and CIMR group-contract pensions exempt from 2026 (arts. 57-27°, 60-I, 73-I) |
-| Dividends | `dividendes_bruts` | 12.5 % from 2025, 11.25 % in 2026, 10 % from 2027 (art. 73-II-B-7° and the art. 247-XXXVII-C schedule; capital income is computed from 2026) |
+| Dividends | `dividendes_bruts` | 15 % through 2022, 12.5 % from 2025, 11.25 % in 2026, 10 % from 2027 (art. 73-II-B-7° and art. 247-XXXVII-C; 2023–2024 depended on profit fiscal year; capital income is computed from 2026) |
 | Fixed-income interest | `interets_bruts` | 30 % liberatory (art. 73-II-G-3°) |
 | Listed shares | `plus_values_actions_cotees` | 15 % (art. 73-II-C-1°) |
 | Unlisted securities | `plus_values_titres_non_cotes` | 20 % (art. 73-II-F-2°) |
@@ -210,8 +210,13 @@ marginal rate for the household.
   A simulation before 2026 that supplies rental, capital or foreign income
   **raises an error** instead of applying a 2026 rate to an earlier year.
 - Professional net income under the *résultat net réel* regime is accepted
-  before 2026, because that regime and the barème exist; the simplified, CPU and
-  auto-entrepreneur regimes raise.
+  from 2007, whenever the barème exists; the simplified, CPU and
+  auto-entrepreneur regimes are modelled from **2022** (LF 76-21 CPU
+  coefficients table; earlier net simplifié 2007, auto-entrepreneur 2014/2019,
+  and CPU 2021 rates are dated in the parameter tree). Before 2022, the
+  simplified, CPU and auto-entrepreneur regimes raise. The LF 50-22 (2023)
+  80,000 DH single-client 30 % withholding on CPU and auto-entrepreneur
+  services is not yet modelled.
 - The AMO and pension contributions on forfait income are modelled from 2019
   (décrets 2.18.623 and 2.18.625); the CPU and auto-entrepreneur contributions
   follow the 2026 regimes.

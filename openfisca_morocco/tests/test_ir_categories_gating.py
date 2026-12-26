@@ -61,10 +61,10 @@ def test_leaf_rental_variable_before_2026_raises():
         simulation.calculate("retenue_fonciere", "2025")
 
 
-def test_cpu_regime_before_2026_raises():
-    simulation = simulate("2025", regime_professionnel="cpu")
+def test_cpu_regime_before_2022_raises():
+    simulation = simulate("2021", regime_professionnel="cpu")
     with pytest.raises(ValueError, match="simplified, CPU and auto-entrepreneur"):
-        simulation.calculate("revenu_professionnel_imposable", "2025")
+        simulation.calculate("revenu_professionnel_imposable", "2021")
 
 
 def test_article28_deduction_before_2026_raises():
@@ -79,10 +79,10 @@ def test_property_gain_before_2026_raises():
         simulation.calculate("plus_value_immobiliere_imposable", "2025")
 
 
-def test_professional_turnover_before_2026_raises():
-    simulation = simulate("2025", chiffre_affaires_professionnel=100_000)
+def test_professional_turnover_before_2022_raises():
+    simulation = simulate("2021", chiffre_affaires_professionnel=100_000)
     with pytest.raises(ValueError, match="Professional regimes"):
-        simulation.calculate("impot_contribution_professionnelle_unique", "2025")
+        simulation.calculate("impot_contribution_professionnelle_unique", "2021")
 
 
 def test_foreign_income_before_2026_raises():
@@ -350,18 +350,60 @@ def test_liberatory_rental_leaf_before_2026_raises():
     assert simulation.calculate("impot_foncier_liberatoire", "2025")[0] == 0
 
 
-def test_cpu_and_auto_entrepreneur_leaves_before_2026_raise():
+def test_cpu_and_auto_entrepreneur_leaves_before_2022_raise():
     for regime, variable in (
         ("cpu", "impot_contribution_professionnelle_unique"),
         ("auto_entrepreneur", "impot_auto_entrepreneur"),
     ):
-        simulation = simulate("2025", regime_professionnel=regime)
+        simulation = simulate("2021", regime_professionnel=regime)
         with pytest.raises(ValueError, match="Professional regimes"):
-            simulation.calculate(variable, "2025")
+            simulation.calculate(variable, "2021")
 
-    simulation = simulate("2025")
+    simulation = simulate("2021")
     assert (
-        simulation.calculate("impot_contribution_professionnelle_unique", "2025")[0]
+        simulation.calculate("impot_contribution_professionnelle_unique", "2021")[0]
         == 0
     )
-    assert simulation.calculate("impot_auto_entrepreneur", "2025")[0] == 0
+    assert simulation.calculate("impot_auto_entrepreneur", "2021")[0] == 0
+
+
+def test_professional_regimes_backdated_from_2022_and_historical_parameters():
+    # Auto-entrepreneur in 2022 (0.5 % commercial = 1 000 DH + 1 560 DH droits complémentaires).
+    sim_ae = simulate(
+        "2022",
+        regime_professionnel="auto_entrepreneur",
+        nature_activite_professionnelle="commercial",
+        chiffre_affaires_professionnel=200_000,
+    )
+    assert sim_ae.calculate("impot_auto_entrepreneur", "2022")[0] == pytest.approx(
+        2_560
+    )
+
+    # CPU in 2022 (alimentation_generale coeff 0.06, 10 % -> 1 200 droits + 2 280 complement).
+    sim_cpu = simulate(
+        "2022",
+        regime_professionnel="cpu",
+        categorie_professionnelle="alimentation_generale",
+        chiffre_affaires_professionnel=200_000,
+    )
+    assert sim_cpu.calculate("impot_contribution_professionnelle_unique", "2022")[
+        0
+    ] == pytest.approx(3_480)
+
+    # Historical parameter checks: auto-entrepreneur 2014 (1 %/2 %) vs 2019 (0.5 %/1 %), dividends 2007-2022 (15 %).
+    ae_2014 = SYSTEM.parameters(
+        "2014-01-01"
+    ).impot_revenu.regimes_professionnels.auto_entrepreneur
+    ae_2019 = SYSTEM.parameters(
+        "2019-01-01"
+    ).impot_revenu.regimes_professionnels.auto_entrepreneur
+    assert ae_2014.taux_commercial == pytest.approx(0.01)
+    assert ae_2014.taux_services == pytest.approx(0.02)
+    assert ae_2019.taux_commercial == pytest.approx(0.005)
+    assert ae_2019.taux_services == pytest.approx(0.01)
+    assert (
+        SYSTEM.parameters(
+            "2022-01-01"
+        ).impot_revenu.revenus_categories.capitaux_mobiliers.taux_dividendes
+        == pytest.approx(0.15)
+    )

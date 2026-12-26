@@ -105,33 +105,46 @@ capitaux_mobiliers:
 
   taux_dividendes:
     description: >-
-      Taux libératoire des produits d'actions et parts sociales, fixé par le
-      barème dégressif de l'article 247-XXXVII-C
+      Taux libératoire des produits d'actions et parts sociales (15 % jusqu'en
+      2022 ; barème transitoire par exercice d'origine des bénéfices en
+      2023-2024 ; barème dégressif par date de distribution depuis 2025,
+      articles 73-II-B-7° et 247-XXXVII-C)
     unit: /1
     metadata:
       reference:
+        2007-01-01:
+          - title: >-
+              Loi de finances n° 43-06 pour 2007, CGI article 73-II-C-3° (taux
+              de 15 % maintenu jusqu'au 31 décembre 2022, confirmé par la LF
+              n° 50-22 art. 247-XXXVII-C ; en 2023-2024 le taux dépendait de
+              l'exercice d'origine des bénéfices : 15 % FIFO pré-2023 ou
+              13,75 % / 12,50 %), BO n° 5487 bis du 1er janvier 2007, p. 36 et
+              BO n° 7154 bis du 23 décembre 2022, pp. 2165-2166
+            href: https://www.sgg.gov.ma/BO/FR/2873/2022/BO_7154-bis_Fr.pdf#page=39
         2025-01-01:
           - title: >-
-              Code Général des Impôts, article 73-II-B-7° et article 247-XXXVII-C
-              (Loi de finances n° 60-24 pour 2025) — 12,5 % pour les montants
-              distribués à compter du 1er janvier 2025, puis barème dégressif de
-              11,25 % en 2026 et 10 % en 2027, BO n° 7362 du 19 décembre 2024, p. 2989
-            href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7362_fr.pdf
+              Loi de finances n° 60-24 pour 2025, CGI article 73-II-B-7° et
+              article 247-XXXVII-C — 12,5 % pour les montants distribués à
+              compter du 1er janvier 2025, BO n° 7362 du 19 décembre 2024,
+              p. 2989
+            href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7362_fr.pdf#page=39
         2026-01-01:
           - title: >-
-              Code Général des Impôts, article 73-II-B-7° et article 247-XXXVII-C
-              (Loi de finances n° 60-24 pour 2025) — 12,5 % pour les montants
-              distribués à compter du 1er janvier 2025, puis barème dégressif de
-              11,25 % en 2026 et 10 % en 2027, BO n° 7362 du 19 décembre 2024, p. 2989
-            href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7362_fr.pdf
+              Loi de finances n° 60-24 pour 2025, CGI article 73-II-B-7° et
+              article 247-XXXVII-C — 11,25 % pour les montants distribués à
+              compter du 1er janvier 2026, BO n° 7362 du 19 décembre 2024,
+              p. 2989
+            href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7362_fr.pdf#page=39
         2027-01-01:
           - title: >-
-              Code Général des Impôts, article 73-II-B-7° et article 247-XXXVII-C
-              (Loi de finances n° 60-24 pour 2025) — 12,5 % pour les montants
-              distribués à compter du 1er janvier 2025, puis barème dégressif de
-              11,25 % en 2026 et 10 % en 2027, BO n° 7362 du 19 décembre 2024, p. 2989
-            href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7362_fr.pdf
+              Loi de finances n° 60-24 pour 2025, CGI article 73-II-B-7° et
+              article 247-XXXVII-C — 10 % pour les montants distribués à
+              compter du 1er janvier 2027, BO n° 7362 du 19 décembre 2024,
+              p. 2989
+            href: https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7362_fr.pdf#page=39
     values:
+      2007-01-01:
+        value: 0.15
       2025-01-01:
         value: 0.125
       2026-01-01:
