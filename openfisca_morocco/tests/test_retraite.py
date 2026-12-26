@@ -157,14 +157,66 @@ def test_rcar_normal_pension():
     assert _value(simulation, "pension_retraite_rcar") == pytest.approx(6000)
 
 
-def test_rcar_proportional_pension_has_a_30_percent_abatement():
+def test_rcar_proportional_pension_has_no_flat_abatement():
+    # Dahir 1-77-216 art. 21 (BO 3389 bis p. 1248): 2 % per year at age 60, no 30 % penalty.
     simulation = _person(
         type_liquidation_rcar=("year", "proportionnelle"),
         salaire_annuel_moyen_carriere_rcar=("year", 120000),
         annees_services_valables_rcar=("year", 21),
         age_liquidation_rcar=("year", 60),
     )
-    assert _value(simulation, "pension_retraite_rcar") == pytest.approx(2940)
+    assert _value(simulation, "pension_retraite_rcar") == pytest.approx(4200)
+
+
+def test_rcar_early_pension_historical_1977_vs_2021_decree():
+    # Before Décret 2-20-935 (2021-08-19): 0.4 %/month (max 24 %).
+    sim_2020 = _person(
+        period="2020-01",
+        type_liquidation_rcar=("year", "anticipee"),
+        salaire_annuel_moyen_carriere_rcar=("year", 120000),
+        annees_services_valables_rcar=("year", 30),
+        age_liquidation_rcar=("year", 55),
+    )
+    # 60 months * 0.4 % = 24 % reduction on 6 000 DH/month -> 4 560 DH.
+    assert _value(sim_2020, "pension_retraite_rcar", period="2020-01") == pytest.approx(
+        4560
+    )
+    # From 2021-08-19 (Décret 2-20-935 art. 33): 0.5 %/month capped at 30 %.
+    sim_2022 = _person(
+        period="2022-01",
+        type_liquidation_rcar=("year", "anticipee"),
+        salaire_annuel_moyen_carriere_rcar=("year", 120000),
+        annees_services_valables_rcar=("year", 30),
+        age_liquidation_rcar=("year", 55),
+    )
+    # 60 months * 0.5 % = 30 % cap on 6 000 DH/month -> 4 200 DH.
+    assert _value(sim_2022, "pension_retraite_rcar", period="2022-01") == pytest.approx(
+        4200
+    )
+
+
+def test_cnss_survivants_duree_minimum_jours_loi_02_24():
+    pre = SYSTEM.parameters("2022-12-01").prestations_sociales.retraites.cnss.survivants
+    post = SYSTEM.parameters(
+        "2023-01-01"
+    ).prestations_sociales.retraites.cnss.survivants
+    assert pre.duree_minimum_jours == 3240
+    assert post.duree_minimum_jours == 1320
+
+
+def test_rcar_and_survivants_negative_inputs_clamped():
+    rcar_neg = _person(
+        type_liquidation_rcar=("year", "normale"),
+        salaire_annuel_moyen_carriere_rcar=("year", -120000),
+        annees_services_valables_rcar=("year", 30),
+        age_liquidation_rcar=("year", 60),
+    )
+    surv_neg = _person(
+        pension_reference_survivants=("month", -3000),
+        nombre_conjoints_survivants=("month", 1),
+    )
+    assert _value(rcar_neg, "pension_retraite_rcar") == 0
+    assert _value(surv_neg, "pension_survivants_cnss") == 0
 
 
 def test_rcar_early_pension_is_reduced_half_a_point_per_month():

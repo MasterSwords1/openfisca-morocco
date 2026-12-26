@@ -139,3 +139,18 @@
       2026: 50
   output:
     pension_retraite_rcar: 4000  # 120 000 × (2 % × 20) / 12
+
+- name: RCAR retraite proportionnelle à 60 ans, sans abattement (dahir 1-77-216 art. 21)
+  period: 2026-01
+  absolute_error_margin: 0.01
+  input:
+    type_liquidation_rcar:
+      2026: proportionnelle
+    salaire_annuel_moyen_carriere_rcar:
+      2026: 120000
+    annees_services_valables_rcar:
+      2026: 21
+    age_liquidation_rcar:
+      2026: 60
+  output:
+    pension_retraite_rcar: 4200  # 120 000 × 42 % / 12

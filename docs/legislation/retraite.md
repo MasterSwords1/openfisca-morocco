@@ -30,7 +30,7 @@ model later grows a career reconstruction engine, it can move to
 | Old-age rate | 50 % × days / 3 240 (rounded to 2 decimal places) between 1 320 and 3 239 days; 50 % at 3 240 days + 1 % per 216-day period beyond, capped at 70 % | arts. 55-56, décret 2-25-265 art. 1 |
 | Invalidity duration | 1 080 days, of which 108 in the twelve months before the incapacity; waived for an accident | art. 47 |
 | Invalidity rate | 50 % + 1 % per 216-day period beyond 3 240 days, capped at 70 %; + 10 % of the average salary for permanent third-person assistance | arts. 50-52 |
-| Survivors | 50 % for all spouses together, 50 % per double orphan, 25 % per single orphan; total capped at the deceased's pension, reduced proportionally above it | arts. 60-61 |
+| Survivors | 1 320 days minimum since 1 January 2023 (3 240 days before; loi 02-24 art. 57 / arts. 11 & 13); 50 % for all spouses together, 50 % per double orphan, 25 % per single orphan; total capped at the deceased's pension, reduced proportionally above it | arts. 57, 60-61, loi 02-24 |
 | Minimum pension | 600 DH (2002–2022); from 1 January 2023: 1 000 DH for invalidity, and tiered 600 / 700 / 800 / 900 / 1 000 DH for old age | art. 68, décret 2-25-265 art. 2 |
 | 2020 revalorisation | + 5 % on pensions in force before 1 January 2020, with a 100 DH monthly floor | décret 2-22-910 |
 
@@ -49,8 +49,11 @@ The RCAR rules implemented here are the ones published on its official
 - annual pension = SAMCR × rate, where SAMCR is the revalued average career
   salary (capped by the annual salary ceilings) and the rate is 2 % per valid
   year, plus 1 % per validated prior year once the rate exceeds 60 %;
-- proportional pension: 30 % abatement;
-- early pension: 0.5 % reduction per month before 60, capped at 30 %;
+- proportional pension (dahir n° 1-77-216, art. 21): 2 % per valid year at
+  age 60 with no flat abatement;
+- early pension (décret n° 2-77-551, art. 33): 0.4 % reduction per month before
+  60 (max 24 %) before 19 August 2021, raised by décret n° 2-20-935 to 0.5 %
+  per month capped at 30 % of the normal or proportional allocation;
 - invalidity: the years left until 60 are added free, capped at a 60 % rate;
 - death: 50 % to the spouses together, 50 % to the orphans;
 - below 3 years, a lump-sum *pécule* replaces the pension.
