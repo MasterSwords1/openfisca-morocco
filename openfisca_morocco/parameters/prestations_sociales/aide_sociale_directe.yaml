@@ -286,6 +286,12 @@ aide_rentree_scolaire:
     unit: currency-MAD
     metadata:
       reference:
+        2023-12-01:
+          - title: >-
+              Décret n° 2-23-1067 (BO n° 7253 du 4 décembre 2023, p. 10237) —
+              point de départ du régime d'aide sociale directe ; valeur nulle
+              jusqu'au texte qui crée cette aide
+            href: https://www.sgg.gov.ma/BO/AR/3111/2023/BO_7253_Ar.pdf#page=17
         2024-09-01:
           - title: >-
               Décret n° 2-24-706 (BO n° 7321 du 29 juillet 2024), complétant
@@ -303,6 +309,12 @@ aide_rentree_scolaire:
     unit: currency-MAD
     metadata:
       reference:
+        2023-12-01:
+          - title: >-
+              Décret n° 2-23-1067 (BO n° 7253 du 4 décembre 2023, p. 10237) —
+              point de départ du régime d'aide sociale directe ; valeur nulle
+              jusqu'au texte qui crée cette aide
+            href: https://www.sgg.gov.ma/BO/AR/3111/2023/BO_7253_Ar.pdf#page=17
         2024-09-01:
           - title: >-
               Décret n° 2-24-706 (BO n° 7321 du 29 juillet 2024) — 300 DH par
@@ -321,6 +333,12 @@ aide_rentree_scolaire:
     unit: /1
     metadata:
       reference:
+        2023-12-01:
+          - title: >-
+              Décret n° 2-23-1067 (BO n° 7253 du 4 décembre 2023, p. 10237) —
+              point de départ du régime d'aide sociale directe ; valeur nulle
+              jusqu'au texte qui crée cette aide
+            href: https://www.sgg.gov.ma/BO/AR/3111/2023/BO_7253_Ar.pdf#page=17
         2024-09-01:
           - title: >-
               ANSS, typologies des aides — aide attribuée dans la limite de six
@@ -346,6 +364,12 @@ aide_speciale_enfant_place:
     unit: currency-MAD
     metadata:
       reference:
+        2023-12-01:
+          - title: >-
+              Décret n° 2-23-1067 (BO n° 7253 du 4 décembre 2023, p. 10237) —
+              point de départ du régime d'aide sociale directe ; valeur nulle
+              jusqu'au texte qui crée cette aide
+            href: https://www.sgg.gov.ma/BO/AR/3111/2023/BO_7253_Ar.pdf#page=17
         2026-03-25:
           - title: >-
               Décret n° 2-25-1064 (BO n° 7468 du 25 décembre 2025), articles 11
@@ -369,6 +393,12 @@ prime_exceptionnelle:
     unit: month
     metadata:
       reference:
+        2023-12-01:
+          - title: >-
+              Décret n° 2-23-1067 (BO n° 7253 du 4 décembre 2023, p. 10237) —
+              point de départ du régime d'aide sociale directe ; valeur nulle
+              jusqu'au texte qui crée cette aide
+            href: https://www.sgg.gov.ma/BO/AR/3111/2023/BO_7253_Ar.pdf#page=17
         2026-07-30:
           - title: >-
               Décret n° 2-26-434 (BO n° 7530 du 30 juillet 2026), article 10 bis

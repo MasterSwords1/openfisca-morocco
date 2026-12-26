@@ -1,0 +1,1 @@
+- **Références**: cover the value dates that had no dated reference: the zero values of 1 December 2023 in `aide_sociale_directe` (aide de rentrée, enfants placés, prime exceptionnelle) cite Décret n° 2-23-1067 (BO 7253), start of the scheme; `tva.taux.reduit_7/14.en_vigueur` at 2004-01-01 cite LF 48-03 (BO 5174). The RCAR ceiling series (1982-2025) still lacks yearly references.
