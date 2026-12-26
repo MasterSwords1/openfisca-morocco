@@ -14,9 +14,9 @@ The package models the **impôt sur le revenu (IR)** on salarial income for
 deductions of 2007–2008, 2009, 2010–2024 and the 2025 reform (before 2016, pass
 `cotisations_sociales_obligatoires` explicitly), and the **monthly payroll
 withholding** (*retenue à la source*) from **January 2016**. Professional income under the
-net-réel regime is modelled from 2007, and the simplified/CPU/auto-entrepreneur
-regimes, rental, capital, property and foreign income from 2026 (see
-[`impot-revenu-categories.md`](impot-revenu-categories.md)).
+net-réel regime is modelled from 2007, the simplified/CPU/auto-entrepreneur
+regimes from 2022, and rental, capital, property and foreign income from 2026
+(see [`impot-revenu-categories.md`](impot-revenu-categories.md)).
 
 It also models the **cotisations sociales obligatoires (CNSS + AMO)** and
 charges patronales, the contributory **allocations familiales (CNSS)** and
@@ -39,7 +39,7 @@ ASD eligibility inputs and registry limitations are documented in
 | Currency | dirham (MAD), `currency-MAD` |
 | Entities | `Person`, `Household`, `Company` |
 | Periods | `YEAR` (IR assessment, IS/CM, registration duties, local taxes), `MONTH` (IR withholding, TVA, social contributions, family allowances, direct social assistance, Code du travail) |
-| First modelled period | 2004-01-01 (TVA), 2004-07-01 (Code du travail), 2007-01-01 (IR with supplied contributions), 2008-01-01 (local taxes), 2008-07-01 (family-allowance amounts), 2016-01-01 (CNSS/AMO employee and employer, monthly IR withholding), 2023-12-01 (direct social assistance), 2026-01-01 (IS/CM, registration duties) |
+| First modelled period | 2004-01-01 (TVA), 2004-07-01 (Code du travail), 2007-01-01 (IR with supplied contributions, pension IR), 2008-01-01 (local taxes), 2008-07-01 (family-allowance amounts), 2016-01-01 (CNSS/AMO employee and employer, monthly IR withholding), 2021-01-01 (registration duties & conservation fees), 2022-01-01 (CPU, auto-entrepreneur, net simplifié), 2023-12-01 (direct social assistance), 2026-01-01 (IS/CM, gratuitous transmissions) |
 | Licence | AGPL-3.0-or-later |
 
 ## What is modelled

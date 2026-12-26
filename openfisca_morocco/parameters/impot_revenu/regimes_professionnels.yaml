@@ -7,16 +7,19 @@
 # BO 6736 bis) et 2014 (n° 110-13, BO 6217 bis) ; l'abattement des centres de
 # gestion reste dans le BO 5487 bis (CGI 2007).
 #
-# Note de modélisation (RFC §3.1) : la date d'ancrage 2026-01-01 est un choix de
-# modélisation correspondant à l'instantané 2026 du modèle.
+# Dates d'effet BO : net simplifié 2007-01-01 (CGI 2007), auto-entrepreneur
+# 2014-01-01 (LF 2014) puis 2019-01-01 (LF 2019), CPU taux/seuils/droits
+# complémentaires 2021-01-01 (LF 2021) et coefficients 2022-01-01 (LF 2022).
 
 description: Régimes de détermination du revenu professionnel
 documentation: |-
   Régimes professionnels de l'IR (articles 40-I, 41-II, 73-II-B-6° et 73-III) :
   net simplifié, contribution professionnelle unique (coefficients par catégorie
   et droits complémentaires) et auto-entrepreneur (0,5 % commercial, 1 %
-  services, seuils). Les régimes autres que le net réel ne sont modélisés qu'à
-  partir de 2026 ; les cotisations sociales des indépendants ne sont pas incluses
+  services, seuils). Les régimes simplifié, CPU et auto-entrepreneur sont modélisés à
+  partir de 2022 (tableau des coefficients CPU LF 2022) ; les taux antérieurs
+  (net simplifié 2007, auto-entrepreneur 2014/2019, CPU 2021) sont également
+  datés dans l'arbre de paramètres ; les cotisations sociales des indépendants ne sont pas incluses
   (issue #91).
 
 net_simplifie:
@@ -29,11 +32,11 @@ net_simplifie:
     unit: /1
     metadata:
       reference:
-        2026-01-01:
+        2007-01-01:
           - title: Code Général des Impôts, article 38-III — abattement de 15 %, p. 25
-            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf
+            href: https://www.sgg.gov.ma/BO/bo_fr/2007/bo_5487-bis_fr.pdf#page=25
     values:
-      2026-01-01:
+      2007-01-01:
         value: 0.15
 
 cpu:
@@ -44,11 +47,11 @@ cpu:
     unit: /1
     metadata:
       reference:
-        2026-01-01:
+        2021-01-01:
           - title: Loi de finances n° 65-20 pour 2021, article 6, taux de 10 % et table des droits complémentaires de la contribution professionnelle unique (article 73-II-B-6°), BO n° 6944 bis du 18 décembre 2020, p. 2048
-            href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_6944-bis_Fr.pdf
+            href: https://www.sgg.gov.ma/Portals/0/BO/2020/BO_6944-bis_Fr.pdf#page=24
     values:
-      2026-01-01:
+      2021-01-01:
         value: 0.10
 
   seuil_commercial:
@@ -56,11 +59,11 @@ cpu:
     unit: currency-MAD
     metadata:
       reference:
-        2026-01-01:
+        2021-01-01:
           - title: Loi de finances n° 65-20 pour 2021, article 6, seuils de la contribution professionnelle unique (article 41-II-A), BO n° 6944 bis du 18 décembre 2020, p. 2057
-            href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_6944-bis_Fr.pdf
+            href: https://www.sgg.gov.ma/Portals/0/BO/2020/BO_6944-bis_Fr.pdf#page=33
     values:
-      2026-01-01:
+      2021-01-01:
         value: 2000000.0
 
   seuil_services:
@@ -68,428 +71,428 @@ cpu:
     unit: currency-MAD
     metadata:
       reference:
-        2026-01-01:
+        2021-01-01:
           - title: Loi de finances n° 65-20 pour 2021, article 6, seuils de la contribution professionnelle unique (article 41-II-A), BO n° 6944 bis du 18 décembre 2020, p. 2057
-            href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_6944-bis_Fr.pdf
+            href: https://www.sgg.gov.ma/Portals/0/BO/2020/BO_6944-bis_Fr.pdf#page=33
     values:
-      2026-01-01:
+      2021-01-01:
         value: 500000.0
 
   coefficients:
     description: Coefficients par catégorie de professions (article 40-I)
     metadata:
       reference:
-        2026-01-01:
+        2022-01-01:
           - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I), BO n° 7049 bis du 20 décembre 2021, p. 2618
             href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf
     alimentation_generale:
       description: Coefficient de la contribution professionnelle unique pour « Commerce — alimentation générale » (article 40-I)
       metadata:
         reference:
-          2026-01-01:
+          2022-01-01:
             - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I) — catégorie alimentation_generale, BO n° 7049 bis du 20 décembre 2021, p. 2618
               href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf
       unit: /1
       values:
-        2026-01-01: {value: 0.06}
+        2022-01-01: {value: 0.06}
     autres_produits_alimentaires:
       description: Coefficient de la contribution professionnelle unique pour « Commerce — autres produits alimentaires » (article 40-I)
       metadata:
         reference:
-          2026-01-01:
+          2022-01-01:
             - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I) — catégorie autres_produits_alimentaires, BO n° 7049 bis du 20 décembre 2021, p. 2618
               href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf
       unit: /1
       values:
-        2026-01-01: {value: 0.08}
+        2022-01-01: {value: 0.08}
     matieres_premieres:
       description: Coefficient de la contribution professionnelle unique pour « Commerce — matières premières » (article 40-I)
       metadata:
         reference:
-          2026-01-01:
+          2022-01-01:
             - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I) — catégorie matieres_premieres, BO n° 7049 bis du 20 décembre 2021, p. 2618
               href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf
       unit: /1
       values:
-        2026-01-01: {value: 0.08}
+        2022-01-01: {value: 0.08}
     materiaux_construction:
       description: Coefficient de la contribution professionnelle unique pour « Commerce — matériaux de construction » (article 40-I)
       metadata:
         reference:
-          2026-01-01:
+          2022-01-01:
             - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I) — catégorie materiaux_construction, BO n° 7049 bis du 20 décembre 2021, p. 2618
               href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf
       unit: /1
       values:
-        2026-01-01: {value: 0.08}
+        2022-01-01: {value: 0.08}
     produits_chimiques:
       description: Coefficient de la contribution professionnelle unique pour « Commerce — produits chimiques et engrais » (article 40-I)
       metadata:
         reference:
-          2026-01-01:
+          2022-01-01:
             - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I) — catégorie produits_chimiques, BO n° 7049 bis du 20 décembre 2021, p. 2618
               href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf
       unit: /1
       values:
-        2026-01-01: {value: 0.10}
+        2022-01-01: {value: 0.10}
     autres_produits_non_alimentaires:
       description: Coefficient de la contribution professionnelle unique pour « Commerce — autres produits non alimentaires » (article 40-I)
       metadata:
         reference:
-          2026-01-01:
+          2022-01-01:
             - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I) — catégorie autres_produits_non_alimentaires, BO n° 7049 bis du 20 décembre 2021, p. 2618
               href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf
       unit: /1
       values:
-        2026-01-01: {value: 0.12}
+        2022-01-01: {value: 0.12}
     restauration_rapide:
       description: Coefficient de la contribution professionnelle unique pour « Services — restauration légère ou rapide » (article 40-I)
       metadata:
         reference:
-          2026-01-01:
+          2022-01-01:
             - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I) — catégorie restauration_rapide, BO n° 7049 bis du 20 décembre 2021, p. 2618
               href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf
       unit: /1
       values:
-        2026-01-01: {value: 0.10}
+        2022-01-01: {value: 0.10}
     restaurant_debit_boissons:
       description: Coefficient de la contribution professionnelle unique pour « Services — restaurant et débit de boissons » (article 40-I)
       metadata:
         reference:
-          2026-01-01:
+          2022-01-01:
             - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I) — catégorie restaurant_debit_boissons, BO n° 7049 bis du 20 décembre 2021, p. 2618
               href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf
       unit: /1
       values:
-        2026-01-01: {value: 0.20}
+        2022-01-01: {value: 0.20}
     transport:
       description: Coefficient de la contribution professionnelle unique pour « Services — transport de personnes et de marchandises » (article 40-I)
       metadata:
         reference:
-          2026-01-01:
+          2022-01-01:
             - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I) — catégorie transport, BO n° 7049 bis du 20 décembre 2021, p. 2618
               href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf
       unit: /1
       values:
-        2026-01-01: {value: 0.10}
+        2022-01-01: {value: 0.10}
     entretien:
       description: Coefficient de la contribution professionnelle unique pour « Services — activités d'entretien » (article 40-I)
       metadata:
         reference:
-          2026-01-01:
+          2022-01-01:
             - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I) — catégorie entretien, BO n° 7049 bis du 20 décembre 2021, p. 2618
               href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf
       unit: /1
       values:
-        2026-01-01: {value: 0.15}
+        2022-01-01: {value: 0.15}
     location_biens_meubles:
       description: Coefficient de la contribution professionnelle unique pour « Services — location de biens meubles » (article 40-I)
       metadata:
         reference:
-          2026-01-01:
+          2022-01-01:
             - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I) — catégorie location_biens_meubles, BO n° 7049 bis du 20 décembre 2021, p. 2618
               href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf
       unit: /1
       values:
-        2026-01-01: {value: 0.20}
+        2022-01-01: {value: 0.20}
     autres_locations_gestion:
       description: Coefficient de la contribution professionnelle unique pour « Services — autres locations et gestion » (article 40-I)
       metadata:
         reference:
-          2026-01-01:
+          2022-01-01:
             - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I) — catégorie autres_locations_gestion, BO n° 7049 bis du 20 décembre 2021, p. 2618
               href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf
       unit: /1
       values:
-        2026-01-01: {value: 0.25}
+        2022-01-01: {value: 0.25}
     coiffure_esthetique:
       description: Coefficient de la contribution professionnelle unique pour « Services — coiffure et esthétique » (article 40-I)
       metadata:
         reference:
-          2026-01-01:
+          2022-01-01:
             - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I) — catégorie coiffure_esthetique, BO n° 7049 bis du 20 décembre 2021, p. 2618
               href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf
       unit: /1
       values:
-        2026-01-01: {value: 0.20}
+        2022-01-01: {value: 0.20}
     metiers_techniques:
       description: Coefficient de la contribution professionnelle unique pour « Services — mécanicien, réparateur électronique, activités artistiques, moulin » (article 40-I)
       metadata:
         reference:
-          2026-01-01:
+          2022-01-01:
             - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I) — catégorie metiers_techniques, BO n° 7049 bis du 20 décembre 2021, p. 2618
               href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf
       unit: /1
       values:
-        2026-01-01: {value: 0.30}
+        2022-01-01: {value: 0.30}
     autres_artisans_services:
       description: Coefficient de la contribution professionnelle unique pour « Services — autres artisans de services » (article 40-I)
       metadata:
         reference:
-          2026-01-01:
+          2022-01-01:
             - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I) — catégorie autres_artisans_services, BO n° 7049 bis du 20 décembre 2021, p. 2618
               href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf
       unit: /1
       values:
-        2026-01-01: {value: 0.12}
+        2022-01-01: {value: 0.12}
     courtiers:
       description: Coefficient de la contribution professionnelle unique pour « Services — courtiers » (article 40-I)
       metadata:
         reference:
-          2026-01-01:
+          2022-01-01:
             - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I) — catégorie courtiers, BO n° 7049 bis du 20 décembre 2021, p. 2618
               href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf
       unit: /1
       values:
-        2026-01-01: {value: 0.45}
+        2022-01-01: {value: 0.45}
     autres_prestations:
       description: Coefficient de la contribution professionnelle unique pour « Services — autres prestations » (article 40-I)
       metadata:
         reference:
-          2026-01-01:
+          2022-01-01:
             - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I) — catégorie autres_prestations, BO n° 7049 bis du 20 décembre 2021, p. 2618
               href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf
       unit: /1
       values:
-        2026-01-01: {value: 0.20}
+        2022-01-01: {value: 0.20}
     fabrication_alimentaire:
       description: Coefficient de la contribution professionnelle unique pour « Fabrication — produits alimentaires » (article 40-I)
       metadata:
         reference:
-          2026-01-01:
+          2022-01-01:
             - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I) — catégorie fabrication_alimentaire, BO n° 7049 bis du 20 décembre 2021, p. 2618
               href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf
       unit: /1
       values:
-        2026-01-01: {value: 0.10}
+        2022-01-01: {value: 0.10}
     fabrication_non_alimentaire:
       description: Coefficient de la contribution professionnelle unique pour « Fabrication — produits non alimentaires » (article 40-I)
       metadata:
         reference:
-          2026-01-01:
+          2022-01-01:
             - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I) — catégorie fabrication_non_alimentaire, BO n° 7049 bis du 20 décembre 2021, p. 2618
               href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf
       unit: /1
       values:
-        2026-01-01: {value: 0.10}
+        2022-01-01: {value: 0.10}
     chevillard:
       description: Coefficient de la contribution professionnelle unique pour « Commerces spécifiques — chevillard » (article 40-I)
       metadata:
         reference:
-          2026-01-01:
+          2022-01-01:
             - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I) — catégorie chevillard, BO n° 7049 bis du 20 décembre 2021, p. 2618
               href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf
       unit: /1
       values:
-        2026-01-01: {value: 0.04}
+        2022-01-01: {value: 0.04}
     marchand_tabac:
       description: Coefficient de la contribution professionnelle unique pour « Commerces spécifiques — marchand de tabac » (article 40-I)
       metadata:
         reference:
-          2026-01-01:
+          2022-01-01:
             - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I) — catégorie marchand_tabac, BO n° 7049 bis du 20 décembre 2021, p. 2618
               href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf
       unit: /1
       values:
-        2026-01-01: {value: 0.03}
+        2022-01-01: {value: 0.03}
     marchand_gaz:
       description: Coefficient de la contribution professionnelle unique pour « Commerces spécifiques — marchand de gaz » (article 40-I)
       metadata:
         reference:
-          2026-01-01:
+          2022-01-01:
             - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I) — catégorie marchand_gaz, BO n° 7049 bis du 20 décembre 2021, p. 2618
               href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf
       unit: /1
       values:
-        2026-01-01: {value: 0.045}
+        2022-01-01: {value: 0.045}
     marchand_farine:
       description: Coefficient de la contribution professionnelle unique pour « Commerces spécifiques — marchand de farine » (article 40-I)
       metadata:
         reference:
-          2026-01-01:
+          2022-01-01:
             - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I) — catégorie marchand_farine, BO n° 7049 bis du 20 décembre 2021, p. 2618
               href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf
       unit: /1
       values:
-        2026-01-01: {value: 0.05}
+        2022-01-01: {value: 0.05}
     armateur_peche:
       description: Coefficient de la contribution professionnelle unique pour « Commerces spécifiques — armateur ou fermier de pêche » (article 40-I)
       metadata:
         reference:
-          2026-01-01:
+          2022-01-01:
             - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I) — catégorie armateur_peche, BO n° 7049 bis du 20 décembre 2021, p. 2618
               href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf
       unit: /1
       values:
-        2026-01-01: {value: 0.07}
+        2022-01-01: {value: 0.07}
     boulanger:
       description: Coefficient de la contribution professionnelle unique pour « Commerces spécifiques — boulanger » (article 40-I)
       metadata:
         reference:
-          2026-01-01:
+          2022-01-01:
             - title: Loi de finances n° 76-21 pour 2022, article 6-I, tableau des coefficients (article 40-I) — catégorie boulanger, BO n° 7049 bis du 20 décembre 2021, p. 2618
               href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7049-bis_Fr.pdf
       unit: /1
       values:
-        2026-01-01: {value: 0.08}
+        2022-01-01: {value: 0.08}
 
   droits_complementaires:
     description: Droits complémentaires annuels selon le montant des droits dus (article 73-II-B-6°)
     metadata:
       reference:
-        2026-01-01:
+        2021-01-01:
           - title: Loi de finances n° 65-20 pour 2021, article 6, taux de 10 % et table des droits complémentaires de la contribution professionnelle unique (article 73-II-B-6°), BO n° 6944 bis du 18 décembre 2020, p. 2048
-            href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_6944-bis_Fr.pdf
+            href: https://www.sgg.gov.ma/Portals/0/BO/2020/BO_6944-bis_Fr.pdf#page=24
     seuil_1:
       description: Seuil n° 1 de la table des droits complémentaires, en dirhams de droits dus (article 73-II-B-6°)
       metadata:
         reference:
-          2026-01-01:
+          2021-01-01:
             - title: Loi de finances n° 65-20 pour 2021, article 6, taux de 10 % et table des droits complémentaires de la contribution professionnelle unique (article 73-II-B-6°), BO n° 6944 bis du 18 décembre 2020, p. 2048
-              href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_6944-bis_Fr.pdf
+              href: https://www.sgg.gov.ma/Portals/0/BO/2020/BO_6944-bis_Fr.pdf#page=24
       unit: currency-MAD
       values:
-        2026-01-01: {value: 500.0}
+        2021-01-01: {value: 500.0}
     seuil_2:
       description: Seuil n° 2 de la table des droits complémentaires, en dirhams de droits dus (article 73-II-B-6°)
       metadata:
         reference:
-          2026-01-01:
+          2021-01-01:
             - title: Loi de finances n° 65-20 pour 2021, article 6, taux de 10 % et table des droits complémentaires de la contribution professionnelle unique (article 73-II-B-6°), BO n° 6944 bis du 18 décembre 2020, p. 2048
-              href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_6944-bis_Fr.pdf
+              href: https://www.sgg.gov.ma/Portals/0/BO/2020/BO_6944-bis_Fr.pdf#page=24
       unit: currency-MAD
       values:
-        2026-01-01: {value: 1000.0}
+        2021-01-01: {value: 1000.0}
     seuil_3:
       description: Seuil n° 3 de la table des droits complémentaires, en dirhams de droits dus (article 73-II-B-6°)
       metadata:
         reference:
-          2026-01-01:
+          2021-01-01:
             - title: Loi de finances n° 65-20 pour 2021, article 6, taux de 10 % et table des droits complémentaires de la contribution professionnelle unique (article 73-II-B-6°), BO n° 6944 bis du 18 décembre 2020, p. 2048
-              href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_6944-bis_Fr.pdf
+              href: https://www.sgg.gov.ma/Portals/0/BO/2020/BO_6944-bis_Fr.pdf#page=24
       unit: currency-MAD
       values:
-        2026-01-01: {value: 2500.0}
+        2021-01-01: {value: 2500.0}
     seuil_4:
       description: Seuil n° 4 de la table des droits complémentaires, en dirhams de droits dus (article 73-II-B-6°)
       metadata:
         reference:
-          2026-01-01:
+          2021-01-01:
             - title: Loi de finances n° 65-20 pour 2021, article 6, taux de 10 % et table des droits complémentaires de la contribution professionnelle unique (article 73-II-B-6°), BO n° 6944 bis du 18 décembre 2020, p. 2048
-              href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_6944-bis_Fr.pdf
+              href: https://www.sgg.gov.ma/Portals/0/BO/2020/BO_6944-bis_Fr.pdf#page=24
       unit: currency-MAD
       values:
-        2026-01-01: {value: 5000.0}
+        2021-01-01: {value: 5000.0}
     seuil_5:
       description: Seuil n° 5 de la table des droits complémentaires, en dirhams de droits dus (article 73-II-B-6°)
       metadata:
         reference:
-          2026-01-01:
+          2021-01-01:
             - title: Loi de finances n° 65-20 pour 2021, article 6, taux de 10 % et table des droits complémentaires de la contribution professionnelle unique (article 73-II-B-6°), BO n° 6944 bis du 18 décembre 2020, p. 2048
-              href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_6944-bis_Fr.pdf
+              href: https://www.sgg.gov.ma/Portals/0/BO/2020/BO_6944-bis_Fr.pdf#page=24
       unit: currency-MAD
       values:
-        2026-01-01: {value: 10000.0}
+        2021-01-01: {value: 10000.0}
     seuil_6:
       description: Seuil n° 6 de la table des droits complémentaires, en dirhams de droits dus (article 73-II-B-6°)
       metadata:
         reference:
-          2026-01-01:
+          2021-01-01:
             - title: Loi de finances n° 65-20 pour 2021, article 6, taux de 10 % et table des droits complémentaires de la contribution professionnelle unique (article 73-II-B-6°), BO n° 6944 bis du 18 décembre 2020, p. 2048
-              href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_6944-bis_Fr.pdf
+              href: https://www.sgg.gov.ma/Portals/0/BO/2020/BO_6944-bis_Fr.pdf#page=24
       unit: currency-MAD
       values:
-        2026-01-01: {value: 25000.0}
+        2021-01-01: {value: 25000.0}
     seuil_7:
       description: Seuil n° 7 de la table des droits complémentaires, en dirhams de droits dus (article 73-II-B-6°)
       metadata:
         reference:
-          2026-01-01:
+          2021-01-01:
             - title: Loi de finances n° 65-20 pour 2021, article 6, taux de 10 % et table des droits complémentaires de la contribution professionnelle unique (article 73-II-B-6°), BO n° 6944 bis du 18 décembre 2020, p. 2048
-              href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_6944-bis_Fr.pdf
+              href: https://www.sgg.gov.ma/Portals/0/BO/2020/BO_6944-bis_Fr.pdf#page=24
       unit: currency-MAD
       values:
-        2026-01-01: {value: 50000.0}
+        2021-01-01: {value: 50000.0}
     montant_1:
       description: Montant n° 1 de la table des droits complémentaires (article 73-II-B-6°)
       metadata:
         reference:
-          2026-01-01:
+          2021-01-01:
             - title: Loi de finances n° 65-20 pour 2021, article 6, taux de 10 % et table des droits complémentaires de la contribution professionnelle unique (article 73-II-B-6°), BO n° 6944 bis du 18 décembre 2020, p. 2048
-              href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_6944-bis_Fr.pdf
+              href: https://www.sgg.gov.ma/Portals/0/BO/2020/BO_6944-bis_Fr.pdf#page=24
       unit: currency-MAD
       values:
-        2026-01-01: {value: 1200.0}
+        2021-01-01: {value: 1200.0}
     montant_2:
       description: Montant n° 2 de la table des droits complémentaires (article 73-II-B-6°)
       metadata:
         reference:
-          2026-01-01:
+          2021-01-01:
             - title: Loi de finances n° 65-20 pour 2021, article 6, taux de 10 % et table des droits complémentaires de la contribution professionnelle unique (article 73-II-B-6°), BO n° 6944 bis du 18 décembre 2020, p. 2048
-              href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_6944-bis_Fr.pdf
+              href: https://www.sgg.gov.ma/Portals/0/BO/2020/BO_6944-bis_Fr.pdf#page=24
       unit: currency-MAD
       values:
-        2026-01-01: {value: 1560.0}
+        2021-01-01: {value: 1560.0}
     montant_3:
       description: Montant n° 3 de la table des droits complémentaires (article 73-II-B-6°)
       metadata:
         reference:
-          2026-01-01:
+          2021-01-01:
             - title: Loi de finances n° 65-20 pour 2021, article 6, taux de 10 % et table des droits complémentaires de la contribution professionnelle unique (article 73-II-B-6°), BO n° 6944 bis du 18 décembre 2020, p. 2048
-              href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_6944-bis_Fr.pdf
+              href: https://www.sgg.gov.ma/Portals/0/BO/2020/BO_6944-bis_Fr.pdf#page=24
       unit: currency-MAD
       values:
-        2026-01-01: {value: 2280.0}
+        2021-01-01: {value: 2280.0}
     montant_4:
       description: Montant n° 4 de la table des droits complémentaires (article 73-II-B-6°)
       metadata:
         reference:
-          2026-01-01:
+          2021-01-01:
             - title: Loi de finances n° 65-20 pour 2021, article 6, taux de 10 % et table des droits complémentaires de la contribution professionnelle unique (article 73-II-B-6°), BO n° 6944 bis du 18 décembre 2020, p. 2048
-              href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_6944-bis_Fr.pdf
+              href: https://www.sgg.gov.ma/Portals/0/BO/2020/BO_6944-bis_Fr.pdf#page=24
       unit: currency-MAD
       values:
-        2026-01-01: {value: 2880.0}
+        2021-01-01: {value: 2880.0}
     montant_5:
       description: Montant n° 5 de la table des droits complémentaires (article 73-II-B-6°)
       metadata:
         reference:
-          2026-01-01:
+          2021-01-01:
             - title: Loi de finances n° 65-20 pour 2021, article 6, taux de 10 % et table des droits complémentaires de la contribution professionnelle unique (article 73-II-B-6°), BO n° 6944 bis du 18 décembre 2020, p. 2048
-              href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_6944-bis_Fr.pdf
+              href: https://www.sgg.gov.ma/Portals/0/BO/2020/BO_6944-bis_Fr.pdf#page=24
       unit: currency-MAD
       values:
-        2026-01-01: {value: 4200.0}
+        2021-01-01: {value: 4200.0}
     montant_6:
       description: Montant n° 6 de la table des droits complémentaires (article 73-II-B-6°)
       metadata:
         reference:
-          2026-01-01:
+          2021-01-01:
             - title: Loi de finances n° 65-20 pour 2021, article 6, taux de 10 % et table des droits complémentaires de la contribution professionnelle unique (article 73-II-B-6°), BO n° 6944 bis du 18 décembre 2020, p. 2048
-              href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_6944-bis_Fr.pdf
+              href: https://www.sgg.gov.ma/Portals/0/BO/2020/BO_6944-bis_Fr.pdf#page=24
       unit: currency-MAD
       values:
-        2026-01-01: {value: 6000.0}
+        2021-01-01: {value: 6000.0}
     montant_7:
       description: Montant n° 7 de la table des droits complémentaires (article 73-II-B-6°)
       metadata:
         reference:
-          2026-01-01:
+          2021-01-01:
             - title: Loi de finances n° 65-20 pour 2021, article 6, taux de 10 % et table des droits complémentaires de la contribution professionnelle unique (article 73-II-B-6°), BO n° 6944 bis du 18 décembre 2020, p. 2048
-              href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_6944-bis_Fr.pdf
+              href: https://www.sgg.gov.ma/Portals/0/BO/2020/BO_6944-bis_Fr.pdf#page=24
       unit: currency-MAD
       values:
-        2026-01-01: {value: 9000.0}
+        2021-01-01: {value: 9000.0}
     montant_8:
       description: Montant n° 8 de la table des droits complémentaires (article 73-II-B-6°)
       metadata:
         reference:
-          2026-01-01:
+          2021-01-01:
             - title: Loi de finances n° 65-20 pour 2021, article 6, taux de 10 % et table des droits complémentaires de la contribution professionnelle unique (article 73-II-B-6°), BO n° 6944 bis du 18 décembre 2020, p. 2048
-              href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_6944-bis_Fr.pdf
+              href: https://www.sgg.gov.ma/Portals/0/BO/2020/BO_6944-bis_Fr.pdf#page=24
       unit: currency-MAD
       values:
-        2026-01-01: {value: 14400.0}
+        2021-01-01: {value: 14400.0}
 
 auto_entrepreneur:
   description: Régime de l'auto-entrepreneur (articles 42 bis et 73-III)
@@ -499,11 +502,23 @@ auto_entrepreneur:
     unit: /1
     metadata:
       reference:
-        2026-01-01:
-          - title: Loi de finances n° 80-18 pour 2019, taux de 0,5 % de l'auto-entrepreneur (article 73-III), BO n° 6736 bis du 21 décembre 2018, p. 1972
-            href: https://www.sgg.gov.ma/BO/bo_fr/2018/BO_6736%20bis_fr.pdf
+        2014-01-01:
+          - title: >-
+              Loi de finances n° 110-13 pour 2014, art. 4-I et 4-IV (CGI art.
+              73-III), BO n° 6217 bis du 31 décembre 2013, p. 2910 (taux initial
+              de 1 % pour les activités commerciales, industrielles et
+              artisanales à compter du 1er janvier 2014)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2013/bo_6217-bis_fr.pdf#page=18
+        2019-01-01:
+          - title: >-
+              Loi de finances n° 80-18 pour 2019, taux de 0,5 % de
+              l'auto-entrepreneur (article 73-III), BO n° 6736 bis du
+              21 décembre 2018, p. 1972
+            href: https://www.sgg.gov.ma/BO/bo_fr/2018/BO_6736%20bis_fr.pdf#page=14
     values:
-      2026-01-01:
+      2014-01-01:
+        value: 0.01
+      2019-01-01:
         value: 0.005
 
   taux_services:
@@ -511,11 +526,23 @@ auto_entrepreneur:
     unit: /1
     metadata:
       reference:
-        2026-01-01:
-          - title: Loi de finances n° 80-18 pour 2019, taux de 1 % de l'auto-entrepreneur (article 73-III), BO n° 6736 bis du 21 décembre 2018, p. 1972
-            href: https://www.sgg.gov.ma/BO/bo_fr/2018/BO_6736%20bis_fr.pdf
+        2014-01-01:
+          - title: >-
+              Loi de finances n° 110-13 pour 2014, art. 4-I et 4-IV (CGI art.
+              73-III), BO n° 6217 bis du 31 décembre 2013, p. 2910 (taux initial
+              de 2 % pour les prestations de services à compter du 1er janvier
+              2014)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2013/bo_6217-bis_fr.pdf#page=18
+        2019-01-01:
+          - title: >-
+              Loi de finances n° 80-18 pour 2019, taux de 1 % de
+              l'auto-entrepreneur (article 73-III), BO n° 6736 bis du
+              21 décembre 2018, p. 1972
+            href: https://www.sgg.gov.ma/BO/bo_fr/2018/BO_6736%20bis_fr.pdf#page=14
     values:
-      2026-01-01:
+      2014-01-01:
+        value: 0.02
+      2019-01-01:
         value: 0.01
 
   seuil_commercial:
@@ -523,11 +550,15 @@ auto_entrepreneur:
     unit: currency-MAD
     metadata:
       reference:
-        2026-01-01:
-          - title: Loi de finances n° 80-18 pour 2019, seuil de 500 000 DH de l'auto-entrepreneur (article 73-III), BO n° 6736 bis du 21 décembre 2018, p. 1972
-            href: https://www.sgg.gov.ma/BO/bo_fr/2018/BO_6736%20bis_fr.pdf
+        2014-01-01:
+          - title: >-
+              Loi de finances n° 110-13 pour 2014, art. 4-I et 4-IV (CGI art.
+              42 bis), BO n° 6217 bis du 31 décembre 2013, p. 2910 (seuil de
+              500 000 DH, maintenu par la LF n° 80-18 pour 2019, BO n° 6736 bis
+              p. 1972)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2013/bo_6217-bis_fr.pdf#page=18
     values:
-      2026-01-01:
+      2014-01-01:
         value: 500000.0
 
   seuil_services:
@@ -535,9 +566,13 @@ auto_entrepreneur:
     unit: currency-MAD
     metadata:
       reference:
-        2026-01-01:
-          - title: Loi de finances n° 80-18 pour 2019, seuil de 200 000 DH de l'auto-entrepreneur (article 73-III), BO n° 6736 bis du 21 décembre 2018, p. 1972
-            href: https://www.sgg.gov.ma/BO/bo_fr/2018/BO_6736%20bis_fr.pdf
+        2014-01-01:
+          - title: >-
+              Loi de finances n° 110-13 pour 2014, art. 4-I et 4-IV (CGI art.
+              42 bis), BO n° 6217 bis du 31 décembre 2013, p. 2910 (seuil de
+              200 000 DH, maintenu par la LF n° 80-18 pour 2019, BO n° 6736 bis
+              p. 1972)
+            href: https://www.sgg.gov.ma/BO/bo_fr/2013/bo_6217-bis_fr.pdf#page=18
     values:
-      2026-01-01:
+      2014-01-01:
         value: 200000.0

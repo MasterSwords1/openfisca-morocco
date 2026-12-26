@@ -20,7 +20,12 @@ triennal de l'excédent de CM antérieur à 2016 (abrogé par la LF 2016) n'est 
 suivi entre exercices. La contribution professionnelle unique et le régime de
 l'auto-entrepreneur sont des impôts libératoires calculés sur le chiffre
 d'affaires ; ils ne s'ajoutent pas au revenu global imposable et sont hors
-champ de la cotisation minimale.
+champ de la cotisation minimale. Le pipeline des régimes simplifié, CPU et
+auto-entrepreneur est ouvert à compter de 2022 (tableau des coefficients CPU
+de la LF n° 76-21 pour 2022). La retenue à la source de 30 % sur le surplus
+annuel de prestations de services dépassant 80 000 DH pour un même client
+(LF n° 50-22 pour 2023, CGI arts. 40-I, 42 bis et 45 bis-II, BO n° 7154 bis
+pp. 2154 et 2167) n'est pas modélisée.
 
 Les cotisations sociales des indépendants (AMO et retraite, lois 98-15 et
 99-15) suivent deux schémas : sur revenu forfaitaire pour les régimes net réel
@@ -181,7 +186,7 @@ class revenu_professionnel_imposable(Variable):
             if (regime != RegimeProfessionnel.net_reel).any():
                 raise ValueError(
                     "The simplified, CPU and auto-entrepreneur regimes are only "
-                    "modelled from 2026."
+                    "modelled from 2022."
                 )
             return base
         abattement = parameters(
@@ -224,11 +229,12 @@ def _regime_liberal(regime):
 
 
 def _guard_regimes_professionnels(person, period):
-    """Refuse une simulation antérieure à 2026 sous un régime non net réel.
+    """Refuse une simulation antérieure à 2022 sous un régime non net réel.
 
-    Returns True from 2026 on. Before 2026, the simplified, CPU and
-    auto-entrepreneur regimes are not modelled: supplying one raises, as in
-    the tax variables, instead of returning a misleading zero.
+    Returns True from 2022 on. Before 2022, the simplified, CPU and
+    auto-entrepreneur regimes are not modelled in the unified pipeline:
+    supplying one raises, as in the tax variables, instead of returning a
+    misleading zero.
     """
     if period.start.year >= DEBUT_REGIMES_PROFESSIONNELS:
         return True
@@ -236,7 +242,7 @@ def _guard_regimes_professionnels(person, period):
         person("regime_professionnel", period) != RegimeProfessionnel.net_reel
     )
     if provided.any():
-        raise ValueError("Professional regimes are only modelled from 2026.")
+        raise ValueError("Professional regimes are only modelled from 2022.")
     return False
 
 

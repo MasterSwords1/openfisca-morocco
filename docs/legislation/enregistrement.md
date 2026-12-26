@@ -1,9 +1,11 @@
 # Droits d'enregistrement et conservation foncière
 
-The package models registration duties on real-estate acquisitions, on
-company capital contributions and on gratuitous transmissions (donations and
-succession acts), plus land-conservation fees. Rates are those of the 2026 CGI;
-the conservation tariff is Décret n° 2-16-375.
+The package models registration duties on real-estate acquisitions and company
+capital contributions from **2021** (with BO-verified historical rates back to
+2007/2008/2012/2016/2017 in the parameter tree, including `terrain_nu` at 4 %
+from 17 May 2012 to 11 June 2017 and 5 % from 12 June 2017), gratuitous
+transmissions (donations and succession acts) from **2026**, and
+land-conservation fees (Décret n° 2-16-375, BO n° 6484).
 
 ## Rates
 

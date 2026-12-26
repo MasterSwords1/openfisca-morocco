@@ -70,9 +70,11 @@ rate across the full taxable pension."""
 
 # --- Régimes professionnels et indépendants ---------------------------------
 
-DEBUT_REGIMES_PROFESSIONNELS = 2026
-"""First year of the simplified, CPU and auto-entrepreneur regimes
-(``impot_revenu.regimes_professionnels``)."""
+DEBUT_REGIMES_PROFESSIONNELS = 2022
+"""First year of the unified simplified, CPU and auto-entrepreneur regimes
+(``impot_revenu.regimes_professionnels.cpu.coefficients``, LF 76-21 pour 2022).
+Net simplifié (2007), auto-entrepreneur (2014/2019) and CPU rates/thresholds
+(2021) carry earlier BO dates in the parameter tree."""
 
 DEBUT_COTISATIONS_INDEPENDANTS = 2019
 """First year of the independent workers' AMO and pension contributions
@@ -84,8 +86,12 @@ DEBUT_RETRAITE_DROITS_INDEPENDANTS = 2022
 
 # --- Enregistrement et transmissions ----------------------------------------
 
-DEBUT_ENREGISTREMENT = 2026
-"""First year of the registration duties (``enregistrement.droits``)."""
+DEBUT_ENREGISTREMENT = 2021
+"""First year of the registration duties pipeline
+(``enregistrement.droits.enregistrement.constitution_societe``, LF 65-20 pour
+2021). Earlier acquisition rates (2008/2012/2017) and conservation fees (2016)
+carry their BO dates in the parameter tree; the art. 133-III 2 % non-traceable
+surcharge starts on 1 July 2026."""
 
 DEBUT_TRANSMISSIONS_GRATUITES = 2026
 """First year of the gift and succession duties

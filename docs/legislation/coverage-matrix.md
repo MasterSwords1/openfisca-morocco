@@ -26,7 +26,7 @@ Statuses:
 | Capital and investment income (liberatory) | `modeled` | `impot_capitaux_mobiliers`, `impot_sur_le_revenu_menage` | CGI | 2026+ |
 | Real-estate capital gains | `modeled` | `impot_plus_value_immobiliere` | CGI | 2026+ |
 | Foreign income | `modeled` | `revenu_etranger_imposable` (gross) | CGI art. 25 | 2026+ |
-| Professional regimes (net réel, net simplifié, CPU, auto-entrepreneur) | `partial` | `regime_professionnel` → `impot_regimes_professionnels`, `cotisations_independant` | CGI arts. 40-I, 73-III ; lois 98-15, 99-15 | the forfait income is a caller input (`revenu_forfaitaire_independant`); the pension opt-in threshold is not modelled; regimes other than net réel are 2026+ |
+| Professional regimes (net réel, net simplifié, CPU, auto-entrepreneur) | `partial` | `regime_professionnel` → `impot_regimes_professionnels`, `cotisations_independant` (net réel 2007+, simplified/CPU/auto-entrepreneur 2022+) | CGI arts. 40-I, 73-III ; lois 98-15, 99-15 | the forfait income is a caller input (`revenu_forfaitaire_independant`); the pension opt-in threshold and the 2023 80,000 DH single-client 30 % withholding are not modelled |
 | Retirement income | `partial` | Gross pensions `pension_vieillesse_cnss`, `pension_invalidite_cnss`, `pension_survivants_cnss`, `pension_retraite_rcar`; IR on pensions via `pension_nette_imposable_annuelle` and `reduction_ir_pensions_regimes_base` (2007+); career reconstruction and revalorisation not modelled | Dahir 1-72-184; décret 2-77-551; CGI arts. 57-27°, 60-I | Art. 76 foreign-pension 80 % reduction not modelled |
 | Agricultural income | `excluded` | — | CGI arts. 46–51 (forfait fixed by communal commissions) and 91-I-A (VAT exemption); see [`agriculture.md`](agriculture.md) | assessed in #95 (closed) |
 

@@ -37,9 +37,13 @@ de propriété (100 DH, chapitre IV-H-1) est une formalité distincte et
 optionnelle, exposée par `demande_certificat_propriete`.
 
 Le type d'acquisition n'a pas de valeur par défaut : sans `type_acquisition`,
-aucun droit n'est calculé. Les taux sont encodés à partir de 2026 ; une simulation antérieure qui fournit
-l'un des inputs du droit concerné (valeur, type, moyen de paiement ou certificat
-pour l'acquisition ; apport pour la constitution) lève une erreur.
+aucun droit n'est calculé. Le pipeline est encodé à partir de 2021 (LF 65-20
+pour la constitution de sociétés ; les taux antérieurs d'acquisition et de
+conservation foncière sont également datés dans l'arbre de paramètres) ; une
+simulation antérieure à 2021 qui fournit l'un des inputs du droit concerné
+(valeur, type, moyen de paiement ou certificat pour l'acquisition ; apport pour
+la constitution) lève une erreur. Le supplément de 2 % de l'article 133-III
+s'applique uniquement à compter du 1er juillet 2026.
 """
 
 from datetime import date
@@ -104,6 +108,8 @@ def _droits_enregistrement(
     #   tout le prix.
     # - En cas de paiement mixte (espèces + moyen traçable art. 11-II), les 2 %
     #   ne portent que sur la partie payée en espèces (dernier alinéa).
+    if not hasattr(params, "supplement_non_tracable"):
+        return droits
     seuil_applicable = (nature == TypeAcquisition.fonds_commerce) | (
         valeur > params.seuil_non_tracable
     )
@@ -224,7 +230,7 @@ class droits_enregistrement(Variable):
                 | household("demande_certificat_propriete", period)
             )
             if provided.any():
-                raise ValueError("Registration duties are only modelled from 2026.")
+                raise ValueError("Registration duties are only modelled from 2021.")
             return household.filled_array(0.0)
         params = parameters(period).enregistrement.droits.enregistrement
         return _droits_enregistrement(
@@ -260,7 +266,7 @@ class frais_conservation_fonciere(Variable):
                 | household("demande_certificat_propriete", period)
             )
             if provided.any():
-                raise ValueError("Conservation fees are only modelled from 2026.")
+                raise ValueError("Conservation fees are only modelled from 2021.")
             return household.filled_array(0.0)
         params = parameters(period).enregistrement.droits.conservation_fonciere
         return _conservation(
@@ -377,7 +383,7 @@ class droits_enregistrement_societe(Variable):
                 | company("demande_certificat_propriete_societe", period)
             )
             if provided.any():
-                raise ValueError("Registration duties are only modelled from 2026.")
+                raise ValueError("Registration duties are only modelled from 2021.")
             return company.filled_array(0.0)
         params = parameters(period).enregistrement.droits.enregistrement
         return _droits_enregistrement(
@@ -413,7 +419,7 @@ class frais_conservation_fonciere_societe(Variable):
                 | company("demande_certificat_propriete_societe", period)
             )
             if provided.any():
-                raise ValueError("Conservation fees are only modelled from 2026.")
+                raise ValueError("Conservation fees are only modelled from 2021.")
             return company.filled_array(0.0)
         params = parameters(period).enregistrement.droits.conservation_fonciere
         return _conservation(
@@ -488,7 +494,7 @@ class droits_enregistrement_constitution_societe(Variable):
                 company("apport_capital_numeraires", period) != 0
             )
             if provided.any():
-                raise ValueError("Registration duties are only modelled from 2026.")
+                raise ValueError("Registration duties are only modelled from 2021.")
             return company.filled_array(0.0)
         params = parameters(period).enregistrement.droits.enregistrement
         total = company("apport_capital_total", period)
