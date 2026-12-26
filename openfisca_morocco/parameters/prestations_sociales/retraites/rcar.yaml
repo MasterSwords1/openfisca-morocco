@@ -284,3 +284,255 @@ revalorisation:
     values:
       2021-07-27:
         value: 0
+
+multiplicateur_plafond:
+  description: Multiplicateur du salaire moyen du régime fixant le salaire plafond RCAR (4 fois)
+  unit: /1
+  metadata:
+    reference:
+      1977-10-04:
+        - title: >-
+            Dahir portant loi n° 1-77-216 du 4 octobre 1977, article 17,
+            BO n° 3389 bis du 13 octobre 1977, p. 1247 (assiette des cotisations
+            limitée à quatre fois le salaire moyen du régime)
+          href: https://www.sgg.gov.ma/BO/bo_fr/1977/bo_3389-bis_fr.pdf#page=27
+  values:
+    1977-10-04:
+      value: 4
+
+salaire_plafond_annuel:
+  description: Salaire annuel plafond du régime général du RCAR (assiette des cotisations et du SAMCR, 1978-2025)
+  documentation: |-
+    Plafond annuel fixé à 4 fois le salaire annuel moyen du régime (dahir
+    n° 1-77-216 art. 17 ; décret n° 2-77-551 arts. 28 et 35 ; décret
+    n° 2-20-935 arts. 35 et 36). Série officielle 1978-2025 publiée par la
+    CNRA/RCAR sur data.gov.ma (le plafond 2025 de 257 328 DH est reconduit
+    faute de publication officielle 2026).
+  unit: currency-MAD
+  metadata:
+    reference:
+      1978-01-01:
+        - title: >-
+            Dahir portant loi n° 1-77-216 art. 17 et Décret n° 2-77-551 arts. 28
+            et 35, BO n° 3389 bis du 13 octobre 1977, pp. 1247, 1253 et 1254
+            (plafond initial fixé à 36 000 DH/an pour le premier exercice 1978)
+          href: https://www.sgg.gov.ma/BO/bo_fr/1977/bo_3389-bis_fr.pdf#page=33
+        - title: >-
+            CNRA / RCAR, Évolution du salaire plafond du RCAR (série annuelle
+            1978-2025), portail national data.gov.ma
+          href: https://data.gov.ma/data/fr/dataset/evolution-du-salaire-plafond-du-rcar
+      2021-01-01:
+        - title: >-
+            Décret n° 2-20-935 du 27 juillet 2021 modifiant les articles 35 et
+            36 du décret n° 2-77-551, BO n° 7036 du 4 novembre 2021,
+            pp. 2169-2170 (salaire annuel plafond applicable au 1er janvier de
+            chaque année)
+          href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7036_fr.pdf#page=59
+        - title: >-
+            CNRA / RCAR, Évolution du salaire plafond du RCAR (série annuelle
+            1978-2025), portail national data.gov.ma
+          href: https://data.gov.ma/data/fr/dataset/evolution-du-salaire-plafond-du-rcar
+  values:
+    1978-01-01:
+      value: 36000
+    1982-01-01:
+      value: 42000
+    1984-01-01:
+      value: 44400
+    1985-01-01:
+      value: 46080
+    1986-01-01:
+      value: 48480
+    1987-01-01:
+      value: 50880
+    1988-01-01:
+      value: 54000
+    1989-01-01:
+      value: 57120
+    1990-01-01:
+      value: 60720
+    1991-01-01:
+      value: 64080
+    1992-01-01:
+      value: 75360
+    1993-01-01:
+      value: 86400
+    1994-01-01:
+      value: 90000
+    1995-01-01:
+      value: 91200
+    1996-01-01:
+      value: 99360
+    1997-01-01:
+      value: 104160
+    1998-01-01:
+      value: 108864
+    1999-01-01:
+      value: 114000
+    2000-01-01:
+      value: 118800
+    2001-01-01:
+      value: 123480
+    2002-01-01:
+      value: 128160
+    2003-01-01:
+      value: 132000
+    2004-01-01:
+      value: 136200
+    2005-01-01:
+      value: 140400
+    2006-01-01:
+      value: 144600
+    2007-01-01:
+      value: 150000
+    2008-01-01:
+      value: 154800
+    2009-01-01:
+      value: 160200
+    2010-01-01:
+      value: 165600
+    2011-01-01:
+      value: 170640
+    2012-01-01:
+      value: 176040
+    2013-01-01:
+      value: 182136
+    2014-01-01:
+      value: 187812
+    2015-01-01:
+      value: 193404
+    2016-01-01:
+      value: 199200
+    2017-01-01:
+      value: 205200
+    2018-01-01:
+      value: 210000
+    2019-01-01:
+      value: 216000
+    2020-01-01:
+      value: 222000
+    2021-01-01:
+      value: 229020
+    2022-01-01:
+      value: 231024
+    2023-01-01:
+      value: 235584
+    2024-01-01:
+      value: 245280
+    2025-01-01:
+      value: 257328
+
+salaire_plafond_mensuel:
+  description: Salaire mensuel plafond du régime général du RCAR (un douzième du salaire annuel plafond, 1978-2025)
+  unit: currency-MAD
+  metadata:
+    reference:
+      1978-01-01:
+        - title: >-
+            Dahir portant loi n° 1-77-216 art. 17 et Décret n° 2-77-551 art. 28,
+            BO n° 3389 bis du 13 octobre 1977, pp. 1247 et 1253 (3 000 DH/mois
+            en 1978)
+          href: https://www.sgg.gov.ma/BO/bo_fr/1977/bo_3389-bis_fr.pdf#page=33
+        - title: >-
+            CNRA / RCAR, Évolution du salaire plafond du RCAR (série mensuelle
+            1978-2025), portail national data.gov.ma
+          href: https://data.gov.ma/data/fr/dataset/evolution-du-salaire-plafond-du-rcar
+      2021-01-01:
+        - title: >-
+            Décret n° 2-20-935 du 27 juillet 2021 modifiant les articles 35 et
+            36 du décret n° 2-77-551, BO n° 7036 du 4 novembre 2021,
+            pp. 2169-2170
+          href: https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7036_fr.pdf#page=59
+        - title: >-
+            CNRA / RCAR, Évolution du salaire plafond du RCAR (série mensuelle
+            1978-2025), portail national data.gov.ma
+          href: https://data.gov.ma/data/fr/dataset/evolution-du-salaire-plafond-du-rcar
+  values:
+    1978-01-01:
+      value: 3000
+    1982-01-01:
+      value: 3500
+    1984-01-01:
+      value: 3700
+    1985-01-01:
+      value: 3840
+    1986-01-01:
+      value: 4040
+    1987-01-01:
+      value: 4240
+    1988-01-01:
+      value: 4500
+    1989-01-01:
+      value: 4760
+    1990-01-01:
+      value: 5060
+    1991-01-01:
+      value: 5340
+    1992-01-01:
+      value: 6280
+    1993-01-01:
+      value: 7200
+    1994-01-01:
+      value: 7500
+    1995-01-01:
+      value: 7600
+    1996-01-01:
+      value: 8280
+    1997-01-01:
+      value: 8680
+    1998-01-01:
+      value: 9072
+    1999-01-01:
+      value: 9500
+    2000-01-01:
+      value: 9900
+    2001-01-01:
+      value: 10290
+    2002-01-01:
+      value: 10680
+    2003-01-01:
+      value: 11000
+    2004-01-01:
+      value: 11350
+    2005-01-01:
+      value: 11700
+    2006-01-01:
+      value: 12050
+    2007-01-01:
+      value: 12500
+    2008-01-01:
+      value: 12900
+    2009-01-01:
+      value: 13350
+    2010-01-01:
+      value: 13800
+    2011-01-01:
+      value: 14220
+    2012-01-01:
+      value: 14670
+    2013-01-01:
+      value: 15178
+    2014-01-01:
+      value: 15651
+    2015-01-01:
+      value: 16117
+    2016-01-01:
+      value: 16600
+    2017-01-01:
+      value: 17100
+    2018-01-01:
+      value: 17500
+    2019-01-01:
+      value: 18000
+    2020-01-01:
+      value: 18500
+    2021-01-01:
+      value: 19085
+    2022-01-01:
+      value: 19252
+    2023-01-01:
+      value: 19632
+    2024-01-01:
+      value: 20440
+    2025-01-01:
+      value: 21444

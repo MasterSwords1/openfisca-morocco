@@ -46,9 +46,13 @@ The RCAR rules implemented here are the ones published on its official
 "Régime général" page (updated 1 April 2023) and the 2021 decree:
 
 - minimum 3 years of valid service; normal age 60, early retirement from 55;
-- annual pension = SAMCR × rate, where SAMCR is the revalued average career
-  salary (capped by the annual salary ceilings) and the rate is 2 % per valid
-  year, plus 1 % per validated prior year once the rate exceeds 60 %;
+- annual pension = min(SAMCR, `salaire_plafond_annuel`) × rate, where SAMCR is
+  the revalued average career salary capped at 4× the regime average salary
+  (dahir n° 1-77-216 art. 17; décret n° 2-77-551 arts. 28 and 35; décret
+  n° 2-20-935 arts. 35 and 36 — official CNRA series encoded from 1978
+  [36,000 DH/year] to 2025 [257,328 DH/year], carried forward for 2026 until
+  the 2026 ceiling is published) and the rate is 2 % per valid year, plus 1 %
+  per validated prior year once the rate exceeds 60 %;
 - proportional pension (dahir n° 1-77-216, art. 21): 2 % per valid year at
   age 60 with no flat abatement;
 - early pension (décret n° 2-77-551, art. 33): 0.4 % reduction per month before

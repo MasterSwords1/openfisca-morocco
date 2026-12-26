@@ -154,3 +154,18 @@
       2026: 60
   output:
     pension_retraite_rcar: 4200  # 120 000 × 42 % / 12
+
+- name: RCAR retraite normale plafonnée au salaire plafond annuel 2025 (257 328 DH)
+  period: 2025-01
+  absolute_error_margin: 0.01
+  input:
+    type_liquidation_rcar:
+      2025: normale
+    salaire_annuel_moyen_carriere_rcar:
+      2025: 400000
+    annees_services_valables_rcar:
+      2025: 30
+    age_liquidation_rcar:
+      2025: 60
+  output:
+    pension_retraite_rcar: 12866.40  # min(400 000, 257 328) × 60 % / 12

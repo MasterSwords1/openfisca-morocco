@@ -375,6 +375,11 @@ class pension_retraite_rcar(Variable):
         samcr = max_(
             person("salaire_annuel_moyen_carriere_rcar", period.start.year), 0.0
         )
+        # Dahir 1-77-216 art. 17 & Décret 2-77-551 arts. 28 et 35 (mod. Décret
+        # 2-20-935 arts. 35 et 36) : le SAMCR est plafonné au salaire annuel
+        # plafond du régime (4 fois le salaire annuel moyen, publié depuis 1978).
+        if hasattr(parametres, "salaire_plafond_annuel"):
+            samcr = min_(samcr, parametres.salaire_plafond_annuel)
         annees = max_(person("annees_services_valables_rcar", period.start.year), 0.0)
         validation = max_(
             person("annees_validation_services_anterieurs_rcar", period.start.year),

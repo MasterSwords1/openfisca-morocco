@@ -388,3 +388,49 @@ def test_vieillesse_adversarial_negative_inputs():
     )
     assert _value(neg_sal, "pension_vieillesse_cnss") == pytest.approx(700)
     assert _value(neg_jours, "pension_vieillesse_cnss") == 0
+
+
+@pytest.mark.parametrize(
+    ("period", "expected_annuel", "expected_mensuel"),
+    [
+        ("1978-01-01", 36_000, 3_000),
+        ("1982-01-01", 42_000, 3_500),
+        ("2000-01-01", 118_800, 9_900),
+        ("2010-01-01", 165_600, 13_800),
+        ("2021-01-01", 229_020, 19_085),
+        ("2024-01-01", 245_280, 20_440),
+        ("2025-01-01", 257_328, 21_444),
+    ],
+)
+def test_rcar_salaire_plafond_history(period, expected_annuel, expected_mensuel):
+    rcar = SYSTEM.parameters(period).prestations_sociales.retraites.rcar
+    assert rcar.multiplicateur_plafond == 4
+    assert rcar.salaire_plafond_annuel == expected_annuel
+    assert rcar.salaire_plafond_mensuel == expected_mensuel
+    assert rcar.salaire_plafond_annuel == 12 * rcar.salaire_plafond_mensuel
+
+
+def test_rcar_pension_caps_samcr_at_salaire_plafond():
+    # In 2025, salaire_plafond_annuel = 257 328 DH (21 444 DH/month).
+    # With 30 years (60 %), a 400 000 DH SAMCR is capped at 257 328 * 60 % / 12 = 12 866.40 DH.
+    sim_2025 = _person(
+        period="2025-01",
+        type_liquidation_rcar=("year", "normale"),
+        salaire_annuel_moyen_carriere_rcar=("year", 400_000),
+        annees_services_valables_rcar=("year", 30),
+        age_liquidation_rcar=("year", 60),
+    )
+    assert _value(sim_2025, "pension_retraite_rcar", period="2025-01") == pytest.approx(
+        12_866.40
+    )
+    # In 1978, salaire_plafond_annuel = 36 000 DH -> 36 000 * 60 % / 12 = 1 800 DH.
+    sim_1978 = _person(
+        period="1978-01",
+        type_liquidation_rcar=("year", "normale"),
+        salaire_annuel_moyen_carriere_rcar=("year", 100_000),
+        annees_services_valables_rcar=("year", 30),
+        age_liquidation_rcar=("year", 60),
+    )
+    assert _value(sim_1978, "pension_retraite_rcar", period="1978-01") == pytest.approx(
+        1_800.0
+    )
