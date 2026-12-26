@@ -1,0 +1,34 @@
+{
+  "modules": {
+    "aide_rentree_scolaire": "prestations_sociales",
+    "aide_sociale_directe": "prestations_sociales",
+    "aide_speciale_enfants_places": "prestations_sociales",
+    "allocations_familiales": "prestations_sociales",
+    "autres_droits": "autres_droits",
+    "code_travail": "code_travail",
+    "cotisations_sociales": "prestations_sociales",
+    "demographics": "demographie",
+    "enregistrement": "enregistrement",
+    "impot_pensions": "impot_revenu",
+    "impot_revenu": "impot_revenu",
+    "impot_societes": "impot_societes",
+    "indemnite_perte_emploi": "prestations_sociales",
+    "ir_deductions_globales": "impot_revenu",
+    "ir_patrimoine": "impot_revenu",
+    "ir_regimes_professionnels": "impot_revenu",
+    "prestations_court_terme": "prestations_sociales",
+    "prime_exceptionnelle_asd": "prestations_sociales",
+    "remboursement_amo": "prestations_sociales",
+    "retraite": "prestations_sociales",
+    "taxes_locales": "taxes_locales",
+    "taxes_locales_indirectes": "taxes_locales",
+    "transmissions_gratuites": "enregistrement",
+    "tva": "tva"
+  },
+  "overrides": {
+    "amo_independant": "prestations_sociales",
+    "cotisations_independant": "prestations_sociales",
+    "retraite_independant": "prestations_sociales",
+    "revenu_forfaitaire_independant": "prestations_sociales"
+  }
+}

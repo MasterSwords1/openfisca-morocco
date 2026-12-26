@@ -1,0 +1,1 @@
+- **Tooling**: eliminate parallel-PR merge conflicts by supporting `changelog.d/` fragments for batched releases (`scripts/cut_release.py`), generating Explorer variable categories from module names (`explorer/module_categories.json`, `explorer/generate_variable_categories.js`), and accepting per-file `metadata.verified` dates in `test_parameter_vintage.py`.
